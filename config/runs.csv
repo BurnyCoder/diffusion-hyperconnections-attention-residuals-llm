@@ -1,0 +1,46 @@
+order,id,seed,family,residual,train_minutes,eval_minutes,microbatch,accumulation,vram_gib,extras
+1,T01,17,masked,hybrid,54.6,65,16,4,3.00,C U I D S
+2,T37,17,masked,msar,54.6,65,16,4,4.50,C U X
+3,T03,17,masked,standard,54.6,65,16,4,1.75,C
+4,T05,17,masked,attnres,54.6,65,16,4,2.50,C U
+5,T07,17,masked,mhc,54.6,65,16,4,2.25,C I S
+6,T09,17,block,hybrid,136.5,95,16,4,4.75,C U I D
+7,T43,17,block,msar,136.5,95,8,8,4.50,C U X
+8,T10,17,block,standard,136.5,95,16,4,2.25,C
+9,T11,17,block,attnres,136.5,95,16,4,3.50,C U
+10,T12,17,block,mhc,136.5,95,16,4,3.25,C I
+11,T08,17,ar,hybrid,54.6,20,16,4,3.00,U I D
+12,T38,17,ar,msar,54.6,20,16,4,4.50,U X
+13,T02,17,ar,standard,54.6,20,16,4,1.75,
+14,T04,17,ar,attnres,54.6,20,16,4,2.50,U
+15,T06,17,ar,mhc,54.6,20,16,4,2.25,I
+16,T13,29,masked,hybrid,54.6,65,16,4,3.00,C U I D S
+17,T39,29,masked,msar,54.6,65,16,4,4.50,C U X
+18,T15,29,masked,standard,54.6,65,16,4,1.75,C
+19,T17,29,masked,attnres,54.6,65,16,4,2.50,C U
+20,T19,29,masked,mhc,54.6,65,16,4,2.25,C I S
+21,T21,29,block,hybrid,136.5,95,16,4,4.75,C U I D
+22,T44,29,block,msar,136.5,95,8,8,4.50,C U X
+23,T22,29,block,standard,136.5,95,16,4,2.25,C
+24,T23,29,block,attnres,136.5,95,16,4,3.50,C U
+25,T24,29,block,mhc,136.5,95,16,4,3.25,C I
+26,T20,29,ar,hybrid,54.6,20,16,4,3.00,U I D
+27,T40,29,ar,msar,54.6,20,16,4,4.50,U X
+28,T14,29,ar,standard,54.6,20,16,4,1.75,
+29,T16,29,ar,attnres,54.6,20,16,4,2.50,U
+30,T18,29,ar,mhc,54.6,20,16,4,2.25,I
+31,T25,43,masked,hybrid,54.6,65,16,4,3.00,C U I D S
+32,T41,43,masked,msar,54.6,65,16,4,4.50,C U X
+33,T27,43,masked,standard,54.6,65,16,4,1.75,C
+34,T29,43,masked,attnres,54.6,65,16,4,2.50,C U
+35,T31,43,masked,mhc,54.6,65,16,4,2.25,C I S
+36,T33,43,block,hybrid,136.5,95,16,4,4.75,C U I D
+37,T45,43,block,msar,136.5,95,8,8,4.50,C U X
+38,T34,43,block,standard,136.5,95,16,4,2.25,C
+39,T35,43,block,attnres,136.5,95,16,4,3.50,C U
+40,T36,43,block,mhc,136.5,95,16,4,3.25,C I
+41,T32,43,ar,hybrid,54.6,20,16,4,3.00,U I D
+42,T42,43,ar,msar,54.6,20,16,4,4.50,U X
+43,T26,43,ar,standard,54.6,20,16,4,1.75,
+44,T28,43,ar,attnres,54.6,20,16,4,2.50,U
+45,T30,43,ar,mhc,54.6,20,16,4,2.25,I
