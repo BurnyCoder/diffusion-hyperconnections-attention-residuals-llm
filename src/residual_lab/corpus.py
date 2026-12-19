@@ -86,7 +86,7 @@ def screen(held, web):
             if any(k < SPLIT for k in matches):
                 overlap += 1
                 continue
-            fingerprint = xxhash.xxh3_128_intdigest(norm)
+            fingerprint = xxhash.xxh3_128_intdigest(norm.encode("utf-8"))
             if not norm or fingerprint in seen:
                 duplicate += 1
                 continue
