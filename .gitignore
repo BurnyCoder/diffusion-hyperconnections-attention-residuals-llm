@@ -1,0 +1,28 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.env
+.env.*
+!.env.example
+.cache/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+.hypothesis/
+tmp/
+logs/
+.runtime/
+*.pt
+*.safetensors
+*.parquet
+*.tmp
+*.npy
+*.npz
+*.bin
