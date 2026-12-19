@@ -1,0 +1,2562 @@
+[
+  {
+    "row": 16805,
+    "offset": 17,
+    "domain": null,
+    "source_id": 16805,
+    "ascii": true,
+    "doc_bytes": 622,
+    "doc_tokens": 151,
+    "unseen": 0
+  },
+  {
+    "row": 11098,
+    "offset": 54,
+    "domain": null,
+    "source_id": 11098,
+    "ascii": true,
+    "doc_bytes": 735,
+    "doc_tokens": 183,
+    "unseen": 0
+  },
+  {
+    "row": 14731,
+    "offset": 73,
+    "domain": null,
+    "source_id": 14731,
+    "ascii": true,
+    "doc_bytes": 887,
+    "doc_tokens": 227,
+    "unseen": 0
+  },
+  {
+    "row": 18163,
+    "offset": 88,
+    "domain": null,
+    "source_id": 18163,
+    "ascii": true,
+    "doc_bytes": 851,
+    "doc_tokens": 228,
+    "unseen": 0
+  },
+  {
+    "row": 11371,
+    "offset": 20,
+    "domain": null,
+    "source_id": 11371,
+    "ascii": true,
+    "doc_bytes": 769,
+    "doc_tokens": 194,
+    "unseen": 0
+  },
+  {
+    "row": 18346,
+    "offset": 28,
+    "domain": null,
+    "source_id": 18346,
+    "ascii": true,
+    "doc_bytes": 804,
+    "doc_tokens": 191,
+    "unseen": 0
+  },
+  {
+    "row": 14586,
+    "offset": 13,
+    "domain": null,
+    "source_id": 14586,
+    "ascii": true,
+    "doc_bytes": 626,
+    "doc_tokens": 155,
+    "unseen": 0
+  },
+  {
+    "row": 12414,
+    "offset": 13,
+    "domain": null,
+    "source_id": 12414,
+    "ascii": true,
+    "doc_bytes": 703,
+    "doc_tokens": 184,
+    "unseen": 0
+  },
+  {
+    "row": 12844,
+    "offset": 62,
+    "domain": null,
+    "source_id": 12844,
+    "ascii": true,
+    "doc_bytes": 768,
+    "doc_tokens": 190,
+    "unseen": 0
+  },
+  {
+    "row": 16772,
+    "offset": 140,
+    "domain": null,
+    "source_id": 16772,
+    "ascii": true,
+    "doc_bytes": 952,
+    "doc_tokens": 284,
+    "unseen": 0
+  },
+  {
+    "row": 16818,
+    "offset": 43,
+    "domain": null,
+    "source_id": 16818,
+    "ascii": true,
+    "doc_bytes": 745,
+    "doc_tokens": 182,
+    "unseen": 0
+  },
+  {
+    "row": 12361,
+    "offset": 8,
+    "domain": null,
+    "source_id": 12361,
+    "ascii": true,
+    "doc_bytes": 569,
+    "doc_tokens": 138,
+    "unseen": 0
+  },
+  {
+    "row": 16343,
+    "offset": 8,
+    "domain": null,
+    "source_id": 16343,
+    "ascii": true,
+    "doc_bytes": 634,
+    "doc_tokens": 162,
+    "unseen": 0
+  },
+  {
+    "row": 10250,
+    "offset": 16,
+    "domain": null,
+    "source_id": 10250,
+    "ascii": true,
+    "doc_bytes": 859,
+    "doc_tokens": 212,
+    "unseen": 0
+  },
+  {
+    "row": 14589,
+    "offset": 10,
+    "domain": null,
+    "source_id": 14589,
+    "ascii": true,
+    "doc_bytes": 781,
+    "doc_tokens": 198,
+    "unseen": 0
+  },
+  {
+    "row": 15874,
+    "offset": 14,
+    "domain": null,
+    "source_id": 15874,
+    "ascii": true,
+    "doc_bytes": 700,
+    "doc_tokens": 162,
+    "unseen": 0
+  },
+  {
+    "row": 12365,
+    "offset": 64,
+    "domain": null,
+    "source_id": 12365,
+    "ascii": true,
+    "doc_bytes": 834,
+    "doc_tokens": 220,
+    "unseen": 0
+  },
+  {
+    "row": 10908,
+    "offset": 16,
+    "domain": null,
+    "source_id": 10908,
+    "ascii": true,
+    "doc_bytes": 653,
+    "doc_tokens": 155,
+    "unseen": 0
+  },
+  {
+    "row": 14186,
+    "offset": 21,
+    "domain": null,
+    "source_id": 14186,
+    "ascii": true,
+    "doc_bytes": 606,
+    "doc_tokens": 152,
+    "unseen": 0
+  },
+  {
+    "row": 18335,
+    "offset": 16,
+    "domain": null,
+    "source_id": 18335,
+    "ascii": true,
+    "doc_bytes": 578,
+    "doc_tokens": 156,
+    "unseen": 0
+  },
+  {
+    "row": 17587,
+    "offset": 35,
+    "domain": null,
+    "source_id": 17587,
+    "ascii": true,
+    "doc_bytes": 669,
+    "doc_tokens": 164,
+    "unseen": 0
+  },
+  {
+    "row": 16506,
+    "offset": 18,
+    "domain": null,
+    "source_id": 16506,
+    "ascii": true,
+    "doc_bytes": 560,
+    "doc_tokens": 146,
+    "unseen": 0
+  },
+  {
+    "row": 18682,
+    "offset": 79,
+    "domain": null,
+    "source_id": 18682,
+    "ascii": true,
+    "doc_bytes": 1027,
+    "doc_tokens": 244,
+    "unseen": 0
+  },
+  {
+    "row": 13272,
+    "offset": 96,
+    "domain": null,
+    "source_id": 13272,
+    "ascii": true,
+    "doc_bytes": 1114,
+    "doc_tokens": 309,
+    "unseen": 0
+  },
+  {
+    "row": 13123,
+    "offset": 3,
+    "domain": null,
+    "source_id": 13123,
+    "ascii": true,
+    "doc_bytes": 563,
+    "doc_tokens": 139,
+    "unseen": 0
+  },
+  {
+    "row": 18263,
+    "offset": 44,
+    "domain": null,
+    "source_id": 18263,
+    "ascii": true,
+    "doc_bytes": 805,
+    "doc_tokens": 202,
+    "unseen": 0
+  },
+  {
+    "row": 19300,
+    "offset": 80,
+    "domain": null,
+    "source_id": 19300,
+    "ascii": true,
+    "doc_bytes": 1265,
+    "doc_tokens": 343,
+    "unseen": 0
+  },
+  {
+    "row": 13666,
+    "offset": 124,
+    "domain": null,
+    "source_id": 13666,
+    "ascii": true,
+    "doc_bytes": 1123,
+    "doc_tokens": 260,
+    "unseen": 0
+  },
+  {
+    "row": 11363,
+    "offset": 15,
+    "domain": null,
+    "source_id": 11363,
+    "ascii": true,
+    "doc_bytes": 775,
+    "doc_tokens": 187,
+    "unseen": 0
+  },
+  {
+    "row": 18193,
+    "offset": 0,
+    "domain": null,
+    "source_id": 18193,
+    "ascii": true,
+    "doc_bytes": 568,
+    "doc_tokens": 138,
+    "unseen": 0
+  },
+  {
+    "row": 19879,
+    "offset": 2,
+    "domain": null,
+    "source_id": 19879,
+    "ascii": true,
+    "doc_bytes": 641,
+    "doc_tokens": 174,
+    "unseen": 0
+  },
+  {
+    "row": 19162,
+    "offset": 30,
+    "domain": null,
+    "source_id": 19162,
+    "ascii": true,
+    "doc_bytes": 665,
+    "doc_tokens": 164,
+    "unseen": 0
+  },
+  {
+    "row": 16316,
+    "offset": 10,
+    "domain": null,
+    "source_id": 16316,
+    "ascii": true,
+    "doc_bytes": 570,
+    "doc_tokens": 147,
+    "unseen": 0
+  },
+  {
+    "row": 12623,
+    "offset": 17,
+    "domain": null,
+    "source_id": 12623,
+    "ascii": true,
+    "doc_bytes": 722,
+    "doc_tokens": 174,
+    "unseen": 0
+  },
+  {
+    "row": 10068,
+    "offset": 16,
+    "domain": null,
+    "source_id": 10068,
+    "ascii": true,
+    "doc_bytes": 578,
+    "doc_tokens": 144,
+    "unseen": 0
+  },
+  {
+    "row": 18889,
+    "offset": 31,
+    "domain": null,
+    "source_id": 18889,
+    "ascii": true,
+    "doc_bytes": 674,
+    "doc_tokens": 173,
+    "unseen": 0
+  },
+  {
+    "row": 18803,
+    "offset": 26,
+    "domain": null,
+    "source_id": 18803,
+    "ascii": true,
+    "doc_bytes": 824,
+    "doc_tokens": 189,
+    "unseen": 0
+  },
+  {
+    "row": 10355,
+    "offset": 5,
+    "domain": null,
+    "source_id": 10355,
+    "ascii": true,
+    "doc_bytes": 563,
+    "doc_tokens": 146,
+    "unseen": 0
+  },
+  {
+    "row": 10818,
+    "offset": 136,
+    "domain": null,
+    "source_id": 10818,
+    "ascii": true,
+    "doc_bytes": 1132,
+    "doc_tokens": 310,
+    "unseen": 0
+  },
+  {
+    "row": 19732,
+    "offset": 26,
+    "domain": null,
+    "source_id": 19732,
+    "ascii": true,
+    "doc_bytes": 745,
+    "doc_tokens": 183,
+    "unseen": 0
+  },
+  {
+    "row": 14530,
+    "offset": 159,
+    "domain": null,
+    "source_id": 14530,
+    "ascii": true,
+    "doc_bytes": 1205,
+    "doc_tokens": 348,
+    "unseen": 0
+  },
+  {
+    "row": 10390,
+    "offset": 35,
+    "domain": null,
+    "source_id": 10390,
+    "ascii": true,
+    "doc_bytes": 834,
+    "doc_tokens": 238,
+    "unseen": 0
+  },
+  {
+    "row": 17000,
+    "offset": 70,
+    "domain": null,
+    "source_id": 17000,
+    "ascii": true,
+    "doc_bytes": 991,
+    "doc_tokens": 248,
+    "unseen": 0
+  },
+  {
+    "row": 12576,
+    "offset": 6,
+    "domain": null,
+    "source_id": 12576,
+    "ascii": true,
+    "doc_bytes": 733,
+    "doc_tokens": 180,
+    "unseen": 0
+  },
+  {
+    "row": 13611,
+    "offset": 59,
+    "domain": null,
+    "source_id": 13611,
+    "ascii": true,
+    "doc_bytes": 796,
+    "doc_tokens": 195,
+    "unseen": 0
+  },
+  {
+    "row": 18215,
+    "offset": 92,
+    "domain": null,
+    "source_id": 18215,
+    "ascii": true,
+    "doc_bytes": 1378,
+    "doc_tokens": 346,
+    "unseen": 0
+  },
+  {
+    "row": 12001,
+    "offset": 25,
+    "domain": null,
+    "source_id": 12001,
+    "ascii": true,
+    "doc_bytes": 846,
+    "doc_tokens": 197,
+    "unseen": 0
+  },
+  {
+    "row": 13900,
+    "offset": 60,
+    "domain": null,
+    "source_id": 13900,
+    "ascii": true,
+    "doc_bytes": 823,
+    "doc_tokens": 196,
+    "unseen": 0
+  },
+  {
+    "row": 14908,
+    "offset": 22,
+    "domain": null,
+    "source_id": 14908,
+    "ascii": true,
+    "doc_bytes": 800,
+    "doc_tokens": 191,
+    "unseen": 0
+  },
+  {
+    "row": 18394,
+    "offset": 15,
+    "domain": null,
+    "source_id": 18394,
+    "ascii": true,
+    "doc_bytes": 659,
+    "doc_tokens": 157,
+    "unseen": 0
+  },
+  {
+    "row": 10491,
+    "offset": 32,
+    "domain": null,
+    "source_id": 10491,
+    "ascii": true,
+    "doc_bytes": 680,
+    "doc_tokens": 168,
+    "unseen": 0
+  },
+  {
+    "row": 18125,
+    "offset": 1,
+    "domain": null,
+    "source_id": 18125,
+    "ascii": true,
+    "doc_bytes": 607,
+    "doc_tokens": 161,
+    "unseen": 0
+  },
+  {
+    "row": 18845,
+    "offset": 20,
+    "domain": null,
+    "source_id": 18845,
+    "ascii": true,
+    "doc_bytes": 628,
+    "doc_tokens": 156,
+    "unseen": 0
+  },
+  {
+    "row": 14841,
+    "offset": 52,
+    "domain": null,
+    "source_id": 14841,
+    "ascii": true,
+    "doc_bytes": 730,
+    "doc_tokens": 190,
+    "unseen": 0
+  },
+  {
+    "row": 15442,
+    "offset": 0,
+    "domain": null,
+    "source_id": 15442,
+    "ascii": true,
+    "doc_bytes": 823,
+    "doc_tokens": 199,
+    "unseen": 0
+  },
+  {
+    "row": 10756,
+    "offset": 56,
+    "domain": null,
+    "source_id": 10756,
+    "ascii": true,
+    "doc_bytes": 725,
+    "doc_tokens": 186,
+    "unseen": 0
+  },
+  {
+    "row": 16072,
+    "offset": 46,
+    "domain": null,
+    "source_id": 16072,
+    "ascii": true,
+    "doc_bytes": 758,
+    "doc_tokens": 190,
+    "unseen": 0
+  },
+  {
+    "row": 17510,
+    "offset": 40,
+    "domain": null,
+    "source_id": 17510,
+    "ascii": true,
+    "doc_bytes": 754,
+    "doc_tokens": 192,
+    "unseen": 0
+  },
+  {
+    "row": 13008,
+    "offset": 35,
+    "domain": null,
+    "source_id": 13008,
+    "ascii": true,
+    "doc_bytes": 822,
+    "doc_tokens": 200,
+    "unseen": 0
+  },
+  {
+    "row": 15758,
+    "offset": 16,
+    "domain": null,
+    "source_id": 15758,
+    "ascii": true,
+    "doc_bytes": 705,
+    "doc_tokens": 170,
+    "unseen": 0
+  },
+  {
+    "row": 18750,
+    "offset": 0,
+    "domain": null,
+    "source_id": 18750,
+    "ascii": true,
+    "doc_bytes": 525,
+    "doc_tokens": 131,
+    "unseen": 0
+  },
+  {
+    "row": 19769,
+    "offset": 43,
+    "domain": null,
+    "source_id": 19769,
+    "ascii": true,
+    "doc_bytes": 880,
+    "doc_tokens": 216,
+    "unseen": 0
+  },
+  {
+    "row": 14333,
+    "offset": 18,
+    "domain": null,
+    "source_id": 14333,
+    "ascii": true,
+    "doc_bytes": 681,
+    "doc_tokens": 154,
+    "unseen": 0
+  },
+  {
+    "row": 13139,
+    "offset": 20,
+    "domain": null,
+    "source_id": 13139,
+    "ascii": true,
+    "doc_bytes": 706,
+    "doc_tokens": 173,
+    "unseen": 0
+  },
+  {
+    "row": 11653,
+    "offset": 83,
+    "domain": null,
+    "source_id": 11653,
+    "ascii": true,
+    "doc_bytes": 915,
+    "doc_tokens": 213,
+    "unseen": 0
+  },
+  {
+    "row": 12959,
+    "offset": 26,
+    "domain": null,
+    "source_id": 12959,
+    "ascii": true,
+    "doc_bytes": 665,
+    "doc_tokens": 163,
+    "unseen": 0
+  },
+  {
+    "row": 18466,
+    "offset": 3,
+    "domain": null,
+    "source_id": 18466,
+    "ascii": true,
+    "doc_bytes": 552,
+    "doc_tokens": 138,
+    "unseen": 0
+  },
+  {
+    "row": 16589,
+    "offset": 103,
+    "domain": null,
+    "source_id": 16589,
+    "ascii": true,
+    "doc_bytes": 1282,
+    "doc_tokens": 338,
+    "unseen": 0
+  },
+  {
+    "row": 10695,
+    "offset": 46,
+    "domain": null,
+    "source_id": 10695,
+    "ascii": true,
+    "doc_bytes": 951,
+    "doc_tokens": 236,
+    "unseen": 0
+  },
+  {
+    "row": 16069,
+    "offset": 222,
+    "domain": null,
+    "source_id": 16069,
+    "ascii": true,
+    "doc_bytes": 2076,
+    "doc_tokens": 557,
+    "unseen": 0
+  },
+  {
+    "row": 19277,
+    "offset": 3,
+    "domain": null,
+    "source_id": 19277,
+    "ascii": true,
+    "doc_bytes": 654,
+    "doc_tokens": 154,
+    "unseen": 0
+  },
+  {
+    "row": 18102,
+    "offset": 2,
+    "domain": null,
+    "source_id": 18102,
+    "ascii": true,
+    "doc_bytes": 587,
+    "doc_tokens": 145,
+    "unseen": 0
+  },
+  {
+    "row": 16742,
+    "offset": 242,
+    "domain": null,
+    "source_id": 16742,
+    "ascii": true,
+    "doc_bytes": 2701,
+    "doc_tokens": 770,
+    "unseen": 0
+  },
+  {
+    "row": 17233,
+    "offset": 0,
+    "domain": null,
+    "source_id": 17233,
+    "ascii": true,
+    "doc_bytes": 820,
+    "doc_tokens": 203,
+    "unseen": 0
+  },
+  {
+    "row": 11464,
+    "offset": 2,
+    "domain": null,
+    "source_id": 11464,
+    "ascii": true,
+    "doc_bytes": 576,
+    "doc_tokens": 135,
+    "unseen": 0
+  },
+  {
+    "row": 12848,
+    "offset": 0,
+    "domain": null,
+    "source_id": 12848,
+    "ascii": true,
+    "doc_bytes": 567,
+    "doc_tokens": 143,
+    "unseen": 0
+  },
+  {
+    "row": 16378,
+    "offset": 31,
+    "domain": null,
+    "source_id": 16378,
+    "ascii": true,
+    "doc_bytes": 683,
+    "doc_tokens": 163,
+    "unseen": 0
+  },
+  {
+    "row": 19668,
+    "offset": 7,
+    "domain": null,
+    "source_id": 19668,
+    "ascii": true,
+    "doc_bytes": 576,
+    "doc_tokens": 149,
+    "unseen": 0
+  },
+  {
+    "row": 13878,
+    "offset": 28,
+    "domain": null,
+    "source_id": 13878,
+    "ascii": true,
+    "doc_bytes": 679,
+    "doc_tokens": 161,
+    "unseen": 0
+  },
+  {
+    "row": 13529,
+    "offset": 142,
+    "domain": null,
+    "source_id": 13529,
+    "ascii": true,
+    "doc_bytes": 1280,
+    "doc_tokens": 343,
+    "unseen": 0
+  },
+  {
+    "row": 10673,
+    "offset": 33,
+    "domain": null,
+    "source_id": 10673,
+    "ascii": true,
+    "doc_bytes": 708,
+    "doc_tokens": 183,
+    "unseen": 0
+  },
+  {
+    "row": 14095,
+    "offset": 26,
+    "domain": null,
+    "source_id": 14095,
+    "ascii": true,
+    "doc_bytes": 615,
+    "doc_tokens": 157,
+    "unseen": 0
+  },
+  {
+    "row": 15944,
+    "offset": 8,
+    "domain": null,
+    "source_id": 15944,
+    "ascii": true,
+    "doc_bytes": 698,
+    "doc_tokens": 170,
+    "unseen": 0
+  },
+  {
+    "row": 11320,
+    "offset": 5,
+    "domain": null,
+    "source_id": 11320,
+    "ascii": true,
+    "doc_bytes": 655,
+    "doc_tokens": 156,
+    "unseen": 0
+  },
+  {
+    "row": 13774,
+    "offset": 43,
+    "domain": null,
+    "source_id": 13774,
+    "ascii": true,
+    "doc_bytes": 801,
+    "doc_tokens": 198,
+    "unseen": 0
+  },
+  {
+    "row": 17610,
+    "offset": 31,
+    "domain": null,
+    "source_id": 17610,
+    "ascii": true,
+    "doc_bytes": 769,
+    "doc_tokens": 194,
+    "unseen": 0
+  },
+  {
+    "row": 13371,
+    "offset": 121,
+    "domain": null,
+    "source_id": 13371,
+    "ascii": true,
+    "doc_bytes": 1252,
+    "doc_tokens": 356,
+    "unseen": 0
+  },
+  {
+    "row": 13119,
+    "offset": 25,
+    "domain": null,
+    "source_id": 13119,
+    "ascii": true,
+    "doc_bytes": 785,
+    "doc_tokens": 177,
+    "unseen": 0
+  },
+  {
+    "row": 15237,
+    "offset": 52,
+    "domain": null,
+    "source_id": 15237,
+    "ascii": true,
+    "doc_bytes": 838,
+    "doc_tokens": 219,
+    "unseen": 0
+  },
+  {
+    "row": 10541,
+    "offset": 33,
+    "domain": null,
+    "source_id": 10541,
+    "ascii": true,
+    "doc_bytes": 768,
+    "doc_tokens": 192,
+    "unseen": 0
+  },
+  {
+    "row": 13606,
+    "offset": 0,
+    "domain": null,
+    "source_id": 13606,
+    "ascii": true,
+    "doc_bytes": 588,
+    "doc_tokens": 140,
+    "unseen": 0
+  },
+  {
+    "row": 14341,
+    "offset": 14,
+    "domain": null,
+    "source_id": 14341,
+    "ascii": true,
+    "doc_bytes": 711,
+    "doc_tokens": 191,
+    "unseen": 0
+  },
+  {
+    "row": 10480,
+    "offset": 23,
+    "domain": null,
+    "source_id": 10480,
+    "ascii": true,
+    "doc_bytes": 674,
+    "doc_tokens": 173,
+    "unseen": 0
+  },
+  {
+    "row": 14631,
+    "offset": 9,
+    "domain": null,
+    "source_id": 14631,
+    "ascii": true,
+    "doc_bytes": 767,
+    "doc_tokens": 200,
+    "unseen": 0
+  },
+  {
+    "row": 15434,
+    "offset": 12,
+    "domain": null,
+    "source_id": 15434,
+    "ascii": true,
+    "doc_bytes": 649,
+    "doc_tokens": 152,
+    "unseen": 0
+  },
+  {
+    "row": 11336,
+    "offset": 25,
+    "domain": null,
+    "source_id": 11336,
+    "ascii": true,
+    "doc_bytes": 593,
+    "doc_tokens": 154,
+    "unseen": 0
+  },
+  {
+    "row": 15371,
+    "offset": 4,
+    "domain": null,
+    "source_id": 15371,
+    "ascii": true,
+    "doc_bytes": 705,
+    "doc_tokens": 172,
+    "unseen": 0
+  },
+  {
+    "row": 11436,
+    "offset": 52,
+    "domain": null,
+    "source_id": 11436,
+    "ascii": true,
+    "doc_bytes": 796,
+    "doc_tokens": 201,
+    "unseen": 0
+  },
+  {
+    "row": 19215,
+    "offset": 10,
+    "domain": null,
+    "source_id": 19215,
+    "ascii": true,
+    "doc_bytes": 649,
+    "doc_tokens": 151,
+    "unseen": 0
+  },
+  {
+    "row": 18962,
+    "offset": 28,
+    "domain": null,
+    "source_id": 18962,
+    "ascii": true,
+    "doc_bytes": 668,
+    "doc_tokens": 175,
+    "unseen": 0
+  },
+  {
+    "row": 11947,
+    "offset": 239,
+    "domain": null,
+    "source_id": 11947,
+    "ascii": true,
+    "doc_bytes": 2456,
+    "doc_tokens": 596,
+    "unseen": 0
+  },
+  {
+    "row": 15021,
+    "offset": 65,
+    "domain": null,
+    "source_id": 15021,
+    "ascii": true,
+    "doc_bytes": 795,
+    "doc_tokens": 201,
+    "unseen": 0
+  },
+  {
+    "row": 15226,
+    "offset": 1,
+    "domain": null,
+    "source_id": 15226,
+    "ascii": true,
+    "doc_bytes": 540,
+    "doc_tokens": 145,
+    "unseen": 0
+  },
+  {
+    "row": 12496,
+    "offset": 1,
+    "domain": null,
+    "source_id": 12496,
+    "ascii": true,
+    "doc_bytes": 608,
+    "doc_tokens": 145,
+    "unseen": 0
+  },
+  {
+    "row": 10841,
+    "offset": 22,
+    "domain": null,
+    "source_id": 10841,
+    "ascii": true,
+    "doc_bytes": 1068,
+    "doc_tokens": 251,
+    "unseen": 0
+  },
+  {
+    "row": 15129,
+    "offset": 33,
+    "domain": null,
+    "source_id": 15129,
+    "ascii": true,
+    "doc_bytes": 701,
+    "doc_tokens": 173,
+    "unseen": 0
+  },
+  {
+    "row": 18420,
+    "offset": 5,
+    "domain": null,
+    "source_id": 18420,
+    "ascii": true,
+    "doc_bytes": 618,
+    "doc_tokens": 159,
+    "unseen": 0
+  },
+  {
+    "row": 17004,
+    "offset": 193,
+    "domain": null,
+    "source_id": 17004,
+    "ascii": true,
+    "doc_bytes": 1241,
+    "doc_tokens": 323,
+    "unseen": 0
+  },
+  {
+    "row": 10003,
+    "offset": 5,
+    "domain": null,
+    "source_id": 10003,
+    "ascii": true,
+    "doc_bytes": 724,
+    "doc_tokens": 166,
+    "unseen": 0
+  },
+  {
+    "row": 10627,
+    "offset": 131,
+    "domain": null,
+    "source_id": 10627,
+    "ascii": true,
+    "doc_bytes": 1184,
+    "doc_tokens": 303,
+    "unseen": 0
+  },
+  {
+    "row": 16085,
+    "offset": 96,
+    "domain": null,
+    "source_id": 16085,
+    "ascii": true,
+    "doc_bytes": 951,
+    "doc_tokens": 237,
+    "unseen": 0
+  },
+  {
+    "row": 10969,
+    "offset": 59,
+    "domain": null,
+    "source_id": 10969,
+    "ascii": true,
+    "doc_bytes": 762,
+    "doc_tokens": 187,
+    "unseen": 0
+  },
+  {
+    "row": 19446,
+    "offset": 4,
+    "domain": null,
+    "source_id": 19446,
+    "ascii": true,
+    "doc_bytes": 594,
+    "doc_tokens": 136,
+    "unseen": 0
+  },
+  {
+    "row": 18182,
+    "offset": 22,
+    "domain": null,
+    "source_id": 18182,
+    "ascii": true,
+    "doc_bytes": 743,
+    "doc_tokens": 170,
+    "unseen": 0
+  },
+  {
+    "row": 13142,
+    "offset": 18,
+    "domain": null,
+    "source_id": 13142,
+    "ascii": true,
+    "doc_bytes": 673,
+    "doc_tokens": 161,
+    "unseen": 0
+  },
+  {
+    "row": 18094,
+    "offset": 24,
+    "domain": null,
+    "source_id": 18094,
+    "ascii": true,
+    "doc_bytes": 619,
+    "doc_tokens": 154,
+    "unseen": 0
+  },
+  {
+    "row": 13236,
+    "offset": 3,
+    "domain": null,
+    "source_id": 13236,
+    "ascii": true,
+    "doc_bytes": 658,
+    "doc_tokens": 163,
+    "unseen": 0
+  },
+  {
+    "row": 14987,
+    "offset": 88,
+    "domain": null,
+    "source_id": 14987,
+    "ascii": true,
+    "doc_bytes": 897,
+    "doc_tokens": 218,
+    "unseen": 0
+  },
+  {
+    "row": 15569,
+    "offset": 33,
+    "domain": null,
+    "source_id": 15569,
+    "ascii": true,
+    "doc_bytes": 926,
+    "doc_tokens": 252,
+    "unseen": 0
+  },
+  {
+    "row": 10819,
+    "offset": 28,
+    "domain": null,
+    "source_id": 10819,
+    "ascii": true,
+    "doc_bytes": 782,
+    "doc_tokens": 204,
+    "unseen": 0
+  },
+  {
+    "row": 11881,
+    "offset": 17,
+    "domain": null,
+    "source_id": 11881,
+    "ascii": true,
+    "doc_bytes": 773,
+    "doc_tokens": 185,
+    "unseen": 0
+  },
+  {
+    "row": 13348,
+    "offset": 118,
+    "domain": null,
+    "source_id": 13348,
+    "ascii": true,
+    "doc_bytes": 1119,
+    "doc_tokens": 297,
+    "unseen": 0
+  },
+  {
+    "row": 16608,
+    "offset": 20,
+    "domain": null,
+    "source_id": 16608,
+    "ascii": true,
+    "doc_bytes": 1026,
+    "doc_tokens": 257,
+    "unseen": 0
+  },
+  {
+    "row": 17455,
+    "offset": 8,
+    "domain": null,
+    "source_id": 17455,
+    "ascii": true,
+    "doc_bytes": 547,
+    "doc_tokens": 138,
+    "unseen": 0
+  },
+  {
+    "row": 14358,
+    "offset": 11,
+    "domain": null,
+    "source_id": 14358,
+    "ascii": true,
+    "doc_bytes": 690,
+    "doc_tokens": 173,
+    "unseen": 0
+  },
+  {
+    "row": 11238,
+    "offset": 7,
+    "domain": null,
+    "source_id": 11238,
+    "ascii": true,
+    "doc_bytes": 545,
+    "doc_tokens": 138,
+    "unseen": 0
+  },
+  {
+    "row": 11424,
+    "offset": 3,
+    "domain": null,
+    "source_id": 11424,
+    "ascii": true,
+    "doc_bytes": 829,
+    "doc_tokens": 215,
+    "unseen": 0
+  },
+  {
+    "row": 18855,
+    "offset": 275,
+    "domain": null,
+    "source_id": 18855,
+    "ascii": true,
+    "doc_bytes": 1710,
+    "doc_tokens": 437,
+    "unseen": 0
+  },
+  {
+    "row": 14696,
+    "offset": 24,
+    "domain": null,
+    "source_id": 14696,
+    "ascii": true,
+    "doc_bytes": 623,
+    "doc_tokens": 153,
+    "unseen": 0
+  },
+  {
+    "row": 15940,
+    "offset": 32,
+    "domain": null,
+    "source_id": 15940,
+    "ascii": true,
+    "doc_bytes": 728,
+    "doc_tokens": 190,
+    "unseen": 0
+  },
+  {
+    "row": 14818,
+    "offset": 49,
+    "domain": null,
+    "source_id": 14818,
+    "ascii": true,
+    "doc_bytes": 780,
+    "doc_tokens": 185,
+    "unseen": 0
+  },
+  {
+    "row": 18376,
+    "offset": 47,
+    "domain": null,
+    "source_id": 18376,
+    "ascii": true,
+    "doc_bytes": 685,
+    "doc_tokens": 183,
+    "unseen": 0
+  },
+  {
+    "row": 10238,
+    "offset": 51,
+    "domain": null,
+    "source_id": 10238,
+    "ascii": true,
+    "doc_bytes": 760,
+    "doc_tokens": 186,
+    "unseen": 0
+  },
+  {
+    "row": 16030,
+    "offset": 3,
+    "domain": null,
+    "source_id": 16030,
+    "ascii": true,
+    "doc_bytes": 685,
+    "doc_tokens": 171,
+    "unseen": 0
+  },
+  {
+    "row": 11246,
+    "offset": 22,
+    "domain": null,
+    "source_id": 11246,
+    "ascii": true,
+    "doc_bytes": 603,
+    "doc_tokens": 154,
+    "unseen": 0
+  },
+  {
+    "row": 16923,
+    "offset": 3,
+    "domain": null,
+    "source_id": 16923,
+    "ascii": true,
+    "doc_bytes": 631,
+    "doc_tokens": 150,
+    "unseen": 0
+  },
+  {
+    "row": 14464,
+    "offset": 182,
+    "domain": null,
+    "source_id": 14464,
+    "ascii": true,
+    "doc_bytes": 1764,
+    "doc_tokens": 470,
+    "unseen": 0
+  },
+  {
+    "row": 15313,
+    "offset": 12,
+    "domain": null,
+    "source_id": 15313,
+    "ascii": true,
+    "doc_bytes": 637,
+    "doc_tokens": 156,
+    "unseen": 0
+  },
+  {
+    "row": 19520,
+    "offset": 31,
+    "domain": null,
+    "source_id": 19520,
+    "ascii": true,
+    "doc_bytes": 639,
+    "doc_tokens": 161,
+    "unseen": 0
+  },
+  {
+    "row": 16795,
+    "offset": 2,
+    "domain": null,
+    "source_id": 16795,
+    "ascii": true,
+    "doc_bytes": 590,
+    "doc_tokens": 170,
+    "unseen": 0
+  },
+  {
+    "row": 19856,
+    "offset": 20,
+    "domain": null,
+    "source_id": 19856,
+    "ascii": true,
+    "doc_bytes": 645,
+    "doc_tokens": 166,
+    "unseen": 0
+  },
+  {
+    "row": 19335,
+    "offset": 32,
+    "domain": null,
+    "source_id": 19335,
+    "ascii": true,
+    "doc_bytes": 626,
+    "doc_tokens": 172,
+    "unseen": 0
+  },
+  {
+    "row": 15192,
+    "offset": 54,
+    "domain": null,
+    "source_id": 15192,
+    "ascii": true,
+    "doc_bytes": 869,
+    "doc_tokens": 220,
+    "unseen": 0
+  },
+  {
+    "row": 14756,
+    "offset": 7,
+    "domain": null,
+    "source_id": 14756,
+    "ascii": true,
+    "doc_bytes": 565,
+    "doc_tokens": 141,
+    "unseen": 0
+  },
+  {
+    "row": 14641,
+    "offset": 12,
+    "domain": null,
+    "source_id": 14641,
+    "ascii": true,
+    "doc_bytes": 954,
+    "doc_tokens": 231,
+    "unseen": 0
+  },
+  {
+    "row": 12249,
+    "offset": 7,
+    "domain": null,
+    "source_id": 12249,
+    "ascii": true,
+    "doc_bytes": 742,
+    "doc_tokens": 179,
+    "unseen": 0
+  },
+  {
+    "row": 12003,
+    "offset": 9,
+    "domain": null,
+    "source_id": 12003,
+    "ascii": true,
+    "doc_bytes": 632,
+    "doc_tokens": 161,
+    "unseen": 0
+  },
+  {
+    "row": 15331,
+    "offset": 4,
+    "domain": null,
+    "source_id": 15331,
+    "ascii": true,
+    "doc_bytes": 613,
+    "doc_tokens": 140,
+    "unseen": 0
+  },
+  {
+    "row": 12570,
+    "offset": 43,
+    "domain": null,
+    "source_id": 12570,
+    "ascii": true,
+    "doc_bytes": 669,
+    "doc_tokens": 183,
+    "unseen": 0
+  },
+  {
+    "row": 10221,
+    "offset": 28,
+    "domain": null,
+    "source_id": 10221,
+    "ascii": true,
+    "doc_bytes": 1380,
+    "doc_tokens": 372,
+    "unseen": 0
+  },
+  {
+    "row": 13367,
+    "offset": 40,
+    "domain": null,
+    "source_id": 13367,
+    "ascii": true,
+    "doc_bytes": 706,
+    "doc_tokens": 187,
+    "unseen": 0
+  },
+  {
+    "row": 14217,
+    "offset": 94,
+    "domain": null,
+    "source_id": 14217,
+    "ascii": true,
+    "doc_bytes": 1507,
+    "doc_tokens": 411,
+    "unseen": 0
+  },
+  {
+    "row": 14108,
+    "offset": 16,
+    "domain": null,
+    "source_id": 14108,
+    "ascii": true,
+    "doc_bytes": 1411,
+    "doc_tokens": 399,
+    "unseen": 0
+  },
+  {
+    "row": 12790,
+    "offset": 3,
+    "domain": null,
+    "source_id": 12790,
+    "ascii": true,
+    "doc_bytes": 611,
+    "doc_tokens": 131,
+    "unseen": 0
+  },
+  {
+    "row": 17621,
+    "offset": 41,
+    "domain": null,
+    "source_id": 17621,
+    "ascii": true,
+    "doc_bytes": 724,
+    "doc_tokens": 176,
+    "unseen": 0
+  },
+  {
+    "row": 12234,
+    "offset": 18,
+    "domain": null,
+    "source_id": 12234,
+    "ascii": true,
+    "doc_bytes": 857,
+    "doc_tokens": 197,
+    "unseen": 0
+  },
+  {
+    "row": 16973,
+    "offset": 18,
+    "domain": null,
+    "source_id": 16973,
+    "ascii": true,
+    "doc_bytes": 647,
+    "doc_tokens": 167,
+    "unseen": 0
+  },
+  {
+    "row": 14629,
+    "offset": 32,
+    "domain": null,
+    "source_id": 14629,
+    "ascii": true,
+    "doc_bytes": 784,
+    "doc_tokens": 185,
+    "unseen": 0
+  },
+  {
+    "row": 12412,
+    "offset": 9,
+    "domain": null,
+    "source_id": 12412,
+    "ascii": true,
+    "doc_bytes": 721,
+    "doc_tokens": 170,
+    "unseen": 0
+  },
+  {
+    "row": 18799,
+    "offset": 3,
+    "domain": null,
+    "source_id": 18799,
+    "ascii": true,
+    "doc_bytes": 609,
+    "doc_tokens": 139,
+    "unseen": 0
+  },
+  {
+    "row": 16275,
+    "offset": 18,
+    "domain": null,
+    "source_id": 16275,
+    "ascii": true,
+    "doc_bytes": 735,
+    "doc_tokens": 185,
+    "unseen": 0
+  },
+  {
+    "row": 10878,
+    "offset": 29,
+    "domain": null,
+    "source_id": 10878,
+    "ascii": true,
+    "doc_bytes": 638,
+    "doc_tokens": 162,
+    "unseen": 0
+  },
+  {
+    "row": 13433,
+    "offset": 55,
+    "domain": null,
+    "source_id": 13433,
+    "ascii": true,
+    "doc_bytes": 2057,
+    "doc_tokens": 544,
+    "unseen": 0
+  },
+  {
+    "row": 15850,
+    "offset": 29,
+    "domain": null,
+    "source_id": 15850,
+    "ascii": true,
+    "doc_bytes": 637,
+    "doc_tokens": 166,
+    "unseen": 0
+  },
+  {
+    "row": 12750,
+    "offset": 0,
+    "domain": null,
+    "source_id": 12750,
+    "ascii": true,
+    "doc_bytes": 492,
+    "doc_tokens": 130,
+    "unseen": 0
+  },
+  {
+    "row": 12782,
+    "offset": 18,
+    "domain": null,
+    "source_id": 12782,
+    "ascii": true,
+    "doc_bytes": 963,
+    "doc_tokens": 234,
+    "unseen": 0
+  },
+  {
+    "row": 13892,
+    "offset": 370,
+    "domain": null,
+    "source_id": 13892,
+    "ascii": true,
+    "doc_bytes": 1994,
+    "doc_tokens": 504,
+    "unseen": 0
+  },
+  {
+    "row": 10488,
+    "offset": 60,
+    "domain": null,
+    "source_id": 10488,
+    "ascii": true,
+    "doc_bytes": 740,
+    "doc_tokens": 189,
+    "unseen": 0
+  },
+  {
+    "row": 13753,
+    "offset": 7,
+    "domain": null,
+    "source_id": 13753,
+    "ascii": true,
+    "doc_bytes": 743,
+    "doc_tokens": 184,
+    "unseen": 0
+  },
+  {
+    "row": 19729,
+    "offset": 50,
+    "domain": null,
+    "source_id": 19729,
+    "ascii": true,
+    "doc_bytes": 724,
+    "doc_tokens": 182,
+    "unseen": 0
+  },
+  {
+    "row": 12449,
+    "offset": 44,
+    "domain": null,
+    "source_id": 12449,
+    "ascii": true,
+    "doc_bytes": 840,
+    "doc_tokens": 229,
+    "unseen": 0
+  },
+  {
+    "row": 16222,
+    "offset": 39,
+    "domain": null,
+    "source_id": 16222,
+    "ascii": true,
+    "doc_bytes": 647,
+    "doc_tokens": 184,
+    "unseen": 0
+  },
+  {
+    "row": 14535,
+    "offset": 35,
+    "domain": null,
+    "source_id": 14535,
+    "ascii": true,
+    "doc_bytes": 746,
+    "doc_tokens": 168,
+    "unseen": 0
+  },
+  {
+    "row": 18571,
+    "offset": 6,
+    "domain": null,
+    "source_id": 18571,
+    "ascii": true,
+    "doc_bytes": 687,
+    "doc_tokens": 165,
+    "unseen": 0
+  },
+  {
+    "row": 11729,
+    "offset": 608,
+    "domain": null,
+    "source_id": 11729,
+    "ascii": true,
+    "doc_bytes": 3146,
+    "doc_tokens": 868,
+    "unseen": 0
+  },
+  {
+    "row": 16438,
+    "offset": 18,
+    "domain": null,
+    "source_id": 16438,
+    "ascii": true,
+    "doc_bytes": 794,
+    "doc_tokens": 189,
+    "unseen": 0
+  },
+  {
+    "row": 10810,
+    "offset": 56,
+    "domain": null,
+    "source_id": 10810,
+    "ascii": true,
+    "doc_bytes": 941,
+    "doc_tokens": 215,
+    "unseen": 0
+  },
+  {
+    "row": 16997,
+    "offset": 11,
+    "domain": null,
+    "source_id": 16997,
+    "ascii": true,
+    "doc_bytes": 559,
+    "doc_tokens": 145,
+    "unseen": 0
+  },
+  {
+    "row": 13459,
+    "offset": 3,
+    "domain": null,
+    "source_id": 13459,
+    "ascii": true,
+    "doc_bytes": 581,
+    "doc_tokens": 140,
+    "unseen": 0
+  },
+  {
+    "row": 19007,
+    "offset": 16,
+    "domain": null,
+    "source_id": 19007,
+    "ascii": true,
+    "doc_bytes": 694,
+    "doc_tokens": 173,
+    "unseen": 0
+  },
+  {
+    "row": 13898,
+    "offset": 9,
+    "domain": null,
+    "source_id": 13898,
+    "ascii": true,
+    "doc_bytes": 580,
+    "doc_tokens": 144,
+    "unseen": 0
+  },
+  {
+    "row": 10630,
+    "offset": 2,
+    "domain": null,
+    "source_id": 10630,
+    "ascii": true,
+    "doc_bytes": 677,
+    "doc_tokens": 173,
+    "unseen": 0
+  },
+  {
+    "row": 15833,
+    "offset": 2,
+    "domain": null,
+    "source_id": 15833,
+    "ascii": true,
+    "doc_bytes": 626,
+    "doc_tokens": 148,
+    "unseen": 0
+  },
+  {
+    "row": 13930,
+    "offset": 6,
+    "domain": null,
+    "source_id": 13930,
+    "ascii": true,
+    "doc_bytes": 659,
+    "doc_tokens": 164,
+    "unseen": 0
+  },
+  {
+    "row": 17055,
+    "offset": 22,
+    "domain": null,
+    "source_id": 17055,
+    "ascii": true,
+    "doc_bytes": 656,
+    "doc_tokens": 160,
+    "unseen": 0
+  },
+  {
+    "row": 10087,
+    "offset": 28,
+    "domain": null,
+    "source_id": 10087,
+    "ascii": true,
+    "doc_bytes": 742,
+    "doc_tokens": 163,
+    "unseen": 0
+  },
+  {
+    "row": 19280,
+    "offset": 5,
+    "domain": null,
+    "source_id": 19280,
+    "ascii": true,
+    "doc_bytes": 564,
+    "doc_tokens": 149,
+    "unseen": 0
+  },
+  {
+    "row": 10468,
+    "offset": 53,
+    "domain": null,
+    "source_id": 10468,
+    "ascii": true,
+    "doc_bytes": 818,
+    "doc_tokens": 195,
+    "unseen": 0
+  },
+  {
+    "row": 13874,
+    "offset": 57,
+    "domain": null,
+    "source_id": 13874,
+    "ascii": true,
+    "doc_bytes": 786,
+    "doc_tokens": 186,
+    "unseen": 0
+  },
+  {
+    "row": 19315,
+    "offset": 2,
+    "domain": null,
+    "source_id": 19315,
+    "ascii": true,
+    "doc_bytes": 579,
+    "doc_tokens": 147,
+    "unseen": 0
+  },
+  {
+    "row": 17382,
+    "offset": 17,
+    "domain": null,
+    "source_id": 17382,
+    "ascii": true,
+    "doc_bytes": 702,
+    "doc_tokens": 187,
+    "unseen": 0
+  },
+  {
+    "row": 14603,
+    "offset": 13,
+    "domain": null,
+    "source_id": 14603,
+    "ascii": true,
+    "doc_bytes": 668,
+    "doc_tokens": 166,
+    "unseen": 0
+  },
+  {
+    "row": 13389,
+    "offset": 16,
+    "domain": null,
+    "source_id": 13389,
+    "ascii": true,
+    "doc_bytes": 614,
+    "doc_tokens": 162,
+    "unseen": 0
+  },
+  {
+    "row": 13516,
+    "offset": 0,
+    "domain": null,
+    "source_id": 13516,
+    "ascii": true,
+    "doc_bytes": 682,
+    "doc_tokens": 176,
+    "unseen": 0
+  },
+  {
+    "row": 19792,
+    "offset": 47,
+    "domain": null,
+    "source_id": 19792,
+    "ascii": true,
+    "doc_bytes": 801,
+    "doc_tokens": 185,
+    "unseen": 0
+  },
+  {
+    "row": 14797,
+    "offset": 104,
+    "domain": null,
+    "source_id": 14797,
+    "ascii": true,
+    "doc_bytes": 995,
+    "doc_tokens": 262,
+    "unseen": 0
+  },
+  {
+    "row": 19961,
+    "offset": 28,
+    "domain": null,
+    "source_id": 19961,
+    "ascii": true,
+    "doc_bytes": 673,
+    "doc_tokens": 166,
+    "unseen": 0
+  },
+  {
+    "row": 13970,
+    "offset": 26,
+    "domain": null,
+    "source_id": 13970,
+    "ascii": true,
+    "doc_bytes": 640,
+    "doc_tokens": 165,
+    "unseen": 0
+  },
+  {
+    "row": 10188,
+    "offset": 6,
+    "domain": null,
+    "source_id": 10188,
+    "ascii": true,
+    "doc_bytes": 688,
+    "doc_tokens": 157,
+    "unseen": 0
+  },
+  {
+    "row": 12328,
+    "offset": 5,
+    "domain": null,
+    "source_id": 12328,
+    "ascii": true,
+    "doc_bytes": 596,
+    "doc_tokens": 142,
+    "unseen": 0
+  },
+  {
+    "row": 12471,
+    "offset": 1,
+    "domain": null,
+    "source_id": 12471,
+    "ascii": true,
+    "doc_bytes": 566,
+    "doc_tokens": 132,
+    "unseen": 0
+  },
+  {
+    "row": 16217,
+    "offset": 6,
+    "domain": null,
+    "source_id": 16217,
+    "ascii": true,
+    "doc_bytes": 704,
+    "doc_tokens": 172,
+    "unseen": 0
+  },
+  {
+    "row": 14450,
+    "offset": 15,
+    "domain": null,
+    "source_id": 14450,
+    "ascii": true,
+    "doc_bytes": 693,
+    "doc_tokens": 184,
+    "unseen": 0
+  },
+  {
+    "row": 19055,
+    "offset": 110,
+    "domain": null,
+    "source_id": 19055,
+    "ascii": true,
+    "doc_bytes": 981,
+    "doc_tokens": 250,
+    "unseen": 0
+  },
+  {
+    "row": 10437,
+    "offset": 14,
+    "domain": null,
+    "source_id": 10437,
+    "ascii": true,
+    "doc_bytes": 798,
+    "doc_tokens": 190,
+    "unseen": 0
+  },
+  {
+    "row": 10052,
+    "offset": 3,
+    "domain": null,
+    "source_id": 10052,
+    "ascii": true,
+    "doc_bytes": 537,
+    "doc_tokens": 133,
+    "unseen": 0
+  },
+  {
+    "row": 19952,
+    "offset": 61,
+    "domain": null,
+    "source_id": 19952,
+    "ascii": true,
+    "doc_bytes": 774,
+    "doc_tokens": 206,
+    "unseen": 0
+  },
+  {
+    "row": 15235,
+    "offset": 4,
+    "domain": null,
+    "source_id": 15235,
+    "ascii": true,
+    "doc_bytes": 867,
+    "doc_tokens": 231,
+    "unseen": 0
+  },
+  {
+    "row": 19554,
+    "offset": 96,
+    "domain": null,
+    "source_id": 19554,
+    "ascii": true,
+    "doc_bytes": 949,
+    "doc_tokens": 259,
+    "unseen": 0
+  },
+  {
+    "row": 10989,
+    "offset": 25,
+    "domain": null,
+    "source_id": 10989,
+    "ascii": true,
+    "doc_bytes": 778,
+    "doc_tokens": 205,
+    "unseen": 0
+  },
+  {
+    "row": 19306,
+    "offset": 32,
+    "domain": null,
+    "source_id": 19306,
+    "ascii": true,
+    "doc_bytes": 1099,
+    "doc_tokens": 265,
+    "unseen": 0
+  },
+  {
+    "row": 11784,
+    "offset": 15,
+    "domain": null,
+    "source_id": 11784,
+    "ascii": true,
+    "doc_bytes": 584,
+    "doc_tokens": 143,
+    "unseen": 0
+  },
+  {
+    "row": 10705,
+    "offset": 68,
+    "domain": null,
+    "source_id": 10705,
+    "ascii": true,
+    "doc_bytes": 787,
+    "doc_tokens": 198,
+    "unseen": 0
+  },
+  {
+    "row": 19692,
+    "offset": 21,
+    "domain": null,
+    "source_id": 19692,
+    "ascii": true,
+    "doc_bytes": 913,
+    "doc_tokens": 232,
+    "unseen": 0
+  },
+  {
+    "row": 10153,
+    "offset": 16,
+    "domain": null,
+    "source_id": 10153,
+    "ascii": true,
+    "doc_bytes": 593,
+    "doc_tokens": 150,
+    "unseen": 0
+  },
+  {
+    "row": 14387,
+    "offset": 29,
+    "domain": null,
+    "source_id": 14387,
+    "ascii": true,
+    "doc_bytes": 763,
+    "doc_tokens": 199,
+    "unseen": 0
+  },
+  {
+    "row": 15202,
+    "offset": 22,
+    "domain": null,
+    "source_id": 15202,
+    "ascii": true,
+    "doc_bytes": 757,
+    "doc_tokens": 185,
+    "unseen": 0
+  },
+  {
+    "row": 15925,
+    "offset": 0,
+    "domain": null,
+    "source_id": 15925,
+    "ascii": true,
+    "doc_bytes": 597,
+    "doc_tokens": 136,
+    "unseen": 0
+  },
+  {
+    "row": 18064,
+    "offset": 140,
+    "domain": null,
+    "source_id": 18064,
+    "ascii": true,
+    "doc_bytes": 1436,
+    "doc_tokens": 360,
+    "unseen": 0
+  },
+  {
+    "row": 19143,
+    "offset": 14,
+    "domain": null,
+    "source_id": 19143,
+    "ascii": true,
+    "doc_bytes": 991,
+    "doc_tokens": 253,
+    "unseen": 0
+  },
+  {
+    "row": 15270,
+    "offset": 447,
+    "domain": null,
+    "source_id": 15270,
+    "ascii": true,
+    "doc_bytes": 2385,
+    "doc_tokens": 616,
+    "unseen": 0
+  },
+  {
+    "row": 13552,
+    "offset": 0,
+    "domain": null,
+    "source_id": 13552,
+    "ascii": true,
+    "doc_bytes": 792,
+    "doc_tokens": 207,
+    "unseen": 0
+  },
+  {
+    "row": 19439,
+    "offset": 19,
+    "domain": null,
+    "source_id": 19439,
+    "ascii": true,
+    "doc_bytes": 591,
+    "doc_tokens": 150,
+    "unseen": 0
+  },
+  {
+    "row": 12020,
+    "offset": 0,
+    "domain": null,
+    "source_id": 12020,
+    "ascii": true,
+    "doc_bytes": 839,
+    "doc_tokens": 209,
+    "unseen": 0
+  },
+  {
+    "row": 19024,
+    "offset": 176,
+    "domain": null,
+    "source_id": 19024,
+    "ascii": true,
+    "doc_bytes": 1448,
+    "doc_tokens": 350,
+    "unseen": 0
+  },
+  {
+    "row": 14028,
+    "offset": 7,
+    "domain": null,
+    "source_id": 14028,
+    "ascii": true,
+    "doc_bytes": 884,
+    "doc_tokens": 211,
+    "unseen": 0
+  },
+  {
+    "row": 10413,
+    "offset": 9,
+    "domain": null,
+    "source_id": 10413,
+    "ascii": true,
+    "doc_bytes": 608,
+    "doc_tokens": 151,
+    "unseen": 0
+  },
+  {
+    "row": 19697,
+    "offset": 28,
+    "domain": null,
+    "source_id": 19697,
+    "ascii": true,
+    "doc_bytes": 629,
+    "doc_tokens": 157,
+    "unseen": 0
+  },
+  {
+    "row": 16926,
+    "offset": 21,
+    "domain": null,
+    "source_id": 16926,
+    "ascii": true,
+    "doc_bytes": 617,
+    "doc_tokens": 154,
+    "unseen": 0
+  },
+  {
+    "row": 16125,
+    "offset": 26,
+    "domain": null,
+    "source_id": 16125,
+    "ascii": true,
+    "doc_bytes": 599,
+    "doc_tokens": 155,
+    "unseen": 0
+  },
+  {
+    "row": 10027,
+    "offset": 18,
+    "domain": null,
+    "source_id": 10027,
+    "ascii": true,
+    "doc_bytes": 919,
+    "doc_tokens": 244,
+    "unseen": 0
+  },
+  {
+    "row": 17762,
+    "offset": 95,
+    "domain": null,
+    "source_id": 17762,
+    "ascii": true,
+    "doc_bytes": 900,
+    "doc_tokens": 224,
+    "unseen": 0
+  },
+  {
+    "row": 18780,
+    "offset": 36,
+    "domain": null,
+    "source_id": 18780,
+    "ascii": true,
+    "doc_bytes": 1103,
+    "doc_tokens": 301,
+    "unseen": 0
+  },
+  {
+    "row": 13574,
+    "offset": 7,
+    "domain": null,
+    "source_id": 13574,
+    "ascii": true,
+    "doc_bytes": 770,
+    "doc_tokens": 200,
+    "unseen": 0
+  },
+  {
+    "row": 13968,
+    "offset": 9,
+    "domain": null,
+    "source_id": 13968,
+    "ascii": true,
+    "doc_bytes": 825,
+    "doc_tokens": 195,
+    "unseen": 0
+  },
+  {
+    "row": 15230,
+    "offset": 47,
+    "domain": null,
+    "source_id": 15230,
+    "ascii": true,
+    "doc_bytes": 760,
+    "doc_tokens": 193,
+    "unseen": 0
+  },
+  {
+    "row": 10850,
+    "offset": 27,
+    "domain": null,
+    "source_id": 10850,
+    "ascii": true,
+    "doc_bytes": 692,
+    "doc_tokens": 172,
+    "unseen": 0
+  },
+  {
+    "row": 12802,
+    "offset": 24,
+    "domain": null,
+    "source_id": 12802,
+    "ascii": true,
+    "doc_bytes": 704,
+    "doc_tokens": 188,
+    "unseen": 0
+  },
+  {
+    "row": 17433,
+    "offset": 33,
+    "domain": null,
+    "source_id": 17433,
+    "ascii": true,
+    "doc_bytes": 791,
+    "doc_tokens": 194,
+    "unseen": 0
+  },
+  {
+    "row": 10360,
+    "offset": 4,
+    "domain": null,
+    "source_id": 10360,
+    "ascii": true,
+    "doc_bytes": 542,
+    "doc_tokens": 134,
+    "unseen": 0
+  },
+  {
+    "row": 10500,
+    "offset": 193,
+    "domain": null,
+    "source_id": 10500,
+    "ascii": true,
+    "doc_bytes": 1374,
+    "doc_tokens": 383,
+    "unseen": 0
+  },
+  {
+    "row": 13538,
+    "offset": 55,
+    "domain": null,
+    "source_id": 13538,
+    "ascii": true,
+    "doc_bytes": 790,
+    "doc_tokens": 197,
+    "unseen": 0
+  },
+  {
+    "row": 14470,
+    "offset": 5,
+    "domain": null,
+    "source_id": 14470,
+    "ascii": true,
+    "doc_bytes": 683,
+    "doc_tokens": 175,
+    "unseen": 0
+  },
+  {
+    "row": 11324,
+    "offset": 35,
+    "domain": null,
+    "source_id": 11324,
+    "ascii": true,
+    "doc_bytes": 721,
+    "doc_tokens": 187,
+    "unseen": 0
+  },
+  {
+    "row": 10088,
+    "offset": 130,
+    "domain": null,
+    "source_id": 10088,
+    "ascii": true,
+    "doc_bytes": 1628,
+    "doc_tokens": 424,
+    "unseen": 0
+  },
+  {
+    "row": 16065,
+    "offset": 48,
+    "domain": null,
+    "source_id": 16065,
+    "ascii": true,
+    "doc_bytes": 869,
+    "doc_tokens": 195,
+    "unseen": 0
+  },
+  {
+    "row": 10550,
+    "offset": 61,
+    "domain": null,
+    "source_id": 10550,
+    "ascii": true,
+    "doc_bytes": 926,
+    "doc_tokens": 238,
+    "unseen": 0
+  },
+  {
+    "row": 14849,
+    "offset": 5,
+    "domain": null,
+    "source_id": 14849,
+    "ascii": true,
+    "doc_bytes": 609,
+    "doc_tokens": 147,
+    "unseen": 0
+  },
+  {
+    "row": 11645,
+    "offset": 20,
+    "domain": null,
+    "source_id": 11645,
+    "ascii": true,
+    "doc_bytes": 652,
+    "doc_tokens": 190,
+    "unseen": 0
+  },
+  {
+    "row": 13062,
+    "offset": 24,
+    "domain": null,
+    "source_id": 13062,
+    "ascii": true,
+    "doc_bytes": 667,
+    "doc_tokens": 159,
+    "unseen": 0
+  },
+  {
+    "row": 15688,
+    "offset": 41,
+    "domain": null,
+    "source_id": 15688,
+    "ascii": true,
+    "doc_bytes": 717,
+    "doc_tokens": 185,
+    "unseen": 0
+  },
+  {
+    "row": 18021,
+    "offset": 13,
+    "domain": null,
+    "source_id": 18021,
+    "ascii": true,
+    "doc_bytes": 631,
+    "doc_tokens": 148,
+    "unseen": 0
+  },
+  {
+    "row": 15774,
+    "offset": 56,
+    "domain": null,
+    "source_id": 15774,
+    "ascii": true,
+    "doc_bytes": 729,
+    "doc_tokens": 186,
+    "unseen": 0
+  },
+  {
+    "row": 18932,
+    "offset": 113,
+    "domain": null,
+    "source_id": 18932,
+    "ascii": true,
+    "doc_bytes": 1098,
+    "doc_tokens": 268,
+    "unseen": 0
+  },
+  {
+    "row": 12271,
+    "offset": 8,
+    "domain": null,
+    "source_id": 12271,
+    "ascii": true,
+    "doc_bytes": 776,
+    "doc_tokens": 203,
+    "unseen": 0
+  },
+  {
+    "row": 19447,
+    "offset": 7,
+    "domain": null,
+    "source_id": 19447,
+    "ascii": true,
+    "doc_bytes": 984,
+    "doc_tokens": 246,
+    "unseen": 0
+  }
+]
