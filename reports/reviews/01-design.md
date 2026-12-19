@@ -1,6 +1,6 @@
 # Pre-execution design review
 
-20 December 2026 • [registered snapshot](https://github.com/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/bf0b68d84efb5171a6ad8875f1fb3d6271bde65d). This is an adversarial self-review, with the original papers and released source as the reference. No study model, mock accuracy or score was used.
+20 December 2026 • [registered snapshot](https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm/tree/bf0b68d84efb5171a6ad8875f1fb3d6271bde65d). This is an adversarial self-review, with the original papers and released source as the reference. No study model, mock accuracy or score was used.
 
 ## Could the headline claim be wrong even if the primary estimate is positive?
 
