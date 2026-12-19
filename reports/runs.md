@@ -1,0 +1,157 @@
+# Single run matrix
+
+The [machine-readable schedule](../config/runs.csv) fixes the order. The table below is the planning scenario. See [live progress](progress.md) for reached steps, measured resources, dates, cost and failures. Future rows remain pending until verified.
+
+**Registration snapshot, 0 of 45 runs completed.** One row per planned model. Each of the 15 architectures runs once with each seed, 17, 29 and 43. For every seed, run masked diffusion first (positions 1–5), block diffusion second (6–10) and autoregression third (11–15). Each family follows the same order of residual designs, starting with the hybrid and MSAR, followed by standard residuals, AttnRes alone and mHC alone. T37–T45 add Multi-Stream Attention Residuals (MSAR) to the original 36 runs. Follow the Order column. Finish all 15 runs for seed 17 (1–15), then seed 29 (16–30), then seed 43 (31–45). The run IDs stay fixed for checkpoint and evaluation references.
+
+**Estimated time for all 45 runs including shared work is 118.44 hours.** The example uses 8,192 updates per run, 400 ms per autoregressive (AR) or masked diffusion update and 1,000 ms per block diffusion update. MSAR uses the same assumed speed as its family. No run has been timed yet. The pilot determines the common training budget.
+
+**Reading the matrix.** Hybrid means the direct sum of mHC and Block AttnRes. Batch means training windows per microbatch × accumulation steps. VRAM is the additional GPU memory allowance. Every model gets the common evaluation suite. The final column lists extra checks explained below.
+
+| Order | Run | Seed | Family | Residuals | Train min | Eval min | Total min / h | Batch | VRAM GiB | Extras |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | T01 | 17 | Masked | Hybrid | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 3.00 | C U I D S |
+| 2 | T37 | 17 | Masked | MSAR | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 4.50 | C U X |
+| 3 | T03 | 17 | Masked | Standard | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 1.75 | C |
+| 4 | T05 | 17 | Masked | AttnRes | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.50 | C U |
+| 5 | T07 | 17 | Masked | mHC | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.25 | C I S |
+| 6 | T09 | 17 | Block | Hybrid | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 4.75 | C U I D |
+| 7 | T43 | 17 | Block | MSAR | 136.5 | 95 | 231.5 / 3.86 | 8 × 8 | 4.50 | C U X |
+| 8 | T10 | 17 | Block | Standard | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 2.25 | C |
+| 9 | T11 | 17 | Block | AttnRes | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.50 | C U |
+| 10 | T12 | 17 | Block | mHC | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.25 | C I |
+| 11 | T08 | 17 | AR | Hybrid | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 3.00 | U I D |
+| 12 | T38 | 17 | AR | MSAR | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 4.50 | U X |
+| 13 | T02 | 17 | AR | Standard | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 1.75 | — |
+| 14 | T04 | 17 | AR | AttnRes | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.50 | U |
+| 15 | T06 | 17 | AR | mHC | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.25 | I |
+| 16 | T13 | 29 | Masked | Hybrid | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 3.00 | C U I D S |
+| 17 | T39 | 29 | Masked | MSAR | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 4.50 | C U X |
+| 18 | T15 | 29 | Masked | Standard | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 1.75 | C |
+| 19 | T17 | 29 | Masked | AttnRes | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.50 | C U |
+| 20 | T19 | 29 | Masked | mHC | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.25 | C I S |
+| 21 | T21 | 29 | Block | Hybrid | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 4.75 | C U I D |
+| 22 | T44 | 29 | Block | MSAR | 136.5 | 95 | 231.5 / 3.86 | 8 × 8 | 4.50 | C U X |
+| 23 | T22 | 29 | Block | Standard | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 2.25 | C |
+| 24 | T23 | 29 | Block | AttnRes | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.50 | C U |
+| 25 | T24 | 29 | Block | mHC | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.25 | C I |
+| 26 | T20 | 29 | AR | Hybrid | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 3.00 | U I D |
+| 27 | T40 | 29 | AR | MSAR | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 4.50 | U X |
+| 28 | T14 | 29 | AR | Standard | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 1.75 | — |
+| 29 | T16 | 29 | AR | AttnRes | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.50 | U |
+| 30 | T18 | 29 | AR | mHC | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.25 | I |
+| 31 | T25 | 43 | Masked | Hybrid | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 3.00 | C U I D S |
+| 32 | T41 | 43 | Masked | MSAR | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 4.50 | C U X |
+| 33 | T27 | 43 | Masked | Standard | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 1.75 | C |
+| 34 | T29 | 43 | Masked | AttnRes | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.50 | C U |
+| 35 | T31 | 43 | Masked | mHC | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.25 | C I S |
+| 36 | T33 | 43 | Block | Hybrid | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 4.75 | C U I D |
+| 37 | T45 | 43 | Block | MSAR | 136.5 | 95 | 231.5 / 3.86 | 8 × 8 | 4.50 | C U X |
+| 38 | T34 | 43 | Block | Standard | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 2.25 | C |
+| 39 | T35 | 43 | Block | AttnRes | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.50 | C U |
+| 40 | T36 | 43 | Block | mHC | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.25 | C I |
+| 41 | T32 | 43 | AR | Hybrid | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 3.00 | U I D |
+| 42 | T42 | 43 | AR | MSAR | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 4.50 | U X |
+| 43 | T26 | 43 | AR | Standard | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 1.75 | — |
+| 44 | T28 | 43 | AR | AttnRes | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.50 | U |
+| 45 | T30 | 43 | AR | mHC | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.25 | I |
+
+## Time and hardware
+
+**Training and evaluation.** Training takes 3,686.4 minutes (61.44 hours) and the evaluation allowance is 2,700 minutes (45 hours). The rows total 6,386.4 minutes (106.44 hours). Add shared work once, 720 minutes (12 hours), for **7,106.4 minutes (118.44 hours)**. That leaves 49.56 hours of the week. Totals use unrounded times.
+
+**Pilot and fallback.** The shared allowance includes P01, a disposable masked hybrid timing pilot with 10 warm-up and 50 measured updates. P02 repeats it only if the smaller backbone is needed. Neither pilot contributes a study checkpoint. Freeze one tier before training and recalculate every row together if pilot timing changes the tier.
+
+**Hardware for each row.** Use one RTX 5070 Laptop GPU and run one model at a time. Allow 1–3 logical CPU equivalents (about 6–19% of 16) and 3–5 GiB of extra system RAM. At 50%, 70% or 90% GPU activity, the estimated training window would include 30.72, 43.01 or 55.30 hours of active kernels. These are scenarios. Measure utilization and peak memory during execution.
+
+**T43–T45.** The original 16-window estimate for block MSAR was 7.50 GiB against 5.33 GiB of free VRAM at the hardware check. The table shows the 8-window fallback. Eight accumulation steps preserve the effective batch of 64. Verify actual memory and timing. Scoring batch sizes are separate from the training batch.
+
+## Common training and evaluation
+
+**Shared setup.** Train on TinyStories with 12 Transformer layers, width 192, 3 attention heads and 128-token windows. Each row sees 67,108,864 source tokens in this example. Match initialization, text and crops by seed, and corruption within each diffusion family. Keep FineWeb-Edu for transfer only.
+
+**Parameter counts.** Standard has 6,099,648 parameters, mHC has 6,542,664, AttnRes has 6,104,448, the hybrid has 6,547,464 and MSAR has 6,298,675. These counts use the default backbone and [the author’s MSAR implementation](https://github.com/Interactive-Active-AI/NextTransformer/blob/92e6f1c08b0f2a747b7de2a5886671bef685f438/nexttransformer/methods/msar/__init__.py#L29-L73).
+
+**Every row.** Run 21 validation panels of 256 stories. Score 2,048 unseen TinyStories passages and 1,024 FineWeb-Edu passages, predicting 32 tokens from a 96-token prefix. Also evaluate 256 recall pairs and 256 two-fact reasoning pairs, then benchmark generation on 128 prompts at batch sizes 1 and 8. Keep final tests sealed until training decisions and checkpoints are locked.
+
+## Extra checks
+
+Each letter marks a separate job on the trained checkpoint. The time allowance for evaluation already includes these checks. A dash means the common evaluation suite alone.
+- **C · Confidence scoring** applies to all 30 diffusion runs. Score one and four tokens per pass using the highest-confidence positions.
+- **U · Uniform depth weights** applies to 18 AttnRes or hybrid models and 9 MSAR models. In MSAR, make the weights uniform separately within each view.
+- **I · Identity mixing** applies to 18 mHC or hybrid models. Replace the stream mixing matrix with the identity.
+- **D · Disable each read** applies to the 9 hybrids. Remove the mHC and AttnRes reads in separate tests, including their contribution to the output.
+- **S · Swap token roles** applies to 6 masked diffusion models with mHC. Compare global, role-matched and swapped read gates using 64 calibration and 128 evaluation stories.
+- **X · MSAR controls** adds two tests on each of the 9 MSAR models. Replace the three convolved views with copies of the unmodified source, then separately replace learned fusion with an equal average. Together with U this gives three MSAR interventions.
+
+## Work and allowances
+
+| Job | Autoregressive | Masked diffusion | Block diffusion |
+| --- | --- | --- | --- |
+| V · Validation | 1.0 / 0.02 | 10.0 / 0.17 | 15.0 / 0.25 |
+| L · Story test | 1.0 / 0.02 | 4.0 / 0.07 | 6.0 / 0.10 |
+| W · Web transfer | 1.0 / 0.02 | 2.0 / 0.03 | 3.0 / 0.05 |
+| R · Reasoning | 2.0 / 0.03 | 4.0 / 0.07 | 6.0 / 0.10 |
+| G and C · Generation and scoring | 11.0 / 0.18 | 34.0 / 0.57 | 48.0 / 0.80 |
+| U, I, D and S · Interventions | 1.0 / 0.02 | 6.0 / 0.10 | 9.0 / 0.15 |
+| Loading, saving and logs | 3.0 / 0.05 | 5.0 / 0.08 | 8.0 / 0.13 |
+| Per model | 20.0 / 0.33 | 65.0 / 1.08 | 95.0 / 1.58 |
+
+**Timing cross-check.** At scoring batch 16 the three language panels require 528 autoregressive or 16,896 masked diffusion forward calls per checkpoint. For block diffusion, budget one batched clean prefix pass and two clean block commits in addition to the 32 predictions per batch. Count each generation and scoring policy separately. Each policy has 442 generation batches including warm-up. Count 32 calls for cached AR including prefill, 32 for one-at-a-time diffusion or 8 for groups of four, plus the 3 cache calls for block diffusion.
+
+| Family | V + L + W calls | C calls | G calls with warm-up | At 30 ms per call, min / h |
+| --- | --- | --- | --- | --- |
+| Autoregressive | 528 | 0 | 14,144 | 7.3 / 0.12 |
+| Masked diffusion | 16,896 | 320 | 31,824 | 24.5 / 0.41 |
+| Block diffusion | 18,480 | 368 | 35,802 | 27.3 / 0.46 |
+
+## Resource estimates for the laptop
+
+**Hardware check on 19 December 2026.** Windows reports an AMD Ryzen 7 260 with 8 physical cores, 16 logical processors and about 31.3 GiB of usable system RAM. Available RAM was 9.8 GiB on the first reading. A separate NVIDIA reading showed 8,151 MiB total, 2,438 MiB used, 260 MiB reserved and 5,454 MiB free on the RTX 5070 Laptop GPU. Background GPU activity was 16% at that instant. The study was idle.
+
+**Planning assumptions for every run.** Count CPU as a share of all 16 logical processors. RAM and VRAM below are additional allocations for the job. The settings assume pretokenized input, bounded data queues, one model in memory, and streaming logs and predictions to disk. Processor demand and memory can exceed the allowances.
+
+| Stage | GPU activity | Extra VRAM | CPU allowance | Extra system RAM |
+| --- | --- | --- | --- | --- |
+| Corpus screening and tokenizer | CPU work | None required | 2–6 logical CPUs, 13–38% | 4–7 GiB with disk-backed data |
+| Synthetic pilot and training | 1 GPU per job. Scenarios use 50%, 70% and 90% activity | Training row for that model | 1–3 logical CPUs, 6–19% | 3–5 GiB |
+| Scoring and generation | 1 GPU, activity depends on batch and cache | Keep the training allowance available and verify each batch size | 1–3 logical CPUs, 6–19% | 3–5 GiB |
+| Analysis, bootstrap and reporting | CPU work | None required | 1–4 logical CPUs, 6–25% | 2–4 GiB |
+
+**How much of the GPU will be busy?** [NVIDIA defines utilization](https://docs.nvidia.com/deploy/nvidia-smi/index.html#utilization) as the fraction of a sampling interval during which kernels ran. This differs from memory occupancy and arithmetic efficiency. The device is assigned to one run throughout training. Utilization can only be established during that run.
+
+**How to interpret VRAM.** The next table estimates a subtotal of training tensors in MiB for one microbatch of 16. The planning allowance doubles the subtotal, adds 1 GiB for context and other overhead, and rounds up to the nearest 0.25 GiB. This heuristic provides space for transient buffers and caching. An actual peak can fall outside it.
+
+| Residuals | AR or masked subtotal MiB | AR or masked allowance GiB | Block subtotal MiB | Block allowance GiB |
+| --- | --- | --- | --- | --- |
+| Standard | 323 | 1.75 | 611 | 2.25 |
+| mHC | 594 | 2.25 | 1,146 | 3.25 |
+| AttnRes | 650 | 2.50 | 1,265 | 3.50 |
+| Both | 921 | 3.00 | 1,800 | 4.75 |
+
+**Base calculation.** FP32 parameters, gradients and two AdamW moments use 16 bytes per parameter, about 93–100 MiB. Add about 32 MiB for one FP32 text-logit tensor. For conventional activations use [Korthikanti et al., Eq. 1](https://arxiv.org/pdf/2205.05198#page=4) as a proxy. At 12 layers, batch 16, width 192 and 3 heads, this gives 198 MiB for 128 positions or 486 MiB for 256. Fused attention, SwiGLU, precision and the actual backward pass change these figures.
+
+**Extra routing storage.** At 128 positions a width-192 FP32 tensor costs 1.5 MiB. For mHC allow 144 MiB for four streams at 24 sublayers and 120 MiB for 40 intermediate 4 × 4 matrices per token and sublayer. [Recomputing the mixer in backward](https://github.com/NVIDIA/Megatron-LM/blob/a154a1fb422931110213b06c5f339aa2beb81070/megatron/core/transformer/hyper_connection.py#L96-L139) changes that cost.
+
+For AttnRes, the 24 sublayer reads and final read contain 109 source slots in total. Two FP32 stacks of those slots cost 327 MiB. Double both routing estimates for the two block diffusion views. The subtotal assumes logits only on the prediction view. [AdamW temporaries](https://docs.pytorch.org/docs/2.16/generated/torch.optim.AdamW.html) and [allocator reserves](https://docs.pytorch.org/docs/2.16/notes/cuda.html#memory-management) are reasons to measure peaks separately.
+
+## Calibration, shared work and total budget
+
+**P01 · Synthetic timing.** Use only the masked diffusion hybrid, after the publication and verification steps in the plan. Discard its pilot weights. Ten warm-up and 50 measured updates would take 24 seconds of updates at a constant 400 ms each. First-time compilation, allocation, timing a sample evaluation and checkpoint recovery need separate time. P02 repeats this only if the existing smaller-backbone fallback is triggered.
+
+**Shared allowance.** These are proposed planning slots within the 48 hours. The publication allowance spans all milestones. Upload speed, issue diagnosis and review turnaround are unknown. Repository preparation before the training window has no measured ETA.
+
+| Job | Minutes / hours | Resource profile |
+| --- | --- | --- |
+| Data checks, tokenizer and manifests | 120.0 / 2.00 | Corpus screening |
+| Parity, leakage and recovery checks | 60.0 / 1.00 | CPU checks and one GPU for model checks |
+| P01 and conditional P02 | 60.0 / 1.00 | Synthetic pilot |
+| Audits, analysis and publication | 360.0 / 6.00 | Analysis and reporting |
+| Recovery margin | 120.0 / 2.00 | Only if needed |
+| Shared work total | 720.0 / 12.00 | Count once |
+
+**Cost and accuracy.** The local plan requires no cloud rental. Electricity and network costs are unmeasured. Use [synchronized CUDA timing](https://docs.pytorch.org/docs/2.16/notes/cuda.html#asynchronous-execution), record allocated and reserved peaks and device memory separately, and collect GPU activity, clocks, temperature and power when available. Log [process-tree CPU and RAM](https://psutil.readthedocs.io/stable/#psutil.Process.cpu_percent), plus host-wide available memory. Separate background usage and report missing sensors.
+
+Replace scenarios with observed per-stage wall time, GPU activity and memory, CPU load and system RAM as each run finishes. Publish the selected common tier before comparative training. If measured costs overrun the week, preserve checkpoints, report incomplete cells and keep the original stopping rules.
+
+The work counts above apply per eligible checkpoint. The 45 models together target 380,160 language windows including repeated validation, up to 184,320 candidate scores, and 80,640 timed continuations. The MSAR jobs add their own convolution costs, described in the [expanded budget](plan.md#msar-extension). Only the ordered matrix at the top defines the training queue.
