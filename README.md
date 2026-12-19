@@ -6,6 +6,10 @@ We train small models on TinyStories. For a common test we show 96 tokens, hide 
 
 [Preregistration](reports/preregistration.md) · [Run matrix](reports/runs.md) · [Progress](reports/progress.md) · [Research plan](reports/plan.md) · [Hub collection](https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2)
 
+## Reproduce the corpus
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), run `uv sync` from the repository root and copy `.env.example` to `.env` with local storage paths. Use `uv run python -m residual_lab.corpus` for the pinned files, screening, tokenizer and per-seed crop manifests. Raw text and arrays stay local. The [data protocol](reports/preregistration.md#data-boundaries) explains the protected splits. Run `uv run pytest tests/test_data.py` for offline fixtures.
+
 ## Registration snapshot
 
 **0 of 45 trained.** No model results are available. First run T01 is the seed 17 masked hybrid. The planning example costs 118.44 hours, including 12 shared hours. The hardware pilot will select a single tier for all 45 models. The [budget](reports/plan.md#msar-extension) is a scenario.
