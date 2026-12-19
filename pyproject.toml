@@ -6,7 +6,7 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
     "torch==2.16.0",
     "triton-windows>=3.9; sys_platform == 'win32'",
-    "pyarrow>=24", "numpy>=2", "scipy", "tokenizers", "tldextract",
+    "pyarrow>=24", "numpy>=2", "scipy", "tokenizers==0.22.1", "tldextract",
     "huggingface-hub", "python-dotenv", "xxhash", "numba",
     "psutil", "nvidia-ml-py", "safetensors", "zstandard", "pillow",
     "reportlab", "pypdf", "matplotlib", "pytest", "ruff", "playwright",
