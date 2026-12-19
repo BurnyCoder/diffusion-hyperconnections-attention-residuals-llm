@@ -1,6 +1,7 @@
 {
   "name": "Residual architectures in text diffusion",
   "repo": "BurnyCoder/diffusion-hyperconnections-attention-residuals-llm",
+  "github": "BurnyCoder/hyperconnections-attention-residuals-diffusion-llm",
   "collection": "BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2",
   "stories_rev": "0397e27157956705a0260709da3095bb9c43d6a7",
   "web_rev": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
