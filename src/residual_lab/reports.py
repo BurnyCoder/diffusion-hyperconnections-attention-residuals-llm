@@ -408,6 +408,18 @@ The generated continuation is sampled without reference answers. Its tokens can 
     save(
         base / "learnings.md",
         "# Research observations\n\n[Earlier work](../literature-review.md) establishes the residual mechanisms individually. The [design review](../reviews/01-design.md) identifies hidden-state leakage and conditional uncertainty. The local trainer needs the [pre-1.0 Tokenizers API](https://github.com/huggingface/tokenizers/issues/2526) and explicit UTF-8 bytes for comparison hashes. The tokenizer uses the referenced release in the lock file.\n\n"
+        + (
+            "## Lessons across experiments\n\n"
+            "The [matched test comparisons](../endpoints.md#paired-effects) separate gains over standard residuals "
+            "from gains over mHC alone. The [fixed-weight interventions](../interventions.md) ask a different "
+            "question about removing a path after learning. The [held-out review](../reviews/36-held-out-evidence.md) "
+            "examines ranking reversals, unequal target counts, transfer and question shortcuts. "
+            "The [archive recovery](../amendments.md#preserving-context-removed-prompts-during-evaluation) shows "
+            "why keeping independent prompt logs matters. See [browser replies](../browser-chat.md) for a separate "
+            "check of the interactive sampler.\n\n## Observations by run\n\n"
+            if data.get("evaluated")
+            else ""
+        )
         + ("\n".join(learnings) or "There are no measured checkpoint comparisons yet."),
     )
 
@@ -423,6 +435,7 @@ def generate():
     from .exposure import publish_exposure
     from .highlights import markdown_summary
     from .inference_resources import summary as inference_summary
+    from .interpretation import overview as answer
     from .monitoring import capture
     from .paired_animation import draw_pair
     from .parameters import publish as publish_parameters
@@ -501,8 +514,14 @@ def generate():
             summary(data),
         ]
     )
+    headline = answer(data)
     overview = (
         intro.replace("{{SIZES}}", span(data["sizes"]))
+        .replace("{{EVALUATED}}", "x" if data["evaluated"] == len(included(data["runs"])) else " ")
+        .replace(
+            "{{OVERVIEW}}",
+            f"**[What we found](reports/endpoints.md#paired-effects)** · {headline}" if headline else "",
+        )
         .replace("{{HARDWARE}}", hardware(data))
         .replace("{{STATUS}}", top)
         .replace("<!-- combinations -->", lead + "\n\n<!-- combinations -->")
@@ -609,7 +628,7 @@ Snapshot {data["utc"]}. [Local monitor](http://127.0.0.1:8765/) · [Published ex
 
 Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **{train_min:.1f} minutes ({train_min / 60:.2f} h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of {eval_min:.1f} minutes ({eval_min / 60:.2f} h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
-The sum of planning allowances for unfinished training and evaluations is {remaining:.1f} minutes ({remaining / 60:.2f} hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
+The sum of planning allowances for unfinished training and evaluations is {remaining:.1f} minutes ({remaining / 60:.2f} hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. {"The runner proceeds after checkpoint and publication checks." if remaining else "The active queue is complete. There is no scheduled wait or further training. The postponed rows remain inactive."} The local dashboard refreshes every four seconds.
 
 One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. Device activity, memory, temperature and power include other processes. Allocation measures live tensors and reservation includes the PyTorch cache. Memory columns are measured peaks. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
 

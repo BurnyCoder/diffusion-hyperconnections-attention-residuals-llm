@@ -310,6 +310,8 @@ def highlights(data, effects, budget):
             f" {postponed} of the original {len(data['runs'])} runs are postponed. "
             "The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
         )
+    if total and data["evaluated"] == total:
+        progress += " The active queue is complete. No further runs are scheduled."
     rows = [[data["utc"][:16].replace("T", " ") + " UTC", progress]]
     evaluated = [r for r in complete if r["stage"] == "evaluated"]
     if evaluated:
@@ -441,6 +443,7 @@ def markdown_summary(rows, reports="reports/", analysis=None):
             ("All held-out results", "endpoints"),
             ("Training overlap", "training-exposure"),
             ("Evaluation amendment", "amendments"),
+            ("Held-out review", "reviews/36-held-out-evidence"),
         ]
     )
     return f"## Progress and key results\n\n{text}\n\n{refs}" + panel_markdown(analysis or {}, reports)

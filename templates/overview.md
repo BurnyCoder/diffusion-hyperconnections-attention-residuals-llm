@@ -4,6 +4,8 @@ When a model fills gaps in a story, it must keep the words it can see and use th
 
 We train models with [**{{SIZES}} parameters each**](#model-sizes) on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
 
+{{OVERVIEW}}
+
 [Progress and results](#progress-and-key-results) · [Held-out comparisons](#held-out-gains-by-objective) · [Gain and cost](#what-did-the-hybrid-gain-and-cost) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware](#measured-training-time-hardware-and-energy) · [Generation costs](#measured-held-out-evaluation-and-generation) · [All scheduled runs](#ordered-run-matrix)
 
 **[Chat with the trained models](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html)** · Send a message or start a story, watch each token appear, then retry the same prompt with another checkpoint. These are story-completion models. Dialogue gives them two characters to write about. The [browser implementation](docs/chat.md) loads the selected weights from Hugging Face and processes your text locally.
@@ -164,10 +166,11 @@ Only [TinyStories GPT-4 Clean](https://huggingface.co/datasets/karpathy/tinystor
 
 Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a CUDA-capable PyTorch installation. Store credentials outside the checkout. The [Hub study repository](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) contains the publication snapshots, checkpoint weights, configurations and example outputs. Follow [protocol amendments](reports/amendments.md) and [reviews](reports/reviews/) alongside the results.
 
-### Planned execution
+### Execution checklist
 
-1. Publish the design and review it against the primary sources.
-2. Build the data screen, models, scoring tools, restartable training and visual reporting. Publish code before executing initial tests.
-3. Confirm small-instance losses and gradients, masks, direct and cached execution, recovery and resource estimates.
-4. Lock the tier, train through T24 and publish validation checkpoints. Keep the final tests sealed until that set is fixed.
-5. Freeze the [specified models](config/held-out-scope.json), score their held-out panels and audit all claims. Leave postponed rows inactive.
+- [x] Publish the [design](reports/preregistration.md) and review it against the [primary sources](reports/standardized-methods-review.md).
+- [x] Build the data screen, models, scoring tools, restartable training and visual reporting.
+- [x] [Check](results/verification.json) losses, gradients, masks, direct and cached execution, recovery and resource estimates.
+- [x] Lock the tier, train through T24 and publish validation checkpoints. Freeze the [included models](results/frozen-checkpoints.json) before testing.
+- [{{EVALUATED}}] Score every included checkpoint and [check the results from saved predictions](reports/reviews/36-held-out-evidence.md).
+- [ ] Postponed by request — seed-29 autoregression and the third seed. Any later continuation needs a separate [protocol](reports/amendments.md#evaluation-after-t24) because the test results are now visible.

@@ -116,3 +116,17 @@ def test_cross_objective_interaction_is_distinct_from_the_primary_gain():
     assert "seed 17" in note and "−0.02000" in note and "−0.03000" in note
     assert "block" in note.lower() and "+0.00100" in note and "uncertain" in note
     assert "−0.00300" in note and "+0.00500" in note
+
+
+def test_headline_reports_wins_out_of_matched_pairs_including_ties():
+    from residual_lab.interpretation import overview
+
+    assert not overview({})
+    effects = {
+        "masked.G": {"by_seed": {17: 0.3, 29: -0.05}},
+        "ar.G": {"by_seed": {17: 0.0}},
+        "masked.A-J": {"by_seed": {17: 0.1}},
+        "D": {"by_seed": {17: 0.3}},
+    }
+    headline = overview({"analysis": {"test": effects}})
+    assert "1 of 3" in headline and "seed 17" in headline and "unresolved" in headline

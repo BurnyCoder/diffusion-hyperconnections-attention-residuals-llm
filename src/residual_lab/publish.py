@@ -18,6 +18,7 @@ from .comparisons import validation_table
 from .compute import hardware, pace
 from .context import HOME, RESULTS, ROOT, RUNS, STUDY, digest, now, read, write
 from .highlights import markdown_summary
+from .interpretation import overview
 from .parameters import span, summary
 from .reports import COLLECTION, HUB, PAGES, REPO, generate, inventory, results_table
 from .state import commit_id
@@ -145,6 +146,10 @@ Libor “Burny” Burian · Hypercurious Lab
 
 Each model has **{span(data["sizes"])} parameters**. This study compares full masked diffusion, block diffusion and causal next-token prediction. The five residual paths are standard, manifold-constrained hyper-connections, Block Attention Residuals, their direct sum and Multi-Stream Attention Residuals. TinyStories supplies all training examples. FineWeb-Edu is for evaluation only.
 
+{overview(data)} [Paired results]({REPO}/blob/{sha}/reports/endpoints.md#paired-effects)
+
+**[Chat with the trained models]({PAGES}chat.html)** · Send a message or continue a story. Pick another checkpoint to retry the same prompt. The [browser interface]({REPO}/blob/{sha}/docs/chat.md) checks the selected weights and runs the model on your device. These small models learn story continuations and can invent facts.
+
 {summary(data, f"{REPO}/blob/{sha}/reports/")}
 
 {markdown_summary(data["highlights"], f"{REPO}/blob/{sha}/reports/", data["analysis"])}
@@ -153,7 +158,9 @@ Each model has **{span(data["sizes"])} parameters**. This study compares full ma
 
 [Paper](reports/paper.pdf) · [Interactive results]({PAGES}) · [Preregistration]({REPO}/blob/{sha}/reports/preregistration.md) · [Code at this revision]({REPO}/tree/{sha}) · [Collection]({COLLECTION})
 
-**[Chat with the trained models]({PAGES}chat.html)** · Send a message or continue a story. Pick another checkpoint to retry the same prompt. The [browser interface]({REPO}/blob/{sha}/docs/chat.md) checks the selected weights and runs the model on your device. These small models learn story continuations and can invent facts.
+[![A real reply from T01 with token order and the inference log](docs/figures/chat.png)]({PAGES}chat.html)
+
+[Compare example replies and inspect browser verification]({REPO}/blob/{sha}/reports/browser-chat.md)
 
 ### Masked and block diffusion, one token per step
 

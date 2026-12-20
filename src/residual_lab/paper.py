@@ -339,7 +339,7 @@ def manuscript(data, validation=None, profiles=None):
     <p>Removing a read tests sensitivity to altered inputs. Separate training runs test the effect of omitting that pathway from the start. A nonpositive swapped-minus-matched gate effect fails the role-matching prediction.</p>
     <h2>6 &nbsp; Limitations and conclusion</h2>
     <p>Routing adds parameters. Target counts and block processing costs differ. Fixed order can confound speed with thermal drift. Diffusion uses seeds 17 and 29. Only seed 17 includes autoregression. Synthetic fact pairs cannot establish general reasoning ability.</p>
-    <p>The original decision requires twelve checkpoints across three matched seeds. The amended study has only one matched seed for this question. Appendix C reports the available contrasts. {link("reports/endpoints.md", "Held-out scores and controls")}</p>
+    <p>The original decision requires twelve checkpoints across three matched seeds. The amended study has only one matched seed for this question. Appendix C reports the available contrasts. {link("reports/endpoints.md", "Held-out scores and controls")} · {link("reports/reviews/36-held-out-evidence.md", "Archive checks and limitations")}</p>
     <p class="note">One local GPU, zero cloud rental. Device sensors measure power. Electricity cost is unknown. {link("reports/runs.md", "Resource assumptions")}</p>""",
     )
     for seed in STUDY["seed_order"]:

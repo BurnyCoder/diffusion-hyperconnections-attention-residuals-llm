@@ -12,6 +12,37 @@ from .art import GREEN, INK, LABELS, ORANGE, SVG, VIOLET
 from .validation_effects import signed
 
 
+def overview(data):
+    """Count descriptive wins on held-out stories without interpreting paired runs as independent."""
+    test = data.get("analysis", {}).get("test", {})
+    gains = [
+        value for key, item in test.items() if key.endswith(".G") for value in item["by_seed"].values()
+    ]
+    if not gains:
+        return ""
+    statement = (
+        f"The hybrid predicted unseen story endings better than standard residuals in "
+        f"{sum(x > 0 for x in gains)} of {len(gains)} matched comparisons. Each comparison holds "
+        "the training objective and seed fixed."
+    )
+    if (item := test.get("masked.M-J")) and min(item["by_seed"].values()) < 0 < max(
+        item["by_seed"].values()
+    ):
+        statement += " Against mHC alone, the masked models changed rank across seeds."
+    if (d := test.get("D")) and len(d["by_seed"]) == 1:
+        seed, difference = next(iter(d["by_seed"].items()))
+        if difference > 0:
+            statement += (
+                f" The gain was larger for masked diffusion than for autoregression on seed {seed}."
+            )
+        else:
+            statement += (
+                f" The gain was no larger for masked diffusion than for autoregression on seed {seed}."
+            )
+        statement += " Only that seed allows the comparison, so the main hypothesis remains unresolved."
+    return statement
+
+
 def scored_models(data):
     """Keep the original seed on each complete test record, including the AR controls."""
     return {
