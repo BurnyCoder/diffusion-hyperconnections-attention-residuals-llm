@@ -41,6 +41,12 @@ In the [first complete masked set](reports/reviews/13-masked-seed-17.md), the hy
 
 ![T01 continuation and reconstruction loss changes with paired 95% document intervals](docs/figures/interventions-T01.svg)
 
+### What reaches each layer?
+
+The [interactive figure](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#reads) shows both vectors before addition. The top panel shows their average lengths. The bottom panel shows how closely they point in the same direction. At the first read, the depth path has only the embedding and all four streams hold copies of it. Alignment there follows from the design. Later reads can differ. These are averages on a [fixed validation batch](src/residual_lab/diagnose.py), so neither the larger vector nor the higher cosine identifies a better model.
+
+![Stream and depth read lengths and cosine similarity at every sublayer and the language head of the first masked hybrid](docs/figures/readouts-T01.svg)
+
 ## Reproduce the corpus
 
 The [training exposure audit](reports/training-exposure.md) counts how many stories, identical windows and individual token positions are shared across seeds. All models for one seed receive the same ordered story windows. Across seeds, the training text changes along with initialization and diffusion corruption.
@@ -51,7 +57,7 @@ To try a completed checkpoint without rebuilding the corpus, use `uv run python 
 
 ## Current evidence
 
-**5 of 45 trained · 0 evaluated on held-out data.** 40 training runs remain. First unfinished run is T09. Saved updates cover 81,920 of 737,280 (11.11%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
+**5 of 45 trained · 0 evaluated on held-out data.** 40 training runs remain. First unfinished run is T09. Saved updates cover 82,740 of 737,280 (11.22%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -78,6 +84,7 @@ Each row compares the same validation stories, seed and number of training updat
 | T03 | 17 | Masked | Standard | 16384 | 2.0389 | 52.3% | — | — | — | — | 197146 | 0.40 |
 | T05 | 17 | Masked | AttnRes | 16384 | 2.0179 | 52.0% | — | — | — | — | 101975 | 0.72 |
 | T07 | 17 | Masked | mHC | 16384 | 2.0044 | 52.5% | — | — | — | — | 77878 | 0.87 |
+| T09 | 17 | Block | Direct hybrid | 820 | 3.4831 | 32.7% | — | — | — | — | — | — |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -166,7 +173,7 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
 | 3 | T03 | 17 | Masked | Standard | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | 0.22 |
 | 4 | T05 | 17 | Masked | AttnRes | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | 0.42 |
 | 5 | T07 | 17 | Masked | mHC | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | 0.54 |
-| 6 | T09 | 17 | Block | Direct hybrid | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
+| 6 | T09 | 17 | Block | Direct hybrid | partial | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | 0.08 |
 | 7 | T43 | 17 | Block | MSAR | planned | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
 | 8 | T10 | 17 | Block | Standard | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
 | 9 | T11 | 17 | Block | AttnRes | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |
