@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from residual_lab.analysis import interval, pair_summary
+from residual_lab.scope import POSTPONED, SCOPE_HASH
 from residual_lab.score_audit import check_generation, check_questions, check_tokens
 
 
@@ -188,7 +189,12 @@ def test_frozen_archive_round_trip(tmp_path, monkeypatch):
     write(manifest, dict(artifacts={p.name: digest(p) for p in local.iterdir()}, panels=meta))
     plan = dict(corpus=digest(manifest))
     write(base / "schedule.json", plan)
-    freeze = dict(checkpoints={"toy": "weights"}, plan=fingerprint(plan))
+    freeze = dict(
+        checkpoints={"toy": "weights"},
+        plan=fingerprint(plan),
+        scope=SCOPE_HASH,
+        postponed=sorted(POSTPONED),
+    )
     write(base / "frozen-checkpoints.json", freeze)
     policies = {rule: {**panel, **meta["test"]} for rule in ("left", "confidence1", "confidence4")}
     example = dict(
@@ -234,6 +240,9 @@ def test_frozen_archive_round_trip(tmp_path, monkeypatch):
     score_audit.replay(row, report, force=True)
     write(base / "frozen-checkpoints.json", {**freeze, "plan": "unregistered"})
     with pytest.raises(ValueError, match="schedule"):
+        score_audit.replay(row, report)
+    write(base / "frozen-checkpoints.json", {**freeze, "scope": "different"})
+    with pytest.raises(ValueError, match="scope"):
         score_audit.replay(row, report)
     write(base / "frozen-checkpoints.json", freeze)
     dump_records(run / "generation-left-1.jsonl.zst", [])

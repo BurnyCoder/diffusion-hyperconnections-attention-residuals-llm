@@ -27,7 +27,11 @@ from .validation_effects import publish_validation
 def poster(data, tall):
     """Use one measured coverage statement on both the social graphic and the large poster."""
     width, height = (1440, 2620) if tall else (1600, 900)
-    stage = f"{data['trained']} / {len(data['runs'])} trained &nbsp; · &nbsp; {data['evaluated']} evaluated on held-out data"
+    deferred = sum(r["stage"] == "postponed" for r in data["runs"])
+    active = len(data["runs"]) - deferred
+    stage = (
+        f"{data['trained']}/{active} trained · {data['evaluated']}/{active} tested · {deferred} postponed"
+    )
     caption = escape(data["conclusion"])
     # Allow three lines for the signed primary estimate, interval and qualification.
     chart_height = 294 if tall else 216 if data["analysis"].get("test", {}).get("D") else 243

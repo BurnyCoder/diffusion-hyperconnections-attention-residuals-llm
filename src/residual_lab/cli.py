@@ -7,7 +7,8 @@ import sys
 import time
 from xml.etree import ElementTree
 
-from .context import HOME, LOGS, RESULTS, ROOT, RUNS, now, read, setup_log, write
+from .context import HOME, LOGS, RESULTS, ROOT, now, read, setup_log, write
+from .scope import ACTIVE
 
 
 def verify_project():
@@ -90,7 +91,7 @@ def execute(stage, external):
             return
     plan = locked()
     if stage in ("run", "queue", "diagnose") and not SEAL.exists():
-        for row in RUNS:
+        for row in ACTIVE:
             name = row["id"]
             folder = RESULTS / name
             if (HOME / "PAUSE").exists():
@@ -132,8 +133,8 @@ def execute(stage, external):
         fresh = not SEAL.exists()
         ids = seal()
         if fresh:
-            milestone("Freeze the complete available checkpoint set before held-out evaluation", external)
-        for row in RUNS:
+            milestone("Freeze the amended checkpoint set through T24 before held-out evaluation", external)
+        for row in ACTIVE:
             name = row["id"]
             if name in ids and not (RESULTS / name / "evaluation.json").exists():
                 if (HOME / "PAUSE").exists():
