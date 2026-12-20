@@ -29,6 +29,6 @@ Compare numbers only within a source and metric. The earlier losses come from di
 
 | Model | Seed | Family | Residuals | Update | Val. NLL ↓ | Val. acc. ↑ | Test NLL ↓ | Web NLL ↓ | Recall pair ↑ | Deduction pair ↑ | Source tok/s | Peak GiB |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 17 | Masked | Direct hybrid | 4096 | 2.5335 | 43.6% | — | — | — | — | — | — |
+| T01 | 17 | Masked | Direct hybrid | 5735 | 2.4024 | 45.3% | — | — | — | — | — | — |
 
 [Paper](paper.pdf) · [Hypotheses and limits](preregistration.md) · [Evidence](../results/)
