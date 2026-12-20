@@ -1,6 +1,6 @@
 # Study summary
 
-**3 of 45 trained · 0 evaluated on held-out data.** 42 training runs remain. First unfinished run is T05. Saved updates cover 52,429 of 737,280 (7.11%). The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
+**4 of 45 trained · 0 evaluated on held-out data.** 41 training runs remain. First unfinished run is T07. Saved updates cover 65,536 of 737,280 (8.89%). The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -31,7 +31,7 @@ Each row compares the same validation stories, seed and number of training updat
 
 | Seed | Objective | Standard | mHC | AttnRes | Direct hybrid | MSAR | Standard − hybrid | Hybrid − MSAR |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 17 | Masked | 2.03888 | — | — | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
+| 17 | Masked | 2.03888 | — | 2.01795 | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
 
 [Matched examples](validation.md) · [Validation control intervals](interventions.md) · [All held-out outcomes](endpoints.md)
 
@@ -42,6 +42,6 @@ Each row compares the same validation stories, seed and number of training updat
 | T01 | 17 | Masked | Direct hybrid | 16384 | 2.0030 | 52.5% | — | — | — | — | 53732 | 1.23 |
 | T37 | 17 | Masked | MSAR | 16384 | 1.9926 | 52.9% | — | — | — | — | 62060 | 0.72 |
 | T03 | 17 | Masked | Standard | 16384 | 2.0389 | 52.3% | — | — | — | — | 197146 | 0.40 |
-| T05 | 17 | Masked | AttnRes | 3277 | 2.7063 | 40.8% | — | — | — | — | — | — |
+| T05 | 17 | Masked | AttnRes | 16384 | 2.0179 | 52.0% | — | — | — | — | 101975 | 0.72 |
 
 [Paper](paper.pdf) · [Hypotheses and limits](preregistration.md) · [Evidence](../results/)
