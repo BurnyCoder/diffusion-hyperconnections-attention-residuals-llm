@@ -10,7 +10,7 @@ Each row compares the same validation stories, seed and number of training updat
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 17 | Masked | 2.03888 | 2.00439 | 2.01795 | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
 | 17 | Block | 1.83447 | 1.79345 | 1.80517 | 1.79030 | 1.80970 | +0.04417 | -0.01940 |
-| 17 | AR | 1.41181 | — | 1.41362 | 1.39433 | 1.38830 | +0.01749 | +0.00603 |
+| 17 | AR | 1.41181 | 1.39802 | 1.41362 | 1.39433 | 1.38830 | +0.01749 | +0.00603 |
 
 ## Masked · seed 17
 
@@ -57,12 +57,13 @@ Each row compares the same validation stories, seed and number of training updat
 | Model | Residuals | Parameters | Panel loss | Panel accuracy | Sampled continuation |
 | --- | --- | --- | --- | --- | --- |
 | T02 | Standard | 6,099,648 | 1.41181 | 63.3% | <code> drum again. From that day on, Tim and the bird played together, and they became best friends. They lived happily ever after, and Tim&#x27;s drum made</code> |
+| T06 | mHC | 6,542,664 | 1.39802 | 63.3% | <code> drum again. From that day on, Tim and the bird played together, and they both had fun. They became best friends, and they lived happily ever after</code> |
 | T04 | AttnRes | 6,104,448 | 1.41362 | 62.6% | <code> drum again. From that day on, Tim and the bird played together, and they both had lots of fun. And they were always honest friends, knowing they</code> |
 | T08 | Direct hybrid | 6,547,464 | 1.39433 | 63.5% | <code> drum again. From that day on, Tim and the bird played together, and they both had fun. The unknown land was now a happy day for the little</code> |
 | T38 | MSAR | 6,298,675 | 1.38830 | 63.6% | <code> drum again. From that day on, Tim and the bird played together, and they both had fun. They were not scared, they were happy and the &quot;</code> |
 
 [Loss by source tokens](../docs/figures/nll-tokens-17.svg) · [Loss by time](../docs/figures/nll-minutes-17.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-17.svg)
 
-[T08 samples](../results/T08/validation/16384.json) · [T38 samples](../results/T38/validation/16384.json) · [T02 samples](../results/T02/validation/16384.json) · [T04 samples](../results/T04/validation/16384.json)
+[T08 samples](../results/T08/validation/16384.json) · [T38 samples](../results/T38/validation/16384.json) · [T02 samples](../results/T02/validation/16384.json) · [T04 samples](../results/T04/validation/16384.json) · [T06 samples](../results/T06/validation/16384.json)
 
 [Validation controls](interventions.md) · [Data and outcomes](preregistration.md) · [All training curves](../docs/figures/nll-tokens.svg)

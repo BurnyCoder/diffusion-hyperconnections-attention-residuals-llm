@@ -1,8 +1,8 @@
 # T06 · AR · mHC · seed 17
 
-Status **partial** · [6,542,664 parameters](../../parameters.md) · [Machine record](../../../results/T06/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
+Status **trained** · [6,542,664 parameters](../../parameters.md) · [Machine record](../../../results/T06/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
-Validation loss changed by -6.90928 nats per token from initialization to update 12,288. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+Validation loss changed by -6.95098 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
 The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
@@ -24,6 +24,11 @@ The microbatch contains 16 windows, accumulated 4 times. A shared learning rate 
 | 10650 | 1.48472 | 4.414 | 61.7% | 20.42 |
 | 11469 | 1.46243 | 4.316 | 61.5% | 21.96 |
 | 12288 | 1.43973 | 4.220 | 62.4% | 23.50 |
+| 13108 | 1.42559 | 4.160 | 62.7% | 25.03 |
+| 13927 | 1.41836 | 4.130 | 63.1% | 26.57 |
+| 14746 | 1.40693 | 4.083 | 63.2% | 28.10 |
+| 15565 | 1.39952 | 4.053 | 63.1% | 29.63 |
+| 16384 | 1.39802 | 4.047 | 63.3% | 31.16 |
 
 ## Validation example
 
@@ -33,8 +38,8 @@ The generated continuation is sampled without reference answers. Its tokens can 
 One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.
 In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
 
-**Sample**  drum again. From that day on, Tim and the bird played the drum and had lots of fun. They became best friends, and Tim learned that the same
+**Sample**  drum again. From that day on, Tim and the bird played together, and they both had fun. They became best friends, and they lived happily ever after
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 
-Final weights pending · [Experiment index](../experiments.md).
+[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T06) · [Recomputed validation and update counts](../../../results/T06/integrity.json) · [Experiment index](../experiments.md).
