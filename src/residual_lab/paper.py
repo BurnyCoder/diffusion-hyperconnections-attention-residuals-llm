@@ -7,8 +7,9 @@ from .art import LABELS
 from .combinations import KEY, LEAD, LIMIT, TITLE, html_combinations
 from .comparisons import STYLES, grouped, matched_story
 from .context import RESULTS, ROOT, STUDY, read
+from .denoising_art import TRACE, transcript
 from .mechanisms import intervention_figure
-from .reports import REPO, REPORTS, fmt, pct, save
+from .reports import PAGES, REPO, REPORTS, fmt, pct, save
 from .validation_effects import display_rows, signed
 
 
@@ -266,6 +267,32 @@ def manuscript(data, validation=None, profiles=None):
         <p>A deterministic prediction on the identical removed-fact prompt cannot get both right. Independent random choices have expected individual accuracy 50% and pair accuracy 25%. A strict tie counts as a miss. Pair bootstraps resample both contexts together.</p>
         <p>Only the correct candidate location appears in recall and in the two-fact location-change cases. A lexical preference can suffice. The container-change cases mention both candidate locations. We preserve the pooled result and show both subsets separately. {link("reports/reviews/06-reasoning-cues.md", "Prompt audit")}</p>
         <p class="note">{link("config/runs.csv", "Order and control codes")} · {link("reports/reviews/01-design.md", "Design review")} · {link("reports/amendments.md", "Amendments")}</p>""",
+        )
+    if TRACE.exists():
+        sample = read(TRACE)
+        headers, path = transcript(sample)
+        page(
+            "Appendix A · Example of masked generation",
+            f"""
+        <h2>How a story continuation takes shape</h2>
+        <p>We used the first T01 validation prompt. The masked hybrid received the prompt and
+        {len(sample["output_ids"])} blanks. We defined confidence at a blank as the probability of its
+        most likely token. The model sampled tokens at the four most confident positions per pass.
+        Earlier choices stayed fixed. {link("src/residual_lab/score.py", "Sampler")}</p>
+        <h3>Prompt shown to the model</h3>
+        <p class="quote">{escape(sample["prompt"].strip())}</p>
+        <div class="samples">{html_table(headers, path)}</div>
+        <p class="note">Each row follows one network pass. Positions count from the first blank.
+        An ellipsis indicates one or more consecutive blanks. The last row is the unedited sample.</p>
+        <h3>Original continuation, hidden during generation</h3>
+        <p class="quote">{escape(sample["reference"].strip())}</p>
+        <p>The first word fits the context, but the sun appears without explanation and the wording
+        soon becomes incoherent. Both excerpts end at a fixed length. One example cannot establish
+        how often these failures occur.</p>
+        <p class="note">Post-registration illustration · {sample["device"]} · sampling seed {sample["seed"]}.
+        The main likelihood calculation uses a different, left-to-right reveal order.
+        <a href="{PAGES}#denoising">Interactive replay</a> · {link("reports/denoising.md", "Protocol and trace")}</p>
+        """,
         )
     for (seed, family), group in grouped(data).items():
         if set(group) != set(STYLES):

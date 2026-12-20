@@ -13,7 +13,7 @@ from tokenizers import Tokenizer
 from .art import GREEN, INK, SVG, VIOLET
 from .context import ROOT, STUDY, read
 from .numeric_checks import require
-from .reports import save
+from .reports import PAGES, save, table
 from .sampling_trace import RULE, RUN, SEED, TOKENIZER, TRACE, original, validate
 
 MASK = STUDY["mask"]
@@ -90,6 +90,30 @@ def tile(doc, i, token, word, kind):
     doc.items.append("</g>")
 
 
+def reading(ids, codec):
+    """Keep punctuation and spacing. Collapse each contiguous masked region to one ellipsis."""
+    pieces = []
+    for j, token in enumerate(ids):
+        if token != MASK:
+            pieces.append(codec.decode([token]))
+        elif not j or ids[j - 1] != MASK:
+            pieces.append(" …")
+    text = "".join(pieces).strip()
+    if MASK not in ids:
+        require(text == codec.decode(ids).strip(), "Token boundary changed the sentence")
+    return text
+
+
+def transcript(data):
+    """Use one-based locations in reading order for both Markdown and print."""
+    codec = Tokenizer.from_file(str(TOKENIZER))
+    rows = []
+    for i, frame in enumerate(validate(data), 1):
+        positions = ", ".join(str(j + 1) for j in frame["new"])
+        rows.append([str(i), positions, reading(frame["tokens"], codec)])
+    return ["Round", "Positions filled", "Continuation so far"], rows
+
+
 def stage(doc, i, ids, new, codec):
     """Display the actual input or sample and compress connected gaps only in the reading line."""
     reference, step = i == 0, i - 1
@@ -111,15 +135,10 @@ def stage(doc, i, ids, new, codec):
         doc.label(727, 249, f"{count} / {total} filled", 23, INK, 600, "end")
         for j in range(total // 4):
             doc.box(756 + 42 * j, 232, 34, 15, GREEN if j < step else "#dae4de", radius=5)
-    pieces = []
     for j, token in enumerate(ids):
         word = codec.decode([token]) if token != MASK else ""
         role = "original" if reference else "mask" if token == MASK else "new" if j in new else "kept"
         tile(doc, j, token, word, role)
-        if token != MASK:
-            pieces.append(word)
-        elif not j or ids[j - 1] != MASK:
-            pieces.append(" …")
     if reference:
         doc.label(
             36,
@@ -142,9 +161,7 @@ def stage(doc, i, ids, new, codec):
     doc.box(22, 628, 1076, 134, INK, radius=17)
     legend = "REFERENCE" if reference else "MODEL OUTPUT" if last else "MODEL OUTPUT    ·    … MARKS A GAP"
     doc.label(46, 664, legend, 17, "#ccbdfa" if reference else "#8edecb", 700, "start")
-    text = "".join(pieces).strip()
-    if MASK not in ids:
-        require(text == codec.decode(ids).strip(), "Token boundary changed the sentence")
+    text = reading(ids, codec)
     lines = wrap(text, width=78)
     require(len(lines) <= 2, "Continuation does not fit")
     doc.items.append('<g class="reading">')
@@ -175,4 +192,30 @@ def animation(data):
 
 def draw():
     """Regenerate the README animation without model execution or access to held-out data."""
-    save(ROOT / "docs/figures/denoising.svg", animation(read(TRACE)))
+    data = read(TRACE)
+    save(ROOT / "docs/figures/denoising.svg", animation(data))
+    headings, rows = transcript(data)
+    prompt = data["prompt"].strip().replace("\n", "\n\n")
+    save(
+        ROOT / "reports/denoising.md",
+        f"""# How the masked hybrid filled the gaps
+
+[Watch or pause the animation]({PAGES}#denoising) · [Sampling record](../results/examples/T01-confidence4.json) · [Reproduction guide](../docs/guide.md#trace-a-masked-continuation)
+
+The [first validation prompt](../results/T01/validation/16384.json) begins partway through a story. The generator read {len(data["prompt_ids"])} prompt tokens followed by {len(data["output_ids"])} mask tokens. It had no access to the original ending. At each blank, confidence is the probability of the most likely token. In every round the model chose the four blanks with the highest confidence, then sampled independently at those positions before updating the context. Each ellipsis below stands for one or more missing pieces. Positions start at one after the prompt.
+
+## What the model read
+
+{prompt}
+
+## How its continuation developed
+
+{table(rows, headings)}
+
+**Original ending** · {data["reference"].strip()}
+
+The first word fits the prompt. The model then introduces the sun without explanation, and the line about the song watching Tim is difficult to interpret. Both sequences stop at a fixed token count. The first draw was retained unchanged. This is one qualitative example, separate from the accuracy and generation benchmarks.
+
+The [illustration protocol](amendments.md#20-december-2026--illustrative-denoising-example) uses {RUN}, sampling seed {data["seed"]}, {data["device"]} and the [confidence4 rule](../src/residual_lab/score.py). The [recorder](../src/residual_lab/sampling_trace.py) checked that an uninstrumented call gave identical tokens. The [renderer](../src/residual_lab/denoising_art.py) uses the same saved states for this table and the animation.
+""",
+    )

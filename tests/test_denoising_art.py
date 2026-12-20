@@ -1,5 +1,6 @@
 """Check every visible tile in the README animation against the recorded sampler input."""
 
+from html import unescape
 from xml.etree import ElementTree as ET
 
 import pytest
@@ -39,3 +40,18 @@ def test_wrong_reference_is_rejected():
     data["reference_ids"][0] += 1
     with pytest.raises(ValueError, match="reference"):
         animation(data)
+
+
+def test_transcript_matches_both_svg_and_manuscript():
+    """A motion-free reading must show every intermediate sentence and reveal position."""
+    data = read(TRACE)
+    text = (ROOT / "reports/denoising.md").read_text(encoding="utf-8")
+    paper = unescape((ROOT / "reports/paper.html").read_text(encoding="utf-8"))
+    svg = ET.fromstring(animation(data))
+    for frame, state in zip(validate(data), svg.findall("./{*}g[@data-stage]")[2:], strict=True):
+        phrase = " ".join(x.text for x in state.findall("./{*}g[@class='reading']/{*}text"))
+        positions = ", ".join(str(i + 1) for i in frame["new"])
+        for value in (phrase, positions):
+            assert value in text and value in paper
+    assert data["output"].strip() in text
+    assert data["reference"].strip() in text

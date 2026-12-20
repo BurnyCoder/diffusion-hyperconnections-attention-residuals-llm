@@ -12,7 +12,7 @@ The purple tiles show the original ending for comparison. The model sees only th
 
 This is the first validation prompt and the unedited output of the masked hybrid. The model starts with “drum” but soon loses the thread of the story. This illustration uses a different reveal order from the main scoring run.
 
-[Pause or step through the animation](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) · [Recorded inputs and output](results/examples/T01-confidence4.json) · [How to reproduce it](docs/guide.md#trace-a-masked-continuation) · [Progress and results](#progress-and-key-results)
+[Pause or step through the animation](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) · [Read each round as text](reports/denoising.md) · [Recorded inputs and output](results/examples/T01-confidence4.json) · [How to reproduce it](docs/guide.md#trace-a-masked-continuation) · [Progress and results](#progress-and-key-results)
 
 <!-- combinations -->
 ## Diffusion LLM + mHC + Attention Residuals
