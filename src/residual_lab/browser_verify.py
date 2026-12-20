@@ -141,6 +141,25 @@ def verify_one(page, model, tokenizer):
     return record
 
 
+def capture(page, expected):
+    """Use the real worker and controls for the screenshot. No synthetic chat contents."""
+    page.set_viewport_size({"width": 1440, "height": 941})
+    page.locator("#model:not([disabled])").wait_for()
+    page.locator("#model").select_option(expected["id"])
+    page.locator("#settings summary").click()
+    page.locator("#length").select_option("16")
+    page.locator("#temperature").fill("0")
+    page.locator("#settings summary").click()
+    page.locator("#input").fill(MESSAGE)
+    page.locator("#send").click()
+    page.wait_for_function(
+        "document.querySelector('#state').textContent.includes('tokens in')", timeout=90000
+    )
+    if page.locator("#messages .reply p").text_content() != expected["output"]:
+        raise ValueError("Worker reply does not match the direct browser check")
+    page.screenshot(path=DEST.parent / "figures/chat.png", full_page=True)
+
+
 def main():
     """Publish a complete verification record including any discrepancies."""
     setup_log("browser-verify")
@@ -169,6 +188,7 @@ def main():
                 for r in rows
             ):
                 raise ValueError("Browser discrepancies recorded. Review before publishing.")
+            capture(page, rows[0])
         finally:
             browser.close()
             web.shutdown()

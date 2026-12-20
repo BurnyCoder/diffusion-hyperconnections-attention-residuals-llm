@@ -401,6 +401,7 @@ The generated continuation is sampled without reference answers. Its tokens can 
 
 def generate():
     """Regenerate the public site, auditable research records, README and paper from the same data."""
+    from .browser_report import publish as publish_chat
     from .combinations import markdown, publish_table
     from .comparisons import diagnostics, validation_report, validation_table
     from .compute import hardware, pace
@@ -417,6 +418,7 @@ def generate():
     capture()
     data = inventory()
     publish_parameters(data)
+    publish_chat()
     publish_table(ROOT)
     validation_report(data)
     diagnostics(data)

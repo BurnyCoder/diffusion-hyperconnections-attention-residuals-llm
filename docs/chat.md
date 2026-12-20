@@ -4,6 +4,10 @@
 
 ## Try a conversation
 
+![A real reply from T01 to a question about a missing ball, with the selected checkpoint, token order and loading log](figures/chat.png)
+
+[Compare the greedy replies and browser checks for every checkpoint](../reports/browser-chat.md)
+
 1. Pick a checkpoint by objective, residual design and seed. The selector lists every trained checkpoint with a [verified Hub revision](inference/catalogue.json). It leaves out postponed jobs. T43 is a run ID from seed 17.
 2. In **Dialogue**, type a message such as “Where is my red ball?” and press Enter. Shift+Enter inserts a line break. The prompt puts your message after “Lily said” and begins the next speaker’s line with “Tom replied”. The model may keep writing the story or start a new speaker. **Story continuation** uses your own opening directly on the first turn.
 3. **Continue** adds another segment to the last reply. **Regenerate** replaces the last reply. Switch checkpoints and use **Retry** to compare answers with the same preceding turns. **Stop** cancels the request and keeps earlier completed turns. **New chat** clears the conversation and the on-page log.
@@ -37,6 +41,7 @@ The checked-in graphs work without installing export dependencies. To regenerate
 uv run --frozen --with onnx==1.24.0 --with onnxscript==0.7.2 python -m residual_lab.browser_chat
 uv run --frozen pytest tests/test_chat.py
 node --test tests/chat.test.js
+uv run --frozen python -m residual_lab.browser_verify
 ```
 
-The JavaScript tests use [Node’s test runner](https://nodejs.org/api/test.html). They cover prompt formatting, causal access, reveal order, aligned and partial blocks, the maximum context and immutable prefix tokens.
+The JavaScript tests use [Node’s test runner](https://nodejs.org/api/test.html). They cover prompt formatting, causal access, reveal order, aligned and partial blocks, the maximum context and immutable prefix tokens. The final command runs all published models on CPU and in a new browser session, downloads their public checkpoints and saves a [verification record](../results/browser-chat.json). Use `uv run reslab render` to rebuild the table from that record without inference.
