@@ -47,10 +47,12 @@ def test_status_by_design_never_promotes_a_partial_score():
     partial = toy("T03", "standard", 7.77777, 9)
     partial["step"] = 9
     planned = dict(toy("T13", "hybrid", 0.0, seed="29"), stage="planned", validation=[], step=None)
-    text = validation_table(dict(updates=10, runs=[completed, partial, planned]))
+    later = dict(planned, id="T25", seed="43", stage="postponed")
+    text = validation_table(dict(updates=10, runs=[completed, partial, planned, later]))
     assert "T01<br>2.00000" in text
     assert "T03<br>90% saved" in text
     assert "T13<br>Planned" in text
+    assert "T25<br>On hold" in text
     assert "| Seed<br>Objective |" in text
     assert "| 29<br>Masked |" in text
     assert all(line.count("|") == 9 for line in text.splitlines() if line.startswith("|"))

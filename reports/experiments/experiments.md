@@ -2,19 +2,19 @@
 
 ## Progress and key results
 
-**2026-12-20 19:44 UTC** · 24 of 25 active runs trained, 24 checked, 0 of 25 held-out evaluations complete. Saved 405,504 of 409,600 active updates (99.00% active, 55.00% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
+**2026-12-20 19:48 UTC** · 24 of 25 active runs trained, 24 checked, 0 of 25 held-out evaluations complete. Saved 406,324 of 409,600 active updates (99.20% active, 55.11% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
 **Published weights** · Replayed 24 of 24 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 24 of 24 replays.
 
-**First unfinished training run** · T24 (block diffusion, mHC, seed 29) has 12,288 saved updates. At update 12,288, validation loss was 1.86980 and token accuracy was 54.59%. Estimated training left for this run is 16.5 minutes. Updates averaged 95.1% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM.
+**First unfinished training run** · T24 (block diffusion, mHC, seed 29) has 13,108 saved updates. At update 13,108, validation loss was 1.84305 and token accuracy was 55.69%. Estimated training left for this run is 13.2 minutes. Updates averaged 94.9% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM.
 
 **Last completed training** · T23 (block diffusion, AttnRes, seed 29) reached 1.82421 validation loss and 55.32% token accuracy in 48.0 active minutes. Updates averaged 95.4% GPU use and 0.97 CPU cores. Peaks in GiB were 1.25 for GPU tensors, 4.24 for the whole GPU, 2.61 for process RAM and 23.28 for system RAM.
 
-**Time and cost** · 16.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.899 kWh. Partial runs add about 0.045 kWh through their saved steps. Matched runs suggest about 0.015 kWh for remaining updates.
+**Time and cost** · 16.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.899 kWh. Partial runs add about 0.048 kWh through their saved steps. Matched runs suggest about 0.012 kWh for remaining updates.
 
-**Time remaining** · About 0.3 h of active training remain. Held-out evaluation has a separate 28.3 h allowance. Final review and publication take additional time.
+**Time remaining** · About 0.2 h of active training remain. Held-out evaluation has a separate 28.3 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -43,7 +43,7 @@
 | Seed | Trained | Tested | Postponed | Saved updates | Train min left | Training h left |
 | --- | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 0/15 | 0 | 245,760 | 0.0 | 0.00 |
-| 29 | 9/10 | 0/10 | 5 | 159,744 | 16.5 | 0.27 |
+| 29 | 9/10 | 0/10 | 5 | 160,564 | 13.2 | 0.22 |
 | 43 | — | — | 15 | 0 | 0.0 | 0.00 |
 
 ### Measured training time, hardware and energy
@@ -76,7 +76,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T44 | 29 | Block | MSAR | 75.9 | 96.2 | 0.68 | 3.72 | 0.80 | 2.58 | 23.50 | 69.44 |
 | T22 | 29 | Block | Standard | 21.5 | 89.9 | 0.60 | 3.54 | 0.97 | 2.61 | 23.30 | 18.91 |
 | T23 | 29 | Block | AttnRes | 48.0 | 95.4 | 1.25 | 4.24 | 0.97 | 2.61 | 23.28 | 43.56 |
-| T24* | 29 | Block | mHC | 49.2 | 95.1 | 1.50 | 5.15 | 0.85 | 2.62 | 26.82 | 44.87 |
+| T24* | 29 | Block | mHC | 52.5 | 94.9 | 1.50 | 5.15 | 0.85 | 2.62 | 26.82 | 47.74 |
 
 Loss is the mean negative log probability of the hidden reference tokens. A pair counts as correct only when both answers follow the changed fact. A dash means unmeasured.
 
@@ -106,7 +106,7 @@ Loss is the mean negative log probability of the hidden reference tokens. A pair
 | T44 | 29 | Block | MSAR | 6,298,675 | 16384 | 1.8161 | 55.8% | — | — | — | — | 31449 | 0.68 |
 | T22 | 29 | Block | Standard | 6,099,648 | 16384 | 1.8331 | 55.4% | — | — | — | — | 114137 | 0.60 |
 | T23 | 29 | Block | AttnRes | 6,104,448 | 16384 | 1.8242 | 55.3% | — | — | — | — | 50131 | 1.25 |
-| T24 | 29 | Block | mHC | 6,542,664 | 12288 | 1.8698 | 54.6% | — | — | — | — | 36572 | 1.50 |
+| T24 | 29 | Block | mHC | 6,542,664 | 13108 | 1.8431 | 55.7% | — | — | — | — | 36600 | 1.50 |
 
 - [T01 · Masked · Direct hybrid · seed 17](T01/experiment.md) · [Observations](T01/learnings.md)
 - [T37 · Masked · MSAR · seed 17](T37/experiment.md) · [Observations](T37/learnings.md)
