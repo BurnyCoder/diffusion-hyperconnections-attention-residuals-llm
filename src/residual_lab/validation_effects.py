@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from .analysis import analyze
+from .analysis import analyze, contrast
 from .comparisons import grouped
 from .context import STUDY, write
 from .numeric_checks import require, same
@@ -10,8 +10,9 @@ from .reports import fmt, save, table
 
 
 def comparative(data, vectors):
-    """Match only final rows and reduce the same registered document contrasts as for held-out loss."""
+    """Keep the additional comparisons to standard residuals confined to validation."""
     cells = {}
+    additional = {}
     count = None
     for (seed, family), group in grouped(data).items():
         for style, row in group.items():
@@ -23,7 +24,15 @@ def comparative(data, vectors):
             )
             same(vector.mean(), row["validation"][-1]["nll"], "Final validation loss")
             cells[family, style, int(seed)] = vector
+        # Compare only within the same objective and seed. See reports/amendments.md.
+        if "standard" in group:
+            baseline = vectors[group["standard"]["id"]]
+            for name, style in (("B-M", "mhc"), ("B-A", "attnres"), ("B-MSAR", "msar")):
+                if style in group:
+                    diff = baseline - vectors[group[style]["id"]]
+                    additional.setdefault(f"{family}.{name}", {})[int(seed)] = diff
     effects = analyze(cells)
+    effects.update({key: contrast(diffs) for key, diffs in additional.items()})
     # A primary verdict is defined only for the test panel, even once every training seed is present.
     for effect in effects.values():
         effect.pop("decision")
@@ -64,6 +73,10 @@ def report(effects):
         "G equals B − J. Positive M−J and A−J indicate an advantage over both individual components. "
         "S equals M + A − B − J. A positive S means the joint loss reduction exceeded the sum of individual "
         "reductions. J−MSAR and A−MSAR compare the separate multi-stream alternative with the two indicated designs.",
+        "The [extra validation contrasts](amendments.md#20-december-2026--single-method-comparisons-on-validation) "
+        "B−M, B−A and B−MSAR give each method's gain over standard residuals. The masked B−M and B−A rows "
+        "directly test adding one residual method to a masked denoiser under this training recipe. "
+        "These rows were added after seeing the first Block AttnRes result.",
         "## Across objectives",
         "D subtracts the autoregressive gain G from the masked diffusion gain. The three-way contrast does the same "
         "for S. The MSAR difference does it for J−MSAR. The block prefix substitutes block diffusion for masked diffusion. "
@@ -81,7 +94,8 @@ def report(effects):
         if effects
         else "All paired comparisons are pending until both models in at least one pair finish.",
         "[Absolute scores and samples](validation.md) · [Numeric record](../results/validation-effects.json) · "
-        "[Contrast calculation](../src/residual_lab/analysis.py) · [Held-out results](endpoints.md)",
+        "[Registered contrasts](../src/residual_lab/analysis.py) · "
+        "[Extra comparisons](../src/residual_lab/validation_effects.py) · [Held-out results](endpoints.md)",
     ]
     return "\n\n".join(body)
 

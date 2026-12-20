@@ -283,7 +283,7 @@ def manuscript(data, validation=None):
         page(
             "Appendix A · Descriptive validation differences",
             f"""<h2>Matched validation loss differences</h2>
-        <p>These are exploratory summaries of repeatedly monitored validation stories. Only final checkpoints contribute. The held-out test is separate. Values are nats per target token. A positive difference favors the model on the right of a subtraction.</p>
+        <p>These are exploratory summaries of repeatedly monitored validation stories. Only final checkpoints contribute. The held-out test is separate. Values are nats per target token. A positive pair difference favors the model on the right. B−M, B−A and B−MSAR were added after the first AttnRes run.</p>
         {html_table(["Contrast", "17", "29", "43", "Mean", "Seed SD", "95% interval"], pairs[first : first + 12])}
         <p>B, M, A and J denote standard residuals, mHC, AttnRes and the hybrid. G = B − J. S = M + A − B − J measures improvement beyond addition. D compares G between masked diffusion and autoregression. The three-way contrast compares S. The MSAR difference compares J−MSAR. The block prefix substitutes block diffusion for full masking.</p>
         <p>Each row includes only seeds with all required models. The interval resamples documents paired across models after averaging over included seeds. It excludes training variation. A dash marks an unavailable seed or dispersion estimate. {link("reports/validation-effects.md", "Pairing and signs")} · {link("reports/amendments.md", "Post-registration status")}</p>""",

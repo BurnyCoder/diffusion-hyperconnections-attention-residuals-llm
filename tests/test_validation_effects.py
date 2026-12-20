@@ -48,3 +48,35 @@ def test_refuse_shifted_trajectory():
     with pytest.raises(ValueError):
         comparative(data, {**values, "ar0": np.full(6, values["ar0"].mean())})
     assert "pending" in report({})
+
+
+def test_each_component_against_its_own_standard():
+    """Include opposite signs, match by seed and leave the registered test estimands alone."""
+    from residual_lab.analysis import analyze
+
+    data, values = mock_data()
+    for style, difference in [("attnres", -0.75), ("mhc", 1.25)]:
+        values[style] = values["masked2"] + difference
+        data["runs"].append(
+            dict(
+                data["runs"][0],
+                id=style,
+                residual=style,
+                validation=[dict(step=8, nll=values[style].mean())],
+            )
+        )
+    table = comparative(data, values)
+    assert table["masked.B-A"]["ci"] == [0.75, 0.75]
+    assert table["masked.B-M"]["mean"] == -1.25
+    assert table["masked.B-MSAR"]["mean"] == 1.5
+    assert "ar.B-A" not in table and "ar.B-M" not in table
+    assert not any("decision" in effect for effect in table.values())
+    registered = analyze({(r["family"], r["residual"], 17): values[r["id"]] for r in data["runs"]})
+    assert {k for k in table if k not in registered} == {
+        "masked.B-A",
+        "masked.B-M",
+        "masked.B-MSAR",
+        "ar.B-MSAR",
+    }
+    data["runs"][2]["seed"] = "29"
+    assert not any(k.startswith("masked.B-") for k in comparative(data, values))

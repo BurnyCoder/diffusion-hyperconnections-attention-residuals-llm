@@ -46,6 +46,9 @@ def differences(values):
     delta = {}
     for family, (base, mhc, attn, joint, msar) in values.items():
         delta[f"{family}.G"] = base - joint
+        delta[f"{family}.B-M"] = base - mhc
+        delta[f"{family}.B-A"] = base - attn
+        delta[f"{family}.B-MSAR"] = base - msar
         delta[f"{family}.M-J"] = mhc - joint
         delta[f"{family}.A-J"] = attn - joint
         delta[f"{family}.S"] = (mhc - joint) - (base - attn)
