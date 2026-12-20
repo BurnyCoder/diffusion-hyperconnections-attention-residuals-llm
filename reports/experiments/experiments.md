@@ -2,7 +2,7 @@
 
 ## Progress and key results
 
-**2026-12-20 11:52 UTC** · 15 of 45 trained, 30 training runs left. Validation checks on frozen weights finished for 15 models. 0 of 45 held-out evaluations complete. Saved updates cover 245,760 of 737,280 (33.33%). 491,520 training updates remain (66.67%).
+**2026-12-20 11:53 UTC** · 15 of 45 trained, 30 training runs left. Validation checks on frozen weights finished for 15 models. 0 of 45 held-out evaluations complete. Saved updates cover 245,760 of 737,280 (33.33%). 491,520 training updates remain (66.67%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
@@ -10,7 +10,9 @@
 
 **Last completed training** · T06 (autoregression, mHC, seed 17) reached 1.39802 validation loss and 63.26% token accuracy in 31.2 active minutes. Mean GPU use was 89.5% and mean CPU use was 0.95 cores. Peak tensor allocation was 0.87 GiB and peak process RAM was 2.02 GiB.
 
-**Time and cost** · 10.34 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.548 kWh. Estimated training left is 20.7 h using observed rates and 20.7 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+**Time and cost** · 10.34 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.548 kWh. Matched runs suggest about 1.096 kWh for remaining updates.
+
+**Time remaining** · About 20.7 h of active training remain. Including the median 3.3 min between runs gives about 22.3 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
