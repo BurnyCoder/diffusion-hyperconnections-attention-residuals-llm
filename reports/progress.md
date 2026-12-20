@@ -1,12 +1,12 @@
 # Research progress
 
-Snapshot 2026-12-20T23:23:59.525+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T23:25:51.775+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 The [first analysis](../results/first-wave/analysis.json) was available before the researcher requested [all remaining runs](amendments.md#completing-the-registered-matrix-after-seeing-test-scores). The same panels are reused. The joint estimate is conditional on the trained checkpoints.
 
 ## Progress and key results
 
-**2026-12-20 23:23 UTC** · 27 of 45 active runs trained, 26 checked, 25 of 45 held-out evaluations complete. Saved 442,368 of 737,280 updates (60.00%). The continuation reuses the first test panels after scores became public.
+**2026-12-20 23:25 UTC** · 27 of 45 active runs trained, 27 checked, 25 of 45 held-out evaluations complete. Saved 442,368 of 737,280 updates (60.00%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -34,7 +34,7 @@ The [first analysis](../results/first-wave/analysis.json) was available before t
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
-**Published weights** · Replayed 26 of 27 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 26 of 26 replays.
+**Published weights** · Replayed 27 of 27 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 27 of 27 replays.
 
 **Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
 
@@ -202,7 +202,7 @@ System RAM covers all processes. GPU Wh estimates whole-device energy during syn
 | T23 | evaluated | 0.800 | 0.800 | 50131 | 95.4 | 1.25 | 1.62 | 4.24 | 0.97 | 2.61 | 23.28 | 43.56 | 74 | 58.6 | 2.0 | 82.7 |
 | T24 | evaluated | 1.095 | 1.095 | 36621 | 94.8 | 1.50 | 1.88 | 5.15 | 0.85 | 2.62 | 26.82 | 59.61 | 74 | 58.6 | 3.4 | 107.7 |
 | T20 | trained | 0.728 | 0.727 | 54822 | 94.4 | 1.18 | 1.59 | 4.22 | 0.78 | 2.03 | 24.85 | 39.67 | 74 | 58.3 | 3.8 | — |
-| T40 | trained | 0.634 | 0.633 | 63232 | 93.5 | 0.72 | 1.17 | 3.79 | 0.94 | 2.16 | 25.21 | 34.44 | 74 | 58.4 | — | — |
+| T40 | trained | 0.634 | 0.633 | 63232 | 93.5 | 0.72 | 1.17 | 3.79 | 0.94 | 2.16 | 25.21 | 34.44 | 74 | 58.4 | 2.5 | — |
 | T14 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T16 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T18 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
