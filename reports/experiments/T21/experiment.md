@@ -47,7 +47,7 @@ The next day, Tim played his drum and the bird ran back to. But when he woke up,
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 
-[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T21) · [Recomputed validation and update counts](../../../results/T21/integrity.json) · [First-batch replay, exact match](../../../results/T21/hub-replay.json) · [Experiment index](../experiments.md).
+[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T21) · [Recomputed validation and update counts](../../../results/T21/integrity.json) · [First-batch replay, exact match](../../../results/T21/hub-replay.json) · [Chat with T21](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T21) · [Experiment index](../experiments.md).
 
 ## Held-out evidence
 

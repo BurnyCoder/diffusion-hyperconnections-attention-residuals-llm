@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1306" role="img">
+<title>Two-fact pair accuracy by question type and confidence-group speed and loss</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
+<rect x="0" y="0" rx="10" width="1280" height="1306" fill="#fbfcfa" stroke="none" stroke-width="1.5"/>
+<text x="25" y="45" text-anchor="start" fill="#172e35" font-size="31" font-weight="700">When do the models answer both questions correctly?</text>
+<text x="25" y="83" text-anchor="start" fill="#007b73" font-size="20" font-weight="700">Change the location</text>
+<text x="258" y="83" text-anchor="start" fill="#172e35" font-size="20" font-weight="450">One candidate appears.</text>
+<text x="25" y="114" text-anchor="start" fill="#6751ae" font-size="20" font-weight="700">Change the container</text>
+<text x="258" y="114" text-anchor="start" fill="#172e35" font-size="20" font-weight="450">Both candidates appear.</text>
+<text x="1248" y="83" text-anchor="end" fill="#b94d2c" font-size="20" font-weight="700">Generation · four positions versus one</text>
+<text x="1248" y="114" text-anchor="end" fill="#172e35" font-size="20" font-weight="450">Confidence order, batch size one</text>
+<text x="25" y="164" text-anchor="start" fill="#172e35" font-size="19" font-weight="650">Checkpoint</text>
+<text x="294" y="164" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">0%</text>
+<path d="M294 174 V1234" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
+<text x="408.5" y="164" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">25%</text>
+<path d="M408.5 174 V1234" stroke="#859190" fill="none" stroke-width="1.5"/>
+<text x="523.0" y="164" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">50%</text>
+<path d="M523.0 174 V1234" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
+<text x="637.5" y="164" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">75%</text>
+<path d="M637.5 174 V1234" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
+<text x="752" y="164" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">100%</text>
+<path d="M752 174 V1234" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
+<text x="839" y="164" text-anchor="middle" fill="#007b73" font-size="19" font-weight="650">Location</text>
+<text x="956" y="164" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="650">Container</text>
+<text x="1083" y="164" text-anchor="middle" fill="#172e35" font-size="19" font-weight="650">Speed</text>
+<text x="1200" y="164" text-anchor="middle" fill="#172e35" font-size="19" font-weight="650">Δ loss</text>
+<rect x="12" y="176" rx="4" width="1256" height="34" fill="#e4f2ee" stroke="none" stroke-width="1.5"/>
+<text x="25" y="200" text-anchor="start" fill="#172e35" font-size="20" font-weight="700">Masked  ·  seed 17</text>
+<text x="25" y="239" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T01  ·  Direct hybrid</text>
+<path d="M616.03125 232 H308.3125" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="616.03125" cy="232" r="7" fill="#007b73"/>
+<text x="839" y="239" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">70.3%</text>
+<circle cx="308.3125" cy="232" r="7" fill="#6751ae"/>
+<text x="956" y="239" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">3.1%</text>
+<text x="1083" y="239" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.89×</text>
+<text x="1200" y="239" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.8632</text>
+<text x="25" y="273" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T37  ·  MSAR</text>
+<path d="M676.859375 266 H308.3125" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="676.859375" cy="266" r="7" fill="#007b73"/>
+<text x="839" y="273" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">83.6%</text>
+<circle cx="308.3125" cy="266" r="7" fill="#6751ae"/>
+<text x="956" y="273" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">3.1%</text>
+<text x="1083" y="273" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.91×</text>
+<text x="1200" y="273" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.8117</text>
+<text x="25" y="307" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T03  ·  Standard</text>
+<path d="M601.71875 300 H301.15625" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="601.71875" cy="300" r="7" fill="#007b73"/>
+<text x="839" y="307" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">67.2%</text>
+<circle cx="301.15625" cy="300" r="7" fill="#6751ae"/>
+<text x="956" y="307" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">1.6%</text>
+<text x="1083" y="307" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.82×</text>
+<text x="1200" y="307" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.8316</text>
+<text x="25" y="341" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T05  ·  AttnRes</text>
+<path d="M590.984375 334 H304.734375" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="590.984375" cy="334" r="7" fill="#007b73"/>
+<text x="839" y="341" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">64.8%</text>
+<circle cx="304.734375" cy="334" r="7" fill="#6751ae"/>
+<text x="956" y="341" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">2.3%</text>
+<text x="1083" y="341" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.74×</text>
+<text x="1200" y="341" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.8224</text>
+<text x="25" y="375" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T07  ·  mHC</text>
+<path d="M641.078125 368 H304.734375" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="641.078125" cy="368" r="7" fill="#007b73"/>
+<text x="839" y="375" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">75.8%</text>
+<circle cx="304.734375" cy="368" r="7" fill="#6751ae"/>
+<text x="956" y="375" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">2.3%</text>
+<text x="1083" y="375" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.87×</text>
+<text x="1200" y="375" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.8173</text>
+<rect x="12" y="388" rx="4" width="1256" height="34" fill="#e4f2ee" stroke="none" stroke-width="1.5"/>
+<text x="25" y="412" text-anchor="start" fill="#172e35" font-size="20" font-weight="700">Block  ·  seed 17</text>
+<text x="25" y="451" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T09  ·  Direct hybrid</text>
+<path d="M651.8125 444 H311.890625" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="651.8125" cy="444" r="7" fill="#007b73"/>
+<text x="839" y="451" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">78.1%</text>
+<circle cx="311.890625" cy="444" r="7" fill="#6751ae"/>
+<text x="956" y="451" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">3.9%</text>
+<text x="1083" y="451" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.27×</text>
+<text x="1200" y="451" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.9099</text>
+<text x="25" y="485" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T43  ·  MSAR</text>
+<path d="M605.296875 478 H315.46875" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="605.296875" cy="478" r="7" fill="#007b73"/>
+<text x="839" y="485" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">68.0%</text>
+<circle cx="315.46875" cy="478" r="7" fill="#6751ae"/>
+<text x="956" y="485" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">4.7%</text>
+<text x="1083" y="485" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.38×</text>
+<text x="1200" y="485" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.9230</text>
+<text x="25" y="519" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T10  ·  Standard</text>
+<path d="M558.78125 512 H304.734375" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="558.78125" cy="512" r="7" fill="#007b73"/>
+<text x="839" y="519" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">57.8%</text>
+<circle cx="304.734375" cy="512" r="7" fill="#6751ae"/>
+<text x="956" y="519" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">2.3%</text>
+<text x="1083" y="519" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.32×</text>
+<text x="1200" y="519" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.9247</text>
+<text x="25" y="553" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T11  ·  AttnRes</text>
+<path d="M608.875 546 H304.734375" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="608.875" cy="546" r="7" fill="#007b73"/>
+<text x="839" y="553" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">68.8%</text>
+<circle cx="304.734375" cy="546" r="7" fill="#6751ae"/>
+<text x="956" y="553" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">2.3%</text>
+<text x="1083" y="553" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.24×</text>
+<text x="1200" y="553" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.8839</text>
+<text x="25" y="587" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T12  ·  mHC</text>
+<path d="M612.453125 580 H315.46875" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="612.453125" cy="580" r="7" fill="#007b73"/>
+<text x="839" y="587" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">69.5%</text>
+<circle cx="315.46875" cy="580" r="7" fill="#6751ae"/>
+<text x="956" y="587" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">4.7%</text>
+<text x="1083" y="587" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.29×</text>
+<text x="1200" y="587" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.9046</text>
+<rect x="12" y="600" rx="4" width="1256" height="34" fill="#e4f2ee" stroke="none" stroke-width="1.5"/>
+<text x="25" y="624" text-anchor="start" fill="#172e35" font-size="20" font-weight="700">AR  ·  seed 17</text>
+<text x="25" y="663" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T08  ·  Direct hybrid</text>
+<path d="M651.8125 656 H315.46875" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="651.8125" cy="656" r="7" fill="#007b73"/>
+<text x="839" y="663" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">78.1%</text>
+<circle cx="315.46875" cy="656" r="7" fill="#6751ae"/>
+<text x="956" y="663" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">4.7%</text>
+<text x="1083" y="663" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">—</text>
+<text x="1200" y="663" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">—</text>
+<text x="25" y="697" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T38  ·  MSAR</text>
+<path d="M598.140625 690 H308.3125" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="598.140625" cy="690" r="7" fill="#007b73"/>
+<text x="839" y="697" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">66.4%</text>
+<circle cx="308.3125" cy="690" r="7" fill="#6751ae"/>
+<text x="956" y="697" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">3.1%</text>
+<text x="1083" y="697" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">—</text>
+<text x="1200" y="697" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">—</text>
+<text x="25" y="731" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T02  ·  Standard</text>
+<path d="M673.28125 724 H308.3125" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="673.28125" cy="724" r="7" fill="#007b73"/>
+<text x="839" y="731" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">82.8%</text>
+<circle cx="308.3125" cy="724" r="7" fill="#6751ae"/>
+<text x="956" y="731" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">3.1%</text>
+<text x="1083" y="731" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">—</text>
+<text x="1200" y="731" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">—</text>
+<text x="25" y="765" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T04  ·  AttnRes</text>
+<path d="M626.765625 758 H319.046875" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="626.765625" cy="758" r="7" fill="#007b73"/>
+<text x="839" y="765" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">72.7%</text>
+<circle cx="319.046875" cy="758" r="7" fill="#6751ae"/>
+<text x="956" y="765" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">5.5%</text>
+<text x="1083" y="765" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">—</text>
+<text x="1200" y="765" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">—</text>
+<text x="25" y="799" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T06  ·  mHC</text>
+<path d="M680.4375 792 H311.890625" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="680.4375" cy="792" r="7" fill="#007b73"/>
+<text x="839" y="799" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">84.4%</text>
+<circle cx="311.890625" cy="792" r="7" fill="#6751ae"/>
+<text x="956" y="799" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">3.9%</text>
+<text x="1083" y="799" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">—</text>
+<text x="1200" y="799" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">—</text>
+<rect x="12" y="812" rx="4" width="1256" height="34" fill="#e4f2ee" stroke="none" stroke-width="1.5"/>
+<text x="25" y="836" text-anchor="start" fill="#172e35" font-size="20" font-weight="700">Masked  ·  seed 29</text>
+<text x="25" y="875" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T13  ·  Direct hybrid</text>
+<path d="M662.546875 868 H329.78125" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="662.546875" cy="868" r="7" fill="#007b73"/>
+<text x="839" y="875" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">80.5%</text>
+<circle cx="329.78125" cy="868" r="7" fill="#6751ae"/>
+<text x="956" y="875" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">7.8%</text>
+<text x="1083" y="875" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.94×</text>
+<text x="1200" y="875" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.8555</text>
+<text x="25" y="909" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T39  ·  MSAR</text>
+<path d="M637.5 902 H308.3125" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="637.5" cy="902" r="7" fill="#007b73"/>
+<text x="839" y="909" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">75.0%</text>
+<circle cx="308.3125" cy="902" r="7" fill="#6751ae"/>
+<text x="956" y="909" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">3.1%</text>
+<text x="1083" y="909" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.99×</text>
+<text x="1200" y="909" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.7885</text>
+<text x="25" y="943" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T15  ·  Standard</text>
+<path d="M594.5625 936 H326.203125" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="594.5625" cy="936" r="7" fill="#007b73"/>
+<text x="839" y="943" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">65.6%</text>
+<circle cx="326.203125" cy="936" r="7" fill="#6751ae"/>
+<text x="956" y="943" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">7.0%</text>
+<text x="1083" y="943" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.85×</text>
+<text x="1200" y="943" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.8657</text>
+<text x="25" y="977" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T17  ·  AttnRes</text>
+<path d="M558.78125 970 H304.734375" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="558.78125" cy="970" r="7" fill="#007b73"/>
+<text x="839" y="977" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">57.8%</text>
+<circle cx="304.734375" cy="970" r="7" fill="#6751ae"/>
+<text x="956" y="977" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">2.3%</text>
+<text x="1083" y="977" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.78×</text>
+<text x="1200" y="977" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.8388</text>
+<text x="25" y="1011" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T19  ·  mHC</text>
+<path d="M680.4375 1004 H304.734375" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="680.4375" cy="1004" r="7" fill="#007b73"/>
+<text x="839" y="1011" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">84.4%</text>
+<circle cx="304.734375" cy="1004" r="7" fill="#6751ae"/>
+<text x="956" y="1011" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">2.3%</text>
+<text x="1083" y="1011" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.86×</text>
+<text x="1200" y="1011" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.8405</text>
+<rect x="12" y="1024" rx="4" width="1256" height="34" fill="#e4f2ee" stroke="none" stroke-width="1.5"/>
+<text x="25" y="1048" text-anchor="start" fill="#172e35" font-size="20" font-weight="700">Block  ·  seed 29</text>
+<text x="25" y="1087" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T21  ·  Direct hybrid</text>
+<path d="M666.125 1080 H297.578125" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="666.125" cy="1080" r="7" fill="#007b73"/>
+<text x="839" y="1087" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">81.2%</text>
+<circle cx="297.578125" cy="1080" r="7" fill="#6751ae"/>
+<text x="956" y="1087" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">0.8%</text>
+<text x="1083" y="1087" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.23×</text>
+<text x="1200" y="1087" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.9126</text>
+<text x="25" y="1121" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T44  ·  MSAR</text>
+<path d="M623.1875 1114 H308.3125" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="623.1875" cy="1114" r="7" fill="#007b73"/>
+<text x="839" y="1121" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">71.9%</text>
+<circle cx="308.3125" cy="1114" r="7" fill="#6751ae"/>
+<text x="956" y="1121" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">3.1%</text>
+<text x="1083" y="1121" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.25×</text>
+<text x="1200" y="1121" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.9034</text>
+<text x="25" y="1155" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T22  ·  Standard</text>
+<path d="M587.40625 1148 H308.3125" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="587.40625" cy="1148" r="7" fill="#007b73"/>
+<text x="839" y="1155" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">64.1%</text>
+<circle cx="308.3125" cy="1148" r="7" fill="#6751ae"/>
+<text x="956" y="1155" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">3.1%</text>
+<text x="1083" y="1155" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.16×</text>
+<text x="1200" y="1155" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.9334</text>
+<text x="25" y="1189" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T23  ·  AttnRes</text>
+<path d="M662.546875 1182 H297.578125" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="662.546875" cy="1182" r="7" fill="#007b73"/>
+<text x="839" y="1189" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">80.5%</text>
+<circle cx="297.578125" cy="1182" r="7" fill="#6751ae"/>
+<text x="956" y="1189" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">0.8%</text>
+<text x="1083" y="1189" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.13×</text>
+<text x="1200" y="1189" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.8878</text>
+<text x="25" y="1223" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T24  ·  mHC</text>
+<path d="M616.03125 1216 H301.15625" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="616.03125" cy="1216" r="7" fill="#007b73"/>
+<text x="839" y="1223" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">70.3%</text>
+<circle cx="301.15625" cy="1216" r="7" fill="#6751ae"/>
+<text x="956" y="1223" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">1.6%</text>
+<text x="1083" y="1223" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.25×</text>
+<text x="1200" y="1223" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.8996</text>
+<text x="25" y="1264" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">Independent guesses have 25% expected pair accuracy. The two subsets differ in more than word overlap.</text>
+<text x="25" y="1291" text-anchor="start" fill="#172e35" font-size="18" font-weight="500">Speed is a tokens-per-second ratio. Positive Δ loss means worse reference likelihood in nats per token. Dashes mark inapplicable rules.</text>
+</svg>

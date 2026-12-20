@@ -4,7 +4,9 @@ When a model fills gaps in a story, it must keep the words it can see and use th
 
 We train models with [**6.10–6.55M parameters each**](#model-sizes) on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
 
-[Progress and results](#progress-and-key-results) · [Held-out comparisons](#held-out-gains-by-objective) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware](#measured-training-time-hardware-and-energy) · [Generation costs](#measured-held-out-evaluation-and-generation) · [All scheduled runs](#ordered-run-matrix)
+**[What we found](reports/endpoints.md#paired-effects)** · The hybrid predicted unseen story endings better than standard residuals in 5 of 5 matched comparisons. Each comparison holds the training objective and seed fixed. Against mHC alone, the masked models changed rank across seeds. The gain was larger for masked diffusion than for autoregression on seed 17. Only that seed allows the comparison, so the main hypothesis remains unresolved.
+
+[Progress and results](#progress-and-key-results) · [Held-out comparisons](#held-out-gains-by-objective) · [Gain and cost](#what-did-the-hybrid-gain-and-cost) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware](#measured-training-time-hardware-and-energy) · [Generation costs](#measured-held-out-evaluation-and-generation) · [All scheduled runs](#ordered-run-matrix)
 
 **[Chat with the trained models](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html)** · Send a message or start a story, watch each token appear, then retry the same prompt with another checkpoint. These are story-completion models. Dialogue gives them two characters to write about. The [browser implementation](docs/chat.md) loads the selected weights from Hugging Face and processes your text locally.
 
@@ -20,9 +22,13 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 ## Progress and key results
 
-**2026-12-20 21:24 UTC** · 25 of 25 active runs trained, 25 checked, 25 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
+**2026-12-20 21:25 UTC** · 25 of 25 active runs trained, 25 checked, 25 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast. The active queue is complete. No further runs are scheduled.
+
+**Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
 **Held-out question** · Masked minus autoregressive hybrid gain on held-out stories was +0.02849 nats per token (paired 95% document interval +0.02092 to +0.03618). With 1 of 3 matched seeds the primary decision is unresolved.
+
+**Test · Size of the difference** · Divide standard by hybrid perplexity in each family. Comparing those ratios for masked diffusion versus autoregression gives a relative difference of +2.89% (paired 95% document interval +2.11% to +3.68%). The preregistered practical reference is 1%.
 
 **Test · How to read the results** · Lower loss in nats per token means more probability on the real continuation. The next comparisons use held-out TinyStories. Parentheses give paired 95% document intervals at fixed weights. A range spanning zero leaves the direction uncertain. Check the seeds for each comparison. Secondary intervals are descriptive.
 
@@ -31,6 +37,8 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 **Test · Block diffusion** · For seeds 17, 29, mean hybrid loss was 0.04205 (+0.03826 to +0.04588) lower than standard residuals, 0.00501 (+0.00168 to +0.00844) lower than mHC alone, 0.02263 (+0.01876 to +0.02652) lower than AttnRes alone and 0.01402 (+0.01007 to +0.01820) lower than MSAR. The joint gain fell short of the sum of the separate gains by 0.01441 (+0.00910 to +0.01949).
 
 **Test · Autoregression** · For seed 17, mean hybrid loss was 0.02221 (+0.01716 to +0.02723) lower than standard residuals, 0.00611 (+0.00131 to +0.01078) lower than mHC alone, 0.01109 (+0.00571 to +0.01652) lower than AttnRes alone and 0.00815 (+0.00233 to +0.01387) higher than MSAR. The joint gain fell short of the sum of the separate gains by 0.00500 (−0.00213 to +0.01223).
+
+**Test · Interaction** · Subtract the separate gains from the joint gain in each family, then compare these differences. A negative value means less gain beyond addition for diffusion. On seed 17, masked diffusion minus autoregression was −0.01829 (−0.02866 to −0.00789). On seed 17, block diffusion minus autoregression was −0.00827 (−0.01824 to +0.00176). The direction is uncertain.
 
 **Test · FineWeb-Edu** · Positive favors the second design. Masked diffusion (seeds 17, 29), standard − hybrid +0.18030, mHC − hybrid +0.02245 (mean ranking reversed from stories) (ranking changed across seeds), AttnRes − hybrid +0.06182, hybrid − MSAR −0.09029. Block diffusion (seeds 17, 29), standard − hybrid +0.00843, mHC − hybrid −0.02853 (mean ranking reversed from stories), AttnRes − hybrid −0.01078 (mean ranking reversed from stories) (ranking changed across seeds), hybrid − MSAR −0.05364. Autoregression (seed 17), standard − hybrid +0.06494, mHC − hybrid −0.01076 (mean ranking reversed from stories), AttnRes − hybrid +0.03447, hybrid − MSAR +0.07995.
 
@@ -43,6 +51,8 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
 **Published weights** · Replayed 25 of 25 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 25 of 25 replays.
+
+**Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 203,423,744 eligible training positions (seeds 17, 29). Shorter phrases and paraphrases can still overlap.
 
 **Last completed training** · T24 (block diffusion, mHC, seed 29) reached 1.80014 validation loss and 55.93% token accuracy in 65.7 active minutes. Updates averaged 94.8% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM.
 
@@ -68,7 +78,7 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 **Block interaction** · On seed 17, the block interaction minus the autoregressive interaction was −0.03166 (−0.05974 to −0.00470) on validation. The document interval is below zero.
 
-[Progress and hardware](reports/progress.md) · [Model sizes](reports/parameters.md) · [Time assumptions](reports/compute.md) · [Paired validation scores](reports/validation-effects.md) · [All held-out results](reports/endpoints.md) · [Evaluation amendment](reports/amendments.md)
+[Progress and hardware](reports/progress.md) · [Model sizes](reports/parameters.md) · [Time assumptions](reports/compute.md) · [Paired validation scores](reports/validation-effects.md) · [All held-out results](reports/endpoints.md) · [Training overlap](reports/training-exposure.md) · [Evaluation amendment](reports/amendments.md) · [Held-out review](reports/reviews/36-held-out-evidence.md)
 
 ### Held-out gains by objective
 
@@ -87,6 +97,12 @@ Values are mean held-out loss differences in nats per token. Parentheses count m
 | FineWeb-Edu · ASCII | AR | +0.10371 (1) | −0.02555 (1) | +0.01797 (1) | −0.11129 (1) | +0.10750 (1) | +0.12547 (1) |
 
 ![Held-out TinyStories differences by matched seed set with paired 95% document intervals](docs/figures/held-out.svg)
+
+### Fact changes and generation speed
+
+![Accuracy on both questions when the location or container changes, with generation speed ratios and loss differences](docs/figures/paired-controls.svg)
+
+[All controls, paired intervals and generation settings](reports/endpoints.md) · [Why one subset permits a shortcut](reports/reviews/06-reasoning-cues.md)
 
 ### Matched final validation loss
 
@@ -203,6 +219,18 @@ On the [first masked seed](reports/trajectories.md#time-to-the-standard-models-f
 
 ![Change in validation loss relative to standard residuals at equal training exposure](docs/figures/validation-gains.svg)
 
+### What did the hybrid gain and cost?
+
+Arrows go from standard (B) to hybrid (J). Positive B − J means lower TinyStories test loss in nats per token. Active minutes include validation and checkpointing. Batch rates are total tokens/s for left-to-right GPU generation. Browser chat runs on the CPU. Timing depends on implementation, order and machine load.
+
+| Family | Seed | B → J | Loss B | Loss J | Gain | Train min | Batch 1 | Batch 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Masked | 17 | T03 → T01 | 2.08660 | 2.03590 | +0.05070 | 13.3 → 47.8 | 1271.4 → 516.5 | 4781.4 → 1471.9 |
+| Masked | 29 | T15 → T13 | 2.07806 | 2.04674 | +0.03132 | 12.8 → 45.6 | 1284.7 → 516.2 | 4759.6 → 1476.4 |
+| Block | 17 | T10 → T09 | 1.87074 | 1.82291 | +0.04783 | 22.1 → 96.0 | 771.6 → 445.5 | 5465.6 → 2925.3 |
+| Block | 29 | T22 → T21 | 1.87079 | 1.83451 | +0.03628 | 21.5 → 94.1 | 804.2 → 455.1 | 5643.5 → 2937.1 |
+| AR | 17 | T02 → T08 | 1.45703 | 1.43482 | +0.02221 | 12.5 → 46.6 | 972.5 → 598.9 | 6300.2 → 3705.2 |
+
 ### Measured training time, hardware and energy
 
 Minutes include validation and checkpointing during active training. An asterisk marks a saved partial run. GPU use and CPU cores are time averages during updates. Memory columns are peaks in GiB. VRAM covers allocated tensors and Device covers the whole GPU. RSS sums resident memory for the training process and its children. The process can retain memory from earlier runs, so RSS cannot isolate the RAM required by a model. RAM covers the whole computer. GPU Wh estimates whole-device watt-hours during optimizer updates. It includes other GPU work and excludes CPU power, validation and idle time. A dash means no reading.
@@ -273,7 +301,7 @@ The [training exposure audit](reports/training-exposure.md) counts how many stor
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), run `uv sync` from the repository root and copy `.env.example` to `.env` with local storage paths. Use `uv run python -m residual_lab.corpus` for the pinned files, screening, tokenizer and per-seed crop manifests. Raw text and arrays stay local. The [data protocol](reports/preregistration.md#data-boundaries) explains the protected splits. Run `uv run pytest tests/test_data.py` for offline fixtures.
 
-To try a completed checkpoint without rebuilding the corpus, use `uv run python -m residual_lab.reproduce T01 --hub` after T01 has been published. The [replay guide](docs/guide.md#replay-a-published-checkpoint) also covers custom story prompts and the CPU reference.
+To try a completed checkpoint without rebuilding the corpus, use `uv run python -m residual_lab.reproduce T01 --hub`. The [replay guide](docs/guide.md#replay-a-published-checkpoint) also covers custom story prompts and the CPU reference.
 
 ## Evidence and figures
 
@@ -287,33 +315,33 @@ The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percent
 
 [Same prompt across checkpoints](reports/validation.md) · [Intervention effects and intervals](reports/interventions.md) · [Held-out scores, paired effects, reasoning and generation](reports/endpoints.md)
 
-| Model | Seed | Family | Residuals | Parameters | Update | Val. NLL ↓ | Val. acc. ↑ | Test NLL ↓ | Web NLL ↓ | Recall pair ↑ | Deduction pair ↑ | Source tok/s | Peak GiB |
+| Model · chat | Seed | Family | Residuals | Parameters | Update | Val. NLL ↓ | Val. acc. ↑ | Test NLL ↓ | Web NLL ↓ | Recall pair ↑ | Deduction pair ↑ | Source tok/s | Peak GiB |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 17 | Masked | Direct hybrid | 6,547,464 | 16384 | 2.0030 | 52.5% | 2.0359 | 6.2731 | 54.7% | 36.7% | 53732 | 1.23 |
-| T37 | 17 | Masked | MSAR | 6,298,675 | 16384 | 1.9926 | 52.9% | 2.0286 | 6.3863 | 71.1% | 43.4% | 62060 | 0.72 |
-| T03 | 17 | Masked | Standard | 6,099,648 | 16384 | 2.0389 | 52.3% | 2.0866 | 6.4801 | 57.4% | 34.4% | 197146 | 0.40 |
-| T05 | 17 | Masked | AttnRes | 6,104,448 | 16384 | 2.0179 | 52.0% | 2.0551 | 6.3566 | 55.5% | 33.6% | 101975 | 0.72 |
-| T07 | 17 | Masked | mHC | 6,542,664 | 16384 | 2.0044 | 52.5% | 2.0441 | 6.3405 | 59.8% | 39.1% | 77878 | 0.87 |
-| T09 | 17 | Block | Direct hybrid | 6,547,464 | 16384 | 1.7903 | 56.4% | 1.8229 | 6.1504 | 57.4% | 41.0% | 24859 | 2.16 |
-| T43 | 17 | Block | MSAR | 6,298,675 | 16384 | 1.8097 | 56.1% | 1.8401 | 6.1668 | 68.4% | 36.3% | 32040 | 0.72 |
-| T10 | 17 | Block | Standard | 6,099,648 | 16384 | 1.8345 | 55.4% | 1.8707 | 6.1624 | 55.1% | 30.1% | 113654 | 0.60 |
-| T11 | 17 | Block | AttnRes | 6,104,448 | 16384 | 1.8052 | 55.5% | 1.8501 | 6.1730 | 54.3% | 35.5% | 50326 | 1.25 |
-| T12 | 17 | Block | mHC | 6,542,664 | 16384 | 1.7935 | 56.2% | 1.8303 | 6.1065 | 72.7% | 37.1% | 36589 | 1.50 |
-| T08 | 17 | AR | Direct hybrid | 6,547,464 | 16384 | 1.3943 | 63.5% | 1.4348 | 5.7766 | 60.5% | 41.4% | 51952 | 1.18 |
-| T38 | 17 | AR | MSAR | 6,298,675 | 16384 | 1.3883 | 63.6% | 1.4267 | 5.6967 | 72.3% | 34.8% | 64038 | 0.72 |
-| T02 | 17 | AR | Standard | 6,099,648 | 16384 | 1.4118 | 63.3% | 1.4570 | 5.8416 | 72.3% | 43.0% | 197831 | 0.40 |
-| T04 | 17 | AR | AttnRes | 6,104,448 | 16384 | 1.4136 | 62.6% | 1.4459 | 5.8111 | 66.8% | 39.1% | 99716 | 0.72 |
-| T06 | 17 | AR | mHC | 6,542,664 | 16384 | 1.3980 | 63.3% | 1.4409 | 5.7659 | 75.4% | 44.1% | 76929 | 0.87 |
-| T13 | 29 | Masked | Direct hybrid | 6,547,464 | 16384 | 2.0061 | 52.6% | 2.0467 | 6.2415 | 72.3% | 44.1% | 54691 | 1.18 |
-| T39 | 29 | Masked | MSAR | 6,298,675 | 16384 | 2.0402 | 51.4% | 2.0755 | 6.3090 | 71.1% | 39.1% | 63235 | 0.72 |
-| T15 | 29 | Masked | Standard | 6,099,648 | 16384 | 2.0534 | 51.4% | 2.0781 | 6.3951 | 73.4% | 36.3% | 202200 | 0.40 |
-| T17 | 29 | Masked | AttnRes | 6,104,448 | 16384 | 2.0221 | 52.4% | 2.0555 | 6.2817 | 48.4% | 30.1% | 104317 | 0.72 |
-| T19 | 29 | Masked | mHC | 6,542,664 | 16384 | 2.0080 | 52.3% | 2.0377 | 6.2191 | 76.6% | 43.4% | 78156 | 0.87 |
-| T21 | 29 | Block | Direct hybrid | 6,547,464 | 16384 | 1.8168 | 55.7% | 1.8345 | 6.1155 | 68.4% | 41.0% | 25461 | 2.16 |
-| T44 | 29 | Block | MSAR | 6,298,675 | 16384 | 1.8161 | 55.8% | 1.8454 | 6.2064 | 71.9% | 37.5% | 31449 | 0.68 |
-| T22 | 29 | Block | Standard | 6,099,648 | 16384 | 1.8331 | 55.4% | 1.8708 | 6.1203 | 70.7% | 33.6% | 114137 | 0.60 |
-| T23 | 29 | Block | AttnRes | 6,104,448 | 16384 | 1.8242 | 55.3% | 1.8526 | 6.0713 | 78.5% | 40.6% | 50131 | 1.25 |
-| T24 | 29 | Block | mHC | 6,542,664 | 16384 | 1.8001 | 55.9% | 1.8371 | 6.1023 | 78.5% | 35.9% | 36621 | 1.50 |
+| [T01](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T01) | 17 | Masked | Direct hybrid | 6,547,464 | 16384 | 2.0030 | 52.5% | 2.0359 | 6.2731 | 54.7% | 36.7% | 53732 | 1.23 |
+| [T37](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T37) | 17 | Masked | MSAR | 6,298,675 | 16384 | 1.9926 | 52.9% | 2.0286 | 6.3863 | 71.1% | 43.4% | 62060 | 0.72 |
+| [T03](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T03) | 17 | Masked | Standard | 6,099,648 | 16384 | 2.0389 | 52.3% | 2.0866 | 6.4801 | 57.4% | 34.4% | 197146 | 0.40 |
+| [T05](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T05) | 17 | Masked | AttnRes | 6,104,448 | 16384 | 2.0179 | 52.0% | 2.0551 | 6.3566 | 55.5% | 33.6% | 101975 | 0.72 |
+| [T07](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T07) | 17 | Masked | mHC | 6,542,664 | 16384 | 2.0044 | 52.5% | 2.0441 | 6.3405 | 59.8% | 39.1% | 77878 | 0.87 |
+| [T09](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T09) | 17 | Block | Direct hybrid | 6,547,464 | 16384 | 1.7903 | 56.4% | 1.8229 | 6.1504 | 57.4% | 41.0% | 24859 | 2.16 |
+| [T43](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T43) | 17 | Block | MSAR | 6,298,675 | 16384 | 1.8097 | 56.1% | 1.8401 | 6.1668 | 68.4% | 36.3% | 32040 | 0.72 |
+| [T10](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T10) | 17 | Block | Standard | 6,099,648 | 16384 | 1.8345 | 55.4% | 1.8707 | 6.1624 | 55.1% | 30.1% | 113654 | 0.60 |
+| [T11](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T11) | 17 | Block | AttnRes | 6,104,448 | 16384 | 1.8052 | 55.5% | 1.8501 | 6.1730 | 54.3% | 35.5% | 50326 | 1.25 |
+| [T12](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T12) | 17 | Block | mHC | 6,542,664 | 16384 | 1.7935 | 56.2% | 1.8303 | 6.1065 | 72.7% | 37.1% | 36589 | 1.50 |
+| [T08](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T08) | 17 | AR | Direct hybrid | 6,547,464 | 16384 | 1.3943 | 63.5% | 1.4348 | 5.7766 | 60.5% | 41.4% | 51952 | 1.18 |
+| [T38](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T38) | 17 | AR | MSAR | 6,298,675 | 16384 | 1.3883 | 63.6% | 1.4267 | 5.6967 | 72.3% | 34.8% | 64038 | 0.72 |
+| [T02](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T02) | 17 | AR | Standard | 6,099,648 | 16384 | 1.4118 | 63.3% | 1.4570 | 5.8416 | 72.3% | 43.0% | 197831 | 0.40 |
+| [T04](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T04) | 17 | AR | AttnRes | 6,104,448 | 16384 | 1.4136 | 62.6% | 1.4459 | 5.8111 | 66.8% | 39.1% | 99716 | 0.72 |
+| [T06](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T06) | 17 | AR | mHC | 6,542,664 | 16384 | 1.3980 | 63.3% | 1.4409 | 5.7659 | 75.4% | 44.1% | 76929 | 0.87 |
+| [T13](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T13) | 29 | Masked | Direct hybrid | 6,547,464 | 16384 | 2.0061 | 52.6% | 2.0467 | 6.2415 | 72.3% | 44.1% | 54691 | 1.18 |
+| [T39](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T39) | 29 | Masked | MSAR | 6,298,675 | 16384 | 2.0402 | 51.4% | 2.0755 | 6.3090 | 71.1% | 39.1% | 63235 | 0.72 |
+| [T15](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T15) | 29 | Masked | Standard | 6,099,648 | 16384 | 2.0534 | 51.4% | 2.0781 | 6.3951 | 73.4% | 36.3% | 202200 | 0.40 |
+| [T17](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T17) | 29 | Masked | AttnRes | 6,104,448 | 16384 | 2.0221 | 52.4% | 2.0555 | 6.2817 | 48.4% | 30.1% | 104317 | 0.72 |
+| [T19](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T19) | 29 | Masked | mHC | 6,542,664 | 16384 | 2.0080 | 52.3% | 2.0377 | 6.2191 | 76.6% | 43.4% | 78156 | 0.87 |
+| [T21](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T21) | 29 | Block | Direct hybrid | 6,547,464 | 16384 | 1.8168 | 55.7% | 1.8345 | 6.1155 | 68.4% | 41.0% | 25461 | 2.16 |
+| [T44](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T44) | 29 | Block | MSAR | 6,298,675 | 16384 | 1.8161 | 55.8% | 1.8454 | 6.2064 | 71.9% | 37.5% | 31449 | 0.68 |
+| [T22](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T22) | 29 | Block | Standard | 6,099,648 | 16384 | 1.8331 | 55.4% | 1.8708 | 6.1203 | 70.7% | 33.6% | 114137 | 0.60 |
+| [T23](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T23) | 29 | Block | AttnRes | 6,104,448 | 16384 | 1.8242 | 55.3% | 1.8526 | 6.0713 | 78.5% | 40.6% | 50131 | 1.25 |
+| [T24](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T24) | 29 | Block | mHC | 6,542,664 | 16384 | 1.8001 | 55.9% | 1.8371 | 6.1023 | 78.5% | 35.9% | 36621 | 1.50 |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -337,6 +365,10 @@ The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percent
 
 ### How does the story end?
 
+Try the same prompt with the [masked hybrid](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T01), [block hybrid](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T09) or [autoregressive hybrid](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T08). Switch checkpoints in the chat and press **Retry** to compare continuations. [Browser checks and example replies for every model](reports/browser-chat.md)
+
+[![A real reply from T01, showing the token order and inference log](docs/figures/chat.png)](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html)
+
 The [interactive reader](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#stories) shows the first 16 validation stories in their original order for every completed checkpoint. Select a model and a token to compare its prediction with the original. The free continuation shows what the model wrote on its own. The colored squares show a separate test where the model sees the real continuation one token at a time. [Raw examples and scores](reports/validation.md)
 
 ![Sampled continuations and teacher-forced predictions on the first shared story](docs/figures/stories.png)
@@ -351,7 +383,7 @@ The [interactive reader](https://burnycoder.github.io/hyperconnections-attention
 | [Block MSAR](https://arxiv.org/html/2610.13630v1#S3.SS3) | Four views of summed outputs from earlier layers | Alternative without persistent stream mixing |
 | Standard | One running sum | Reference for absolute benefit |
 | [Block AttnRes](https://arxiv.org/abs/2603.15031) | A learned weighted average across earlier layer groups | Is depth selection sufficient? |
-| [mHC](https://arxiv.org/abs/2512.24880) | Four persistent streams with near doubly stochastic mixing | Is stream routing sufficient? |
+| [mHC](https://arxiv.org/abs/2512.24880) | Four persistent streams with iterative row and column normalization. [Some column errors remain](reports/interventions.md). | Is stream routing sufficient? |
 
 The direct combination is a published autoregressive ablation. [Alimaskina et al.](https://arxiv.org/abs/2610.18407) tested a related multi-stream architecture for denoising. Our contribution is a controlled comparison with the same held-out continuations. [Literature](reports/literature-review.md) · [Existing results](reports/state-of-the-art-review.md) · [Methods](reports/standardized-methods-review.md) · [Exact architecture](reports/architecture.md).
 
@@ -368,7 +400,7 @@ This is an illustration. The scored items use balanced alternatives and equal to
 
 On the [first matched validation seed](reports/reviews/22-first-objective-contrast.md), the hybrid helped both masked diffusion and autoregression. The improvement was larger for masked diffusion, but the paired interval for the difference included zero. Block diffusion showed a clearer advantage over the autoregressive gain on these stories. It is a secondary comparison. [See the estimates and intervals](reports/validation-effects.md).
 
-The [complete first seed](reports/reviews/25-seed-17.md) gives a different answer depending on the baseline. The hybrid improved on standard residuals and AttnRes alone in all three objectives. Its advantage over mHC alone was uncertain in every objective. In block diffusion, the gain from using both methods was smaller than the sum of their separate gains. The [timing records](reports/trajectories.md) show that the standard models reached their own final loss faster than the hybrids matched it.
+On [validation for the complete first seed](reports/reviews/25-seed-17.md), the answer depended on the baseline. The hybrid improved on standard residuals and AttnRes alone in all three objectives. Its advantage over mHC alone was uncertain in every objective. In block diffusion, the gain from using both methods was smaller than the sum of their separate gains. The [timing records](reports/trajectories.md) show that the standard models reached their own final loss faster than the hybrids matched it.
 
 For each seed we subtract hybrid loss from standard loss in each family. Then we subtract the AR improvement from the masked improvement. A positive difference supports the direction of the primary prediction. The masked improvement itself must be positive to claim a benefit there. We report all seed values and paired document intervals. With three seeds the smallest two-sided exact sign-test probability is 0.25. We also show individual-method comparisons, interactions, transfer and failures.
 
@@ -384,67 +416,68 @@ Only [TinyStories GPT-4 Clean](https://huggingface.co/datasets/karpathy/tinystor
 
 ## Reproducibility
 
-Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a CUDA-capable PyTorch installation. Store credentials outside the checkout. The [Hub study repository](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) contains publication snapshots and will hold checkpoint artifacts. Follow [protocol amendments](reports/amendments.md) and [reviews](reports/reviews/) alongside the results.
+Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a CUDA-capable PyTorch installation. Store credentials outside the checkout. The [Hub study repository](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) contains the publication snapshots, checkpoint weights, configurations and example outputs. Follow [protocol amendments](reports/amendments.md) and [reviews](reports/reviews/) alongside the results.
 
-### Planned execution
+### Execution checklist
 
-1. Publish the design and review it against the primary sources.
-2. Build the data screen, models, scoring tools, restartable training and visual reporting. Publish code before executing initial tests.
-3. Confirm small-instance losses and gradients, masks, direct and cached execution, recovery and resource estimates.
-4. Lock the tier, train through T24 and publish validation checkpoints. Keep the final tests sealed until that set is fixed.
-5. Freeze the [specified models](config/held-out-scope.json), score their held-out panels and audit all claims. Leave postponed rows inactive.
+- [x] Publish the [design](reports/preregistration.md) and review it against the [primary sources](reports/standardized-methods-review.md).
+- [x] Build the data screen, models, scoring tools, restartable training and visual reporting.
+- [x] [Check](results/verification.json) losses, gradients, masks, direct and cached execution, recovery and resource estimates.
+- [x] Lock the tier, train through T24 and publish validation checkpoints. Freeze the [included models](results/frozen-checkpoints.json) before testing.
+- [x] Score every included checkpoint and [check the results from saved predictions](reports/reviews/36-held-out-evidence.md).
+- [ ] Postponed by request — seed-29 autoregression and the third seed. Any later continuation needs a separate [protocol](reports/amendments.md#evaluation-after-t24) because the test results are now visible.
 ## Running the study
 
 Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, local monitoring, testing and publication. Use `uv run reslab render` to rebuild all evidence views. Running the dashboard locally with `uv run reslab serve` shows live examples and telemetry on [localhost](http://127.0.0.1:8765/). The public website uses the latest published snapshot.
 
 ## Ordered run matrix
 
-Train h left uses observed rates for unfinished runs. The other estimates retain the original timing scenario. Completed runs have a dash in the remaining-time column. ¹ Observed hours count active training including validation and checkpoint intervals. Setup and replayed work after interruption are excluded. Estimated training minutes use the shared timing scenario or locked tier. The evaluation and VRAM columns are original allowances. See [measurements](reports/progress.md) for GPU, CPU and RAM. A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks).
+Train h left uses observed rates for unfinished runs. The other estimates retain the original timing scenario. Completed runs have a dash in the remaining-time column. ¹ The last two columns give measured minutes and hours. Training includes validation and checkpointing. Evaluation includes scoring, controls and generation after model loading. Both exclude publication gaps and discarded work. The estimates use the planned allowances and locked training tier. See [measurements](reports/progress.md) for GPU, CPU and RAM. A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks).
 
-| Order | Run | Seed | Family | Residuals | Parameters | Status | Train h left | Train min est. | Eval min est. | Total min / h est. | Batch | VRAM GiB est. | Extras | Train h observed¹ |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | T01 | 17 | Masked | Direct hybrid | 6,547,464 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.80 |
-| 2 | T37 | 17 | Masked | MSAR | 6,298,675 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | 0.67 |
-| 3 | T03 | 17 | Masked | Standard | 6,099,648 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | 0.22 |
-| 4 | T05 | 17 | Masked | AttnRes | 6,104,448 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | 0.42 |
-| 5 | T07 | 17 | Masked | mHC | 6,542,664 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | 0.54 |
-| 6 | T09 | 17 | Block | Direct hybrid | 6,547,464 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | 1.60 |
-| 7 | T43 | 17 | Block | MSAR | 6,298,675 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | 1.29 |
-| 8 | T10 | 17 | Block | Standard | 6,099,648 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | 0.37 |
-| 9 | T11 | 17 | Block | AttnRes | 6,104,448 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | 0.80 |
-| 10 | T12 | 17 | Block | mHC | 6,542,664 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | 1.10 |
-| 11 | T08 | 17 | AR | Direct hybrid | 6,547,464 | evaluated | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | 0.78 |
-| 12 | T38 | 17 | AR | MSAR | 6,298,675 | evaluated | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | 0.63 |
-| 13 | T02 | 17 | AR | Standard | 6,099,648 | evaluated | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | 0.21 |
-| 14 | T04 | 17 | AR | AttnRes | 6,104,448 | evaluated | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | 0.40 |
-| 15 | T06 | 17 | AR | mHC | 6,542,664 | evaluated | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | 0.52 |
-| 16 | T13 | 29 | Masked | Direct hybrid | 6,547,464 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.76 |
-| 17 | T39 | 29 | Masked | MSAR | 6,298,675 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | 0.65 |
-| 18 | T15 | 29 | Masked | Standard | 6,099,648 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | 0.21 |
-| 19 | T17 | 29 | Masked | AttnRes | 6,104,448 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | 0.40 |
-| 20 | T19 | 29 | Masked | mHC | 6,542,664 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | 0.53 |
-| 21 | T21 | 29 | Block | Direct hybrid | 6,547,464 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | 1.57 |
-| 22 | T44 | 29 | Block | MSAR | 6,298,675 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | 1.27 |
-| 23 | T22 | 29 | Block | Standard | 6,099,648 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | 0.36 |
-| 24 | T23 | 29 | Block | AttnRes | 6,104,448 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | 0.80 |
-| 25 | T24 | 29 | Block | mHC | 6,542,664 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | 1.09 |
-| 26 | T20 | 29 | AR | Direct hybrid | 6,547,464 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — |
-| 27 | T40 | 29 | AR | MSAR | 6,298,675 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
-| 28 | T14 | 29 | AR | Standard | 6,099,648 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
-| 29 | T16 | 29 | AR | AttnRes | 6,104,448 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
-| 30 | T18 | 29 | AR | mHC | 6,542,664 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
-| 31 | T25 | 43 | Masked | Direct hybrid | 6,547,464 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — |
-| 32 | T41 | 43 | Masked | MSAR | 6,298,675 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
-| 33 | T27 | 43 | Masked | Standard | 6,099,648 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
-| 34 | T29 | 43 | Masked | AttnRes | 6,104,448 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |
-| 35 | T31 | 43 | Masked | mHC | 6,542,664 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — |
-| 36 | T33 | 43 | Block | Direct hybrid | 6,547,464 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
-| 37 | T45 | 43 | Block | MSAR | 6,298,675 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
-| 38 | T34 | 43 | Block | Standard | 6,099,648 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
-| 39 | T35 | 43 | Block | AttnRes | 6,104,448 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |
-| 40 | T36 | 43 | Block | mHC | 6,542,664 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | — |
-| 41 | T32 | 43 | AR | Direct hybrid | 6,547,464 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — |
-| 42 | T42 | 43 | AR | MSAR | 6,298,675 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
-| 43 | T26 | 43 | AR | Standard | 6,099,648 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
-| 44 | T28 | 43 | AR | AttnRes | 6,104,448 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
-| 45 | T30 | 43 | AR | mHC | 6,542,664 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
+| Order | Run | Seed | Family | Residuals | Parameters | Status | Train h left | Train min est. | Eval min est. | Total min / h est. | Batch | VRAM GiB est. | Extras | Train min / h¹ | Eval min / h¹ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | T01 | 17 | Masked | Direct hybrid | 6,547,464 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 47.77 / 0.796 | 2.94 / 0.049 |
+| 2 | T37 | 17 | Masked | MSAR | 6,298,675 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | 40.16 / 0.669 | 2.21 / 0.037 |
+| 3 | T03 | 17 | Masked | Standard | 6,099,648 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | 13.30 / 0.222 | 1.12 / 0.019 |
+| 4 | T05 | 17 | Masked | AttnRes | 6,104,448 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | 24.95 / 0.416 | 1.68 / 0.028 |
+| 5 | T07 | 17 | Masked | mHC | 6,542,664 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | 32.37 / 0.539 | 2.23 / 0.037 |
+| 6 | T09 | 17 | Block | Direct hybrid | 6,547,464 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | 96.04 / 1.601 | 2.11 / 0.035 |
+| 7 | T43 | 17 | Block | MSAR | 6,298,675 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | 77.50 / 1.292 | 1.87 / 0.031 |
+| 8 | T10 | 17 | Block | Standard | 6,099,648 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | 22.10 / 0.368 | 1.22 / 0.020 |
+| 9 | T11 | 17 | Block | AttnRes | 6,104,448 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | 48.17 / 0.803 | 1.42 / 0.024 |
+| 10 | T12 | 17 | Block | mHC | 6,542,664 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | 65.94 / 1.099 | 1.80 / 0.030 |
+| 11 | T08 | 17 | AR | Direct hybrid | 6,547,464 | evaluated | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | 46.61 / 0.777 | 0.75 / 0.012 |
+| 12 | T38 | 17 | AR | MSAR | 6,298,675 | evaluated | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | 37.52 / 0.625 | 0.69 / 0.011 |
+| 13 | T02 | 17 | AR | Standard | 6,099,648 | evaluated | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | 12.49 / 0.208 | 0.38 / 0.006 |
+| 14 | T04 | 17 | AR | AttnRes | 6,104,448 | evaluated | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | 24.13 / 0.402 | 0.46 / 0.008 |
+| 15 | T06 | 17 | AR | mHC | 6,542,664 | evaluated | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | 31.16 / 0.519 | 0.59 / 0.010 |
+| 16 | T13 | 29 | Masked | Direct hybrid | 6,547,464 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 45.60 / 0.760 | 2.89 / 0.048 |
+| 17 | T39 | 29 | Masked | MSAR | 6,298,675 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | 39.26 / 0.654 | 2.11 / 0.035 |
+| 18 | T15 | 29 | Masked | Standard | 6,099,648 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | 12.84 / 0.214 | 1.10 / 0.018 |
+| 19 | T17 | 29 | Masked | AttnRes | 6,104,448 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | 24.28 / 0.405 | 1.65 / 0.028 |
+| 20 | T19 | 29 | Masked | mHC | 6,542,664 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | 32.07 / 0.534 | 2.19 / 0.037 |
+| 21 | T21 | 29 | Block | Direct hybrid | 6,547,464 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | 94.11 / 1.569 | 2.07 / 0.034 |
+| 22 | T44 | 29 | Block | MSAR | 6,298,675 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | 75.94 / 1.266 | 1.73 / 0.029 |
+| 23 | T22 | 29 | Block | Standard | 6,099,648 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | 21.54 / 0.359 | 1.19 / 0.020 |
+| 24 | T23 | 29 | Block | AttnRes | 6,104,448 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | 48.00 / 0.800 | 1.38 / 0.023 |
+| 25 | T24 | 29 | Block | mHC | 6,542,664 | evaluated | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | 65.70 / 1.095 | 1.79 / 0.030 |
+| 26 | T20 | 29 | AR | Direct hybrid | 6,547,464 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — | — |
+| 27 | T40 | 29 | AR | MSAR | 6,298,675 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — | — |
+| 28 | T14 | 29 | AR | Standard | 6,099,648 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — | — |
+| 29 | T16 | 29 | AR | AttnRes | 6,104,448 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — | — |
+| 30 | T18 | 29 | AR | mHC | 6,542,664 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — | — |
+| 31 | T25 | 43 | Masked | Direct hybrid | 6,547,464 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — | — |
+| 32 | T41 | 43 | Masked | MSAR | 6,298,675 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — | — |
+| 33 | T27 | 43 | Masked | Standard | 6,099,648 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — | — |
+| 34 | T29 | 43 | Masked | AttnRes | 6,104,448 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — | — |
+| 35 | T31 | 43 | Masked | mHC | 6,542,664 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — | — |
+| 36 | T33 | 43 | Block | Direct hybrid | 6,547,464 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — | — |
+| 37 | T45 | 43 | Block | MSAR | 6,298,675 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — | — |
+| 38 | T34 | 43 | Block | Standard | 6,099,648 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — | — |
+| 39 | T35 | 43 | Block | AttnRes | 6,104,448 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — | — |
+| 40 | T36 | 43 | Block | mHC | 6,542,664 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | — | — |
+| 41 | T32 | 43 | AR | Direct hybrid | 6,547,464 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — | — |
+| 42 | T42 | 43 | AR | MSAR | 6,298,675 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — | — |
+| 43 | T26 | 43 | AR | Standard | 6,099,648 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — | — |
+| 44 | T28 | 43 | AR | AttnRes | 6,104,448 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — | — |
+| 45 | T30 | 43 | AR | mHC | 6,542,664 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — | — |

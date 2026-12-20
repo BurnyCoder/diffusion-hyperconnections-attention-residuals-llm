@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T21:24:32.919+00:00",
+  "utc": "2026-12-20T21:25:38.111+00:00",
   "runs": [
     {
       "order": "1",
@@ -13027,6 +13027,10 @@
   "secondary": [
     {
       "id": "T01",
+      "left_tps": {
+        "1": 516.4971188944112,
+        "8": 1471.8703159602526
+      },
       "recall": 0.546875,
       "location": 0.703125,
       "container": 0.03125,
@@ -13037,6 +13041,10 @@
     },
     {
       "id": "T37",
+      "left_tps": {
+        "1": 716.755469170414,
+        "8": 2246.2200465370975
+      },
       "recall": 0.7109375,
       "location": 0.8359375,
       "container": 0.03125,
@@ -13047,6 +13055,10 @@
     },
     {
       "id": "T03",
+      "left_tps": {
+        "1": 1271.3626535037997,
+        "8": 4781.437376827795
+      },
       "recall": 0.57421875,
       "location": 0.671875,
       "container": 0.015625,
@@ -13057,6 +13069,10 @@
     },
     {
       "id": "T05",
+      "left_tps": {
+        "1": 933.8899615422994,
+        "8": 2738.1140936714596
+      },
       "recall": 0.5546875,
       "location": 0.6484375,
       "container": 0.0234375,
@@ -13067,6 +13083,10 @@
     },
     {
       "id": "T07",
+      "left_tps": {
+        "1": 619.4868449881853,
+        "8": 1963.1621128890065
+      },
       "recall": 0.59765625,
       "location": 0.7578125,
       "container": 0.0234375,
@@ -13077,6 +13097,10 @@
     },
     {
       "id": "T09",
+      "left_tps": {
+        "1": 445.46393299563124,
+        "8": 2925.2566919829733
+      },
       "recall": 0.57421875,
       "location": 0.78125,
       "container": 0.0390625,
@@ -13087,6 +13111,10 @@
     },
     {
       "id": "T43",
+      "left_tps": {
+        "1": 526.0488378022868,
+        "8": 3494.3363200774484
+      },
       "recall": 0.68359375,
       "location": 0.6796875,
       "container": 0.046875,
@@ -13097,6 +13125,10 @@
     },
     {
       "id": "T10",
+      "left_tps": {
+        "1": 771.643662792275,
+        "8": 5465.574375907209
+      },
       "recall": 0.55078125,
       "location": 0.578125,
       "container": 0.0234375,
@@ -13107,6 +13139,10 @@
     },
     {
       "id": "T11",
+      "left_tps": {
+        "1": 675.608869811653,
+        "8": 4533.977880459677
+      },
       "recall": 0.54296875,
       "location": 0.6875,
       "container": 0.0234375,
@@ -13117,6 +13153,10 @@
     },
     {
       "id": "T12",
+      "left_tps": {
+        "1": 525.7099796070223,
+        "8": 3371.0003113748844
+      },
       "recall": 0.7265625,
       "location": 0.6953125,
       "container": 0.046875,
@@ -13127,6 +13167,10 @@
     },
     {
       "id": "T08",
+      "left_tps": {
+        "1": 598.8793703768216,
+        "8": 3705.230798020093
+      },
       "recall": 0.60546875,
       "location": 0.78125,
       "container": 0.046875,
@@ -13135,6 +13179,10 @@
     },
     {
       "id": "T38",
+      "left_tps": {
+        "1": 716.9985865019054,
+        "8": 3915.4719453429852
+      },
       "recall": 0.72265625,
       "location": 0.6640625,
       "container": 0.03125,
@@ -13143,6 +13191,10 @@
     },
     {
       "id": "T02",
+      "left_tps": {
+        "1": 972.4950340977225,
+        "8": 6300.208310137392
+      },
       "recall": 0.72265625,
       "location": 0.828125,
       "container": 0.03125,
@@ -13151,6 +13203,10 @@
     },
     {
       "id": "T04",
+      "left_tps": {
+        "1": 862.0736586918912,
+        "8": 5518.881779761298
+      },
       "recall": 0.66796875,
       "location": 0.7265625,
       "container": 0.0546875,
@@ -13159,6 +13215,10 @@
     },
     {
       "id": "T06",
+      "left_tps": {
+        "1": 693.6219240045638,
+        "8": 4150.598214240887
+      },
       "recall": 0.75390625,
       "location": 0.84375,
       "container": 0.0390625,
@@ -13167,6 +13227,10 @@
     },
     {
       "id": "T13",
+      "left_tps": {
+        "1": 516.2140119967514,
+        "8": 1476.3807554257398
+      },
       "recall": 0.72265625,
       "location": 0.8046875,
       "container": 0.078125,
@@ -13177,6 +13241,10 @@
     },
     {
       "id": "T39",
+      "left_tps": {
+        "1": 707.8063028602797,
+        "8": 2237.7436143722484
+      },
       "recall": 0.7109375,
       "location": 0.75,
       "container": 0.03125,
@@ -13187,6 +13255,10 @@
     },
     {
       "id": "T15",
+      "left_tps": {
+        "1": 1284.658600309875,
+        "8": 4759.582591341319
+      },
       "recall": 0.734375,
       "location": 0.65625,
       "container": 0.0703125,
@@ -13197,6 +13269,10 @@
     },
     {
       "id": "T17",
+      "left_tps": {
+        "1": 944.0662127049226,
+        "8": 2724.7414439358604
+      },
       "recall": 0.484375,
       "location": 0.578125,
       "container": 0.0234375,
@@ -13207,6 +13283,10 @@
     },
     {
       "id": "T19",
+      "left_tps": {
+        "1": 625.3866169793449,
+        "8": 1962.8071055184967
+      },
       "recall": 0.765625,
       "location": 0.84375,
       "container": 0.0234375,
@@ -13217,6 +13297,10 @@
     },
     {
       "id": "T21",
+      "left_tps": {
+        "1": 455.0645984580132,
+        "8": 2937.0521461662556
+      },
       "recall": 0.68359375,
       "location": 0.8125,
       "container": 0.0078125,
@@ -13227,6 +13311,10 @@
     },
     {
       "id": "T44",
+      "left_tps": {
+        "1": 561.2113026176924,
+        "8": 3624.1384966044375
+      },
       "recall": 0.71875,
       "location": 0.71875,
       "container": 0.03125,
@@ -13237,6 +13325,10 @@
     },
     {
       "id": "T22",
+      "left_tps": {
+        "1": 804.1739033889753,
+        "8": 5643.472521191556
+      },
       "recall": 0.70703125,
       "location": 0.640625,
       "container": 0.03125,
@@ -13247,6 +13339,10 @@
     },
     {
       "id": "T23",
+      "left_tps": {
+        "1": 701.5044141311156,
+        "8": 4464.528525137531
+      },
       "recall": 0.78515625,
       "location": 0.8046875,
       "container": 0.0078125,
@@ -13257,6 +13353,10 @@
     },
     {
       "id": "T24",
+      "left_tps": {
+        "1": 527.7530367269077,
+        "8": 3444.026690515764
+      },
       "recall": 0.78515625,
       "location": 0.703125,
       "container": 0.015625,
@@ -13266,6 +13366,7 @@
       "penalty": 0.8995915246865964
     }
   ],
+  "target_overlap": "A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 203,423,744 eligible training positions (seeds 17, 29). Shorter phrases and paraphrases can still overlap.",
   "budget": {
     "updates": 409600,
     "total": 737280,
@@ -14104,14 +14205,93 @@
     "wh": 12.551935492015643,
     "seconds": 1268.2743844993383
   },
+  "matched_costs": {
+    "columns": [
+      "Family",
+      "Seed",
+      "B → J",
+      "Loss B",
+      "Loss J",
+      "Gain",
+      "Train min",
+      "Batch 1",
+      "Batch 8"
+    ],
+    "rows": [
+      [
+        "Masked",
+        "17",
+        "T03 → T01",
+        "2.08660",
+        "2.03590",
+        "+0.05070",
+        "13.3 → 47.8",
+        "1271.4 → 516.5",
+        "4781.4 → 1471.9"
+      ],
+      [
+        "Masked",
+        "29",
+        "T15 → T13",
+        "2.07806",
+        "2.04674",
+        "+0.03132",
+        "12.8 → 45.6",
+        "1284.7 → 516.2",
+        "4759.6 → 1476.4"
+      ],
+      [
+        "Block",
+        "17",
+        "T10 → T09",
+        "1.87074",
+        "1.82291",
+        "+0.04783",
+        "22.1 → 96.0",
+        "771.6 → 445.5",
+        "5465.6 → 2925.3"
+      ],
+      [
+        "Block",
+        "29",
+        "T22 → T21",
+        "1.87079",
+        "1.83451",
+        "+0.03628",
+        "21.5 → 94.1",
+        "804.2 → 455.1",
+        "5643.5 → 2937.1"
+      ],
+      [
+        "AR",
+        "17",
+        "T02 → T08",
+        "1.45703",
+        "1.43482",
+        "+0.02221",
+        "12.5 → 46.6",
+        "972.5 → 598.9",
+        "6300.2 → 3705.2"
+      ]
+    ],
+    "note": "Arrows go from standard (B) to hybrid (J). Positive B − J means lower TinyStories test loss in nats per token. Active minutes include validation and checkpointing. Batch rates are total tokens/s for left-to-right GPU generation. Browser chat runs on the CPU. Timing depends on implementation, order and machine load."
+  },
   "highlights": [
     [
-      "2026-12-20 21:24 UTC",
-      "25 of 25 active runs trained, 25 checked, 25 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
+      "2026-12-20 21:25 UTC",
+      "25 of 25 active runs trained, 25 checked, 25 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast. The active queue is complete. No further runs are scheduled."
+    ],
+    [
+      "Test · In plain language",
+      "On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better."
     ],
     [
       "Held-out question",
       "Masked minus autoregressive hybrid gain on held-out stories was +0.02849 nats per token (paired 95% document interval +0.02092 to +0.03618). With 1 of 3 matched seeds the primary decision is unresolved."
+    ],
+    [
+      "Test · Size of the difference",
+      "Divide standard by hybrid perplexity in each family. Comparing those ratios for masked diffusion versus autoregression gives a relative difference of +2.89% (paired 95% document interval +2.11% to +3.68%). The preregistered practical reference is 1%."
     ],
     [
       "Test · How to read the results",
@@ -14128,6 +14308,10 @@
     [
       "Test · Autoregression",
       "For seed 17, mean hybrid loss was 0.02221 (+0.01716 to +0.02723) lower than standard residuals, 0.00611 (+0.00131 to +0.01078) lower than mHC alone, 0.01109 (+0.00571 to +0.01652) lower than AttnRes alone and 0.00815 (+0.00233 to +0.01387) higher than MSAR. The joint gain fell short of the sum of the separate gains by 0.00500 (−0.00213 to +0.01223)."
+    ],
+    [
+      "Test · Interaction",
+      "Subtract the separate gains from the joint gain in each family, then compare these differences. A negative value means less gain beyond addition for diffusion. On seed 17, masked diffusion minus autoregression was −0.01829 (−0.02866 to −0.00789). On seed 17, block diffusion minus autoregression was −0.00827 (−0.01824 to +0.00176). The direction is uncertain."
     ],
     [
       "Test · FineWeb-Edu",
@@ -14152,6 +14336,10 @@
     [
       "Published weights",
       "Replayed 25 of 25 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 25 of 25 replays."
+    ],
+    [
+      "Training overlap",
+      "A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 203,423,744 eligible training positions (seeds 17, 29). Shorter phrases and paraphrases can still overlap."
     ],
     [
       "Last completed training",
