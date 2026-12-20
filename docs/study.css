@@ -16,6 +16,7 @@ h2{font-size:clamp(32px,3vw,46px);line-height:1.04;letter-spacing:-.04em;margin:
 .actions{justify-content:flex-start;font-weight:600;font-size:14px;margin-top:27px}
 .folio{border:1px solid #c9d6d1;border-radius:16px;background:#fff;padding:22px 26px;box-shadow:0 10px 30px #182f3510}
 #route{display:block;width:100%;margin:12px auto 4px}#explain{margin:8px 0 14px;min-height:44px;font-size:15px}
+#explain a{color:var(--teal);font-weight:650;text-decoration:underline;text-underline-offset:3px}
 #legend,.legend{justify-content:flex-start;gap:14px;border-top:1px solid var(--line);padding-top:12px;font-size:11px}
 #legend span:first-child,.legend span:first-child{color:var(--teal)}#legend span:nth-child(2){color:var(--violet)}#legend span:last-child,.legend span:last-child{color:var(--rust)}
 select{font:600 14px "Segoe UI",Arial;color:var(--ink);background:white;border:1px solid #bdccc8;border-radius:8px;padding:8px 11px;cursor:pointer}
