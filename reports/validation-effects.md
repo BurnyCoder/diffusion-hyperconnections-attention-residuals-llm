@@ -8,6 +8,8 @@ Each entry is a loss difference in natural-log units per token. For a subtractio
 
 B denotes standard residuals, M denotes mHC, A denotes Block AttnRes and J denotes the direct hybrid. G equals B − J. Positive M−J and A−J indicate an advantage over both individual components. S equals M + A − B − J. A positive S means the joint loss reduction exceeded the sum of individual reductions. J−MSAR and A−MSAR compare the separate multi-stream alternative with the two indicated designs.
 
+The [extra validation contrasts](amendments.md#20-december-2026--single-method-comparisons-on-validation) B−M, B−A and B−MSAR give each method's gain over standard residuals. The masked B−M and B−A rows directly test adding one residual method to a masked denoiser under this training recipe. These rows were added after seeing the first Block AttnRes result.
+
 ## Across objectives
 
 D subtracts the autoregressive gain G from the masked diffusion gain. The three-way contrast does the same for S. The MSAR difference does it for J−MSAR. The block prefix substitutes block diffusion for masked diffusion. An advantage relative to another objective can coexist with a loss increase within either one.
@@ -20,5 +22,8 @@ D subtracts the autoregressive gain G from the masked diffusion gain. The three-
 | masked.S | −0.01954 | — | — | −0.01954 | — | −0.03903 to +0.00025 |
 | masked.J-MSAR | +0.01036 | — | — | +0.01036 | — | −0.00592 to +0.02621 |
 | masked.A-MSAR | +0.02532 | — | — | +0.02532 | — | +0.00929 to +0.04148 |
+| masked.B-M | +0.03449 | — | — | +0.03449 | — | +0.02004 to +0.04885 |
+| masked.B-A | +0.02093 | — | — | +0.02093 | — | +0.00506 to +0.03675 |
+| masked.B-MSAR | +0.04625 | — | — | +0.04625 | — | +0.02904 to +0.06368 |
 
-[Absolute scores and samples](validation.md) · [Numeric record](../results/validation-effects.json) · [Contrast calculation](../src/residual_lab/analysis.py) · [Held-out results](endpoints.md)
+[Absolute scores and samples](validation.md) · [Numeric record](../results/validation-effects.json) · [Registered contrasts](../src/residual_lab/analysis.py) · [Extra comparisons](../src/residual_lab/validation_effects.py) · [Held-out results](endpoints.md)
