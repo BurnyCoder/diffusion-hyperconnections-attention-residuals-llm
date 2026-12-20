@@ -56,3 +56,63 @@ def test_exponentiation_of_the_cross_objective_gain():
 
     statement = practical_size(dict(mean=log(1.02), ci=[log(0.98), log(1.05)]))
     assert "+2.00%" in statement and "-2.00% to +5.00%" in statement
+
+
+def test_costs_use_paired_story_seeds_and_the_same_generation_rule():
+    from residual_lab.interpretation import paired_costs
+
+    def run(name, seed, design, hours, loss, targets=40):
+        return dict(
+            id=name,
+            family="masked",
+            seed=seed,
+            residual=design,
+            stage="evaluated",
+            hours=hours,
+            test=loss,
+            targets=targets,
+            processed=80,
+        )
+
+    data = dict(
+        runs=[
+            run("joint", "17", "hybrid", 1.5, 1.9),
+            run("base", "17", "standard", 0.5, 2.0),
+            run("single", "29", "standard", 1, 0.1),
+        ],
+        analysis={"test": {"masked.G": {"by_seed": {17: 0.1}}}},
+        secondary=[
+            dict(id="joint", left_tps={"1": 100.5, "8": 400.9}, speed=4000),
+            dict(id="base", left_tps={"1": 900.1, "8": 7000.2}),
+        ],
+    )
+    info = paired_costs(data)
+    assert len(info["rows"]) == 1
+    assert info["rows"][0][1:] == [
+        "17",
+        "base → joint",
+        "2.00000",
+        "1.90000",
+        "+0.10000",
+        "30.0 → 90.0",
+        "900.1 → 100.5",
+        "7000.2 → 400.9",
+    ]
+    data["runs"][0]["test"] += 0.1
+    with pytest.raises(ValueError):
+        paired_costs(data)
+    data["analysis"] = {}
+    assert not paired_costs(data)["rows"]
+
+
+def test_cross_objective_interaction_is_distinct_from_the_primary_gain():
+    from residual_lab.highlights import held_out_findings
+
+    test = {
+        "three_way": {"by_seed": {"17": -0.02}, "mean": -0.02, "ci": [-0.03, -0.01]},
+        "block_three_way": {"by_seed": {"17": 0.001}, "mean": 0.001, "ci": [-0.003, 0.005]},
+    }
+    note = dict(held_out_findings({"test": test}))["Test · Interaction"]
+    assert "seed 17" in note and "−0.02000" in note and "−0.03000" in note
+    assert "block" in note.lower() and "+0.00100" in note and "uncertain" in note
+    assert "−0.00300" in note and "+0.00500" in note

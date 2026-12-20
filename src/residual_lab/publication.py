@@ -149,6 +149,7 @@ def render(data):
             page.select_option("#choose", data["current"])
         for key, target in [
             ("hardware", "hardwareRows"),
+            ("matched_costs", "costRows"),
             ("inference", "generationRows"),
             ("coverage", "seedProgress"),
             ("heldOut", "heldRows"),

@@ -253,6 +253,9 @@ function showHighlights(){
     byId("probeReport").href=data.repo+"/blob/main/reports/endpoints.md";
   }
   showTable("seedProgress",data.coverage);
+  byId("matchedCosts").hidden=!data.matched_costs?.rows?.length;
+  showTable("costRows",data.matched_costs);
+  byId("costNote").textContent=data.matched_costs?.note||"";
   showTable("hardwareRows",data.hardware);
   byId("hardwareNote").textContent=data.hardware?.note||"";
   byId("generationHardware").hidden=!data.inference?.rows?.length;

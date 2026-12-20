@@ -411,7 +411,7 @@ def generate():
     from .browser_report import publish as publish_chat
     from .combinations import markdown, publish_table
     from .comparisons import diagnostics, validation_report, validation_table
-    from .compute import hardware, pace
+    from .compute import cost_table, hardware, pace
     from .denoising_art import draw
     from .endpoints import publish_endpoints
     from .exposure import publish_exposure
@@ -615,7 +615,7 @@ Update time covers synchronized optimizer steps. Active time includes validation
 
 ## Resources per run
 
-System RAM covers all processes. GPU Wh estimates whole-device energy during synchronized optimizer updates. [Time and energy calculations](compute.md) separate partial runs from completed ones.
+{cost_table(data)}System RAM covers all processes. GPU Wh estimates whole-device energy during synchronized optimizer updates. [Time and energy calculations](compute.md) separate partial runs from completed ones.
 
 {resources}
 

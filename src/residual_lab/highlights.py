@@ -188,6 +188,25 @@ def held_out_findings(analysis):
             ]
         )
         rows.extend([f"Test · {label}", text] for label, text in stories)
+    interactions = []
+    for key, name in (("three_way", "masked diffusion"), ("block_three_way", "block diffusion")):
+        if not (item := test.get(key)):
+            continue
+        lo, hi = item["ci"]
+        direction = " The direction is uncertain." if lo <= 0 <= hi else ""
+        interactions.append(
+            f"On {seed_label(item)}, {name} minus autoregression was {signed(item['mean'])} "
+            f"({signed(lo)} to {signed(hi)}).{direction}"
+        )
+    if interactions:
+        rows.append(
+            [
+                "Test · Interaction",
+                "Subtract the separate gains from the joint gain in each family, then compare "
+                "these differences. A negative value means less gain beyond addition for diffusion. "
+                + " ".join(interactions),
+            ]
+        )
     transfer = []
     for family, label in FAMILIES.items():
         matched = {}

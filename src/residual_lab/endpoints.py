@@ -221,6 +221,9 @@ def secondary_record(name, result):
     pairs = result["reasoning"]
     row = dict(
         id=name,
+        left_tps={
+            str(j["batch"]): j["tokens_per_second"] for j in result["generation"] if j["rule"] == "left"
+        },
         recall=pairs["recall.intact"]["both"],
         location=pairs["deduction_location.intact"]["both"],
         container=pairs["deduction_container.intact"]["both"],

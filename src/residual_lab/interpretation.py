@@ -9,6 +9,53 @@ from math import expm1, isclose
 from statistics import mean
 
 from .art import GREEN, INK, LABELS, ORANGE, SVG, VIOLET
+from .validation_effects import signed
+
+
+def scored_models(data):
+    """Keep the original seed on each complete test record, including the AR controls."""
+    return {
+        (str(row["seed"]), row["family"], row["residual"]): row
+        for row in data["runs"]
+        if row["stage"] == "evaluated"
+    }
+
+
+def paired_costs(data):
+    """Join full-panel losses to matched training times and measured left-to-right sampling rates."""
+    cells = scored_models(data)
+    test = data.get("analysis", {}).get("test", {})
+    rates = {row["id"]: row["left_tps"] for row in data.get("secondary", [])}
+    rows = []
+    for family in ("masked", "block", "ar"):
+        for seed, gain in test.get(f"{family}.G", {}).get("by_seed", {}).items():
+            seed = str(seed)
+            b, j = (cells[seed, family, design] for design in ("standard", "hybrid"))
+            if not isclose(b["test"] - j["test"], gain, abs_tol=1e-12, rel_tol=0):
+                raise ValueError(f"{family} {seed} published gain differs from matched losses")
+            base, joint = b["id"], j["id"]
+            rows.append(
+                [
+                    LABELS[family],
+                    seed,
+                    f"{base} → {joint}",
+                    f"{b['test']:.5f}",
+                    f"{j['test']:.5f}",
+                    signed(gain),
+                    f"{60 * b['hours']:.1f} → {60 * j['hours']:.1f}",
+                    *(f"{rates[base][n]:.1f} → {rates[joint][n]:.1f}" for n in ("1", "8")),
+                ]
+            )
+    return dict(
+        columns=["Family", "Seed", "B → J", "Loss B", "Loss J", "Gain", "Train min", "Batch 1", "Batch 8"],
+        rows=rows,
+        note=(
+            "Arrows go from standard (B) to hybrid (J). Positive B − J means lower TinyStories test "
+            "loss in nats per token. Active minutes include validation and checkpointing. Batch rates "
+            "are total tokens/s for left-to-right GPU generation. Browser chat runs on the CPU. "
+            "Timing depends on implementation, order and machine load."
+        ),
+    )
 
 
 def matched_answer(data):
@@ -17,14 +64,10 @@ def matched_answer(data):
     if not contrast:
         return ""
     seeds = [str(seed) for seed in contrast["by_seed"]]
-    cells = {
-        (str(row["seed"]), row["family"], row["residual"]): row["test"]
-        for row in data["runs"]
-        if row["stage"] == "evaluated"
-    }
+    cells = scored_models(data)
 
     def loss(family, design):
-        return mean(cells[s, family, design] for s in seeds)
+        return mean(cells[s, family, design]["test"] for s in seeds)
 
     b, j = loss("masked", "standard"), loss("masked", "hybrid")
     base, joint = loss("ar", "standard"), loss("ar", "hybrid")
@@ -48,10 +91,10 @@ def practical_size(effect):
     """Exponentiate both limits in the original order because the mapping is increasing."""
     low, high = map(expm1, effect["ci"])
     return (
-        "The ratio of standard to hybrid perplexity in masked diffusion divided by that same ratio "
-        f"in autoregression differs from one by {expm1(effect['mean']):+.2%} "
+        "Divide standard by hybrid perplexity in each family. Comparing those ratios for masked "
+        f"diffusion versus autoregression gives a relative difference of {expm1(effect['mean']):+.2%} "
         f"(paired 95% document interval {low:+.2%} to {high:+.2%}). "
-        "The preregistration uses 1% as a practical reference for the difference in relative gains."
+        "The preregistered practical reference is 1%."
     )
 
 
