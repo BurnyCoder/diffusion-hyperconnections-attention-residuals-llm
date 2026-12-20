@@ -45,7 +45,7 @@ To try a completed checkpoint without rebuilding the corpus, use `uv run python 
 
 {{STATUS}}
 
-[First masked hybrid review](reports/reviews/07-T01.md) · [Public checkpoint replay](results/T01/hub-replay.json) · [Download T01](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T01)
+[Paired validation differences and intervals](reports/validation-effects.md) · [First masked hybrid review](reports/reviews/07-T01.md) · [Public checkpoint replay](results/T01/hub-replay.json) · [Download T01](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T01)
 
 ### How does the story end?
 
