@@ -69,7 +69,7 @@ To try a completed checkpoint without rebuilding the corpus, use `uv run python 
 
 ## Current evidence
 
-**6 of 45 trained · 0 evaluated on held-out data.** 39 training runs remain. First unfinished run is T43. Saved updates cover 108,954 of 737,280 (14.78%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
+**7 of 45 trained · 0 evaluated on held-out data.** 38 training runs remain. First unfinished run is T10. Saved updates cover 114,688 of 737,280 (15.56%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -82,7 +82,7 @@ Each row compares the same validation stories, seed and number of training updat
 | Seed | Objective | Standard | mHC | AttnRes | Direct hybrid | MSAR | Standard − hybrid | Hybrid − MSAR |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 17 | Masked | 2.03888 | 2.00439 | 2.01795 | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
-| 17 | Block | — | — | — | 1.79030 | — | — | — |
+| 17 | Block | — | — | — | 1.79030 | 1.80970 | — | -0.01940 |
 
 [Plot the paired differences](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#effects) · [Seed estimates and 95% document intervals](reports/validation-effects.md) · [First matched review](reports/reviews/10-T37.md)
 
@@ -98,7 +98,7 @@ Each row compares the same validation stories, seed and number of training updat
 | T05 | 17 | Masked | AttnRes | 16384 | 2.0179 | 52.0% | — | — | — | — | 101975 | 0.72 |
 | T07 | 17 | Masked | mHC | 16384 | 2.0044 | 52.5% | — | — | — | — | 77878 | 0.87 |
 | T09 | 17 | Block | Direct hybrid | 16384 | 1.7903 | 56.4% | — | — | — | — | 24859 | 2.16 |
-| T43 | 17 | Block | MSAR | 10650 | 1.9288 | 53.9% | — | — | — | — | — | — |
+| T43 | 17 | Block | MSAR | 16384 | 1.8097 | 56.1% | — | — | — | — | 32040 | 0.72 |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -188,7 +188,7 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
 | 4 | T05 | 17 | Masked | AttnRes | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | 0.42 |
 | 5 | T07 | 17 | Masked | mHC | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | 0.54 |
 | 6 | T09 | 17 | Block | Direct hybrid | trained | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | 1.60 |
-| 7 | T43 | 17 | Block | MSAR | partial | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | 0.87 |
+| 7 | T43 | 17 | Block | MSAR | trained | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | 1.29 |
 | 8 | T10 | 17 | Block | Standard | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
 | 9 | T11 | 17 | Block | AttnRes | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |
 | 10 | T12 | 17 | Block | mHC | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | — |
