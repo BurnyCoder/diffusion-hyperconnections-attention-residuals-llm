@@ -134,11 +134,15 @@ def timing_fixture():
 def test_generation_replay():
     records, prompts, result = timing_fixture()
     check_generation(records, prompts, result, ToyDecoder())
-    for item in (dict(batch_s=0.1), dict(prompt_index=9), dict(repeat4=0), dict(rep=1)):
+    for item in (dict(batch_s=0.1), dict(prompt_index=9), dict(repeat4=0), dict(rep=2)):
         altered = deepcopy(records)
         altered[21].update(item)
+        assert altered[21] != records[21]
         with pytest.raises(ValueError):
             check_generation(altered, prompts, result, ToyDecoder())
+    for incomplete in (records[:-1], records + records[-1:]):
+        with pytest.raises(ValueError):
+            check_generation(incomplete, prompts, result, ToyDecoder())
     with pytest.raises(ValueError):
         check_generation(records, prompts, {**result, "tokens_per_second": 32}, ToyDecoder())
 
