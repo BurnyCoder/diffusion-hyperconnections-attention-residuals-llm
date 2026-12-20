@@ -4,6 +4,16 @@ When a model fills gaps in a story, it must keep the words it can see and use th
 
 We train small models on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
 
+### Watch the model fill the gaps
+
+![T01 starts with a masked ending to a story about Tim and a singing bird. It fills four positions at a time, sometimes skipping over blanks.](docs/figures/denoising.svg)
+
+The purple tiles show the original ending for comparison. The model sees only the prompt and 32 blanks. Each round it picks the four positions where it is most confident, then samples a token for each. **Orange** marks the new tokens. **Green** marks earlier choices. A token can be a word, part of a word or punctuation.
+
+This is the first validation prompt and the unedited output of the masked hybrid. The model starts with “drum” but soon loses the thread of the story. This illustration uses a different reveal order from the main scoring run.
+
+[Pause or step through the animation](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) · [Recorded inputs and output](results/examples/T01-confidence4.json) · [How to reproduce it](docs/guide.md#trace-a-masked-continuation) · [Progress and results](#progress-and-key-results)
+
 <!-- combinations -->
 ## Diffusion LLM + mHC + Attention Residuals
 

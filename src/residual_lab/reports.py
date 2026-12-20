@@ -373,6 +373,7 @@ def generate():
     """Regenerate the public site, auditable research records, README and paper from the same data."""
     from .combinations import markdown, publish_table
     from .comparisons import diagnostics, validation_report, validation_table
+    from .denoising_art import draw
     from .endpoints import publish_endpoints
     from .exposure import publish_exposure
     from .highlights import markdown_summary
@@ -386,6 +387,7 @@ def generate():
     publish_endpoints(data)
     publish_exposure()
     publish_structure()
+    draw()
     figures(data)
     render(data)
     records(data)
