@@ -15,6 +15,9 @@ def test_animation_is_offline_and_exact():
     data = read(TRACE)
     source = animation(data)
     image = ET.fromstring(source)
+    # A proportional viewBox alone collapsed the Hugging Face model-card link to 0 x 0.
+    _, _, width, height = image.attrib["viewBox"].split()
+    assert (image.get("width"), image.get("height")) == (width, height)
     assert "prefers-reduced-motion" in source and "@keyframes" in source
     assert "http" not in source.replace('xmlns="http://www.w3.org/2000/svg"', "")
     assert not image.findall(".//{*}script")
