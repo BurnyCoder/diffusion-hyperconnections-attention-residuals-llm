@@ -1,0 +1,12 @@
+{
+  "run": "T01",
+  "pairs": 512,
+  "matching_log_lines": 1536,
+  "sha256": {
+    "T01-reasoning-original.jsonl.zst": "7466799023fd1de448dac3de0b2ddced5b68685cacf2ba585f003f669cc5d52d",
+    "questions.json": "ebab12af918d4c5de7a78f8e747f720b00006f10b00dc4a8d1faa24355544b83",
+    "T01-reasoning-log.txt": "28d7ae6d585183b17f319773a2ed2e82c79cb93cee9a5d6cd7494ca4be30c79c",
+    "evaluation.json": "4dcb98f92bd67f0555a7145df6453975b2403c627296cbeb687f3e91dcab3e66",
+    "reasoning.jsonl.zst": "6c5d469a344828f4fcecefac16188eea30936d973389758a6f66a7f0c284ea08"
+  }
+}

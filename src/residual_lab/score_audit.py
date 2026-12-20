@@ -53,12 +53,12 @@ def check_questions(original, rows, reported):
             labels = item["correct"]
             require(sorted(labels) == [0, 1], "Invalid paired answer")
             coin = [bool(rng.integers(2) == label) for label in labels]
-            require(coin == item["coin"], "Wrong random control")
+            require(coin == item["wins"]["coin"], "Wrong random control")
             for mode in ("intact", "removed"):
                 for j, label in enumerate(labels):
                     pair = scores[2 if mode == "removed" else j]
                     win = pair[label] > pair[1 - label]
-                    require(win == item[mode][j], "Incorrect forced choice")
+                    require(win == item["wins"][mode][j], "Incorrect forced choice")
         subsets = {task: group}
         if task == "deduction":
             for k in ("location", "container"):
@@ -66,7 +66,7 @@ def check_questions(original, rows, reported):
         for name, subset in subsets.items():
             for mode in ("intact", "removed", "coin"):
                 result = reported[f"{name}.{mode}"]
-                wins = np.asarray([q[mode] for q in subset], dtype=int)
+                wins = np.asarray([q["wins"][mode] for q in subset], dtype=int)
                 require(len(subset) == result["pairs"], "Incorrect pair count")
                 for key, vector in (("individual", wins.sum(1) / 2), ("both", wins.prod(1))):
                     same(vector.mean(), result[key], key)
