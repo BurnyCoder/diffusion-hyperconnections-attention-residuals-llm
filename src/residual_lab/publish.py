@@ -153,6 +153,8 @@ Each model has **{span(data["sizes"])} parameters**. This study compares full ma
 
 [Paper](reports/paper.pdf) · [Interactive results]({PAGES}) · [Preregistration]({REPO}/blob/{sha}/reports/preregistration.md) · [Code at this revision]({REPO}/tree/{sha}) · [Collection]({COLLECTION})
 
+**[Chat with the trained models]({PAGES}chat.html)** · Send a message or continue a story. Pick another checkpoint to retry the same prompt. The [browser interface]({REPO}/blob/{sha}/docs/chat.md) checks the selected weights and runs the model on your device. These small models learn story continuations and can invent facts.
+
 ### Masked and block diffusion, one token per step
 
 ![All 32 steps of T01 masked diffusion and T09 block diffusion on the same story.](docs/figures/token-replay.svg)

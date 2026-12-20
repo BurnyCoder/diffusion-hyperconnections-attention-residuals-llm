@@ -57,4 +57,6 @@ test("follow-ups use earlier text without changing raw story prompts", () => {
   const text = contextText(history, "What now?", "dialogue");
   for (const line of ["A question?", "A reply.", "What now?"]) assert.ok(text.includes(line));
   assert.equal(contextText([], "One  day ", "story"), "One  day ");
+  assert.equal(contextText([{input:"A",output:" little",mode:"story"}], "", "dialogue", true), "A little");
+  assert.equal(contextText([{input:"A",output:" little",mode:"story"}], "new", "story"), "A little\nnew");
 });

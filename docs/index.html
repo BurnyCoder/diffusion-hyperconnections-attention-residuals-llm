@@ -2,6 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How layers remember · Hypercurious Lab</title>
+<link rel="icon" href="data:,">
 <meta name="description" content="Compare residual architectures in masked diffusion, block diffusion and autoregressive language models.">
 <link href="study.css" rel="stylesheet"><link href="examples.css" rel="stylesheet"><link href="effects.css" rel="stylesheet">
 <script src="examples.js" defer></script><script src="effects.js" defer></script><script src="reads.js" defer></script><script src="study.js" defer></script></head>
@@ -13,7 +14,7 @@
 <div class="hero"><section><div class="eyebrow"><span class="dot"></span> Language modeling &nbsp; / &nbsp; Research log</div>
 <h1>How layers<br><em>remember.</em></h1>
 <p class="lead">Does combining four memory streams with attention over earlier layers help a language model fill in missing text?</p>
-<div class="actions"><a class="button" href="#highlights">See the results ↓</a><a id="protocol" href="#">Read the protocol ↗</a></div>
+<div class="actions"><a class="button" href="#highlights">See the results ↓</a><a class="chat-link" href="chat.html">Chat with models →</a><a id="protocol" href="#">Read the protocol ↗</a></div>
 </section>
 <section class="folio" id="design"><div class="split"><span class="eyebrow">01 &nbsp; / &nbsp; Residual path</span>
 <label><span class="sr">Choose a residual design</span><select id="style"><option value="hybrid">Direct hybrid</option><option value="msar">MSAR</option><option value="standard">Standard</option><option value="attnres">Block AttnRes</option><option value="mhc">mHC</option></select></label></div>
@@ -57,7 +58,7 @@
 <div class="links"><a id="effectSource" href="#">Read all paired estimates ↗</a><a id="timeTarget" href="#">Time to the baseline’s final loss ↗</a></div></section>
 <section class="band" id="monitor"><div class="split"><div><div class="eyebrow">02 &nbsp; / &nbsp; Checkpoints</div><h2>Training record</h2></div>
 <div class="selectors"><label>Run <select id="choose"></select></label><label>Metric <select id="metric"><option value="nll">Validation loss</option><option value="accuracy">Token accuracy</option><option value="speed">Recent tokens / s</option><option value="objective">Recent train loss</option></select></label></div></div>
-<div class="split"><p id="phase" role="status"></p><button id="follow" hidden>Follow active run</button></div>
+<div class="split"><p id="phase" role="status"></p><a id="chatRun" class="chat-link" hidden>Chat with this model →</a><button id="follow" hidden>Follow active run</button></div>
 <details id="workload" hidden>
 <summary id="overall">Study progress</summary>
 <div id="hours"></div><p class="note" id="estimates"></p><p class="note" id="powerUse"></p>

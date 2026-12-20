@@ -6,6 +6,8 @@ We train models with [**{{SIZES}} parameters each**](#model-sizes) on TinyStorie
 
 [Progress and results](#progress-and-key-results) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware and energy](#measured-training-time-hardware-and-energy) · [All scheduled runs](#ordered-run-matrix)
 
+**[Chat with the trained models](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html)** · Send a message or start a story, watch each token appear, then retry the same prompt with another checkpoint. These are story-completion models. Dialogue gives them two characters to write about. The [browser implementation](docs/chat.md) loads the selected weights from Hugging Face and processes your text locally.
+
 ### Watch the model fill the gaps
 
 Two models read the same story about Tim and a singing bird. Each fills **one token per step**. A token can be a word, part of a word or punctuation. **Masked diffusion** can choose any of the 32 blanks. **Block diffusion** finishes the first 16 before it sees the next 16.

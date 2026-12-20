@@ -14,6 +14,7 @@ h1{font-size:clamp(54px,6.6vw,99px);line-height:.96;letter-spacing:-.06em;margin
 h2{font-size:clamp(32px,3vw,46px);line-height:1.04;letter-spacing:-.04em;margin:10px 0 16px}
 .lead{font-size:19px;max-width:455px;color:var(--muted)}.button{background:var(--ink);color:white;padding:13px 22px;border-radius:36px}
 .actions{justify-content:flex-start;font-weight:600;font-size:14px;margin-top:27px}
+.chat-link{color:var(--teal);font-size:14px;font-weight:650;border:1px solid #99bdb9;border-radius:32px;padding:11px 15px}
 .folio{border:1px solid #c9d6d1;border-radius:16px;background:#fff;padding:22px 26px;box-shadow:0 10px 30px #182f3510}
 #route{display:block;width:100%;margin:12px auto 4px}#explain{margin:8px 0 14px;min-height:44px;font-size:15px}
 #explain a{color:var(--teal);font-weight:650;text-decoration:underline;text-underline-offset:3px}

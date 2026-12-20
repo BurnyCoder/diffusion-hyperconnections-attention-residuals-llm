@@ -169,6 +169,10 @@ async function showCombinations(){
 }
 function render(){
   const current=data.runs.find(r=>r.id===byId("choose").value)||data.runs[0];
+  const chat=byId("chatRun");
+  chat.hidden=!current.replay_exact;
+  chat.href="chat.html?run="+current.id;
+  chat.textContent="Chat with "+current.id+" →";
   const local=live?.run===current.id?live:null;
   updateEvidence();
   const panels=local?.panels||current.validation,latest=panels.at(-1),metric=byId("metric").value;

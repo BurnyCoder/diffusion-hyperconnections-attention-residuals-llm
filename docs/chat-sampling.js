@@ -2,10 +2,12 @@
 // the position policies of src/residual_lab/score.py. Never read a test reference here.
 const BOS = 4094, MASK = 4095, BLOCK = 16;
 
-export function contextText(history, input, mode) {
+export function contextText(history, input, mode, extend = false) {
   // Dialogue is a story about two speakers. A blank history in story mode keeps every byte.
-  const prompt = text => mode === "dialogue" ? 'Lily said, "' + text + '"\nTom replied, "' : text;
-  return history.map(turn => prompt(turn.input) + turn.output + "\n").join("") + prompt(input);
+  const prompt = (text, format) => format === "dialogue" ? 'Lily said, "' + text + '"\nTom replied, "' : text;
+  const turns = history.map(turn => prompt(turn.input, turn.mode || mode) + turn.output);
+  if (!extend) turns.push(prompt(input, mode));
+  return turns.join("\n");
 }
 
 export function allowedPairs(family, length) {

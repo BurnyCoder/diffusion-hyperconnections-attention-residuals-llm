@@ -19,7 +19,7 @@ self.onmessage = async ({data}) => {
       selected = id;
     } else report("Reusing " + id + " in this tab");
     const {tokenizer, forward} = runtime;
-    const text = contextText(history, input, mode);
+    const text = contextText(history, input, mode, data.extend);
     const encoding = tokenizer.encode(text);
     const ids = Array.from(encoding.ids);
     encoding.free();
