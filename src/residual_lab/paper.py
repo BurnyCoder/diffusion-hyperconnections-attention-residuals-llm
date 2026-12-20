@@ -149,12 +149,13 @@ def manuscript(data, validation=None, profiles=None):
     )
     if data.get("highlights"):
         # Keep the operational record and the longer scientific comparisons readable at full coverage.
-        status, comparisons = [], []
+        status, comparisons, tested = [], [], []
         section = status
         for label, statement in data["highlights"]:
             if label == "How to read validation":
                 section = comparisons
-            section.append(f"<p><b>{escape(label)}</b> · {escape(statement)}</p>")
+            target = tested if label.startswith("Test · ") else section
+            target.append(f"<p><b>{escape(label.removeprefix('Test · '))}</b> · {escape(statement)}</p>")
         page(
             "Research progress · training and evaluation",
             f"""<h2>Progress and key results</h2><div class="edition">{"".join(status)}</div>
@@ -166,6 +167,25 @@ def manuscript(data, validation=None, profiles=None):
             {link("reports/validation-effects.md", "Matched validation contrasts")} ·
             {link("reports/endpoints.md", "Held-out endpoints")}</p>""",
         )
+        if tested:
+            page(
+                "Held-out results · matched comparisons",
+                f"""<h2>Which gains carry over to new stories?</h2>
+                <div class="edition">{"".join(tested)}</div>
+                <p class="note">The joint gain is standard loss minus hybrid loss. The sum adds the gains
+                from each component trained separately. The web comparison uses a different domain.
+                See {link("reports/endpoints.md", "all estimates, controls and intervals")} and the
+                {link("reports/reviews/06-reasoning-cues.md", "question audit")}.</p>""",
+            )
+        if data.get("analysis", {}).get("test"):
+            page(
+                "Held-out results · TinyStories",
+                f"""<h2>Matched differences at the scheduled checkpoint</h2>
+                {fig("held-out", "Each dot marks a mean, each horizontal bar a paired 95% document interval. Each row uses only its matched seeds. The primary contrast is the hybrid gain for masked diffusion minus that for autoregression.")}
+                <p>Gain beyond addition measures how much the joint gain exceeds the sum of the two individual gains. The last groups compare gains across objectives. The MSAR gain is hybrid loss minus MSAR loss.</p>
+                <p class="note">{link("reports/endpoints.md", "Underlying estimates by seed")} ·
+                {link("results/analysis.json", "Numeric record")}</p>""",
+            )
         if comparisons:
             page(
                 "Validation · matched comparisons",
@@ -264,7 +284,7 @@ def manuscript(data, validation=None, profiles=None):
     <p>Removing a read tests sensitivity to altered inputs. Separate training runs test the effect of omitting that pathway from the start. A nonpositive swapped-minus-matched gate effect fails the role-matching prediction.</p>
     <h2>6 &nbsp; Limitations and conclusion</h2>
     <p>Routing adds parameters. Target counts and block processing costs differ. Fixed order can confound speed with thermal drift. Diffusion uses seeds 17 and 29. Only seed 17 includes autoregression. Synthetic fact pairs cannot establish general reasoning ability.</p>
-    <p>The primary comparison needs held-out scores for all twelve contributing checkpoints. Validation curves only describe optimization. The appendix includes missing cells and unfavorable results.</p>
+    <p>The original decision requires twelve checkpoints across three matched seeds. The amended study has only one matched seed for this question. Appendix C reports the available contrasts. {link("reports/endpoints.md", "Held-out scores and controls")}</p>
     <p class="note">One local GPU, zero cloud rental. Device sensors measure power. Electricity cost is unknown. {link("reports/runs.md", "Resource assumptions")}</p>""",
     )
     for seed in STUDY["seed_order"]:
@@ -317,6 +337,22 @@ def manuscript(data, validation=None, profiles=None):
             {link("reports/progress.md", "Wall time and additional telemetry")} ·
             {link("reports/amendments.md", "Restart history")}</p>""",
         )
+    if info := data.get("inference"):
+        for start in range(0, len(info["rows"]), 14):
+            part = info["rows"][start : start + 14]
+            page(
+                "Appendix A · Evaluation hardware",
+                f"""<h2>Held-out evaluation and generation</h2>
+                <p>{escape(info["note"])}</p>
+                <div class="hardware">{html_table(info["columns"], part)}</div>
+                <p>Each timed example generates the same number of tokens. A batch produces one
+                elapsed time and one snapshot of resource use. Short batches can share a sensor
+                reading. The estimated watt-hours exclude likelihood scoring, question answering,
+                warmup, logging and idle time. They do not measure total evaluation energy.</p>
+                <p class="note">{link("reports/compute.md#generation-by-policy-and-batch-size", "Per-policy measurements")} ·
+                {link("results/inference-resources.json", "Batch counts and estimates")} ·
+                {link("reports/endpoints.md", "Speed and quality")}</p>""",
+            )
     if TRACE.exists():
         sample = read(TRACE)
         headers, path = transcript(sample)

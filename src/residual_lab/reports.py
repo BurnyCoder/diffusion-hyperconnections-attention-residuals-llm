@@ -409,6 +409,7 @@ def generate():
     from .endpoints import publish_endpoints
     from .exposure import publish_exposure
     from .highlights import markdown_summary
+    from .inference_resources import summary as inference_summary
     from .monitoring import capture
     from .paired_animation import draw_pair
     from .parameters import publish as publish_parameters
@@ -610,6 +611,10 @@ Update time covers synchronized optimizer steps. Active time includes validation
 System RAM covers all processes. GPU Wh estimates whole-device energy during synchronized optimizer updates. [Time and energy calculations](compute.md) separate partial runs from completed ones.
 
 {resources}
+
+{inference_summary(data)}
+
+[Timings and hardware for each reveal rule and batch size](compute.md#generation-by-policy-and-batch-size)
 
 [Ordered training and evaluation matrix](../README.md#ordered-run-matrix) · [Original timing assumptions](runs.md) · [Study ledger](experiments/experiments.md)
 """

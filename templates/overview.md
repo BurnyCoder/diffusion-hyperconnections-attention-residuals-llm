@@ -4,7 +4,7 @@ When a model fills gaps in a story, it must keep the words it can see and use th
 
 We train models with [**{{SIZES}} parameters each**](#model-sizes) on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
 
-[Progress and results](#progress-and-key-results) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware and energy](#measured-training-time-hardware-and-energy) · [All scheduled runs](#ordered-run-matrix)
+[Progress and results](#progress-and-key-results) · [Held-out comparisons](#held-out-gains-by-objective) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware](#measured-training-time-hardware-and-energy) · [Generation costs](#measured-held-out-evaluation-and-generation) · [All scheduled runs](#ordered-run-matrix)
 
 **[Chat with the trained models](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html)** · Send a message or start a story, watch each token appear, then retry the same prompt with another checkpoint. These are story-completion models. Dialogue gives them two characters to write about. The [browser implementation](docs/chat.md) loads the selected weights from Hugging Face and processes your text locally.
 

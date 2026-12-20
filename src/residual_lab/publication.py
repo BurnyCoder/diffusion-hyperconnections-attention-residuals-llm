@@ -13,6 +13,7 @@ from .combinations import KEY, LIMIT, TITLE, html_combinations
 from .compute import publish_resources
 from .context import write
 from .examples import snapshot
+from .heldout_plot import forest
 from .highlights import highlights
 from .outcomes import comparison
 from .paper import manuscript
@@ -105,6 +106,8 @@ def render(data):
     budget = publish_resources(data, REPORTS.parent)
     data["highlights"] = highlights(data, validation, budget)
     data["heldOut"] = comparison(data["analysis"])
+    if plot := forest(data["analysis"].get("test", {})):
+        plot.save("held-out")
     # One atomic snapshot keeps dashboard intervals synchronized with the paper's seed coverage.
     profiles = publish_profiles(data)
     write(
@@ -130,10 +133,11 @@ def render(data):
             raise ValueError("The dashboard highlights differ from the saved evidence")
         for key, target in [
             ("hardware", "hardwareRows"),
+            ("inference", "generationRows"),
             ("coverage", "seedProgress"),
             ("heldOut", "heldRows"),
         ]:
-            expected = [str(x) for row in data[key]["rows"] for x in row]
+            expected = [str(x) for row in data.get(key, {}).get("rows", []) for x in row]
             if page.locator(f"#{target} td").all_text_contents() != expected:
                 raise ValueError(f"{key} table differs from the saved evidence")
         page.wait_for_selector("#combinations tbody tr")
@@ -154,6 +158,7 @@ def render(data):
                     raise ValueError(f"{name} profile differs from archived head")
                 page.locator("#readStep").press("Home")
         # A pending split must never reuse the previous graph. Verify each selectable group.
+        page.select_option("#effectPanel", "validation")
         page.locator("#effects").screenshot(path=FIGURES / "effects.png")
         for panel in ("test", "transfer", "transfer_ascii", "validation"):
             expected = validation if panel == "validation" else data["analysis"].get(panel, {})

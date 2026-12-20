@@ -158,3 +158,69 @@ def test_opposite_seed_signs_survive_an_informative_average():
     assert "changed sign across seeds" in text["Gain by objective"]
     assert "changed sign" not in text["Block comparison"]
     assert "above zero" in text["Gain by objective"]
+
+
+def test_held_out_prose_retains_matched_seeds_and_web_reversals():
+    from residual_lab.highlights import held_out_findings
+
+    measured = {
+        "test": {
+            "masked.G": effect(0.1, 0.02, 0.18, 17),
+            "masked.J-MSAR": effect(0.02, -0.02, 0.06, 17, 29),
+            "masked.S": effect(-0.02, -0.03, -0.01, 17),
+        },
+        "transfer": {
+            "masked.G": effect(0.15, 0.12, 0.18, 17),
+            "masked.J-MSAR": effect(-0.09, -0.11, -0.07, 17, 29),
+        },
+    }
+    rows = dict(held_out_findings(measured))
+    masked = rows["Test · Masked diffusion"]
+    assert "seed 17," in masked and "seeds 17, 29" in masked
+    assert "higher than MSAR" in masked and "fell short" in masked
+    assert "validation" not in masked
+    web = rows["Test · FineWeb-Edu"]
+    assert "0.15000" in web and "0.09000" in web
+    assert "reversed" in web
+    # Never report a ranking reversal that mixes seed sets.
+    measured["transfer"]["masked.J-MSAR"] = effect(-0.09, -0.11, -0.07, 17)
+    assert "reversed" not in dict(held_out_findings(measured))["Test · FineWeb-Edu"]
+    assert not held_out_findings({})
+
+
+def test_reasoning_and_timing_use_the_full_checked_set():
+    from residual_lab.highlights import secondary_findings
+
+    assert not secondary_findings([])
+    first = dict(location=0.8, container=0.02, coin=0.24, recall=0.35, removed=0.0)
+    rows = [
+        dict(first, id="T01", speed=3, penalty=1.5),
+        dict(first, id="T02", location=0.46, container=0.03),
+        dict(first, id="T03", speed=4, penalty=-0.5),
+    ]
+    report = dict(secondary_findings(rows))
+    assert "46.0% to 80.0%" in report["Test · Fact changes"]
+    assert "2.0% to 3.0%" in report["Test · Fact changes"]
+    assert "24.0%" in report["Test · Fact changes"]
+    assert "1 of 2" in report["Test · Faster generation"]
+    assert "3.00" in report["Test · Faster generation"] and "4.00" in report["Test · Faster generation"]
+    assert "Test · Faster generation" not in dict(secondary_findings([rows[1]]))
+
+
+def test_test_chart_reports_the_actual_matched_intervals():
+    """Every row must give its own seed set and conditional interval, with no imputed comparisons."""
+    from xml.etree import ElementTree
+
+    from residual_lab.heldout_plot import forest
+
+    assert forest({}) is None
+    effects = {
+        "masked.G": effect(0.1, 0.02, 0.18, 17, 29),
+        "D": effect(-0.02, -0.07, 0.03, 17),
+    }
+    chart = forest(effects)
+    root = ElementTree.fromstring("".join(chart.items + ["</svg>"]))
+    labels = " ".join(root.itertext())
+    assert "+0.10000" in labels and "−0.07000" in labels and "+0.03000" in labels
+    assert "17, 29" in labels and "Block diffusion" not in labels
+    assert len(root.findall(".//{*}circle")) == len(effects)
