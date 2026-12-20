@@ -12,7 +12,7 @@ Each row compares the same validation stories, seed and number of training updat
 | 17 | Block | 1.83447 | 1.79345 | 1.80517 | 1.79030 | 1.80970 | +0.04417 | -0.01940 |
 | 17 | AR | 1.41181 | 1.39802 | 1.41362 | 1.39433 | 1.38830 | +0.01749 | +0.00603 |
 | 29 | Masked | 2.05337 | 2.00800 | 2.02212 | 2.00614 | 2.04016 | +0.04724 | -0.03402 |
-| 29 | Block | — | — | — | 1.81678 | 1.81613 | — | +0.00065 |
+| 29 | Block | 1.83315 | — | — | 1.81678 | 1.81613 | +0.01637 | +0.00065 |
 
 ## Masked · seed 17
 
@@ -94,11 +94,12 @@ Each row compares the same validation stories, seed and number of training updat
 
 | Model | Residuals | Parameters | Panel loss | Panel accuracy | Sampled continuation |
 | --- | --- | --- | --- | --- | --- |
+| T22 | Standard | 6,099,648 | 1.83315 | 55.4% | <code> drum again. From that day on, Tim and the bird played together, and they both had fun. They were not scared, and they lived happily ever after</code> |
 | T21 | Direct hybrid | 6,547,464 | 1.81678 | 55.7% | <code> drum for a long time.</code><br><code>The next day, Tim played his drum and the bird ran back to. But when he woke up, the bear said,</code> |
 | T44 | MSAR | 6,298,675 | 1.81613 | 55.8% | <code> drum every day. He forgot the song and made it even more fun. The bird was happy that the drum gave Tim a friend to relax. They became good</code> |
 
 [Loss by source tokens](../docs/figures/nll-tokens-29.svg) · [Loss by time](../docs/figures/nll-minutes-29.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-29.svg)
 
-[T21 samples](../results/T21/validation/16384.json) · [T44 samples](../results/T44/validation/16384.json)
+[T21 samples](../results/T21/validation/16384.json) · [T44 samples](../results/T44/validation/16384.json) · [T22 samples](../results/T22/validation/16384.json)
 
 [Validation controls](interventions.md) · [Data and outcomes](preregistration.md) · [All training curves](../docs/figures/nll-tokens.svg)
