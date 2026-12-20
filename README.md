@@ -18,7 +18,7 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 ## Progress and key results
 
-**2026-12-20 11:52 UTC** · 15 of 45 trained, 30 training runs left. Validation checks on frozen weights finished for 15 models. 0 of 45 held-out evaluations complete. Saved updates cover 245,760 of 737,280 (33.33%). 491,520 training updates remain (66.67%).
+**2026-12-20 11:53 UTC** · 15 of 45 trained, 30 training runs left. Validation checks on frozen weights finished for 15 models. 0 of 45 held-out evaluations complete. Saved updates cover 245,760 of 737,280 (33.33%). 491,520 training updates remain (66.67%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
@@ -26,7 +26,9 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 **Last completed training** · T06 (autoregression, mHC, seed 17) reached 1.39802 validation loss and 63.26% token accuracy in 31.2 active minutes. Mean GPU use was 89.5% and mean CPU use was 0.95 cores. Peak tensor allocation was 0.87 GiB and peak process RAM was 2.02 GiB.
 
-**Time and cost** · 10.34 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.548 kWh. Estimated training left is 20.7 h using observed rates and 20.7 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+**Time and cost** · 10.34 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.548 kWh. Matched runs suggest about 1.096 kWh for remaining updates.
+
+**Time remaining** · About 20.7 h of active training remain. Including the median 3.3 min between runs gives about 22.3 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -271,6 +273,8 @@ This is an illustration. The scored items use balanced alternatives and equal to
 ### What would count as evidence?
 
 On the [first matched validation seed](reports/reviews/22-first-objective-contrast.md), the hybrid helped both masked diffusion and autoregression. The improvement was larger for masked diffusion, but the paired interval for the difference included zero. Block diffusion showed a clearer advantage over the autoregressive gain on these stories. It is a secondary comparison. [See the estimates and intervals](reports/validation-effects.md).
+
+The [complete first seed](reports/reviews/25-seed-17.md) gives a different answer depending on the baseline. The hybrid improved on standard residuals and AttnRes alone in all three objectives. Its advantage over mHC alone was uncertain in every objective. In block diffusion, the gain from using both methods was smaller than the sum of their separate gains. The [timing records](reports/trajectories.md) show that the standard models reached their own final loss faster than the hybrids matched it.
 
 For each seed we subtract hybrid loss from standard loss in each family. Then we subtract the AR improvement from the masked improvement. A positive difference supports the direction of the primary prediction. The masked improvement itself must be positive to claim a benefit there. We report all seed values and paired document intervals. With three seeds the smallest two-sided exact sign-test probability is 0.25. We also show individual-method comparisons, interactions, transfer and failures.
 
