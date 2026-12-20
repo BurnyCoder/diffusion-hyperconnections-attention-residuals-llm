@@ -15,7 +15,7 @@ from tokenizers import Tokenizer
 from .context import CORPUS, RESULTS, RUNS, STUDY, digest, read, setup_log, write
 from .integrity import check_panel, records
 from .numeric_checks import check_interval, require, same
-from .scope import POSTPONED, SCOPE_HASH
+from .scope import CONTINUATION_HASH, POSTPONED, SCOPE_HASH, manifest
 
 
 def check_tokens(rows, labels, score, family, rule):
@@ -126,11 +126,15 @@ def replay(row, evidence, force=False):
 
     name = row["id"]
     root = RESULTS / name
-    freeze = read(RESULTS / "frozen-checkpoints.json")
+    freeze = read(RESULTS / manifest(name))
+    continuation = name in POSTPONED
+    scope = CONTINUATION_HASH if continuation else SCOPE_HASH
     plan = read(RESULTS / "schedule.json")
     require(freeze["plan"] == fingerprint(plan), "Changed schedule after freeze")
-    require(freeze.get("scope") == SCOPE_HASH, "Changed evaluation scope")
-    require(freeze["postponed"] == sorted(POSTPONED) and name not in POSTPONED, "Postponed checkpoint")
+    require(freeze.get("scope") == scope, "Changed evaluation scope")
+    require(freeze["postponed"] == ([] if continuation else sorted(POSTPONED)), "Wrong cohort")
+    if continuation:
+        require(freeze["previous"] == digest(RESULTS / "frozen-checkpoints.json"), "First freeze")
     require(freeze["checkpoints"][name] == evidence["checkpoint"], "Weights changed after freeze")
     require(read(root / "evaluation.json") == evidence, "Evaluation summary changed")
     source = RESULTS / "data" / "manifest.json"
@@ -141,9 +145,7 @@ def replay(row, evidence, force=False):
     files.extend(f"generation-{e['rule']}-{e['batch']}" for e in evidence["generation"])
     archives = {base: root / (base + ".jsonl.zst") for base in files}
     hashes = {p.name: digest(p) for p in [root / "evaluation.json", *archives.values()]}
-    stamp = dict(
-        corpus=plan["corpus"], scope=SCOPE_HASH, checkpoint=evidence["checkpoint"], archives=hashes
-    )
+    stamp = dict(corpus=plan["corpus"], scope=scope, checkpoint=evidence["checkpoint"], archives=hashes)
     record = root / "score-check.json"
     if record.exists():
         require(read(record)["inputs"] == stamp, "Changed evaluation archive")
@@ -158,8 +160,8 @@ def replay(row, evidence, force=False):
         panel = evidence["policies"][key] if key in policies else evidence[key]
         split = "transfer" if key == "transfer" else "test"
         meta = indexes["panels"][split]
-        manifest = RESULTS / "data" / (split + ".json")
-        require(panel["manifest"] == meta["manifest"] == digest(manifest), "Wrong panel inventory")
+        panel_path = RESULTS / "data" / (split + ".json")
+        require(panel["manifest"] == meta["manifest"] == digest(panel_path), "Wrong panel inventory")
         windows = np.load(CORPUS / "transfer.npy", allow_pickle=False) if split == "transfer" else stories
         if key in policies:
             windows = windows[:n]
@@ -171,7 +173,7 @@ def replay(row, evidence, force=False):
             key if key in policies else "left",
         )
         if key == "transfer":
-            selected = np.asarray(panel["per_document"])[[q["ascii"] for q in read(manifest)]]
+            selected = np.asarray(panel["per_document"])[[q["ascii"] for q in read(panel_path)]]
             require(len(selected) == panel["ascii_n"], "ASCII subset membership")
             if len(selected):
                 same(selected.mean(), panel["ascii_nll"], "ASCII mean")

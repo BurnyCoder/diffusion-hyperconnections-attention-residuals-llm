@@ -4,9 +4,8 @@ from html import escape
 
 from .art import LABELS
 from .browser_chat import DEST, catalogue
-from .context import RESULTS, ROOT, digest, read
+from .context import RESULTS, ROOT, RUNS, digest, read
 from .reports import PAGES, save, table
-from .scope import ACTIVE
 
 
 def publish():
@@ -16,7 +15,7 @@ def publish():
         return
     record = read(source)
     rows = record["rows"]
-    models = catalogue(RESULTS, ACTIVE)
+    models = catalogue(RESULTS, RUNS)
     path = DEST / "catalogue.json"
     snapshot = read(path)
     if record["catalogue"] != digest(path) or len(snapshot["models"]) != len(models):
@@ -54,7 +53,7 @@ def publish():
     text = [
         "# Browser inference verification",
         "[Chat with a checkpoint](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html) · [Guide](../docs/chat.md) · [Raw outputs and token IDs](../results/browser-chat.json) · [Verifier](../src/residual_lab/browser_verify.py)",
-        f"At {record['utc']}, Chromium {record['browser']} and CPU PyTorch {record['torch']} agreed on "
+        f"Across checks recorded through {record['utc']}, Chromium {record['browser']} and CPU PyTorch {record['torch']} agreed on "
         f"{top} of {total} top-token choices at the inspected positions. The maximum absolute difference "
         f"between vocabulary scores before softmax was {largest:.6g} against a tolerance of {record['tolerance']}. "
         f"Generated tokens and reveal order agreed on {replies} of {len(rows)} greedy replies.",

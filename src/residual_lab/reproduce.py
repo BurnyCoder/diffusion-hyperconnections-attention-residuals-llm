@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 from tokenizers import Tokenizer
 
-from .context import DATA, HOME, RESULTS, RUNS, STUDY, digest, now, read, setup_log, write
+from .context import HOME, RESULTS, RUNS, STUDY, digest, now, read, setup_log, write
 from .integrity import records
 
 
@@ -36,7 +36,7 @@ def checkpoint(run, train, hub, revision):
                     repo,
                     f"checkpoints/{run}/{name}",
                     revision=revision,
-                    cache_dir=DATA.parent / "models" / "hub",
+                    cache_dir=HOME / "shared" / "models" / "hub",
                 )
             )
     else:

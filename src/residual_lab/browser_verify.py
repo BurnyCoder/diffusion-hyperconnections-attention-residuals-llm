@@ -5,7 +5,10 @@ logit comparisons and a whole greedy trajectory are outside the registered evalu
 https://playwright.dev/python/docs/evaluating and https://docs.pytorch.org/docs/stable/notes/numerical_accuracy.html
 """
 
+import argparse
 import logging
+import subprocess
+import sys
 import threading
 
 import numpy as np
@@ -14,9 +17,10 @@ from playwright.sync_api import sync_playwright
 from safetensors.torch import load_file
 from tokenizers import Tokenizer
 
-from .browser_chat import DEST
-from .context import HOME, RESULTS, digest, now, read, setup_log, write
+from .browser_chat import DEST, export
+from .context import HOME, RESULTS, ROOT, RUNS, digest, now, read, setup_log, write
 from .model import Transformer
+from .monitoring import exact_replay
 from .publication import browser_for
 from .score import locations
 from .server import server
@@ -160,10 +164,49 @@ def capture(page, expected):
     page.screenshot(path=DEST.parent / "figures/chat.png", full_page=True)
 
 
+def extend(name):
+    """Verify a remote release using validation only, then reuse the existing graph files."""
+    folder = RESULTS / name
+    replay = folder / "hub-replay.json"
+    if not replay.exists():
+        # A separate process releases all CUDA graphs before the next training job.
+        subprocess.run(
+            [sys.executable, "-m", "residual_lab.reproduce", name, "--hub", "--record", str(replay)],
+            cwd=ROOT,
+            check=True,
+        )
+    if not exact_replay(folder, read(folder / "train.json"), read(replay)):
+        raise ValueError(f"{name} validation replay differs from training")
+    previous = read(RESULTS / "browser-chat.json")
+    path = DEST / "catalogue.json"
+    catalogue = read(path)
+    if previous["catalogue"] != digest(path):
+        # A failed browser check can be recovered by rechecking the whole catalogue.
+        previous = {}
+    graphs = read(RESULTS / "first-wave/catalogue.json")["graphs"]
+
+    def unchanged(style, fields, path):
+        if digest(path) != graphs[style]:
+            raise ValueError(f"Changed {style} inference graph")
+
+    export(unchanged)
+    expanded = read(path)
+    size = len(catalogue["models"])
+    if expanded["models"][:size] != catalogue["models"] or expanded["tokenizer"] != catalogue["tokenizer"]:
+        raise ValueError("Existing browser checkpoint or tokenizer changed")
+    if name not in {r["id"] for r in expanded["models"]}:
+        raise ValueError("New checkpoint absent from browser catalogue")
+    return previous
+
+
 def main():
     """Publish a complete verification record including any discrepancies."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--extend", choices=[r["id"] for r in RUNS])
+    args = parser.parse_args()
     setup_log("browser-verify")
     torch.set_num_threads(1)
+    previous = extend(args.extend) if args.extend else {}
     catalogue = read(DEST / "catalogue.json")
     tokenizer = Tokenizer.from_file(str(DEST / "tokenizer.json"))
     with server(0) as web, sync_playwright() as pw:
@@ -172,7 +215,17 @@ def main():
         try:
             page = browser.new_page()
             page.goto(f"http://127.0.0.1:{web.server_port}/chat.html")
-            rows = [verify_one(page, model, tokenizer) for model in catalogue["models"]]
+            rows = []
+            if previous and (
+                previous["browser"] == browser.version
+                and previous["torch"] == str(torch.__version__)
+                and previous["prompt"] == PROMPT
+                and previous["tolerance"] == TOLERANCE
+            ):
+                for row in previous["rows"]:
+                    rows.append({"utc": previous["utc"], **row})
+            for model in catalogue["models"][len(rows) :]:
+                rows.append(dict(utc=now(), **verify_one(page, model, tokenizer)))
             result = dict(
                 utc=now(),
                 browser=browser.version,
@@ -188,7 +241,8 @@ def main():
                 for r in rows
             ):
                 raise ValueError("Browser discrepancies recorded. Review before publishing.")
-            capture(page, rows[0])
+            if not previous:
+                capture(page, rows[0])
         finally:
             browser.close()
             web.shutdown()

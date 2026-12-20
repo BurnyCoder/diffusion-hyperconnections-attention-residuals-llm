@@ -204,13 +204,13 @@ def test_frozen_archive_round_trip(tmp_path, monkeypatch):
     n = 40
     base = tmp_path / "results"
     local = tmp_path / "corpus"
-    run = base / "toy"
+    run = base / "T01"
     local.mkdir()
     run.mkdir(parents=True)
     monkeypatch.setattr(score_audit, "CORPUS", local)
     monkeypatch.setattr(score_audit, "RESULTS", base)
     monkeypatch.setattr(score_audit, "STUDY", {**STUDY, "sampling_prompts": n})
-    row = dict(id="toy", family="masked")
+    row = dict(id="T01", family="masked")
     subjects, choices, reasoning = questions()
     tok = Tokenizer(models.WordLevel({"one": 0, "two": 1}))
     tok.save(str(local / "tokenizer.json"))
@@ -233,7 +233,7 @@ def test_frozen_archive_round_trip(tmp_path, monkeypatch):
     plan = dict(corpus=digest(manifest))
     write(base / "schedule.json", plan)
     freeze = dict(
-        checkpoints={"toy": "weights"},
+        checkpoints={"T01": "weights"},
         plan=fingerprint(plan),
         scope=SCOPE_HASH,
         postponed=sorted(POSTPONED),

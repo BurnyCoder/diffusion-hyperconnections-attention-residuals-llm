@@ -13,12 +13,12 @@ from tokenizers import Tokenizer
 from torch.nn import functional as F
 
 from .analysis import interval, pair_summary
-from .context import CORPUS, RESULTS, STUDY, now, read, write
+from .context import CORPUS, RESULTS, RUNS, STUDY, digest, now, read, write
 from .corpus import verify
 from .diagnose import load_frozen
 from .engine import free
 from .observer import Observer
-from .scope import ACTIVE, POSTPONED, SCOPE_HASH
+from .scope import ACTIVE, CONTINUATION, CONTINUATION_HASH, POSTPONED, SCOPE_HASH, check_origin, manifest
 from .score import Policy, score_windows
 from .state import Sensors, fingerprint
 from .train import locked, log_example, panel_tensor
@@ -26,34 +26,42 @@ from .train import locked, log_example, panel_tensor
 SEAL = RESULTS / "frozen-checkpoints.json"
 
 
-def seal():
-    """Never use final-panel scores to determine whether another checkpoint is trained."""
+def seal(continuation=False):
+    """Require the entire specified wave before opening its first held-out panel."""
     plan = locked()
-    if any(
+    rows = CONTINUATION if continuation else ACTIVE
+    target = RESULTS / manifest(rows[0]["id"])
+    if continuation:
+        check_origin(RESULTS)
+        if not target.exists() and any((RESULTS / r["id"] / "evaluation.json").exists() for r in rows):
+            raise ValueError("Continuation already scored before freeze")
+    elif any(
         (RESULTS / name / file).exists()
         for name in POSTPONED
         for file in ("train.json", "status.json", "evaluation.json")
     ):
         raise ValueError("A postponed run has evidence outside this freeze")
     ids = {}
-    for row in ACTIVE:
+    for row in rows:
         path = RESULTS / row["id"] / "train.json"
         if path.exists():
             entry = read(path)
             if entry["steps"] != plan["updates"] or entry["row"] != row:
                 raise ValueError("Incomplete checkpoint included in final comparison")
             ids[row["id"]] = entry["weights"]["sha256"]
-    if len(ids) != len(ACTIVE):
+    if len(ids) != len(rows):
         raise RuntimeError("Held-out set is sealed while the specified cohort is incomplete")
     if verify() != plan["corpus"]:
         raise ValueError("Data changed before evaluation")
     evidence = dict(checkpoints=ids, plan=fingerprint(plan), scope=SCOPE_HASH, postponed=sorted(POSTPONED))
-    if SEAL.exists():
-        old = read(SEAL)
+    if continuation:
+        evidence.update(scope=CONTINUATION_HASH, postponed=[], previous=digest(RESULTS / SEAL.name))
+    if target.exists():
+        old = read(target)
         if any(old.get(k) != v for k, v in evidence.items()):
             raise ValueError("Checkpoint set, scope or schedule changed after freeze")
     else:
-        write(SEAL, dict(utc=now(), **evidence))
+        write(target, dict(utc=now(), **evidence))
     return ids
 
 
@@ -256,19 +264,26 @@ def evaluate(row):
     """No final result is public until all required panels for the checkpoint succeed."""
     run_id = row["id"]
     folder = RESULTS / run_id
-    if row not in ACTIVE or not SEAL.exists() or run_id not in read(SEAL)["checkpoints"]:
+    path = RESULTS / manifest(run_id)
+    if row not in RUNS or not path.exists():
         raise ValueError("The evaluation set is sealed")
-    if read(SEAL).get("scope") != SCOPE_HASH:
+    freeze = read(path)
+    continuation = row in CONTINUATION
+    if list(freeze["checkpoints"]) != [r["id"] for r in (CONTINUATION if continuation else ACTIVE)]:
+        raise ValueError("Wrong checkpoint roster")
+    if freeze.get("scope") != (CONTINUATION_HASH if continuation else SCOPE_HASH):
         raise ValueError("Changed evaluation scope")
+    if continuation and freeze["previous"] != digest(RESULTS / SEAL.name):
+        raise ValueError("Original freeze changed")
     if (folder / "evaluation.json").exists():
         return read(folder / "evaluation.json")
     plan = locked()
-    if read(SEAL)["plan"] != fingerprint(plan):
+    if freeze["plan"] != fingerprint(plan):
         raise ValueError("Changed evaluation plan")
     monitor = Observer(run_id)
     monitor.update("Verifying and loading final weights")
     net, train = load_frozen(row)
-    if train["weights"]["sha256"] != read(SEAL)["checkpoints"][run_id]:
+    if train["weights"]["sha256"] != freeze["checkpoints"][run_id]:
         raise ValueError("Checkpoint changed after freeze")
     family = row["family"]
     sensors = Sensors()

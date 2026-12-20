@@ -9,8 +9,7 @@ import math
 import re
 import struct
 
-from .context import HOME, RESULTS, ROOT, STUDY, digest, read, write
-from .scope import ACTIVE
+from .context import HOME, RESULTS, ROOT, RUNS, STUDY, digest, read, write
 
 DEST = ROOT / "docs" / "inference"
 
@@ -60,7 +59,7 @@ def layout(path):
 
 def export(build):
     """Verify every file sharing a graph and give the browser a digest for every download."""
-    models = catalogue(RESULTS, ACTIVE)
+    models = catalogue(RESULTS, RUNS)
     layouts = {}
     for model in models:
         name, style = model["id"], model["residual"]
