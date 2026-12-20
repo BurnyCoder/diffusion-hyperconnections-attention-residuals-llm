@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T09:22:54.999+00:00",
+  "utc": "2026-12-20T09:45:29.944+00:00",
   "runs": [
     {
       "order": "1",
@@ -4079,12 +4079,12 @@
       "accumulation": "4",
       "vram_gib": "3.00",
       "extras": "U I D",
-      "stage": "partial",
-      "step": 8192,
-      "parameters": null,
+      "stage": "trained",
+      "step": 16384,
+      "parameters": 6547464,
       "projected_min": 45.37472887441516,
-      "hours": 0.39401052036111045,
-      "wall_hours": null,
+      "hours": 0.7768653409444435,
+      "wall_hours": 0.7778961111111111,
       "validation": [
         {
           "step": 0,
@@ -4182,9 +4182,99 @@
           "nll": 1.548872228388792,
           "ppl": 4.706159715331722,
           "accuracy": 0.601318359375,
+          "seconds": 0.27377310000156285,
+          "elapsed": 1418.4309006999974
+        },
+        {
+          "step": 9012,
+          "utc": "2026-12-20T09:24:48.944+00:00",
+          "nll": 1.5146241717888624,
+          "ppl": 4.547711647297273,
+          "accuracy": 0.6092529296875,
+          "seconds": 0.31740780000109226,
+          "elapsed": 1559.7437835999954
+        },
+        {
+          "step": 9831,
+          "utc": "2026-12-20T09:27:11.139+00:00",
+          "nll": 1.5008215835801864,
+          "ppl": 4.485372665473193,
+          "accuracy": 0.6119384765625,
+          "seconds": 0.2602723000018159,
+          "elapsed": 1701.939184499999
+        },
+        {
+          "step": 10650,
+          "utc": "2026-12-20T09:29:31.300+00:00",
+          "nll": 1.4766018792990376,
+          "ppl": 4.378043255722136,
+          "accuracy": 0.616943359375,
+          "seconds": 0.3170267999958014,
+          "elapsed": 1842.1001456000013
+        },
+        {
+          "step": 11469,
+          "utc": "2026-12-20T09:31:53.277+00:00",
+          "nll": 1.4582497224753803,
+          "ppl": 4.298429495906427,
+          "accuracy": 0.6192626953125,
+          "seconds": 0.27603410000301665,
+          "elapsed": 1984.0768285000013
+        },
+        {
+          "step": 12288,
+          "utc": "2026-12-20T09:34:12.875+00:00",
+          "nll": 1.4367724140052873,
+          "ppl": 4.207095118808058,
+          "accuracy": 0.6212158203125,
+          "seconds": 0.29071619999740506,
+          "elapsed": 2123.674375099996
+        },
+        {
+          "step": 13108,
+          "utc": "2026-12-20T09:36:31.426+00:00",
+          "nll": 1.4214405662410354,
+          "ppl": 4.143084531095275,
+          "accuracy": 0.628173828125,
+          "seconds": 0.2922017999953823,
+          "elapsed": 2262.2261102999983
+        },
+        {
+          "step": 13927,
+          "utc": "2026-12-20T09:38:50.772+00:00",
+          "nll": 1.4133860784937635,
+          "ppl": 4.109848138246564,
+          "accuracy": 0.630126953125,
+          "seconds": 0.28412589999788906,
+          "elapsed": 2401.5716883999994
+        },
+        {
+          "step": 14746,
+          "utc": "2026-12-20T09:41:05.060+00:00",
+          "nll": 1.402680327453838,
+          "ppl": 4.066083810262835,
+          "accuracy": 0.6337890625,
+          "seconds": 0.26740849999623606,
+          "elapsed": 2535.8599547999984
+        },
+        {
+          "step": 15565,
+          "utc": "2026-12-20T09:43:15.498+00:00",
+          "nll": 1.394786974835448,
+          "ppl": 4.034115113056414,
+          "accuracy": 0.6322021484375,
+          "seconds": 0.2615033999973093,
+          "elapsed": 2666.2979357000004
+        },
+        {
+          "step": 16384,
+          "utc": "2026-12-20T09:45:25.910+00:00",
+          "nll": 1.3943262552207139,
+          "ppl": 4.032256945175797,
+          "accuracy": 0.634765625,
           "example": {
             "kind": "validation",
-            "utc": "2026-12-20T09:22:27.612+00:00",
+            "utc": "2026-12-20T09:45:25.890+00:00",
             "prompt": " the drum. He played it every day, and everyone liked to listen.\nOne day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.\nIn the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his",
             "prompt_ids": [
               261,
@@ -4284,7 +4374,7 @@
               473,
               340
             ],
-            "output": " drum again. From that day on, Tim and the bird played together, and they both had fun. They lived happily in the town, happy and tired from",
+            "output": " drum again. From that day on, Tim and the bird played together, and they both had fun. The unknown land was now a happy day for the little",
             "output_ids": [
               2261,
               597,
@@ -4307,17 +4397,17 @@
               364,
               442,
               13,
-              311,
-              627,
-              981,
-              313,
-              261,
-              990,
-              11,
+              284,
+              3040,
+              1490,
+              282,
+              959,
+              258,
               375,
-              266,
-              1132,
-              573
+              326,
+              385,
+              261,
+              389
             ],
             "reference": " drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played",
             "reference_ids": [
@@ -4355,26 +4445,26 @@
               473
             ]
           },
-          "seconds": 0.27377310000156285,
-          "elapsed": 1418.4309006999974
+          "seconds": 0.2753415999977733,
+          "elapsed": 2796.7097332999983
         }
       ],
       "test": null,
       "web": null,
       "recall": null,
       "deduction": null,
-      "tps": null,
-      "gpu": null,
-      "cpu": null,
-      "vram": null,
-      "reserved": null,
-      "device": null,
-      "temperature": null,
-      "power": null,
-      "ram": null,
-      "tps_seconds": null,
-      "targets": null,
-      "processed": null,
+      "tps": 51951.823419492066,
+      "gpu": 86.70441590114557,
+      "cpu": 0.7814287512373107,
+      "vram": 1.1825308799743652,
+      "reserved": 1.591796875,
+      "device": 5.420726776123047,
+      "temperature": 75,
+      "power": 57.542721093574784,
+      "ram": 2.0334014892578125,
+      "tps_seconds": 2583.5036994994516,
+      "targets": 134217728,
+      "processed": 134217728,
       "micro": 16,
       "controls": {},
       "swap": null,
@@ -5783,7 +5873,7 @@
     "attnres": 6104448,
     "mhc": 6542664
   },
-  "trained": 10,
+  "trained": 11,
   "evaluated": 0,
   "updates": 16384,
   "repo": "https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm",
@@ -5791,7 +5881,7 @@
   "conclusion": "The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.",
   "analysis": {},
   "current": "T08",
-  "pending": "T08",
+  "pending": "T38",
   "plan": {
     "utc": "2026-12-20T00:16:08.038+00:00",
     "pilot": "P01",
@@ -6363,8 +6453,8 @@
   },
   "highlights": [
     [
-      "2026-12-20 09:22 UTC",
-      "10 of 45 trained, 35 training runs left. Validation checks on frozen weights finished for 10 models. 0 of 45 held-out evaluations complete. Saved updates cover 172,032 of 737,280 (23.33%)."
+      "2026-12-20 09:45 UTC",
+      "11 of 45 trained, 34 training runs left. Validation checks on frozen weights finished for 10 models. 0 of 45 held-out evaluations complete. Saved updates cover 180,224 of 737,280 (24.44%)."
     ],
     [
       "What we see on validation",
@@ -6372,15 +6462,15 @@
     ],
     [
       "First unfinished training run",
-      "T08 (autoregression, Direct hybrid, seed 17) has 8,192 saved updates. Next in order is T38 (autoregression, MSAR, seed 17)."
+      "T38 (autoregression, MSAR, seed 17). Next in order is T02 (autoregression, Standard, seed 17)."
     ],
     [
       "Last completed training",
-      "T12 (block diffusion, mHC, seed 17) reached 1.79345 validation loss and 56.18% token accuracy in 65.9 active minutes. Mean GPU use was 94.3% and mean CPU use was 0.81 cores. Peak tensor allocation was 1.50 GiB and peak process RAM was 2.03 GiB."
+      "T08 (autoregression, Direct hybrid, seed 17) reached 1.39433 validation loss and 63.48% token accuracy in 46.6 active minutes. Mean GPU use was 86.7% and mean CPU use was 0.78 cores. Peak tensor allocation was 1.18 GiB and peak process RAM was 2.03 GiB."
     ],
     [
       "Time and cost",
-      "7.81 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.412 kWh. Estimated training left is 23.1 h using observed rates and 26.6 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication."
+      "8.58 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.453 kWh. Estimated training left is 22.7 h using observed rates and 26.2 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication."
     ],
     [
       "Held-out question",
@@ -6946,20 +7036,20 @@
     ]
   },
   "budget": {
-    "updates": 172032,
+    "updates": 180224,
     "total": 737280,
-    "active": 7.805096400555558,
-    "remaining": 23.119402961000002,
+    "active": 8.581961741500002,
+    "remaining": 22.703081041083337,
     "seed_hours": {
-      "17": 2.2403963730555554,
-      "29": 10.439503293972223,
-      "43": 10.439503293972223
+      "17": 1.8463858526944448,
+      "29": 10.428347594194445,
+      "43": 10.428347594194445
     },
     "block_multiplier": 1.9138615300299182,
     "matched_designs": 5,
-    "pilot_fallback": 26.575752279094786,
+    "pilot_fallback": 26.238869257883046,
     "evaluation": 45.0,
-    "observed": 10,
-    "kwh": 0.4119619620694964
+    "observed": 11,
+    "kwh": 0.4532569156318619
   }
 }
