@@ -7,8 +7,9 @@ Unit conversion https://www.eia.gov/energyexplained/electricity/measuring-electr
 from collections import defaultdict
 from statistics import mean
 
+from .art import LABELS
 from .context import write
-from .reports import forecast, save, table
+from .reports import fmt, forecast, save, table
 
 
 def resources(data):
@@ -30,6 +31,7 @@ def resources(data):
     ]
     multiplier = mean(ratios) if ratios else 2.5
     by_seed = dict.fromkeys((r["seed"] for r in rows), 0.0)
+    remaining = {}
     for r in rows:
         if r["stage"] in ("trained", "evaluated"):
             continue
@@ -40,10 +42,16 @@ def resources(data):
         if estimate is None:
             estimate = r["projected_min"] / 60
         fraction = (r["step"] or 0) / n if n else 0
-        by_seed[r["seed"]] += (1 - fraction) * estimate
+        remaining[r["id"]] = (1 - fraction) * estimate
+        by_seed[r["seed"]] += remaining[r["id"]]
     # train.summarize weights every available watt reading by synchronized optimizer duration.
-    measured = [r for r in finished if r.get("power") is not None and r.get("tps_seconds")]
-    joules = sum(r["power"] * r["tps_seconds"] for r in measured)
+    energy = {
+        r["id"]: r["power"] * r["tps_seconds"] / 3600
+        for r in rows
+        if r["stage"] != "planned" and r.get("power") is not None and r.get("tps_seconds")
+    }
+    measured = [energy[r["id"]] for r in finished if r["id"] in energy]
+    interim = [value for run, value in energy.items() if run in remaining]
     training, evaluation = forecast(data)
     return dict(
         updates=sum(r["step"] or 0 for r in rows),
@@ -51,19 +59,45 @@ def resources(data):
         active=sum(r["hours"] for r in finished),
         remaining=sum(by_seed.values()),
         seed_hours=by_seed,
+        hours_left=remaining,
         block_multiplier=multiplier,
         matched_designs=len(ratios),
         pilot_fallback=training / 60,
         evaluation=evaluation / 60,
         observed=len(measured),
-        kwh=joules / 3_600_000 if measured else None,
+        watt_hours=energy,
+        kwh=sum(measured) / 1000 if measured else None,
+        partial_kwh=sum(interim) / 1000 if interim else None,
     )
 
 
-def publish_resources(data, directory):
-    """Use the same numbers on Pages and in the compute report, even without any sensor data."""
-    info = resources(data)
-    write(directory / "results/compute.json", info)
+SEED_COLUMNS = ["Seed", "Trained", "Tested", "Saved updates", "Training min left", "Training h left"]
+HARDWARE_COLUMNS = [
+    "Run",
+    "Seed",
+    "Family",
+    "Design",
+    "Min",
+    "GPU %",
+    "VRAM",
+    "Device",
+    "Cores",
+    "RSS",
+    "RAM",
+    "GPU Wh",
+]
+HARDWARE_NOTE = (
+    "Minutes include validation and checkpointing during active training. An asterisk marks a saved "
+    "partial run. GPU use and CPU cores are time averages during updates. Memory columns are peaks "
+    "in GiB. VRAM covers allocated tensors and Device covers the whole GPU. RSS is process memory "
+    "and RAM covers the whole computer. GPU Wh estimates whole-device watt-hours during optimizer "
+    "updates. It includes other GPU work and excludes CPU power, validation and idle time. "
+    "A dash means no reading."
+)
+
+
+def seed_rows(data, info):
+    """Keep actual training coverage, test coverage and projected remaining time distinct."""
     rows = []
     for seed, hours in info["seed_hours"].items():
         subset = [r for r in data["runs"] if r["seed"] == seed]
@@ -80,9 +114,59 @@ def publish_resources(data, directory):
                 f"{hours:.2f}",
             ]
         )
-    breakdown = table(
-        rows, ["Seed", "Trained", "Tested", "Saved updates", "Training min left", "Training h left"]
+    return rows
+
+
+def hardware_rows(data, info, seed=None):
+    """Use one measured resource table for Markdown, the paper and the dashboard."""
+    for r in data["runs"]:
+        if not r.get("step") or (seed is not None and r["seed"] != str(seed)):
+            continue
+        pending = r["id"] in info["hours_left"]
+        yield [
+            r["id"] + ("*" if pending else ""),
+            r["seed"],
+            LABELS[r["family"]],
+            LABELS[r["residual"]],
+            fmt(60 * r["hours"] if r["hours"] is not None else None, 1),
+            fmt(r["gpu"], 1),
+            fmt(r["vram"], 2),
+            fmt(r["device"], 2),
+            fmt(r["cpu"], 2),
+            fmt(r["ram"], 2),
+            fmt(r["host_ram"], 2),
+            fmt(info["watt_hours"].get(r["id"]), 2),
+        ]
+
+
+def pace(data):
+    """Format the small by-seed forecast near the headline results."""
+    return "### Remaining training by seed\n\n" + table(seed_rows(data, data["budget"]), SEED_COLUMNS)
+
+
+def hardware(data):
+    """Include every measured run, with no future measurements imputed."""
+    rows = list(hardware_rows(data, data["budget"]))
+    if not rows:
+        return ""
+    return (
+        "### Measured training time, hardware and energy\n\n"
+        + HARDWARE_NOTE
+        + "\n\n"
+        + table(rows, HARDWARE_COLUMNS)
     )
+
+
+def publish_resources(data, directory):
+    """Use the same numbers on Pages and in the compute report, even without any sensor data."""
+    info = resources(data)
+    data["budget"] = info
+    data["coverage"] = dict(columns=SEED_COLUMNS, rows=seed_rows(data, info))
+    data["hardware"] = dict(
+        columns=HARDWARE_COLUMNS, rows=list(hardware_rows(data, info)), note=HARDWARE_NOTE
+    )
+    write(directory / "results/compute.json", info)
+    breakdown = pace(data)
     energy = f"{info['kwh']:.4f} kWh" if info["kwh"] is not None else "unavailable"
     body = f"""# Time and GPU energy
 
@@ -101,6 +185,8 @@ Completed models used **{info["active"]:.2f} active training hours**. The first 
 Local GPU, no cloud rental. Estimated whole-device energy during synchronized optimizer updates is **{energy}**, covering {info["observed"]} of {data["trained"]} completed models. No electricity tariff is assumed. The estimate can include unrelated GPU activity. It excludes CPU and other system power, validation, idle time, discarded updates, checkpoint I/O and publication. It cannot determine a household electricity bill or the energy attributable solely to this project.
 
 We multiply the [duration-weighted mean power](../src/residual_lab/train.py) in watts by each completed run’s synchronized update seconds, sum, and divide by 3,600,000 to convert to [kWh](https://www.eia.gov/energyexplained/electricity/measuring-electricity.php). The [sensor](../src/residual_lab/state.py) uses [NVML device power](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html), sampled at most once per second during ordinary training and reused across intervening updates. This is a sampled approximation. Missing readings do not enter the mean. Jobs without power data contribute no estimate.
+
+{hardware(data)}
 
 [Per-run hardware ledger](progress.md) · [Storage and timing interruptions](amendments.md) · [Calculation](../src/residual_lab/compute.py) · [Numeric record](../results/compute.json)
 """

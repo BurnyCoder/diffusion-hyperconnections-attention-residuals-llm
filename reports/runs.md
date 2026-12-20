@@ -2,15 +2,15 @@
 
 ## Progress and key results
 
-**2026-12-20 11:09 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 229,376 of 737,280 (31.11%).
+**2026-12-20 11:18 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 229,376 of 737,280 (31.11%). 507,904 training updates remain (68.89%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T06 (autoregression, mHC, seed 17). Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
+**First unfinished training run** · T06 (autoregression, mHC, seed 17). Estimated training left for this run is 32.4 minutes. Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
 
 **Last completed training** · T04 (autoregression, AttnRes, seed 17) reached 1.41362 validation loss and 62.56% token accuracy in 24.1 active minutes. Mean GPU use was 85.9% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 1.92 GiB.
 
-**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.520 kWh. Estimated training left is 21.3 h using observed rates and 21.9 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.520 kWh. Estimated training left is 21.3 h using observed rates and 21.9 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -22,9 +22,21 @@
 
 **Autoregression** · For seed 17, hybrid loss was 0.01749 (+0.00555 to +0.02953) lower than standard residuals, 0.01930 (+0.00565 to +0.03318) lower than AttnRes alone and 0.00603 (−0.00847 to +0.02056) higher than MSAR.
 
-**Gain by objective** · On seed 17, the masked gain minus the autoregressive gain was +0.01840 (−0.00159 to +0.03883) on validation. Positive values favor masked diffusion.
+**AttnRes alone** · Standard loss minus AttnRes loss on validation. Positive favors AttnRes. Masked diffusion (seed 17) +0.02093 (+0.00506 to +0.03675). Block diffusion (seed 17) +0.02930 (+0.01423 to +0.04486). Autoregression (seed 17) −0.00181 (−0.01615 to +0.01239).
+
+**Gain by objective** · On seed 17, the masked gain minus the autoregressive gain was +0.01840 (−0.00159 to +0.03883) on validation. The direction is uncertain.
+
+**Block comparison** · On seed 17, the block gain minus the autoregressive gain was +0.02668 (+0.00776 to +0.04521) on validation. The document interval is above zero.
 
 [Progress and hardware](progress.md) · [Model sizes](parameters.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md)
+
+### Remaining training by seed
+
+| Seed | Trained | Tested | Saved updates | Training min left | Training h left |
+| --- | --- | --- | --- | --- | --- |
+| 17 | 14/15 | 0/15 | 229,376 | 32.4 | 0.54 |
+| 29 | 0/15 | 0/15 | 0 | 621.4 | 10.36 |
+| 43 | 0/15 | 0/15 | 0 | 621.4 | 10.36 |
 
 ## Model sizes
 
@@ -39,6 +51,27 @@ A parameter is a number the model can learn. Each row gives the count for **one 
 | Direct hybrid | 6,547,464 | +447,816 | +7.34% |
 
 The hybrid has more parameters than the standard model, so a gain could reflect the extra capacity as well as how the model uses it. [How we counted tied weights](parameters.md) · [Run order](runs.md)
+
+### Measured training time, hardware and energy
+
+Minutes include validation and checkpointing during active training. An asterisk marks a saved partial run. GPU use and CPU cores are time averages during updates. Memory columns are peaks in GiB. VRAM covers allocated tensors and Device covers the whole GPU. RSS is process memory and RAM covers the whole computer. GPU Wh estimates whole-device watt-hours during optimizer updates. It includes other GPU work and excludes CPU power, validation and idle time. A dash means no reading.
+
+| Run | Seed | Family | Design | Min | GPU % | VRAM | Device | Cores | RSS | RAM | GPU Wh |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T01 | 17 | Masked | Direct hybrid | 47.8 | 92.2 | 1.23 | 4.96 | 0.78 | 1.88 | 23.76 | 40.12 |
+| T37 | 17 | Masked | MSAR | 40.2 | 93.2 | 0.72 | 4.53 | 0.95 | 1.98 | 25.52 | 35.06 |
+| T03 | 17 | Masked | Standard | 13.3 | 85.1 | 0.40 | 4.22 | 0.94 | 0.84 | 24.55 | 10.76 |
+| T05 | 17 | Masked | AttnRes | 25.0 | 90.8 | 0.72 | 4.39 | 0.95 | 1.65 | 25.69 | 21.15 |
+| T07 | 17 | Masked | mHC | 32.4 | 91.9 | 0.87 | 5.02 | 0.91 | 1.88 | 25.55 | 27.71 |
+| T09 | 17 | Block | Direct hybrid | 96.0 | 97.3 | 2.16 | 6.62 | 0.75 | 2.04 | 25.42 | 88.20 |
+| T43 | 17 | Block | MSAR | 77.5 | 95.3 | 0.72 | 4.90 | 0.77 | 2.23 | 25.94 | 67.82 |
+| T10 | 17 | Block | Standard | 22.1 | 87.1 | 0.60 | 4.87 | 0.94 | 0.96 | 27.01 | 18.63 |
+| T11 | 17 | Block | AttnRes | 48.2 | 93.9 | 1.25 | 6.05 | 0.91 | 1.86 | 27.70 | 43.01 |
+| T12 | 17 | Block | mHC | 65.9 | 94.3 | 1.50 | 5.95 | 0.81 | 2.03 | 27.31 | 59.51 |
+| T08 | 17 | AR | Direct hybrid | 46.6 | 86.7 | 1.18 | 5.42 | 0.78 | 2.03 | 26.66 | 41.29 |
+| T38 | 17 | AR | MSAR | 37.5 | 91.9 | 0.72 | 4.36 | 0.97 | 2.54 | 23.77 | 33.93 |
+| T02 | 17 | AR | Standard | 12.5 | 80.6 | 0.40 | 4.06 | 0.97 | 1.84 | 23.65 | 10.86 |
+| T04 | 17 | AR | AttnRes | 24.1 | 85.9 | 0.72 | 4.48 | 0.97 | 1.92 | 24.47 | 21.79 |
 
 <!-- original matrix -->
 The [compute report](compute.md) gives two estimates of training time remaining, the per-seed breakdown and GPU energy during recorded updates. The [live monitor](http://127.0.0.1:8765/#monitor) shows the current update and resource readings.

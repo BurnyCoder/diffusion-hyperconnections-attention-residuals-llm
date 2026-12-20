@@ -219,8 +219,23 @@ function render(){
     byId("rows").append(r);
   }
 }
+// The same formatted measurements appear on the model card and in the PDF.
+function showTable(id, table){
+  if(!table)return;
+  const head=node("thead"),body=node("tbody"),labels=node("tr");
+  labels.append(...table.columns.map(k=>node("th",k)));
+  head.append(labels);
+  for(const values of table.rows){
+    const row=node("tr");row.append(...values.map(v=>node("td",v)));body.append(row);
+  }
+  byId(id).replaceChildren(head,body);
+}
 // The published comparisons include only finished runs. Live partial updates stay in the monitor.
 function showHighlights(){
+  showTable("seedProgress",data.coverage);
+  showTable("hardwareRows",data.hardware);
+  byId("hardwareNote").textContent=data.hardware?.note||"";
+  byId("computeReport").href=data.repo+"/blob/main/reports/compute.md";
   const rows=data.highlights||[];
   byId("highlights").hidden=!rows.length;
   byId("ledger").href=data.repo+"/blob/main/reports/progress.md";

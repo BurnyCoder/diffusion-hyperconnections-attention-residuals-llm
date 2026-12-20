@@ -1,18 +1,18 @@
 # Research progress
 
-Snapshot 2026-12-20T11:09:27.152+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T11:18:06.210+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 ## Progress and key results
 
-**2026-12-20 11:09 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 229,376 of 737,280 (31.11%).
+**2026-12-20 11:18 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 229,376 of 737,280 (31.11%). 507,904 training updates remain (68.89%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T06 (autoregression, mHC, seed 17). Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
+**First unfinished training run** · T06 (autoregression, mHC, seed 17). Estimated training left for this run is 32.4 minutes. Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
 
 **Last completed training** · T04 (autoregression, AttnRes, seed 17) reached 1.41362 validation loss and 62.56% token accuracy in 24.1 active minutes. Mean GPU use was 85.9% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 1.92 GiB.
 
-**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.520 kWh. Estimated training left is 21.3 h using observed rates and 21.9 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.520 kWh. Estimated training left is 21.3 h using observed rates and 21.9 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -24,9 +24,21 @@ Snapshot 2026-12-20T11:09:27.152+00:00. [Local monitor](http://127.0.0.1:8765/) 
 
 **Autoregression** · For seed 17, hybrid loss was 0.01749 (+0.00555 to +0.02953) lower than standard residuals, 0.01930 (+0.00565 to +0.03318) lower than AttnRes alone and 0.00603 (−0.00847 to +0.02056) higher than MSAR.
 
-**Gain by objective** · On seed 17, the masked gain minus the autoregressive gain was +0.01840 (−0.00159 to +0.03883) on validation. Positive values favor masked diffusion.
+**AttnRes alone** · Standard loss minus AttnRes loss on validation. Positive favors AttnRes. Masked diffusion (seed 17) +0.02093 (+0.00506 to +0.03675). Block diffusion (seed 17) +0.02930 (+0.01423 to +0.04486). Autoregression (seed 17) −0.00181 (−0.01615 to +0.01239).
+
+**Gain by objective** · On seed 17, the masked gain minus the autoregressive gain was +0.01840 (−0.00159 to +0.03883) on validation. The direction is uncertain.
+
+**Block comparison** · On seed 17, the block gain minus the autoregressive gain was +0.02668 (+0.00776 to +0.04521) on validation. The document interval is above zero.
 
 [Progress and hardware](progress.md) · [Model sizes](parameters.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md)
+
+### Remaining training by seed
+
+| Seed | Trained | Tested | Saved updates | Training min left | Training h left |
+| --- | --- | --- | --- | --- | --- |
+| 17 | 14/15 | 0/15 | 229,376 | 32.4 | 0.54 |
+| 29 | 0/15 | 0/15 | 0 | 621.4 | 10.36 |
+| 43 | 0/15 | 0/15 | 0 | 621.4 | 10.36 |
 
 ## Model sizes
 
@@ -75,52 +87,54 @@ Update time covers synchronized optimizer steps. Active time includes validation
 
 ## Resources per run
 
-| Run | Status | Wall h | Active h | Tok/s | GPU % | Peak allocated GiB | Reserved GiB | Device GiB | CPU cores | Peak RSS GiB | Peak °C | Mean W | Controls s | Final eval s |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | trained | 0.872 | 0.796 | 53732 | 92.2 | 1.23 | 1.41 | 4.96 | 0.78 | 1.88 | 75 | 57.8 | 33.4 | — |
-| T37 | trained | 0.673 | 0.669 | 62060 | 93.2 | 0.72 | 0.99 | 4.53 | 0.95 | 1.98 | 76 | 58.4 | 15.6 | — |
-| T03 | trained | 0.222 | 0.222 | 197146 | 85.1 | 0.40 | 0.60 | 4.22 | 0.94 | 0.84 | 75 | 56.9 | 0.2 | — |
-| T05 | trained | 0.417 | 0.416 | 101975 | 90.8 | 0.72 | 0.97 | 4.39 | 0.95 | 1.65 | 73 | 57.8 | 2.6 | — |
-| T07 | trained | 0.541 | 0.539 | 77878 | 91.9 | 0.87 | 1.09 | 5.02 | 0.91 | 1.88 | 74 | 57.9 | 7.8 | — |
-| T09 | trained | 1.602 | 1.601 | 24859 | 97.3 | 2.16 | 2.55 | 6.62 | 0.75 | 2.04 | 75 | 58.8 | 11.3 | — |
-| T43 | trained | 1.430 | 1.292 | 32040 | 95.3 | 0.72 | 1.07 | 4.90 | 0.77 | 2.23 | 75 | 58.3 | 6.8 | — |
-| T10 | trained | 0.369 | 0.368 | 113654 | 87.1 | 0.60 | 0.90 | 4.87 | 0.94 | 0.96 | 75 | 56.8 | 0.2 | — |
-| T11 | trained | 0.803 | 0.803 | 50326 | 93.9 | 1.25 | 1.62 | 6.05 | 0.91 | 1.86 | 76 | 58.1 | 2.3 | — |
-| T12 | trained | 1.101 | 1.099 | 36589 | 94.3 | 1.50 | 1.88 | 5.95 | 0.81 | 2.03 | 76 | 58.4 | 3.4 | — |
-| T08 | trained | 0.778 | 0.777 | 51952 | 86.7 | 1.18 | 1.59 | 5.42 | 0.78 | 2.03 | 75 | 57.5 | 3.9 | — |
-| T38 | trained | 0.626 | 0.625 | 64038 | 91.9 | 0.72 | 1.17 | 4.36 | 0.97 | 2.54 | 74 | 58.3 | 2.1 | — |
-| T02 | trained | 0.209 | 0.208 | 197831 | 80.6 | 0.40 | 0.75 | 4.06 | 0.97 | 1.84 | 74 | 57.6 | 0.3 | — |
-| T04 | trained | 0.403 | 0.402 | 99716 | 85.9 | 0.72 | 1.12 | 4.48 | 0.97 | 1.92 | 75 | 58.3 | 0.7 | — |
-| T06 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T13 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T39 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T15 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T17 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T19 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T21 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T44 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T22 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T23 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T24 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T20 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T40 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T14 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T16 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T18 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T25 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T41 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T27 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T29 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T31 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T33 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T45 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T34 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T35 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T36 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T32 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T42 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T26 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T28 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T30 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+System RAM covers all processes. GPU Wh estimates whole-device energy during synchronized optimizer updates. [Time and energy calculations](compute.md) separate partial runs from completed ones.
+
+| Run | Status | Wall h | Active h | Tok/s | GPU % | Peak allocated GiB | Reserved GiB | Device GiB | CPU cores | Peak RSS GiB | System RAM GiB | GPU Wh | Peak °C | Mean W | Controls s | Final eval s |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T01 | trained | 0.872 | 0.796 | 53732 | 92.2 | 1.23 | 1.41 | 4.96 | 0.78 | 1.88 | 23.76 | 40.12 | 75 | 57.8 | 33.4 | — |
+| T37 | trained | 0.673 | 0.669 | 62060 | 93.2 | 0.72 | 0.99 | 4.53 | 0.95 | 1.98 | 25.52 | 35.06 | 76 | 58.4 | 15.6 | — |
+| T03 | trained | 0.222 | 0.222 | 197146 | 85.1 | 0.40 | 0.60 | 4.22 | 0.94 | 0.84 | 24.55 | 10.76 | 75 | 56.9 | 0.2 | — |
+| T05 | trained | 0.417 | 0.416 | 101975 | 90.8 | 0.72 | 0.97 | 4.39 | 0.95 | 1.65 | 25.69 | 21.15 | 73 | 57.8 | 2.6 | — |
+| T07 | trained | 0.541 | 0.539 | 77878 | 91.9 | 0.87 | 1.09 | 5.02 | 0.91 | 1.88 | 25.55 | 27.71 | 74 | 57.9 | 7.8 | — |
+| T09 | trained | 1.602 | 1.601 | 24859 | 97.3 | 2.16 | 2.55 | 6.62 | 0.75 | 2.04 | 25.42 | 88.20 | 75 | 58.8 | 11.3 | — |
+| T43 | trained | 1.430 | 1.292 | 32040 | 95.3 | 0.72 | 1.07 | 4.90 | 0.77 | 2.23 | 25.94 | 67.82 | 75 | 58.3 | 6.8 | — |
+| T10 | trained | 0.369 | 0.368 | 113654 | 87.1 | 0.60 | 0.90 | 4.87 | 0.94 | 0.96 | 27.01 | 18.63 | 75 | 56.8 | 0.2 | — |
+| T11 | trained | 0.803 | 0.803 | 50326 | 93.9 | 1.25 | 1.62 | 6.05 | 0.91 | 1.86 | 27.70 | 43.01 | 76 | 58.1 | 2.3 | — |
+| T12 | trained | 1.101 | 1.099 | 36589 | 94.3 | 1.50 | 1.88 | 5.95 | 0.81 | 2.03 | 27.31 | 59.51 | 76 | 58.4 | 3.4 | — |
+| T08 | trained | 0.778 | 0.777 | 51952 | 86.7 | 1.18 | 1.59 | 5.42 | 0.78 | 2.03 | 26.66 | 41.29 | 75 | 57.5 | 3.9 | — |
+| T38 | trained | 0.626 | 0.625 | 64038 | 91.9 | 0.72 | 1.17 | 4.36 | 0.97 | 2.54 | 23.77 | 33.93 | 74 | 58.3 | 2.1 | — |
+| T02 | trained | 0.209 | 0.208 | 197831 | 80.6 | 0.40 | 0.75 | 4.06 | 0.97 | 1.84 | 23.65 | 10.86 | 74 | 57.6 | 0.3 | — |
+| T04 | trained | 0.403 | 0.402 | 99716 | 85.9 | 0.72 | 1.12 | 4.48 | 0.97 | 1.92 | 24.47 | 21.79 | 75 | 58.3 | 0.7 | — |
+| T06 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T13 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T39 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T15 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T17 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T19 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T21 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T44 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T22 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T23 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T24 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T20 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T40 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T14 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T16 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T18 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T25 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T41 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T27 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T29 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T31 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T33 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T45 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T34 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T35 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T36 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T32 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T42 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T26 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T28 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T30 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 [Ordered training and evaluation matrix](../README.md#ordered-run-matrix) · [Original timing assumptions](runs.md) · [Study ledger](experiments/experiments.md)

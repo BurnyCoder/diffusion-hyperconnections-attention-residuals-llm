@@ -14,17 +14,19 @@ This is the first validation prompt and the unedited output of the masked hybrid
 
 [Pause or step through the animation](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) · [Read each round as text](reports/denoising.md) · [Recorded inputs and output](results/examples/T01-confidence4.json) · [How to reproduce it](docs/guide.md#trace-a-masked-continuation) · [Progress and results](#progress-and-key-results)
 
+[Remaining time by seed](#remaining-training-by-seed) · [Training hardware and energy](#measured-training-time-hardware-and-energy) · [All scheduled runs](#ordered-run-matrix)
+
 ## Progress and key results
 
-**2026-12-20 11:09 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 229,376 of 737,280 (31.11%).
+**2026-12-20 11:18 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 229,376 of 737,280 (31.11%). 507,904 training updates remain (68.89%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T06 (autoregression, mHC, seed 17). Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
+**First unfinished training run** · T06 (autoregression, mHC, seed 17). Estimated training left for this run is 32.4 minutes. Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
 
 **Last completed training** · T04 (autoregression, AttnRes, seed 17) reached 1.41362 validation loss and 62.56% token accuracy in 24.1 active minutes. Mean GPU use was 85.9% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 1.92 GiB.
 
-**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.520 kWh. Estimated training left is 21.3 h using observed rates and 21.9 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.520 kWh. Estimated training left is 21.3 h using observed rates and 21.9 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -36,7 +38,11 @@ This is the first validation prompt and the unedited output of the masked hybrid
 
 **Autoregression** · For seed 17, hybrid loss was 0.01749 (+0.00555 to +0.02953) lower than standard residuals, 0.01930 (+0.00565 to +0.03318) lower than AttnRes alone and 0.00603 (−0.00847 to +0.02056) higher than MSAR.
 
-**Gain by objective** · On seed 17, the masked gain minus the autoregressive gain was +0.01840 (−0.00159 to +0.03883) on validation. Positive values favor masked diffusion.
+**AttnRes alone** · Standard loss minus AttnRes loss on validation. Positive favors AttnRes. Masked diffusion (seed 17) +0.02093 (+0.00506 to +0.03675). Block diffusion (seed 17) +0.02930 (+0.01423 to +0.04486). Autoregression (seed 17) −0.00181 (−0.01615 to +0.01239).
+
+**Gain by objective** · On seed 17, the masked gain minus the autoregressive gain was +0.01840 (−0.00159 to +0.03883) on validation. The direction is uncertain.
+
+**Block comparison** · On seed 17, the block gain minus the autoregressive gain was +0.02668 (+0.00776 to +0.04521) on validation. The document interval is above zero.
 
 [Progress and hardware](reports/progress.md) · [Model sizes](reports/parameters.md) · [Time assumptions](reports/compute.md) · [Paired validation scores](reports/validation-effects.md) · [All held-out results](reports/endpoints.md)
 
@@ -49,6 +55,14 @@ Each row compares the same validation stories, seed and number of training updat
 | 17 | Masked | 2.03888 | 2.00439 | 2.01795 | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
 | 17 | Block | 1.83447 | 1.79345 | 1.80517 | 1.79030 | 1.80970 | +0.04417 | -0.01940 |
 | 17 | AR | 1.41181 | — | 1.41362 | 1.39433 | 1.38830 | +0.01749 | +0.00603 |
+
+### Remaining training by seed
+
+| Seed | Trained | Tested | Saved updates | Training min left | Training h left |
+| --- | --- | --- | --- | --- | --- |
+| 17 | 14/15 | 0/15 | 229,376 | 32.4 | 0.54 |
+| 29 | 0/15 | 0/15 | 0 | 621.4 | 10.36 |
+| 43 | 0/15 | 0/15 | 0 | 621.4 | 10.36 |
 
 ## Model sizes
 
@@ -119,6 +133,8 @@ Against the [standard block baseline](reports/reviews/17-T10.md), both the hybri
 
 On the first seed, [AttnRes alone](reports/reviews/18-T11.md) reduced validation loss relative to standard residuals in both diffusion models. Its most likely token was correct slightly more often in block diffusion and less often in masked diffusion. Increasing the probability of the right answer does not always make it the model’s first choice.
 
+In [autoregression on that same seed](reports/reviews/23-T04.md), AttnRes alone took nearly twice as long as standard residuals. Its final loss was slightly higher and the paired interval included zero. Replacing the trained depth weights with equal weights was much more damaging. A trained model can depend on a mechanism even when a simpler model learns just as well.
+
 In the [first complete block comparison](reports/reviews/19-block-seed-17.md), the hybrid had the lowest average validation loss. Its lead over mHC alone was uncertain, and combining the methods gave less than the sum of their individual gains. Some [mHC mixing matrices](reports/interventions.md) still had columns that summed to far more or less than one after normalization. The constraint is approximate.
 
 The [first autoregressive hybrid](reports/reviews/20-T08.md) predicted the reference continuations better than either diffusion hybrid. It also learned from more target tokens and trained directly on next-token prediction. To measure how much the combined design helps, we compare each hybrid with its own standard baseline.
@@ -128,6 +144,27 @@ An architecture may need fewer stories and still take longer to train. We compar
 On the [first masked seed](reports/trajectories.md#time-to-the-standard-models-final-loss), every alternative reached that loss after seeing fewer tokens. All took longer on this GPU. The curves below show loss reduction relative to standard residuals. Above zero favors the alternative. The initial dip for MSAR and AttnRes reversed as training continued.
 
 ![Change in validation loss relative to standard residuals at equal training exposure](docs/figures/validation-gains.svg)
+
+### Measured training time, hardware and energy
+
+Minutes include validation and checkpointing during active training. An asterisk marks a saved partial run. GPU use and CPU cores are time averages during updates. Memory columns are peaks in GiB. VRAM covers allocated tensors and Device covers the whole GPU. RSS is process memory and RAM covers the whole computer. GPU Wh estimates whole-device watt-hours during optimizer updates. It includes other GPU work and excludes CPU power, validation and idle time. A dash means no reading.
+
+| Run | Seed | Family | Design | Min | GPU % | VRAM | Device | Cores | RSS | RAM | GPU Wh |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T01 | 17 | Masked | Direct hybrid | 47.8 | 92.2 | 1.23 | 4.96 | 0.78 | 1.88 | 23.76 | 40.12 |
+| T37 | 17 | Masked | MSAR | 40.2 | 93.2 | 0.72 | 4.53 | 0.95 | 1.98 | 25.52 | 35.06 |
+| T03 | 17 | Masked | Standard | 13.3 | 85.1 | 0.40 | 4.22 | 0.94 | 0.84 | 24.55 | 10.76 |
+| T05 | 17 | Masked | AttnRes | 25.0 | 90.8 | 0.72 | 4.39 | 0.95 | 1.65 | 25.69 | 21.15 |
+| T07 | 17 | Masked | mHC | 32.4 | 91.9 | 0.87 | 5.02 | 0.91 | 1.88 | 25.55 | 27.71 |
+| T09 | 17 | Block | Direct hybrid | 96.0 | 97.3 | 2.16 | 6.62 | 0.75 | 2.04 | 25.42 | 88.20 |
+| T43 | 17 | Block | MSAR | 77.5 | 95.3 | 0.72 | 4.90 | 0.77 | 2.23 | 25.94 | 67.82 |
+| T10 | 17 | Block | Standard | 22.1 | 87.1 | 0.60 | 4.87 | 0.94 | 0.96 | 27.01 | 18.63 |
+| T11 | 17 | Block | AttnRes | 48.2 | 93.9 | 1.25 | 6.05 | 0.91 | 1.86 | 27.70 | 43.01 |
+| T12 | 17 | Block | mHC | 65.9 | 94.3 | 1.50 | 5.95 | 0.81 | 2.03 | 27.31 | 59.51 |
+| T08 | 17 | AR | Direct hybrid | 46.6 | 86.7 | 1.18 | 5.42 | 0.78 | 2.03 | 26.66 | 41.29 |
+| T38 | 17 | AR | MSAR | 37.5 | 91.9 | 0.72 | 4.36 | 0.97 | 2.54 | 23.77 | 33.93 |
+| T02 | 17 | AR | Standard | 12.5 | 80.6 | 0.40 | 4.06 | 0.97 | 1.84 | 23.65 | 10.86 |
+| T04 | 17 | AR | AttnRes | 24.1 | 85.9 | 0.72 | 4.48 | 0.97 | 1.92 | 24.47 | 21.79 |
 
 ## Reproduce the corpus
 
@@ -246,52 +283,52 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
 
 ## Ordered run matrix
 
-¹ Observed hours count active training including validation and checkpoint intervals. Setup and replayed work after interruption are excluded. Estimated training minutes use the shared timing scenario or locked tier. The evaluation and VRAM columns are original allowances. See [measurements](reports/progress.md) for GPU, CPU and RAM. A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks).
+Train h left uses observed rates for unfinished runs. The other estimates retain the original timing scenario. Completed runs have a dash in the remaining-time column. ¹ Observed hours count active training including validation and checkpoint intervals. Setup and replayed work after interruption are excluded. Estimated training minutes use the shared timing scenario or locked tier. The evaluation and VRAM columns are original allowances. See [measurements](reports/progress.md) for GPU, CPU and RAM. A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks).
 
-| Order | Run | Seed | Family | Residuals | Parameters | Status | Train min est. | Eval min est. | Total min / h est. | Batch | VRAM GiB est. | Extras | Train h observed¹ |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | T01 | 17 | Masked | Direct hybrid | 6,547,464 | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.80 |
-| 2 | T37 | 17 | Masked | MSAR | 6,298,675 | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | 0.67 |
-| 3 | T03 | 17 | Masked | Standard | 6,099,648 | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | 0.22 |
-| 4 | T05 | 17 | Masked | AttnRes | 6,104,448 | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | 0.42 |
-| 5 | T07 | 17 | Masked | mHC | 6,542,664 | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | 0.54 |
-| 6 | T09 | 17 | Block | Direct hybrid | 6,547,464 | trained | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | 1.60 |
-| 7 | T43 | 17 | Block | MSAR | 6,298,675 | trained | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | 1.29 |
-| 8 | T10 | 17 | Block | Standard | 6,099,648 | trained | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | 0.37 |
-| 9 | T11 | 17 | Block | AttnRes | 6,104,448 | trained | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | 0.80 |
-| 10 | T12 | 17 | Block | mHC | 6,542,664 | trained | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | 1.10 |
-| 11 | T08 | 17 | AR | Direct hybrid | 6,547,464 | trained | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | 0.78 |
-| 12 | T38 | 17 | AR | MSAR | 6,298,675 | trained | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | 0.63 |
-| 13 | T02 | 17 | AR | Standard | 6,099,648 | trained | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | 0.21 |
-| 14 | T04 | 17 | AR | AttnRes | 6,104,448 | trained | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | 0.40 |
-| 15 | T06 | 17 | AR | mHC | 6,542,664 | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
-| 16 | T13 | 29 | Masked | Direct hybrid | 6,547,464 | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — |
-| 17 | T39 | 29 | Masked | MSAR | 6,298,675 | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
-| 18 | T15 | 29 | Masked | Standard | 6,099,648 | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
-| 19 | T17 | 29 | Masked | AttnRes | 6,104,448 | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |
-| 20 | T19 | 29 | Masked | mHC | 6,542,664 | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — |
-| 21 | T21 | 29 | Block | Direct hybrid | 6,547,464 | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
-| 22 | T44 | 29 | Block | MSAR | 6,298,675 | planned | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
-| 23 | T22 | 29 | Block | Standard | 6,099,648 | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
-| 24 | T23 | 29 | Block | AttnRes | 6,104,448 | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |
-| 25 | T24 | 29 | Block | mHC | 6,542,664 | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | — |
-| 26 | T20 | 29 | AR | Direct hybrid | 6,547,464 | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — |
-| 27 | T40 | 29 | AR | MSAR | 6,298,675 | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
-| 28 | T14 | 29 | AR | Standard | 6,099,648 | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
-| 29 | T16 | 29 | AR | AttnRes | 6,104,448 | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
-| 30 | T18 | 29 | AR | mHC | 6,542,664 | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
-| 31 | T25 | 43 | Masked | Direct hybrid | 6,547,464 | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — |
-| 32 | T41 | 43 | Masked | MSAR | 6,298,675 | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
-| 33 | T27 | 43 | Masked | Standard | 6,099,648 | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
-| 34 | T29 | 43 | Masked | AttnRes | 6,104,448 | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |
-| 35 | T31 | 43 | Masked | mHC | 6,542,664 | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — |
-| 36 | T33 | 43 | Block | Direct hybrid | 6,547,464 | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
-| 37 | T45 | 43 | Block | MSAR | 6,298,675 | planned | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
-| 38 | T34 | 43 | Block | Standard | 6,099,648 | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
-| 39 | T35 | 43 | Block | AttnRes | 6,104,448 | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |
-| 40 | T36 | 43 | Block | mHC | 6,542,664 | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | — |
-| 41 | T32 | 43 | AR | Direct hybrid | 6,547,464 | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — |
-| 42 | T42 | 43 | AR | MSAR | 6,298,675 | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
-| 43 | T26 | 43 | AR | Standard | 6,099,648 | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
-| 44 | T28 | 43 | AR | AttnRes | 6,104,448 | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
-| 45 | T30 | 43 | AR | mHC | 6,542,664 | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
+| Order | Run | Seed | Family | Residuals | Parameters | Status | Train h left | Train min est. | Eval min est. | Total min / h est. | Batch | VRAM GiB est. | Extras | Train h observed¹ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | T01 | 17 | Masked | Direct hybrid | 6,547,464 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.80 |
+| 2 | T37 | 17 | Masked | MSAR | 6,298,675 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | 0.67 |
+| 3 | T03 | 17 | Masked | Standard | 6,099,648 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | 0.22 |
+| 4 | T05 | 17 | Masked | AttnRes | 6,104,448 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | 0.42 |
+| 5 | T07 | 17 | Masked | mHC | 6,542,664 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | 0.54 |
+| 6 | T09 | 17 | Block | Direct hybrid | 6,547,464 | trained | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | 1.60 |
+| 7 | T43 | 17 | Block | MSAR | 6,298,675 | trained | — | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | 1.29 |
+| 8 | T10 | 17 | Block | Standard | 6,099,648 | trained | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | 0.37 |
+| 9 | T11 | 17 | Block | AttnRes | 6,104,448 | trained | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | 0.80 |
+| 10 | T12 | 17 | Block | mHC | 6,542,664 | trained | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | 1.10 |
+| 11 | T08 | 17 | AR | Direct hybrid | 6,547,464 | trained | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | 0.78 |
+| 12 | T38 | 17 | AR | MSAR | 6,298,675 | trained | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | 0.63 |
+| 13 | T02 | 17 | AR | Standard | 6,099,648 | trained | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | 0.21 |
+| 14 | T04 | 17 | AR | AttnRes | 6,104,448 | trained | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | 0.40 |
+| 15 | T06 | 17 | AR | mHC | 6,542,664 | planned | 0.54 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
+| 16 | T13 | 29 | Masked | Direct hybrid | 6,547,464 | planned | 0.80 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — |
+| 17 | T39 | 29 | Masked | MSAR | 6,298,675 | planned | 0.67 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
+| 18 | T15 | 29 | Masked | Standard | 6,099,648 | planned | 0.22 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
+| 19 | T17 | 29 | Masked | AttnRes | 6,104,448 | planned | 0.42 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |
+| 20 | T19 | 29 | Masked | mHC | 6,542,664 | planned | 0.54 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — |
+| 21 | T21 | 29 | Block | Direct hybrid | 6,547,464 | planned | 1.60 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
+| 22 | T44 | 29 | Block | MSAR | 6,298,675 | planned | 1.29 | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
+| 23 | T22 | 29 | Block | Standard | 6,099,648 | planned | 0.37 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
+| 24 | T23 | 29 | Block | AttnRes | 6,104,448 | planned | 0.80 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |
+| 25 | T24 | 29 | Block | mHC | 6,542,664 | planned | 1.10 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | — |
+| 26 | T20 | 29 | AR | Direct hybrid | 6,547,464 | planned | 0.78 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — |
+| 27 | T40 | 29 | AR | MSAR | 6,298,675 | planned | 0.63 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
+| 28 | T14 | 29 | AR | Standard | 6,099,648 | planned | 0.21 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
+| 29 | T16 | 29 | AR | AttnRes | 6,104,448 | planned | 0.40 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
+| 30 | T18 | 29 | AR | mHC | 6,542,664 | planned | 0.54 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
+| 31 | T25 | 43 | Masked | Direct hybrid | 6,547,464 | planned | 0.80 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — |
+| 32 | T41 | 43 | Masked | MSAR | 6,298,675 | planned | 0.67 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
+| 33 | T27 | 43 | Masked | Standard | 6,099,648 | planned | 0.22 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
+| 34 | T29 | 43 | Masked | AttnRes | 6,104,448 | planned | 0.42 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |
+| 35 | T31 | 43 | Masked | mHC | 6,542,664 | planned | 0.54 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — |
+| 36 | T33 | 43 | Block | Direct hybrid | 6,547,464 | planned | 1.60 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
+| 37 | T45 | 43 | Block | MSAR | 6,298,675 | planned | 1.29 | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
+| 38 | T34 | 43 | Block | Standard | 6,099,648 | planned | 0.37 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
+| 39 | T35 | 43 | Block | AttnRes | 6,104,448 | planned | 0.80 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |
+| 40 | T36 | 43 | Block | mHC | 6,542,664 | planned | 1.10 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | — |
+| 41 | T32 | 43 | AR | Direct hybrid | 6,547,464 | planned | 0.78 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — |
+| 42 | T42 | 43 | AR | MSAR | 6,298,675 | planned | 0.63 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
+| 43 | T26 | 43 | AR | Standard | 6,099,648 | planned | 0.21 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
+| 44 | T28 | 43 | AR | AttnRes | 6,104,448 | planned | 0.40 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
+| 45 | T30 | 43 | AR | mHC | 6,542,664 | planned | 0.54 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |

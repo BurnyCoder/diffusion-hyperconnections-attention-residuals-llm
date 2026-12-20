@@ -120,6 +120,10 @@ def render(data):
             raise ValueError("The dashboard parameter counts differ from the weight inventory")
         if page.locator("#edition dd").all_text_contents() != [s for _, s in data["highlights"]]:
             raise ValueError("The dashboard highlights differ from the saved evidence")
+        for key, target in [("hardware", "hardwareRows"), ("coverage", "seedProgress")]:
+            expected = [str(x) for row in data[key]["rows"] for x in row]
+            if page.locator(f"#{target} td").all_text_contents() != expected:
+                raise ValueError(f"{key} table differs from the saved evidence")
         page.wait_for_selector("#combinations tbody tr")
         assert page.locator("#combinations tbody tr").count() == 8
         page.wait_for_function("() => Array.from(document.images).every(i=>i.complete && i.naturalWidth)")

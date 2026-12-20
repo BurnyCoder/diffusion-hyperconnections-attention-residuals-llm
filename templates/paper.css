@@ -29,3 +29,5 @@ th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}th{background:#e8f1ee;colo
 .samples :is(th,td):last-child{width:60%;text-align:left;overflow-wrap:anywhere}
 .samples td:last-child{font:14px/1.27 Georgia,serif}
 .samples tr td:nth-child(2){font-weight:600;color:#164c4c}
+.hardware table{font-size:12px}.hardware :is(th,td){padding:7px 3px}
+.hardware :is(th,td):nth-child(4){text-align:left}
