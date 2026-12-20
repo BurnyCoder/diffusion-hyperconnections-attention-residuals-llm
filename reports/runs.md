@@ -2,17 +2,17 @@
 
 ## Progress and key results
 
-**2026-12-20 18:54 UTC** · 24 of 45 trained, 21 training runs left. Validation checks on frozen weights finished for 24 models. 0 of 45 held-out evaluations complete. Saved updates cover 393,216 of 737,280 (53.33%). 344,064 training updates remain (46.67%).
+**2026-12-20 19:18 UTC** · 24 of 45 trained, 21 training runs left. Validation checks on frozen weights finished for 24 models. 0 of 45 held-out evaluations complete. Saved updates cover 398,951 of 737,280 (54.11%). 338,329 training updates remain (45.89%).
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T24 (block diffusion, mHC, seed 29). Estimated training left for this run is 65.9 minutes. Next in order is T20 (autoregression, Direct hybrid, seed 29).
+**First unfinished training run** · T24 (block diffusion, mHC, seed 29) has 5,735 saved updates. At update 5,735, validation loss was 2.14968 and token accuracy was 50.04%. Estimated training left for this run is 42.9 minutes. Next in order is T20 (autoregression, Direct hybrid, seed 29).
 
 **Last completed training** · T23 (block diffusion, AttnRes, seed 29) reached 1.82421 validation loss and 55.32% token accuracy in 48.0 active minutes. Mean GPU use was 95.4% and mean CPU use was 0.97 cores. Peak tensor allocation was 1.25 GiB and peak process RAM was 2.61 GiB.
 
-**Time and cost** · 16.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.899 kWh. Matched runs suggest about 0.743 kWh for remaining updates.
+**Time and cost** · 16.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.899 kWh. Partial runs add about 0.021 kWh through their saved steps. Matched runs suggest about 0.722 kWh for remaining updates.
 
-**Time remaining** · About 13.9 h of active training remain. Including the median 2.9 min between runs gives about 14.9 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
+**Time remaining** · About 13.5 h of active training remain. Including the median 2.9 min between runs gives about 14.5 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -41,7 +41,7 @@
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 0/15 | 245,760 | 0.0 | 0.00 |
-| 29 | 9/15 | 0/15 | 147,456 | 217.9 | 3.63 |
+| 29 | 9/15 | 0/15 | 153,191 | 194.8 | 3.25 |
 | 43 | 0/15 | 0/15 | 0 | 615.9 | 10.26 |
 
 ## Model sizes
@@ -88,6 +88,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T44 | 29 | Block | MSAR | 75.9 | 96.2 | 0.68 | 3.72 | 0.80 | 2.58 | 23.50 | 69.44 |
 | T22 | 29 | Block | Standard | 21.5 | 89.9 | 0.60 | 3.54 | 0.97 | 2.61 | 23.30 | 18.91 |
 | T23 | 29 | Block | AttnRes | 48.0 | 95.4 | 1.25 | 4.24 | 0.97 | 2.61 | 23.28 | 43.56 |
+| T24* | 29 | Block | mHC | 22.7 | 96.2 | 1.50 | 4.55 | 0.87 | 2.62 | 23.20 | 20.95 |
 
 <!-- original matrix -->
 The [compute report](compute.md) gives two estimates of training time remaining, the per-seed breakdown and GPU energy during recorded updates. The [live monitor](http://127.0.0.1:8765/#monitor) shows the current update and resource readings.
