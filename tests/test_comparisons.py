@@ -22,6 +22,24 @@ def toy(name, style, value, step=10, seed="17"):
     )
 
 
+def test_paper_examples_match_the_table():
+    """Keep the original sample, including markup characters, until the target renderer escapes it."""
+    import pytest
+
+    from residual_lab.comparisons import matched_story
+    from residual_lab.paper import html_table
+
+    group = {"hybrid": toy("T01", "hybrid", 2.0), "standard": toy("T03", "standard", 3.0)}
+    (prompt, reference), rows = matched_story(group)
+    assert prompt == "a" and reference == "b"
+    assert [row[0] for row in rows] == ["T03", "T01"]
+    assert rows[-1][-1] == " |story\n<model>"
+    assert "&lt;model&gt;" in html_table(["Run", "Method", "Loss", "Accuracy", "Text"], rows)
+    group["hybrid"]["validation"][-1]["example"]["reference"] = "another ending"
+    with pytest.raises(ValueError, match="Mismatched"):
+        matched_story(group)
+
+
 def test_completion_required_at_identical_seed():
     """Never use the last measurement of another seed or an unfinished baseline as a control."""
     data = dict(

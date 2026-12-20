@@ -37,6 +37,8 @@ These are interventions on one trained network. The [numerical audit](reports/re
 
 In the [first matched training comparison](reports/reviews/11-T03.md), the hybrid assigned more probability to the actual story continuations than the standard masked model. Standard residuals trained faster and used less GPU memory. The [first MSAR checkpoint](reports/reviews/10-T37.md) had slightly lower loss than the hybrid, with a paired interval that includes zero. These observations concern validation on the first seed. Neither comparison establishes that the hybrid needs both paths or that diffusion benefits more than autoregression.
 
+In the [first complete masked set](reports/reviews/13-masked-seed-17.md), the hybrid narrowly improved on mHC alone in average loss. The paired interval includes zero. Adding up the separate gains would overpredict what the hybrid gained on this seed, though the interaction interval also includes zero. Replacing learned stream mixing with the identity matrix damaged mHC alone more than the hybrid. This difference across separately trained networks cannot establish that one pathway compensates for the other. See the [paired changes and intervals](reports/validation-effects.md).
+
 ![T01 continuation and reconstruction loss changes with paired 95% document intervals](docs/figures/interventions-T01.svg)
 
 ## Reproduce the corpus

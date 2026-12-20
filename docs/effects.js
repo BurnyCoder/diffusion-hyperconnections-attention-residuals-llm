@@ -4,6 +4,9 @@
 
 const effectNames = {
   G: ["Standard − hybrid", "Does the direct combination improve on ordinary residuals?"],
+  "B-M": ["Standard − mHC", "What changes if we add only persistent streams?"],
+  "B-A": ["Standard − AttnRes", "What changes if we add only attention over depth?"],
+  "B-MSAR": ["Standard − MSAR", "What changes if we use temporary convolution views?"],
   "M-J": ["mHC − hybrid", "Does adding depth attention help a model with mHC?"],
   "A-J": ["AttnRes − hybrid", "Does adding mHC help a model with depth attention?"],
   S: ["Gain beyond addition", "Joint gain minus the sum of both individual gains."],
@@ -51,8 +54,10 @@ function showEffects() {
   const panel = byId("effectPanel").value, group = byId("effectGroup").value;
   const validation = panel === "validation";
   const estimates = validation ? data.validation_effects : data.analysis[panel];
-  const rows = Object.entries(estimates || {}).filter(([key]) =>
-    group === "across" ? !key.includes(".") : key.startsWith(group + "."));
+  const rows = group === "across" ?
+    Object.entries(estimates || {}).filter(([key]) => !key.includes(".")) :
+    Object.keys(effectNames).map(term => group + "." + term)
+      .filter(key => estimates?.[key]).map(key => [key, estimates[key]]);
   byId("effectSource").href = data.repo + "/blob/main/reports/" +
     (validation ? "validation-effects.md" : "endpoints.md");
   byId("effectGuide").textContent = group === "across" ?
@@ -61,7 +66,7 @@ function showEffects() {
   const container = byId("effectRows");
   container.replaceChildren();
   const scope = validation ?
-    "These repeatedly monitored validation scores are exploratory. Only the story test decides the primary comparison." :
+    "These monitored validation scores are exploratory. Extra comparisons with standard residuals were added after the first AttnRes run. Only the story test decides the primary comparison." :
     panel === "test" ? "The primary comparison is the masked minus AR hybrid gain across all three seeds." :
     "Transfer is a separate check on educational web pages.";
   byId("effectCaption").textContent = scope;
