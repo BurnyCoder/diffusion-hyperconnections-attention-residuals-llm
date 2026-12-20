@@ -1,0 +1,35 @@
+# T08 · AR · Direct hybrid · seed 17
+
+Status **partial** · [6,547,464 parameters](../../parameters.md) · [Machine record](../../../results/T08/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
+
+Validation loss changed by -6.80017 nats per token from initialization to update 8,192. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+
+The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
+
+| Update | Loss | Perplexity | Token accuracy | Elapsed min |
+| --- | --- | --- | --- | --- |
+| 0 | 8.34904 | 4226.133 | 0.0% | 0.02 |
+| 820 | 2.72134 | 15.201 | 44.1% | 2.32 |
+| 1639 | 2.07461 | 7.961 | 52.1% | 4.65 |
+| 2458 | 1.87998 | 6.553 | 54.9% | 7.04 |
+| 3277 | 1.79391 | 6.013 | 56.3% | 9.47 |
+| 4096 | 1.72281 | 5.600 | 57.2% | 11.85 |
+| 4916 | 1.67695 | 5.349 | 58.1% | 14.23 |
+| 5735 | 1.63316 | 5.120 | 58.9% | 16.58 |
+| 6554 | 1.60494 | 4.978 | 59.7% | 18.93 |
+| 7373 | 1.57033 | 4.808 | 59.6% | 21.33 |
+| 8192 | 1.54887 | 4.706 | 60.1% | 23.64 |
+
+## Validation example
+
+The generated continuation is sampled without reference answers. Its tokens can differ from the most likely teacher-forced predictions used to calculate accuracy.
+
+**Prefix**  the drum. He played it every day, and everyone liked to listen.
+One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.
+In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
+
+**Sample**  drum again. From that day on, Tim and the bird played together, and they both had fun. They lived happily in the town, happy and tired from
+
+**Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
+
+Final weights pending · [Experiment index](../experiments.md).
