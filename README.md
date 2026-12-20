@@ -18,7 +18,7 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 ## Progress and key results
 
-**2026-12-20 14:42 UTC** · 20 of 45 trained, 25 training runs left. Validation checks on frozen weights finished for 19 models. 0 of 45 held-out evaluations complete. Saved updates cover 327,680 of 737,280 (44.44%). 409,600 training updates remain (55.56%).
+**2026-12-20 14:44 UTC** · 20 of 45 trained, 25 training runs left. Validation checks on frozen weights finished for 20 models. 0 of 45 held-out evaluations complete. Saved updates cover 327,680 of 737,280 (44.44%). 409,600 training updates remain (55.56%).
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
