@@ -8,7 +8,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
 
-from .art import FIGURES
+from .art import FIGURES, LABELS
 from .combinations import KEY, LIMIT, TITLE, html_combinations
 from .paper import manuscript
 from .reports import REPORTS
@@ -20,6 +20,14 @@ def poster(data, tall):
     width, height = (1440, 2620) if tall else (1600, 900)
     stage = f"{data['trained']} / {len(data['runs'])} trained &nbsp; · &nbsp; {data['evaluated']} evaluated on held-out data"
     caption = escape(data["conclusion"])
+    row = next((r for r in reversed(data["runs"]) if r["validation"]), None)
+    if row:
+        p = row["validation"][-1]
+        stage += f" &nbsp; · &nbsp; Validation {row['id']} at {p['step']:,} updates &nbsp; · &nbsp; {p['nll']:.4f} nats/token"
+    measurement = ""
+    if tall and row:
+        measurement = f"""<h2>Latest validation · {row["id"]} · {LABELS[row["family"]]} · {LABELS[row["residual"]]} · seed {row["seed"]}</h2>
+        <p>With the true preceding tokens supplied, the model predicted {100 * p["accuracy"]:.2f}% of the hidden tokens correctly. At initialization its loss was {row["validation"][0]["nll"]:.4f} nats per token. This trajectory alone cannot identify a gain over another architecture.</p>"""
     updates = f"{data['updates']:,} updates per run" if data["updates"] else "Training tier pending"
     extra = (
         f"""<h2>{TITLE}</h2><p class="key">{KEY}</p>{html_combinations()}<p class="key">{LIMIT}</p>
@@ -56,7 +64,7 @@ def poster(data, tall):
     <img src="figures/hybrid.svg"><p>Four persistent streams and a weighted read of earlier layers supply one shared sublayer.</p></article>
     <article><h2 style="color:#6751ae">Multi-Stream Attention Residuals</h2>
     <img src="figures/msar.svg"><p>Keep a raw view and three filtered views. Each one attends over depth before the model combines them.</p></article></div>
-    {extra}<div class="bar"><strong>{stage}</strong>{caption}</div></main>
+    {extra}{measurement}<div class="bar"><strong>{stage}</strong>{caption}</div></main>
     <footer><span>Libor “Burny” Burian &nbsp; · &nbsp; Hypercurious Lab</span><span>96 visible tokens &nbsp; / &nbsp; 32 scored tokens &nbsp; / &nbsp; TinyStories</span></footer>""",
         width,
         height,
