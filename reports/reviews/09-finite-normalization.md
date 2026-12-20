@@ -1,0 +1,11 @@
+# What caused the column-sum error in T01?
+
+[Input and output statistics](../../results/T01/balance.json) · [Cross-run table](../interventions.md#finite-normalization-in-mhc) · [Audit procedure](../../src/residual_lab/balance.py) · [Post hoc status](../amendments.md)
+
+**Problem.** The model follows [Xie et al.](https://arxiv.org/html/2512.24880v2#S4.SS2) and stops after the registered finite number of scaling cycles. The final row scaling guarantees normalized rows up to rounding. It can disturb column sums. The [first trace](../../results/T01/diagnostics.json) showed substantial column residuals. Alternative explanations include a kernel error or limited precision.
+
+**Test.** Replay the exact diagnostic batch, requiring agreement with the archived per-layer maxima and unchanged hidden states. Capture every input score matrix and its actual output. Check the original calculation against independently implemented log-space scaling in double precision. Then continue the same scaling on the same scores for more cycles. Inspect each token before aggregating, following the motivation in [Yang and Gao, §4.3](https://arxiv.org/html/2601.05732v1#S4.SS3).
+
+**Finding.** The FP64 calculation reproduced the large column errors at the registered cycle count. Its largest entrywise difference from the original kernel was much smaller than the column errors. Increasing the count substantially reduced their median and maximum. The cross-depth transport product had a smaller maximum column error than the most imbalanced individual matrix in this batch. The [full measurements](../interventions.md#finite-normalization-in-mhc) include both counts above the specified thresholds and all reference calculations.
+
+**Decision.** The finite iteration count explains the observed discrepancy on these inputs. Describe the constraint as approximate. Do not claim exact preservation of column sums or the stability guarantees of an exact doubly stochastic matrix. The product omits writes, reads, nonlinear sublayers and the depth path. No inference about the stability of the full network follows. Do not switch to a different parameterization or increase the training count in response to this diagnostic. The same descriptive audit will accompany the other checkpoints with a stream mixer.
