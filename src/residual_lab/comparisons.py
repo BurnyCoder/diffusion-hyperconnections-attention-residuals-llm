@@ -56,6 +56,9 @@ def run_cell(run, updates):
         detail = fmt(run["validation"][-1]["nll"], 5)
     elif state == "partial" and updates and run.get("step") is not None:
         detail = f"{100 * run['step'] // updates}% saved"
+    elif state == "postponed":
+        # A breakable label keeps both effect estimates visible on narrow model cards.
+        detail = "On hold"
     else:
         detail = state.capitalize()
     return f"{run['id']}<br>{detail}"
@@ -82,7 +85,7 @@ def validation_table(data):
     return (
         "### Matched final validation loss\n\n"
         "Each model cell shows a run ID and its final loss or training status. A percentage counts saved "
-        "updates in an unfinished run. Only completed runs contribute to the two differences. "
+        "updates in an unfinished run. On hold means postponed. Only completed runs contribute to the two differences. "
         "Each row compares the same validation stories, seed and number of training updates. "
         "Lower loss in nats per target token is better. A positive difference favors the method "
         "on the right of the subtraction sign. A dash means the comparison is pending. "
