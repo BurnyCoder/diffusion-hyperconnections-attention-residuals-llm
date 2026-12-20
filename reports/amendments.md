@@ -2,6 +2,12 @@
 
 Record date, stage, changed rule, reason, data already accessed and affected jobs. The initial register is [preregistration.md](preregistration.md). No amendments at registration.
 
+## Exact target overlap after the first held-out results
+
+After the seed-17 evaluations and the seed-29 masked hybrid result were visible, we added an [exact token check](../src/residual_lab/target_overlap.py). The original [screen](preregistration.md#data-boundaries) is defined on normalized documents and long word spans. This additional check asks whether a complete scored suffix occurs anywhere inside an actual training crop. It follows the exact-substring motivation of [Lee et al.](https://aclanthology.org/2022.acl-long.577/). Its unit is the model’s full continuation, which can be shorter than the preregistered word threshold.
+
+For each active seed separately, scan every valid start in each locked source crop for the exact suffix of every validation, story test and web example. Count complete windows separately. Retain all matching coordinates, report the number of affected documents and occurrences, and keep every original example in the scores regardless of the result. No investigation of shorter fragments, re-tokenized paraphrases, raw corpus coverage or semantic overlap is implied. This is post hoc and does not change model selection, predictions, intervals or inference.
+
 ## Preserving context-removed prompts during evaluation
 
 The [first held-out evaluation](../results/T01/evaluation.json) finished after the [checkpoint freeze](../results/frozen-checkpoints.json). The independent record check stopped publication when the archived text of the control prompt failed to match the frozen input. In the writer, the field named `removed` was reused after scoring to hold the two control decisions. Those decisions now live under `wins` with the intact and random decisions. The original prompt fields remain unchanged.

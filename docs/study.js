@@ -6,7 +6,7 @@ const label={standard:"Standard",mhc:"mHC",attnres:"Block AttnRes",hybrid:"Direc
 const designs={
   hybrid:"A sublayer reads a sum of two vectors. One comes from four persistent streams and the other from earlier depth groups. Both paths receive the same new output.",
   standard:"The model adds the output of each sublayer to a single running representation of the token.",
-  mhc:"Four persistent streams supply the input. A near doubly stochastic matrix mixes the old streams and learned gates distribute the new output.",
+  mhc:"A learned matrix mixes four streams. Alternating column and row normalization aims for sums of one. After the fixed number of rounds, some columns still miss that target.",
   attnres:"Each sublayer has a learned query. It assigns different weights to the embedding and earlier groups of four sublayer outputs, independently at every token.",
   msar:"Each earlier source supplies four views. Three use causal filters of width 4, 8 and 12. The model retrieves a vector within each view, then combines them with sigmoid gates."
 };
@@ -190,13 +190,19 @@ function render(){
   byId("phase").textContent=[current.id,label[current.family],label[current.residual],sizeOf(current.residual)+" parameters","seed "+current.seed,stage,local?.progress,
     step!=null?"update "+step+" / "+(local?.total||data.updates||"—"):""].filter(Boolean).join("  ·  ");
   byId("resources").replaceChildren();
-  for(const [k,v,unit] of [["GPU",sensor?.gpu_pct??current.gpu," %"],["Tensor VRAM",sensor?.allocated_gib??current.vram," GiB peak"],
-    ["Device VRAM",sensor?.device_gib??current.device,sensor?" GiB":" GiB peak"],["GPU power",sensor?.power_w??current.power," W"],
-    ["CPU",sensor?.cpu_cores??current.cpu," cores"],["Process RAM",sensor?.ram_gib??current.ram,sensor?" GiB":" GiB peak"],["Rate",local?.latest?.source_tps??current.tps," tok/s"],
-    ["Val. loss",latest?.nll," nats"],["Val. accuracy",latest?.accuracy!=null?latest.accuracy*100:null," %"]]){
-    if(v!=null)byId("resources").append(node("span",k+" "+num(v,k==="Rate"?0:k==="Val. loss"?4:2)+unit));
+  // Never substitute a training peak for a missing sensor reading during generation.
+  const savedOrLive=(key,saved)=>sensor?sensor[key]:saved;
+  const memory=sensor?" GiB":" GiB peak";
+  byId("resourceScope").textContent=sensor?"Sensor readings for the latest local activity":"Recorded training resources";
+  for(const [k,v,unit] of [["GPU",savedOrLive("gpu_pct",current.gpu)," %"],["Tensor VRAM",savedOrLive("allocated_gib",current.vram)," GiB peak"],
+    ["Device VRAM",savedOrLive("device_gib",current.device),memory],["GPU power",savedOrLive("power_w",current.power)," W"],
+    ["CPU",savedOrLive("cpu_cores",current.cpu)," cores"],["Process RAM",savedOrLive("ram_gib",current.ram),memory],
+    ["System RAM",savedOrLive("host_ram_gib",current.host_ram),memory],["Training",sensor?local.latest.source_tps:current.tps," tok/s"],
+    ["Val. loss",latest?.nll," nats"],["Val. accuracy",latest?.accuracy!=null?latest.accuracy*100:null," %"],
+    ["Story test",current.test," nats"],["Web test",current.web," nats"]]){
+    if(v!=null)byId("resources").append(node("span",k+" "+num(v,k==="Training"?0:unit===" nats"?5:2)+unit));
   }
-  for(const [k,v] of Object.entries(local?.scores||{}))
+  for(const [k,v] of Object.entries(local?.phase==="Evaluation complete"&&current.stage==="evaluated"?{}:local?.scores||{}))
     byId("resources").append(node("span",k.replaceAll("_"," ")+" "+num(v,5)));
   const recent=metric==="objective"||metric==="speed";
   chart(recent?(local?.curve||[]).map(p=>[p[0],p[metric==="speed"?2:1]]):panels.map(p=>[p.step,p[metric]]),metric);
@@ -217,7 +223,14 @@ function render(){
     if(byId("filter").value&&row.family!==byId("filter").value)continue;
     const r=node("tr",null,current.id===row.id?"active":"");
     const cell=node("td");
-    cell.append(openRun(row.id));r.append(node("td",row.order),cell);
+    cell.append(openRun(row.id));
+    if(row.replay_exact){
+      const link=node("a","Chat ↗");
+      link.href="chat.html?run="+row.id;
+      link.setAttribute("aria-label","Chat with "+row.id);
+      cell.append(link);
+    }
+    r.append(node("td",row.order),cell);
     const count=node("td",sizeOf(row.residual));count.dataset.size=row.residual;
     r.append(node("td",row.seed),node("td",label[row.family]),node("td",label[row.residual]),count);
     for(const field of [live?.run===row.id?live.phase:row.stage,
@@ -241,7 +254,15 @@ function showHighlights(){
   byId("heldGains").hidden=!data.heldOut?.rows?.length;
   showTable("heldRows",data.heldOut);
   byId("heldNote").textContent=data.heldOut?.note||"";
+  byId("probePanel").hidden=!data.secondary?.length;
+  if(data.secondary?.length){
+    byId("probeChart").src="figures/paired-controls.svg?at="+encodeURIComponent(data.utc);
+    byId("probeReport").href=data.repo+"/blob/main/reports/endpoints.md";
+  }
   showTable("seedProgress",data.coverage);
+  byId("matchedCosts").hidden=!data.matched_costs?.rows?.length;
+  showTable("costRows",data.matched_costs);
+  byId("costNote").textContent=data.matched_costs?.note||"";
   showTable("hardwareRows",data.hardware);
   byId("hardwareNote").textContent=data.hardware?.note||"";
   byId("generationHardware").hidden=!data.inference?.rows?.length;

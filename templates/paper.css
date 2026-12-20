@@ -13,6 +13,7 @@ p{margin:5px 0 12px}a{color:#006f69;text-decoration:underline;text-underline-off
 .eq{font:italic 17px/1.45 Georgia;text-align:center;border-block:1px solid #dfe6e2;padding:6px 0;margin:11px 0}
 figure{margin:12px 0}figure img{display:block;width:100%;margin:auto}img.small{max-width:510px}
 .readouts{display:block;width:90%;margin:7px auto}
+.secondary figure img{max-width:595px}
 figcaption,.note,.refs{font:13px/1.48 "Segoe UI",sans-serif;color:#40575e;margin-top:8px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}.cols figure{margin:0}
 table{width:100%;border-collapse:collapse;font:13px/1.32 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;margin:12px 0}

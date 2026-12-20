@@ -10,6 +10,7 @@ from .compute import HARDWARE_COLUMNS, HARDWARE_NOTE, SEED_COLUMNS, hardware_row
 from .context import RESULTS, ROOT, STUDY, read
 from .denoising_art import TRACE, transcript
 from .endpoints import SPLITS
+from .interpretation import matched_answer
 from .mechanisms import intervention_figure
 from .paired_animation import decisions
 from .paired_animation import samples as paired_samples
@@ -121,6 +122,7 @@ def manuscript(data, validation=None, profiles=None):
         f"{data['trained']}/{size} trained, {data['evaluated']}/{size} evaluated and {deferred} postponed."
     )
     conclusion = escape(data["conclusion"])
+    message = escape(matched_answer(data))
     external = read(RESULTS / "literature/pairings.json")
     pile = external["qin"]["values"]
     page(
@@ -128,7 +130,7 @@ def manuscript(data, validation=None, profiles=None):
         f"""
     <h1>Do residual streams and depth attention help text diffusion more than autoregression?</h1>
     <div class="authors"><b>Libor “Burny” Burian</b> &nbsp;·&nbsp; Hypercurious Lab<br>burian.lib@gmail.com &nbsp;·&nbsp; {day} &nbsp;·&nbsp; {link("reports/preregistration.md", "Preregistration")}</div>
-    <div class="abstract"><b>Abstract.</b> Does combining residual streams with depth attention help masked diffusion more than causal prediction? We test three objectives and five residual paths in {span(sizes)}-parameter Transformers. The amended design pairs objectives only on seed 17. {stage} {conclusion}</div>
+    <div class="abstract"><b>Abstract.</b> Does combining residual streams with depth attention help masked diffusion more than causal prediction? We test three objectives and five residual paths in {span(sizes)}-parameter Transformers. {stage} {message} {conclusion}</div>
     <h2>1 &nbsp; Question and motivation</h2>
     <p>A residual sum is cheap but compresses a layer's history into one state. Manifold-constrained hyper-connections (mHC) keep several states. Block Attention Residuals (AttnRes) retrieve earlier layers. Multi-Stream Attention Residuals (MSAR) construct several views of each source. {cite(1, 2, 3)}</p>
     <p>A denoiser must retain visible text while predicting missing tokens. The two paths might route evidence differently at these positions or duplicate each other. We test the hybrid's gain, whether it exceeds the sum of the separate gains and how both depend on the objective. {cite(4)}</p>
@@ -149,14 +151,21 @@ def manuscript(data, validation=None, profiles=None):
     )
     if data.get("highlights"):
         # Keep the operational record and the longer scientific comparisons readable at full coverage.
-        status, comparisons, tested = [], [], []
+        status, comparisons, tested, costs, secondary = [], [], [], [], []
         section = status
         for label, statement in data["highlights"]:
+            if label == "Training overlap":
+                # This post hoc diagnostic belongs with the endpoint checks below.
+                continue
             if label == "How to read validation":
                 section = comparisons
             target = tested if label.startswith("Test · ") else section
             if label == "What we see on validation":
                 target = comparisons
+            if label in ("Test · Interaction", "Test · Size of the difference"):
+                target = costs
+            if label in ("Test · Fact changes", "Test · Faster generation", "Test · Generation"):
+                target = secondary
             target.append(f"<p><b>{escape(label.removeprefix('Test · '))}</b> · {escape(statement)}</p>")
         page(
             "Research progress · training and evaluation",
@@ -187,6 +196,49 @@ def manuscript(data, validation=None, profiles=None):
                 <p>Gain beyond addition measures how much the joint gain exceeds the sum of the two individual gains. The last groups compare gains across objectives. The MSAR gain is hybrid loss minus MSAR loss.</p>
                 <p class="note">{link("reports/endpoints.md", "Underlying estimates by seed")} ·
                 {link("results/analysis.json", "Numeric record")}</p>""",
+            )
+        if paired := data.get("matched_costs", {}).get("rows"):
+            # Training labels are shared within a family and seed. Show the real counts for each row.
+            counts = []
+            for family, seed, *_ in paired:
+                work = {
+                    (row["targets"], row["processed"])
+                    for row in data["runs"]
+                    if row["stage"] == "evaluated"
+                    and row["seed"] == seed
+                    and LABELS[row["family"]] == family
+                }
+                ((targets, positions),) = work
+                counts.append(
+                    [family, seed, f"{plan['common_tokens']:,}", f"{positions:,}", f"{targets:,}"]
+                )
+            page(
+                "Held-out results · training and inference",
+                f"""<h2>What did the hybrid gain and cost?</h2>
+                <div class="edition">{"".join(costs)}</div>
+                <h3>Prediction quality and speed</h3>
+                <div class="hardware">{html_table(data["matched_costs"]["columns"], paired)}</div>
+                <p>{escape(data["matched_costs"]["note"])}</p>
+                <h3>Equal training text leaves unequal supervision</h3>
+                {html_table(["Family", "Seed", "Source tokens", "Processed positions", "Prediction targets"], counts)}
+                <p>Each model trains on {plan["common_windows"]:,} distinct story crops.
+                Denoisers predict corrupted positions. Block diffusion processes clean and noisy copies.
+                Autoregression predicts every text token. Holding exposure fixed leaves differences in
+                supervision, compute and parameter count.</p>
+                <p class="note">{link("reports/progress.md", "Counts and costs")} ·
+                {link("reports/training-exposure.md", "Overlap across seeds")} ·
+                {link("reports/endpoints.md", "Effects and timings")} ·
+                <a href="{PAGES}chat.html">Chat with the models</a></p>""",
+            )
+        if secondary:
+            page(
+                "Secondary tests · matched questions and generation",
+                f"""<h2>Fact changes and generation speed</h2>
+                <div class="edition">{"".join(secondary)}</div>
+                <div class="secondary">{fig("paired-controls", "Each row uses the same checkpoint for both question subsets. The speed and loss columns compare reveal policies within a model. Each group of four positions is selected before revealing any of them.")}</div>
+                <p class="note">{link("reports/endpoints.md", "Accuracy intervals, random controls and both batch sizes")} ·
+                {link("reports/reviews/06-reasoning-cues.md", "Lexical shortcut")} ·
+                {link("reports/compute.md", "Hardware use")}</p>""",
             )
         if comparisons:
             page(
@@ -244,7 +296,8 @@ def manuscript(data, validation=None, profiles=None):
     <p>A mean D at or below zero misses the direction predicted. An absolute masked benefit also requires positive masked G. The separate interaction S measures gain above addition. The difference in S across objectives is the three-way interaction. MSAR is a separate secondary comparator.</p>
     <p>Average matched document differences over seeds first. Bootstrap documents 10,000 times with seed 2026 and report percentile limits. Consistent positive evidence requires all three seed differences and the full conditional interval above zero. Apply the mirror rule for reversal. A 1% perplexity ratio advantage corresponds to ln(1.01). Report the three seeds separately. The interval is conditional on the trained checkpoints.</p>
     <h3>4.3 &nbsp; Reasoning and mechanisms</h3>
-    <p>Each task has 256 matched prompt pairs. A changed fact flips the correct single-token completion. Both strict wins are required for pair accuracy. Removed-fact and independent fair-coin controls expose shortcuts. Frozen interventions remove reads, force uniform attention, change mixing or replace gates by calibrated averages. {cite(4, 12, 13)} {link("reports/preregistration.md", "Analysis plan")}</p>""",
+    <p>Each task has 256 matched prompt pairs. A changed fact flips the correct single-token completion. Both strict wins are required for pair accuracy. Removed-fact and independent fair-coin controls expose shortcuts. Frozen interventions remove reads, force uniform attention, change mixing or replace gates by calibrated averages. {cite(4, 12, 13)} {link("reports/preregistration.md", "Analysis plan")}</p>
+    <p class="note">{escape(data.get("target_overlap") or "")} {link("reports/training-exposure.md", "Training exposure and overlap")}</p>""",
     )
     prior = (
         f"Hardware calibration selected {data['updates']:,} updates per run. Tier selection uses the "
@@ -270,7 +323,7 @@ def manuscript(data, validation=None, profiles=None):
         findings = "<p>No model outputs are available yet. Training loss, paired story loss, reasoning accuracy, latency and control effects remain unmeasured.</p>"
     check = data["tests"]
     tests = (
-        f"{check['passed']} checks passed, {check['failed']} failed and {check['skipped']} skipped. "
+        f"Training preflight had {check['passed']} checks passed, {check['failed']} failed and {check['skipped']} skipped. "
         f"{link('results/verification.json', 'Test record')}"
         if check
         else "Model verification is pending."
@@ -286,7 +339,7 @@ def manuscript(data, validation=None, profiles=None):
     <p>Removing a read tests sensitivity to altered inputs. Separate training runs test the effect of omitting that pathway from the start. A nonpositive swapped-minus-matched gate effect fails the role-matching prediction.</p>
     <h2>6 &nbsp; Limitations and conclusion</h2>
     <p>Routing adds parameters. Target counts and block processing costs differ. Fixed order can confound speed with thermal drift. Diffusion uses seeds 17 and 29. Only seed 17 includes autoregression. Synthetic fact pairs cannot establish general reasoning ability.</p>
-    <p>The original decision requires twelve checkpoints across three matched seeds. The amended study has only one matched seed for this question. Appendix C reports the available contrasts. {link("reports/endpoints.md", "Held-out scores and controls")}</p>
+    <p>The original decision requires twelve checkpoints across three matched seeds. The amended study has only one matched seed for this question. Appendix C reports the available contrasts. {link("reports/endpoints.md", "Held-out scores and controls")} · {link("reports/reviews/36-held-out-evidence.md", "Archive checks and limitations")}</p>
     <p class="note">One local GPU, zero cloud rental. Device sensors measure power. Electricity cost is unknown. {link("reports/runs.md", "Resource assumptions")}</p>""",
     )
     for seed in STUDY["seed_order"]:

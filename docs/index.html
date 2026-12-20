@@ -31,6 +31,11 @@
 <p class="note" id="heldNote"></p>
 <div class="table"><table id="heldRows" aria-label="Held-out comparisons and matched seed counts"></table></div>
 <a href="#effects">Compare paired document intervals ↓</a>
+<div id="probePanel" hidden>
+<h3>Fact changes and generation speed</h3>
+<a href="figures/paired-controls.svg" aria-label="Open the full-size figure of paired questions and generation costs"><img id="probeChart" style="width:100%;height:auto" alt="Accuracy for two kinds of paired questions, tokens per second ratios and generation loss changes by checkpoint"></a>
+<a id="probeReport" href="#">Read all controls and uncertainty intervals ↗</a>
+</div>
 </div>
 <h3>Remaining training by seed</h3>
 <div class="table"><table id="seedProgress" aria-label="Training and evaluation progress by seed"></table></div>
@@ -65,6 +70,7 @@
 <a id="compute" href="#">Read the time and energy calculations ↗</a>
 </details>
 <div id="coverage" hidden><progress id="steps" aria-label="Fraction of scheduled training completed"></progress><span id="schedule"></span></div>
+<p class="note" id="resourceScope"></p>
 <div id="resources"></div><div id="plot" role="img"></div>
 <div class="split"><p class="note" id="axisnote"></p><span id="clock" class="note"></span></div>
 <div id="example"></div>
@@ -136,6 +142,12 @@
 <div class="view"><div><p id="access"></p><p class="note">Select a query along this illustrative sequence. A highlighted square is an allowed attention key. Each numbered group represents one block. The experiment uses 16 tokens per block.</p></div><div><div id="tokens"></div><div class="legend"><span>■ Allowed</span><span>□ Hidden</span><span>◆ Query</span></div></div></div></section>
 <section class="band" id="hardware">
 <div class="eyebrow">Training cost</div><h2>Hardware and energy</h2>
+<div id="matchedCosts" hidden>
+<h3>What did the hybrid gain and cost?</h3>
+<p id="costNote" class="note"></p>
+<div class="table"><table id="costRows" aria-label="Story loss, training time and generation throughput for each matched pair"></table></div>
+<h3>Training resources by checkpoint</h3>
+</div>
 <p id="hardwareNote" class="note"></p>
 <div class="table"><table id="hardwareRows" aria-label="Measured resources by training run"></table></div>
 <div id="generationHardware" hidden>
@@ -148,7 +160,7 @@
 <section class="band" id="runs"><div class="split"><div><div class="eyebrow">04 &nbsp; / &nbsp; Results</div><h2>Run matrix</h2></div>
 <div class="selectors"><label>Seed <select id="seed"><option value="">All</option><option>17</option><option>29</option><option>43</option></select></label>
 <label>Family <select id="filter"><option value="">All</option><option value="masked">Masked</option><option value="block">Block</option><option value="ar">AR</option></select></label></div></div>
-<p id="finding"></p><p class="note">Select a run ID to inspect its training record. Loss is in nats per target token. Lower is better. Dashes mark unavailable measurements. Hours count active training including validation. The resource ledger includes interruptions.</p>
+<p id="finding"></p><p class="note">Select a run ID to inspect its training record or Chat to try that checkpoint. Loss is in nats per target token. Lower is better. Dashes mark unavailable measurements. Hours count active training including validation. The resource ledger includes interruptions.</p>
 <div class="table"><table><thead><tr><th>Order</th><th>ID</th><th>Seed</th><th>Family</th><th>Residuals</th><th>Parameters</th><th>Status</th><th>Hours</th><th>Val. loss</th><th>Test loss</th><th>Web loss</th><th>Pair recall</th><th>Pair deduction</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <footer><span>Libor “Burny” Burian · Hypercurious Lab</span><div class="links"><a id="source" href="#">GitHub ↗</a><a id="hub" href="#">Model collection ↗</a><a href="#top">Top ↑</a></div></footer>
 </main></body></html>

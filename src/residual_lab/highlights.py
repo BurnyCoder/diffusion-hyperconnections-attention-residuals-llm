@@ -7,6 +7,7 @@ The preregistered verdict comes separately from the held-out analysis in reports
 from .art import LABELS
 from .comparisons import grouped
 from .evaluation_time import timing_text
+from .interpretation import matched_answer, practical_size
 from .scope import included
 from .validation_effects import signed
 
@@ -187,6 +188,25 @@ def held_out_findings(analysis):
             ]
         )
         rows.extend([f"Test · {label}", text] for label, text in stories)
+    interactions = []
+    for key, name in (("three_way", "masked diffusion"), ("block_three_way", "block diffusion")):
+        if not (item := test.get(key)):
+            continue
+        lo, hi = item["ci"]
+        direction = " The direction is uncertain." if lo <= 0 <= hi else ""
+        interactions.append(
+            f"On {seed_label(item)}, {name} minus autoregression was {signed(item['mean'])} "
+            f"({signed(lo)} to {signed(hi)}).{direction}"
+        )
+    if interactions:
+        rows.append(
+            [
+                "Test · Interaction",
+                "Subtract the separate gains from the joint gain in each family, then compare "
+                "these differences. A negative value means less gain beyond addition for diffusion. "
+                + " ".join(interactions),
+            ]
+        )
     transfer = []
     for family, label in FAMILIES.items():
         matched = {}
@@ -290,11 +310,17 @@ def highlights(data, effects, budget):
             f" {postponed} of the original {len(data['runs'])} runs are postponed. "
             "The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
         )
+    if total and data["evaluated"] == total:
+        progress += " The active queue is complete. No further runs are scheduled."
     rows = [[data["utc"][:16].replace("T", " ") + " UTC", progress]]
     evaluated = [r for r in complete if r["stage"] == "evaluated"]
     if evaluated:
         recent = evaluated[-1]
+        if answer := matched_answer(data):
+            rows.append(["Test · In plain language", answer])
         rows.append(["Held-out question", data["conclusion"]])
+        if primary := data.get("analysis", {}).get("test", {}).get("D"):
+            rows.append(["Test · Size of the difference", practical_size(primary)])
         rows.extend(held_out_findings(data.get("analysis", {})))
         rows.extend(secondary_findings(data.get("secondary", [])))
         rows.append(
@@ -317,6 +343,8 @@ def highlights(data, effects, budget):
                 f"{sum(replays)} of {len(replays)} replays.",
             ]
         )
+    if note := data.get("target_overlap"):
+        rows.append(["Training overlap", note])
     pending = [r for r in active if r["stage"] not in ("trained", "evaluated")]
     if pending:
         r = pending[0]
@@ -413,7 +441,9 @@ def markdown_summary(rows, reports="reports/", analysis=None):
             ("Time assumptions", "compute"),
             ("Paired validation scores", "validation-effects"),
             ("All held-out results", "endpoints"),
+            ("Training overlap", "training-exposure"),
             ("Evaluation amendment", "amendments"),
+            ("Held-out review", "reviews/36-held-out-evidence"),
         ]
     )
     return f"## Progress and key results\n\n{text}\n\n{refs}" + panel_markdown(analysis or {}, reports)

@@ -1,6 +1,6 @@
 # Study plan • 20 December 2026
 
-> **Current execution.** At the researcher’s request, finish T24 and evaluate the fixed set through that checkpoint. The remaining seed-29 autoregressive jobs and all seed-43 jobs are postponed. This limits the primary comparison to one matched seed and leaves its registered decision unresolved. See the [amendment](amendments.md#evaluation-after-t24) and [active progress](progress.md). The original plan follows unchanged.
+> **Current execution.** Training ended at T24. The [frozen set](../results/frozen-checkpoints.json) includes every checkpoint through that row for [held-out evaluation](endpoints.md). The remaining seed-29 autoregressive jobs and all seed-43 jobs are postponed. This limits the primary comparison to one matched seed and leaves its registered decision unresolved. See the [amendment](amendments.md#evaluation-after-t24), [progress](progress.md) and [review](reviews/36-held-out-evidence.md). The original plan follows unchanged.
 
 > The text below preserves the design and resource scenarios from before training. The [live study record](progress.md) and [ordered matrix](runs.md) track actual progress. The [locked schedule](../results/schedule.json) fixes the selected tier. See [measurements and forecasts](compute.md), [paired validation results](validation-effects.md), [held-out analyses](endpoints.md) and the [paired token replay](token-replay.md).
 

@@ -47,7 +47,7 @@ Tim and the bird played together and took turns not to be careless. They had lot
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 
-[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T12) · [Recomputed validation and update counts](../../../results/T12/integrity.json) · [First-batch replay, exact match](../../../results/T12/hub-replay.json) · [Experiment index](../experiments.md).
+[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T12) · [Recomputed validation and update counts](../../../results/T12/integrity.json) · [First-batch replay, exact match](../../../results/T12/hub-replay.json) · [Chat with T12](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T12) · [Experiment index](../experiments.md).
 
 ## Held-out evidence
 

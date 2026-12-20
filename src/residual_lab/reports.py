@@ -191,6 +191,10 @@ def table(rows, heading):
 
 def matrix(data):
     """Keep order and stable ID as separate columns, with planning uncertainty explicit."""
+
+    def measured(seconds):
+        return "—" if seconds is None else f"{seconds / 60:.2f} / {seconds / 3600:.3f}"
+
     body = []
     for r in data["runs"]:
         minutes = r["projected_min"] + float(r["eval_minutes"])
@@ -210,7 +214,8 @@ def matrix(data):
                 f"{r['micro']} × {64 // r['micro']}",
                 r["vram_gib"],
                 r["extras"] or "—",
-                fmt(r["hours"], 2),
+                measured(r["hours"] * 3600 if r["hours"] is not None else None),
+                measured(r["eval_seconds"]),
             ]
         )
     return table(
@@ -230,7 +235,8 @@ def matrix(data):
             "Batch",
             "VRAM GiB est.",
             "Extras",
-            "Train h observed¹",
+            "Train min / h¹",
+            "Eval min / h¹",
         ],
     )
 
@@ -238,13 +244,18 @@ def matrix(data):
 def results_table(data, all_rows=False):
     """Present all finished or partially measured checkpoints in one comparison."""
     rows = []
+    browser = optional(ROOT / "docs/inference/catalogue.json")
+    available = {item["id"] for item in browser.get("models", [])}
     for r in data["runs"]:
         if not r["validation"] and not all_rows:
             continue
         p = r["validation"][-1] if r["validation"] else {}
+        name = r["id"]
+        if name in available and r.get("replay_exact"):
+            name = f"[{name}]({PAGES}chat.html?run={name})"
         rows.append(
             [
-                r["id"],
+                name,
                 r["seed"],
                 LABELS[r["family"]],
                 LABELS[r["residual"]],
@@ -265,7 +276,7 @@ def results_table(data, all_rows=False):
     return table(
         rows,
         [
-            "Model",
+            "Model · chat",
             "Seed",
             "Family",
             "Residuals",
@@ -352,6 +363,8 @@ def records(data):
         if "replay_exact" in r:
             result = "exact match" if r["replay_exact"] else "check mismatch"
             artifact += f" · [First-batch replay, {result}](../../../results/{run}/hub-replay.json)"
+            if r["replay_exact"] and (RESULTS / "browser-chat.json").exists():
+                artifact += f" · [Chat with {run}]({PAGES}chat.html?run={run})"
         text = f"""# {label}
 
 Status **{r["stage"]}** · [{data["sizes"][r["residual"]]:,} parameters](../../parameters.md) · [Machine record](../../../results/{run}/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
@@ -395,6 +408,18 @@ The generated continuation is sampled without reference answers. Its tokens can 
     save(
         base / "learnings.md",
         "# Research observations\n\n[Earlier work](../literature-review.md) establishes the residual mechanisms individually. The [design review](../reviews/01-design.md) identifies hidden-state leakage and conditional uncertainty. The local trainer needs the [pre-1.0 Tokenizers API](https://github.com/huggingface/tokenizers/issues/2526) and explicit UTF-8 bytes for comparison hashes. The tokenizer uses the referenced release in the lock file.\n\n"
+        + (
+            "## Lessons across experiments\n\n"
+            "The [matched test comparisons](../endpoints.md#paired-effects) separate gains over standard residuals "
+            "from gains over mHC alone. The [fixed-weight interventions](../interventions.md) ask a different "
+            "question about removing a path after learning. The [held-out review](../reviews/36-held-out-evidence.md) "
+            "examines ranking reversals, unequal target counts, transfer and question shortcuts. "
+            "The [archive recovery](../amendments.md#preserving-context-removed-prompts-during-evaluation) shows "
+            "why keeping independent prompt logs matters. See [browser replies](../browser-chat.md) for a separate "
+            "check of the interactive sampler.\n\n## Observations by run\n\n"
+            if data.get("evaluated")
+            else ""
+        )
         + ("\n".join(learnings) or "There are no measured checkpoint comparisons yet."),
     )
 
@@ -404,12 +429,13 @@ def generate():
     from .browser_report import publish as publish_chat
     from .combinations import markdown, publish_table
     from .comparisons import diagnostics, validation_report, validation_table
-    from .compute import hardware, pace
+    from .compute import cost_table, hardware, pace
     from .denoising_art import draw
     from .endpoints import publish_endpoints
     from .exposure import publish_exposure
     from .highlights import markdown_summary
     from .inference_resources import summary as inference_summary
+    from .interpretation import overview as answer
     from .monitoring import capture
     from .paired_animation import draw_pair
     from .parameters import publish as publish_parameters
@@ -424,7 +450,7 @@ def generate():
     validation_report(data)
     diagnostics(data)
     publish_endpoints(data)
-    publish_exposure()
+    data["target_overlap"] = publish_exposure()
     publish_structure()
     draw()
     draw_pair()
@@ -474,10 +500,10 @@ def generate():
     time_note = (
         "Train h left uses observed rates for unfinished runs. The other estimates retain the original "
         "timing scenario. Completed runs have a dash in the remaining-time column. "
-        "¹ Observed hours count active training including validation and checkpoint intervals. "
-        "Setup and replayed work after interruption are excluded. "
-        "Estimated training minutes use the shared timing scenario or locked tier. The evaluation and "
-        "VRAM columns are original allowances. See [measurements](reports/progress.md) for GPU, CPU and RAM. "
+        "¹ The last two columns give measured minutes and hours. Training includes validation and "
+        "checkpointing. Evaluation includes scoring, controls and generation after model loading. "
+        "Both exclude publication gaps and discarded work. The estimates use the planned allowances "
+        "and locked training tier. See [measurements](reports/progress.md) for GPU, CPU and RAM. "
         "A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks)."
     )
     lead = "\n\n".join(
@@ -488,8 +514,14 @@ def generate():
             summary(data),
         ]
     )
+    headline = answer(data)
     overview = (
         intro.replace("{{SIZES}}", span(data["sizes"]))
+        .replace("{{EVALUATED}}", "x" if data["evaluated"] == len(included(data["runs"])) else " ")
+        .replace(
+            "{{OVERVIEW}}",
+            f"**[What we found](reports/endpoints.md#paired-effects)** · {headline}" if headline else "",
+        )
         .replace("{{HARDWARE}}", hardware(data))
         .replace("{{STATUS}}", top)
         .replace("<!-- combinations -->", lead + "\n\n<!-- combinations -->")
@@ -596,7 +628,7 @@ Snapshot {data["utc"]}. [Local monitor](http://127.0.0.1:8765/) · [Published ex
 
 Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **{train_min:.1f} minutes ({train_min / 60:.2f} h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of {eval_min:.1f} minutes ({eval_min / 60:.2f} h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
-The sum of planning allowances for unfinished training and evaluations is {remaining:.1f} minutes ({remaining / 60:.2f} hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
+The sum of planning allowances for unfinished training and evaluations is {remaining:.1f} minutes ({remaining / 60:.2f} hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. {"The runner proceeds after checkpoint and publication checks." if remaining else "The active queue is complete. There is no scheduled wait or further training. The postponed rows remain inactive."} The local dashboard refreshes every four seconds.
 
 One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. Device activity, memory, temperature and power include other processes. Allocation measures live tensors and reservation includes the PyTorch cache. Memory columns are measured peaks. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
 
@@ -608,7 +640,7 @@ Update time covers synchronized optimizer steps. Active time includes validation
 
 ## Resources per run
 
-System RAM covers all processes. GPU Wh estimates whole-device energy during synchronized optimizer updates. [Time and energy calculations](compute.md) separate partial runs from completed ones.
+{cost_table(data)}System RAM covers all processes. GPU Wh estimates whole-device energy during synchronized optimizer updates. [Time and energy calculations](compute.md) separate partial runs from completed ones.
 
 {resources}
 

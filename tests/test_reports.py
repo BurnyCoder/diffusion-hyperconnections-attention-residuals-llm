@@ -28,6 +28,26 @@ def test_matrix_and_manifest():
     assert (ROOT / "docs/index.html").exists()
 
 
+def test_matrix_distinguishes_elapsed_time_and_estimates_for_postponed_runs():
+    """Observed training and held-out times require separate records even for paired architectures."""
+    from residual_lab.compute import resources
+    from residual_lab.reports import matrix
+
+    data = inventory()
+    data["budget"] = resources(data)
+    lines = matrix(data).splitlines()
+    assert "Train min / h¹" in lines[0] and "Eval min / h¹" in lines[0]
+    for row, line in zip(data["runs"], lines[2:], strict=True):
+        fields = [cell.strip() for cell in line.strip("|").split("|")]
+        assert fields[1] == row["id"]
+        for value, seconds in zip(
+            fields[-2:],
+            [row["hours"] * 3600 if row["hours"] is not None else None, row["eval_seconds"]],
+            strict=True,
+        ):
+            assert value == ("—" if seconds is None else f"{seconds / 60:.2f} / {seconds / 3600:.3f}")
+
+
 def test_snapshot_links_and_figure_claim():
     """Keep the paper reachable without JS and label a changing validation measurement explicitly."""
     from residual_lab.publication import poster

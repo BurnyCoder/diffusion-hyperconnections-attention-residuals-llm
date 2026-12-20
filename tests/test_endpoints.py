@@ -23,6 +23,7 @@ def test_headline_rates_pair_batch_one_and_the_same_confidence_policy():
             ]
         )
     row = secondary_record("masked", record)
+    assert row["left_tps"] == {"1": 64, "8": 512}
     assert row["location"] == 0.8 and row["container"] == 0.04
     assert row["speed"] == 3 and row["penalty"] == pytest.approx(0.5)
 

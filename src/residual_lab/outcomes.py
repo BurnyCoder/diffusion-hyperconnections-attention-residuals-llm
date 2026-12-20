@@ -71,6 +71,12 @@ def panel_markdown(analysis, reports):
         # README, model card, reports and nested experiment records share a repository-relative figure.
         root = "" if reports == "reports/" or reports.startswith("https://") else reports + "../"
         graph = f"\n\n![Held-out TinyStories differences by matched seed set with paired 95% document intervals]({root}docs/figures/held-out.svg)"
+        graph += (
+            "\n\n### Fact changes and generation speed\n\n"
+            f"![Accuracy on both questions when the location or container changes, with generation speed ratios and loss differences]({root}docs/figures/paired-controls.svg)"
+            f"\n\n[All controls, paired intervals and generation settings]({reports}endpoints.md) · "
+            f"[Why one subset permits a shortcut]({reports}reviews/06-reasoning-cues.md)"
+        )
     return (
         "\n\n### Held-out gains by objective\n\n"
         + READING

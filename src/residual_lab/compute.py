@@ -13,6 +13,7 @@ from .context import write
 from .evaluation_time import evaluation_timing, timing_text
 from .inference_resources import publish as inference_details
 from .inference_resources import summary as inference_summary
+from .interpretation import paired_costs
 from .reports import fmt, forecast, save, table
 from .scope import included
 
@@ -197,13 +198,28 @@ def pace(data):
     return "### Remaining training by seed\n\n" + table(seed_rows(data, data["budget"]), SEED_COLUMNS)
 
 
+def cost_table(data):
+    """Show the same matched comparisons wherever we give resource numbers."""
+    info = data.get("matched_costs", {})
+    if not info.get("rows"):
+        return ""
+    return (
+        "### What did the hybrid gain and cost?\n\n"
+        + info["note"]
+        + "\n\n"
+        + table(info["rows"], info["columns"])
+        + "\n\n"
+    )
+
+
 def hardware(data):
     """Include every measured run, with no future measurements imputed."""
     rows = list(hardware_rows(data, data["budget"]))
     if not rows:
         return ""
     return (
-        "### Measured training time, hardware and energy\n\n"
+        cost_table(data)
+        + "### Measured training time, hardware and energy\n\n"
         + HARDWARE_NOTE
         + "\n\n"
         + table(rows, HARDWARE_COLUMNS)
@@ -221,6 +237,7 @@ def publish_resources(data, directory):
     )
     write(directory / "results/compute.json", info)
     generation = inference_details(data, directory)
+    data["matched_costs"] = paired_costs(data)
     breakdown = pace(data)
     energy = f"{info['kwh']:.4f} kWh" if info["kwh"] is not None else "unavailable"
     gaps = info["gap_minutes"]
