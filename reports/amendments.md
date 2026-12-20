@@ -2,6 +2,14 @@
 
 Record date, stage, changed rule, reason, data already accessed and affected jobs. The initial register is [preregistration.md](preregistration.md). No amendments at registration.
 
+## 20 December 2026 · Validation trajectories at equal exposure
+
+The first masked group had finished and the first block hybrid was training. Masked validation curves, initial block results and wall times were already visible. The new comparison is post hoc. The protected panels remain sealed. No schedule, model, intervention, decision or data split changes.
+
+For each completed seed and objective pair of standard and alternative residuals, subtract alternative validation loss from standard validation loss at every scheduled measurement, including initialization. Use the same source tokens and updates within each pair. The sign follows [Wang, Eq. 4](https://aclanthology.org/2026.babylm-main.68.pdf#page=5). Show all measured differences, including reversals. These points reuse the same stories. Treat the curves as descriptions and keep the inference at the registered endpoint.
+
+Separately, use each matched standard model’s final validation loss as a reference. For every completed run in that group, including standard itself, report the first logged validation measurement at or below this loss, source tokens processed and active time to that measurement. Compare timing to the standard's own first such observation. State when the reference was never reached. Use unrounded values, retain regressions and report whether the final observation still meets the reference. Do not interpolate across measurements, require monotonicity, change stopping or extrapolate. This coarse timing summary is our addition to the equal-exposure analysis. It is not a matched-loss estimate of downstream performance.
+
 ## 20 December 2026 · Single-method comparisons on validation
 
 The [source comparison](combinations.md) asks what each method adds to standard residuals. The registered contrasts cover the hybrid's gain, its comparison with each component and the interaction. They do not directly tabulate the gain from adding each component alone. Final validation scores from T01, T37, T03 and T05 were already visible and T07 was training when this addition was specified. The story test, transfer and reasoning outcomes were still sealed.

@@ -47,6 +47,14 @@ The [interactive figure](https://burnycoder.github.io/hyperconnections-attention
 
 ![Stream and depth read lengths and cosine similarity at every sublayer and the language head of the first masked hybrid](docs/figures/readouts-T01.svg)
 
+### Can a better prediction save time?
+
+An architecture may need fewer stories and still take longer to train. We compare losses after the same number of source tokens, following [Wang’s BabyLM study](https://aclanthology.org/2026.babylm-main.68.pdf#page=5). The [timing table](reports/trajectories.md) also shows when each model first matched its baseline’s final validation loss. This exploratory comparison uses scheduled measurements and leaves the training duration unchanged.
+
+On the [first masked seed](reports/trajectories.md#time-to-the-standard-models-final-loss), every alternative reached that loss after seeing fewer tokens. All took longer on this GPU. The curves below show loss reduction relative to standard residuals. Above zero favors the alternative. The initial dip for MSAR and AttnRes reversed as training continued.
+
+![Change in validation loss relative to standard residuals at equal training exposure](docs/figures/validation-gains.svg)
+
 ## Reproduce the corpus
 
 The [training exposure audit](reports/training-exposure.md) counts how many stories, identical windows and individual token positions are shared across seeds. All models for one seed receive the same ordered story windows. Across seeds, the training text changes along with initialization and diffusion corruption.
@@ -57,7 +65,7 @@ To try a completed checkpoint without rebuilding the corpus, use `uv run python 
 
 ## Current evidence
 
-**5 of 45 trained · 0 evaluated on held-out data.** 40 training runs remain. First unfinished run is T09. Saved updates cover 82,740 of 737,280 (11.22%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
+**5 of 45 trained · 0 evaluated on held-out data.** 40 training runs remain. First unfinished run is T09. Saved updates cover 84,378 of 737,280 (11.44%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -84,7 +92,7 @@ Each row compares the same validation stories, seed and number of training updat
 | T03 | 17 | Masked | Standard | 16384 | 2.0389 | 52.3% | — | — | — | — | 197146 | 0.40 |
 | T05 | 17 | Masked | AttnRes | 16384 | 2.0179 | 52.0% | — | — | — | — | 101975 | 0.72 |
 | T07 | 17 | Masked | mHC | 16384 | 2.0044 | 52.5% | — | — | — | — | 77878 | 0.87 |
-| T09 | 17 | Block | Direct hybrid | 820 | 3.4831 | 32.7% | — | — | — | — | — | — |
+| T09 | 17 | Block | Direct hybrid | 2458 | 2.5554 | 43.8% | — | — | — | — | — | — |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -173,7 +181,7 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
 | 3 | T03 | 17 | Masked | Standard | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | 0.22 |
 | 4 | T05 | 17 | Masked | AttnRes | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | 0.42 |
 | 5 | T07 | 17 | Masked | mHC | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | 0.54 |
-| 6 | T09 | 17 | Block | Direct hybrid | partial | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | 0.08 |
+| 6 | T09 | 17 | Block | Direct hybrid | partial | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | 0.24 |
 | 7 | T43 | 17 | Block | MSAR | planned | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
 | 8 | T10 | 17 | Block | Standard | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
 | 9 | T11 | 17 | Block | AttnRes | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |

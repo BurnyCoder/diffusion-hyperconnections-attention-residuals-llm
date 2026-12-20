@@ -190,6 +190,7 @@ async function load(){
   data=await snapshot.json();
   byId("source").href=data.repo;byId("protocol").href=data.repo+"/blob/main/reports/preregistration.md";
   byId("paper").href=data.repo+"/blob/main/reports/paper.pdf";byId("hub").href=data.collection;
+  byId("timeTarget").href=data.repo+"/blob/main/reports/trajectories.md";
   for(const r of data.runs)byId("choose").add(new Option(r.id+" · "+label[r.family]+" · "+label[r.residual],r.id));
   byId("choose").value=data.current||data.runs[0].id;
   for(const id of ["choose","seed","filter","metric"])byId(id).onchange=()=>{if(id==="choose")manual=true;render()};

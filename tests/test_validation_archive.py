@@ -41,6 +41,39 @@ def released_vectors(report):
     return values
 
 
+def test_trajectory_table_against_every_archived_token_score():
+    """Reconstruct scheduled gains and first matches directly from the raw validation scores."""
+    data = read(RESULTS / "trajectories.json")
+    assert data["split"] == "validation"
+    assert data["tokens_per_update"] == STUDY["windows_per_update"] * STUDY["context"]
+    expected = {}
+    for row in RUNS:
+        if (RESULTS / row["id"] / "train.json").exists():
+            expected.setdefault((row["seed"], row["family"]), {})[row["residual"]] = row["id"]
+    matched = {key: items for key, items in expected.items() if "standard" in items and len(items) > 1}
+    for group in data["groups"]:
+        methods = matched.pop((str(group["seed"]), group["family"]))
+        assert {k: v["id"] for k, v in group["methods"].items()} == methods
+        series = {}
+        for style, name in methods.items():
+            archive = list(records(RESULTS / name / "validation.jsonl.zst"))
+            assert [item["step"] for item in archive] == group["steps"]
+            series[style] = np.array([-np.mean(item["logp"], dtype=np.float64) for item in archive])
+        target = series["standard"][-1]
+        assert group["target"] == pytest.approx(target, abs=1e-10)
+        for style, vector in series.items():
+            method = group["methods"][style]
+            np.testing.assert_allclose(method["gain"], series["standard"] - vector, atol=1e-10, rtol=0)
+            meets = np.flatnonzero(vector <= target)
+            if meets.size:
+                assert method["first"] == meets[0]
+                panels = read(RESULTS / method["id"] / "train.json")["validation"]
+                assert method["elapsed"] == panels[meets[0]]["elapsed"]
+            else:
+                assert method["first"] is None and method["elapsed"] is None
+    assert not matched
+
+
 def differences(values):
     """Compare the incremental gain from adding depth attention with and without mHC."""
     delta = {}
