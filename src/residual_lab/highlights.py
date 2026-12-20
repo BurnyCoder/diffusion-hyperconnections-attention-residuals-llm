@@ -208,13 +208,27 @@ def highlights(data, effects, budget):
         cost += f" GPU energy during completed runs’ updates was about {budget['kwh']:.3f} kWh."
     if budget["partial_kwh"] is not None:
         cost += f" Partial runs add about {budget['partial_kwh']:.3f} kWh through their saved steps."
-    if pending or budget["evaluation"]:
-        cost += (
-            f" Estimated training left is {budget['remaining']:.1f} h using observed rates and "
-            f"{budget['pilot_fallback']:.1f} h using pilot times for unmeasured designs. "
-            f"Allow another {budget['evaluation']:.1f} h for evaluation, plus review and publication."
-        )
+    if pending and budget.get("forecast_kwh") is not None:
+        cost += f" Matched runs suggest about {budget['forecast_kwh']:.3f} kWh for remaining updates."
     rows.append(["Time and cost", cost])
+    timing = []
+    if pending:
+        timing.append(f"About {budget['remaining']:.1f} h of active training remain.")
+        if round(budget["pilot_fallback"], 1) != round(budget["remaining"], 1):
+            timing.append(
+                f"Using pilot estimates for unmeasured designs gives {budget['pilot_fallback']:.1f} h."
+            )
+        if budget.get("median_gap") is not None and len(pending) > 1:
+            timing.append(
+                f"Including the median {budget['median_gap']:.1f} min between runs gives about "
+                f"{budget['queue_hours']:.1f} h to the last training export."
+            )
+    if budget["evaluation"]:
+        timing.append(
+            f"Held-out evaluation has a separate {budget['evaluation']:.1f} h allowance. Final review and publication take additional time."
+        )
+    if timing:
+        rows.append(["Time remaining", " ".join(timing)])
     rows.append(["Held-out question", data["conclusion"]])
     matched = findings(effects)
     if matched:

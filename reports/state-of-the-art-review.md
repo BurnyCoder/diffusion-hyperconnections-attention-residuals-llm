@@ -1,10 +1,10 @@
 # Which designs should be compared?
 
-20 December 2026 · External evidence only. No local checkpoint exists at registration.
+20 December 2026 · External evidence at registration, before any local checkpoint existed. For subsequent experiments see [progress](progress.md), [all monitored comparisons](validation-effects.md) and [held-out results](endpoints.md).
 
 See the [comparison of all eight combinations](combinations.md) for cited loss values, variant differences and the runs assigned to each comparison.
 
-[Qin et al., Multi-Stream Attention Residuals, Table 2 and §4.4](https://arxiv.org/html/2610.13630v1#S4.SS4) report a direct comparison on a 10B mixture-of-experts language model. These are the paper’s results on the Pile. The proposed diffusion experiments have yet to run.
+[Qin et al., Multi-Stream Attention Residuals, Table 2 and §4.4](https://arxiv.org/html/2610.13630v1#S4.SS4) report a direct comparison on a 10B mixture-of-experts language model. These are the paper’s results on the Pile.
 
 | Residual method | Reported Pile loss ↓ |
 | --- | --- |

@@ -2,7 +2,7 @@
 
 Status **partial** · [6,542,664 parameters](../../parameters.md) · [Machine record](../../../results/T06/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
-Validation loss changed by -6.74476 nats per token from initialization to update 6,554. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+Validation loss changed by -6.84897 nats per token from initialization to update 9,831. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
 The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
@@ -17,6 +17,10 @@ The microbatch contains 16 windows, accumulated 4 times. A shared learning rate 
 | 4916 | 1.67798 | 5.355 | 58.2% | 9.69 |
 | 5735 | 1.64097 | 5.160 | 58.3% | 11.22 |
 | 6554 | 1.60425 | 4.974 | 59.3% | 12.76 |
+| 7373 | 1.58091 | 4.859 | 60.0% | 14.29 |
+| 8192 | 1.55302 | 4.726 | 60.0% | 15.82 |
+| 9012 | 1.52604 | 4.600 | 60.9% | 17.36 |
+| 9831 | 1.50004 | 4.482 | 61.3% | 18.89 |
 
 ## Validation example
 
@@ -26,7 +30,7 @@ The generated continuation is sampled without reference answers. Its tokens can 
 One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.
 In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
 
-**Sample**  drum again. He built a new song for the bird. They both had fun together, and they became the best of friends. And from that day on,
+**Sample**  drum again. From that day on, Tim and the bird played together, and they both had fun. They became best friends, and Tim learned that the same
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 

@@ -1,22 +1,26 @@
 # Time and GPU energy
 
-Snapshot 2026-12-20T11:32:50.911+00:00. The [ordered matrix](../README.md#ordered-run-matrix) and [preregistered rules](preregistration.md) fix the work. Neither estimate changes the budget. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
+Snapshot 2026-12-20T11:39:03.203+00:00. The [ordered matrix](../README.md#ordered-run-matrix) and [preregistered rules](preregistration.md) fix the work. Neither estimate changes the budget. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
 
 ### Remaining training by seed
 
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
-| 17 | 14/15 | 0/15 | 235,930 | 19.1 | 0.32 |
-| 29 | 0/15 | 0/15 | 0 | 621.0 | 10.35 |
-| 43 | 0/15 | 0/15 | 0 | 621.0 | 10.35 |
+| 17 | 14/15 | 0/15 | 239,207 | 12.6 | 0.21 |
+| 29 | 0/15 | 0/15 | 0 | 620.5 | 10.34 |
+| 43 | 0/15 | 0/15 | 0 | 620.5 | 10.34 |
 
 Completed models used **9.82 active training hours**. The first estimate below gives the seed breakdown above. Include the evaluation allowance only once. Publication, restarts and review take additional time.
 
-* **21.02 training hours remaining using observed rates.** Use the mean active time of completed runs with the same objective and design. With no such run, use the pace of a partial run once it reaches a quarter of its updates. For an unseen autoregressive design, use its masked training time. For unseen block designs, multiply that time by the mean block-to-masked ratio of matching designs (1.91× from 5 pairs of design means, using the planned multiplier if none are available). Otherwise fall back to the pilot projection.
-* **21.60 training hours remaining using the pilot for unmeasured designs.** The [progress ledger](progress.md) substitutes only fully measured runs of the same objective and residual design. Both projections scale partial training by the fraction left and assume comparable load. They are scenarios, not confidence bounds.
+* **20.89 training hours remaining using observed rates.** Use the mean active time of completed runs with the same objective and design. With no such run, use the pace of a partial run once it reaches a quarter of its updates. For an unseen autoregressive design, use its masked training time. For unseen block designs, multiply that time by the mean block-to-masked ratio of matching designs (1.91× from 5 pairs of design means, using the planned multiplier if none are available). Otherwise fall back to the pilot projection.
+* **21.45 training hours remaining using the pilot for unmeasured designs.** The [progress ledger](progress.md) substitutes only fully measured runs of the same objective and residual design. Both projections scale partial training by the fraction left and assume comparable load. They are scenarios, not confidence bounds.
 * **45.00 hours of held-out evaluation allowance left.** This is the sum of the [planned evaluation times](../config/runs.csv) of models without completed evaluations. It includes a full allowance for any evaluation in progress. The test clock is separate from training.
 
+The median gap between a weight export and the next training start was **3.04 minutes** over 13 consecutive pairs of completed runs (range 1.48–9.13 min). These intervals can include validation controls, publication, setup, review and other delays. We subtract the two UTC timestamps in adjacent [training records](../results/) and use the [median](https://docs.python.org/3/library/statistics.html#statistics.median) as a typical gap. Adding 30 such gaps to remaining active training gives **22.41 hours to the last export** assuming immediate work on the first unfinished run. This scenario excludes new interruptions, final release and held-out work.
+
 ## What does it cost?
+
+
 
 Local GPU, no cloud rental. Estimated whole-device energy during synchronized optimizer updates is **0.5198 kWh**, covering 14 of 14 completed models. No electricity tariff is assumed. The estimate can include unrelated GPU activity. It excludes CPU and other system power, validation, idle time, discarded updates, checkpoint I/O and publication. It cannot determine a household electricity bill or the energy attributable solely to this project.
 
@@ -42,6 +46,6 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T38 | 17 | AR | MSAR | 37.5 | 91.9 | 0.72 | 4.36 | 0.97 | 2.54 | 23.77 | 33.93 |
 | T02 | 17 | AR | Standard | 12.5 | 80.6 | 0.40 | 4.06 | 0.97 | 1.84 | 23.65 | 10.86 |
 | T04 | 17 | AR | AttnRes | 24.1 | 85.9 | 0.72 | 4.48 | 0.97 | 1.92 | 24.47 | 21.79 |
-| T06* | 17 | AR | mHC | 12.8 | 86.2 | 0.87 | 4.48 | 0.95 | 2.01 | 25.10 | 11.54 |
+| T06* | 17 | AR | mHC | 18.9 | 88.0 | 0.87 | 4.48 | 0.95 | 2.02 | 25.10 | 17.08 |
 
 [Per-run hardware ledger](progress.md) · [Storage and timing interruptions](amendments.md) · [Calculation](../src/residual_lab/compute.py) · [Numeric record](../results/compute.json)
