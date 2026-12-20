@@ -46,6 +46,12 @@ def seed_label(item):
     return ("seed " if len(seeds) == 1 else "seeds ") + ", ".join(seeds)
 
 
+def opposite_signs(item):
+    """Compare unrounded matched seed effects. A tie alone cannot reverse the direction."""
+    values = item["by_seed"].values()
+    return min(values) < 0 < max(values)
+
+
 def difference(item, reverse=False):
     """Give the interval for the direction described in words, reversing both bounds if needed."""
     lo, hi = item["ci"]
@@ -77,6 +83,8 @@ def findings(effects):
                 )
                 if value == 0:
                     phrase = f"The joint gain matched the sum of the separate gains (difference {difference(item)})."
+                if opposite_signs(item):
+                    phrase += " The interaction changed sign across seeds."
             else:
                 # The stored J-MSAR difference has the opposite orientation to G, M-J and A-J.
                 gain = -value if term == "J-MSAR" else value
@@ -84,6 +92,8 @@ def findings(effects):
                 phrase = f"{difference(item, value < 0)} {direction} than {name}"
                 if gain == 0:
                     phrase = f"equal to {name} (difference {difference(item)})"
+                if opposite_signs(item):
+                    phrase += " (ranking changed across seeds)"
             by_seeds.setdefault(seed_label(item), []).append((term, phrase))
         sentences = []
         for seeds, parts in by_seeds.items():
@@ -94,7 +104,7 @@ def findings(effects):
                     if len(comparisons) > 1
                     else comparisons[0]
                 )
-                sentences.append(f"For {seeds}, hybrid loss was {body}.")
+                sentences.append(f"For {seeds}, mean hybrid loss was {body}.")
             for term, phrase in parts:
                 if term == "S":
                     sentences.append(
@@ -106,8 +116,9 @@ def findings(effects):
     for family, label in FAMILIES.items():
         if item := effects.get(f"{family}.B-A"):
             lo, hi = item["ci"]
+            note = " (changed sign across seeds)" if opposite_signs(item) else ""
             single.append(
-                f"{label} ({seed_label(item)}) {signed(item['mean'])} ({signed(lo)} to {signed(hi)})"
+                f"{label} ({seed_label(item)}) {signed(item['mean'])} ({signed(lo)} to {signed(hi)}){note}"
             )
     if single:
         rows.append(
@@ -134,6 +145,8 @@ def findings(effects):
                 "The document interval is above zero." if lo > 0 else "The document interval is below zero."
             )
         )
+        if opposite_signs(item):
+            direction += " The difference changed sign across seeds."
         rows.append(
             [
                 title,

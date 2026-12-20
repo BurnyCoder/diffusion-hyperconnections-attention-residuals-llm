@@ -1,10 +1,10 @@
 # Research progress
 
-Snapshot 2026-12-20T13:40:18.859+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T13:42:15.562+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 ## Progress and key results
 
-**2026-12-20 13:40 UTC** · 18 of 45 trained, 27 training runs left. Validation checks on frozen weights finished for 18 models. 0 of 45 held-out evaluations complete. Saved updates cover 294,912 of 737,280 (40.00%). 442,368 training updates remain (60.00%).
+**2026-12-20 13:42 UTC** · 18 of 45 trained, 27 training runs left. Validation checks on frozen weights finished for 18 models. 0 of 45 held-out evaluations complete. Saved updates cover 294,912 of 737,280 (40.00%). 442,368 training updates remain (60.00%).
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
@@ -20,11 +20,11 @@ Snapshot 2026-12-20T13:40:18.859+00:00. [Local monitor](http://127.0.0.1:8765/) 
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
-**Masked diffusion** · For seeds 17, 29, hybrid loss was 0.04156 (+0.02850 to +0.05457) lower than standard residuals and 0.01183 (−0.00020 to +0.02403) lower than MSAR. For seed 17, hybrid loss was 0.00140 (−0.01235 to +0.01553) lower than mHC alone and 0.01495 (+0.00105 to +0.02910) lower than AttnRes alone. The joint gain fell short of the sum of the separate gains by 0.01954 (−0.00025 to +0.03903).
+**Masked diffusion** · For seeds 17, 29, mean hybrid loss was 0.04156 (+0.02850 to +0.05457) lower than standard residuals and 0.01183 (−0.00020 to +0.02403) lower than MSAR (ranking changed across seeds). For seed 17, mean hybrid loss was 0.00140 (−0.01235 to +0.01553) lower than mHC alone and 0.01495 (+0.00105 to +0.02910) lower than AttnRes alone. The joint gain fell short of the sum of the separate gains by 0.01954 (−0.00025 to +0.03903).
 
-**Block diffusion** · For seed 17, hybrid loss was 0.04417 (+0.03026 to +0.05842) lower than standard residuals, 0.00315 (−0.00938 to +0.01551) lower than mHC alone, 0.01487 (+0.00063 to +0.02888) lower than AttnRes alone and 0.01940 (+0.00486 to +0.03402) lower than MSAR. The joint gain fell short of the sum of the separate gains by 0.02615 (+0.00663 to +0.04580).
+**Block diffusion** · For seed 17, mean hybrid loss was 0.04417 (+0.03026 to +0.05842) lower than standard residuals, 0.00315 (−0.00938 to +0.01551) lower than mHC alone, 0.01487 (+0.00063 to +0.02888) lower than AttnRes alone and 0.01940 (+0.00486 to +0.03402) lower than MSAR. The joint gain fell short of the sum of the separate gains by 0.02615 (+0.00663 to +0.04580).
 
-**Autoregression** · For seed 17, hybrid loss was 0.01749 (+0.00555 to +0.02953) lower than standard residuals, 0.00370 (−0.00973 to +0.01711) lower than mHC alone, 0.01930 (+0.00565 to +0.03318) lower than AttnRes alone and 0.00603 (−0.00847 to +0.02056) higher than MSAR. The joint gain exceeded the sum of the separate gains by 0.00551 (−0.01355 to +0.02445).
+**Autoregression** · For seed 17, mean hybrid loss was 0.01749 (+0.00555 to +0.02953) lower than standard residuals, 0.00370 (−0.00973 to +0.01711) lower than mHC alone, 0.01930 (+0.00565 to +0.03318) lower than AttnRes alone and 0.00603 (−0.00847 to +0.02056) higher than MSAR. The joint gain exceeded the sum of the separate gains by 0.00551 (−0.01355 to +0.02445).
 
 **AttnRes alone** · Standard loss minus AttnRes loss on validation. Positive favors AttnRes. Masked diffusion (seed 17) +0.02093 (+0.00506 to +0.03675). Block diffusion (seed 17) +0.02930 (+0.01423 to +0.04486). Autoregression (seed 17) −0.00181 (−0.01615 to +0.01239).
 

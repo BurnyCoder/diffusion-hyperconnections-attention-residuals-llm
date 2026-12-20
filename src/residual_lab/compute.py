@@ -124,8 +124,10 @@ HARDWARE_COLUMNS = [
 HARDWARE_NOTE = (
     "Minutes include validation and checkpointing during active training. An asterisk marks a saved "
     "partial run. GPU use and CPU cores are time averages during updates. Memory columns are peaks "
-    "in GiB. VRAM covers allocated tensors and Device covers the whole GPU. RSS is process memory "
-    "and RAM covers the whole computer. GPU Wh estimates whole-device watt-hours during optimizer "
+    "in GiB. VRAM covers allocated tensors and Device covers the whole GPU. RSS sums resident memory "
+    "for the training process and its children. The process can retain memory from earlier runs, "
+    "so RSS cannot isolate the RAM required by a model. RAM covers the whole computer. "
+    "GPU Wh estimates whole-device watt-hours during optimizer "
     "updates. It includes other GPU work and excludes CPU power, validation and idle time. "
     "A dash means no reading."
 )
@@ -250,6 +252,8 @@ Local GPU, no cloud rental. Estimated whole-device energy during synchronized op
 We multiply the [duration-weighted mean power](../src/residual_lab/train.py) in watts by each completed run’s synchronized update seconds, sum, and divide by 3,600,000 to convert to [kWh](https://www.eia.gov/energyexplained/electricity/measuring-electricity.php). The [sensor](../src/residual_lab/state.py) uses [NVML device power](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html), sampled at most once per second during ordinary training and reused across intervening updates. This is a sampled approximation. Missing readings do not enter the mean. Jobs without power data contribute no estimate.
 
 {hardware(data)}
+
+The [sampler](../src/residual_lab/state.py) reads [process memory](https://psutil.io/faq/) for the running queue. Summing resident set sizes can count shared pages more than once. Between models, [cleanup](../src/residual_lab/engine.py) releases unused [CUDA cache](https://docs.pytorch.org/docs/stable/notes/cuda.html#memory-management). The Python process continues across runs unless restarted. Memory measurements describe the actual run order and machine state. To estimate each design’s standalone memory requirement, a separate measurement in a fresh process would be needed.
 
 [Per-run hardware ledger](progress.md) · [Storage and timing interruptions](amendments.md) · [Calculation](../src/residual_lab/compute.py) · [Numeric record](../results/compute.json)
 """
