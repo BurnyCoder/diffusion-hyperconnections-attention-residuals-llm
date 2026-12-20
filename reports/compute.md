@@ -1,26 +1,26 @@
 # Time and GPU energy
 
-Snapshot 2026-12-20T14:55:43.927+00:00. The [ordered matrix](../README.md#ordered-run-matrix) and [preregistered rules](preregistration.md) fix the work. Neither estimate changes the budget. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
+Snapshot 2026-12-20T15:37:47.628+00:00. The [ordered matrix](../README.md#ordered-run-matrix) and [preregistered rules](preregistration.md) fix the work. Neither estimate changes the budget. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
 
 ### Remaining training by seed
 
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 0/15 | 245,760 | 0.0 | 0.00 |
-| 29 | 5/15 | 0/15 | 83,559 | 452.1 | 7.53 |
+| 29 | 5/15 | 0/15 | 90,932 | 408.8 | 6.81 |
 | 43 | 0/15 | 0/15 | 0 | 618.0 | 10.30 |
 
 Completed models used **12.90 active training hours**. The first estimate below gives the seed breakdown above. Include the evaluation allowance only once. Publication, restarts and review take additional time.
 
-* **17.83 training hours remaining using observed rates.** Use the mean active time of completed runs with the same objective and design. With no such run, use the pace of a partial run once it reaches a quarter of its updates. For an unseen autoregressive design, use its masked training time. For unseen block designs, multiply that time by the mean block-to-masked ratio of matching designs (1.94× from 5 pairs of design means, using the planned multiplier if none are available). Otherwise fall back to the pilot projection.
-* **17.83 training hours remaining using the pilot for unmeasured designs.** The [progress ledger](progress.md) substitutes only fully measured runs of the same objective and residual design. Both projections scale partial training by the fraction left and assume comparable load. They are scenarios, not confidence bounds.
+* **17.11 training hours remaining using observed rates.** Use the mean active time of completed runs with the same objective and design. With no such run, use the pace of a partial run once it reaches a quarter of its updates. For an unseen autoregressive design, use its masked training time. For unseen block designs, multiply that time by the mean block-to-masked ratio of matching designs (1.94× from 5 pairs of design means, using the planned multiplier if none are available). Otherwise fall back to the pilot projection.
+* **17.11 training hours remaining using the pilot for unmeasured designs.** The [progress ledger](progress.md) substitutes only fully measured runs of the same objective and residual design. Both projections scale partial training by the fraction left and assume comparable load. They are scenarios, not confidence bounds.
 * **45.00 hours of held-out evaluation allowance left.** This is the sum of the [planned evaluation times](../config/runs.csv) of models without completed evaluations. It includes a full allowance for any evaluation in progress. The test clock is separate from training.
 
-The median gap between a weight export and the next training start was **3.04 minutes** over 19 consecutive pairs of completed runs (range 1.48–12.01 min). These intervals can include validation controls, publication, setup, review and other delays. We subtract the two UTC timestamps in adjacent [training records](../results/) and use the [median](https://docs.python.org/3/library/statistics.html#statistics.median) as a typical gap. Adding 24 such gaps to remaining active training gives **19.05 hours to the last export** assuming immediate work on the first unfinished run. This scenario excludes new interruptions, final release and held-out work.
+The median gap between a weight export and the next training start was **3.04 minutes** over 19 consecutive pairs of completed runs (range 1.48–12.01 min). These intervals can include validation controls, publication, setup, review and other delays. We subtract the two UTC timestamps in adjacent [training records](../results/) and use the [median](https://docs.python.org/3/library/statistics.html#statistics.median) as a typical gap. Adding 24 such gaps to remaining active training gives **18.33 hours to the last export** assuming immediate work on the first unfinished run. This scenario excludes new interruptions, final release and held-out work.
 
 ## What does it cost?
 
-The remaining optimizer updates project to **0.952 kWh** of GPU activity. For each remaining run, multiply mean completed GPU energy for its objective and residual design by the fraction of updates left. This projection assumes comparable load, cooling and clock speeds. It is withheld until every pending design has at least one completed match.
+The remaining optimizer updates project to **0.912 kWh** of GPU activity. For each remaining run, multiply mean completed GPU energy for its objective and residual design by the fraction of updates left. This projection assumes comparable load, cooling and clock speeds. It is withheld until every pending design has at least one completed match.
 
 Local GPU, no cloud rental. Estimated whole-device energy during synchronized optimizer updates is **0.6814 kWh**, covering 20 of 20 completed models. No electricity tariff is assumed. The estimate can include unrelated GPU activity. It excludes CPU and other system power, validation, idle time, discarded updates, checkpoint I/O and publication. It cannot determine a household electricity bill or the energy attributable solely to this project.
 
@@ -52,7 +52,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T15 | 29 | Masked | Standard | 12.8 | 83.1 | 0.40 | 3.24 | 0.96 | 2.52 | 22.20 | 10.60 |
 | T17 | 29 | Masked | AttnRes | 24.3 | 90.6 | 0.72 | 3.61 | 0.96 | 1.65 | 21.10 | 20.80 |
 | T19 | 29 | Masked | mHC | 32.1 | 91.4 | 0.87 | 3.73 | 0.95 | 1.90 | 21.54 | 27.71 |
-| T21* | 29 | Block | Direct hybrid | 9.4 | 97.5 | 2.16 | 5.21 | 0.77 | 2.52 | 22.75 | 8.62 |
+| T21* | 29 | Block | Direct hybrid | 51.7 | 97.0 | 2.16 | 5.21 | 0.77 | 2.53 | 23.33 | 47.32 |
 
 The [sampler](../src/residual_lab/state.py) reads [process memory](https://psutil.io/faq/) for the running queue. Summing resident set sizes can count shared pages more than once. Between models, [cleanup](../src/residual_lab/engine.py) releases unused [CUDA cache](https://docs.pytorch.org/docs/stable/notes/cuda.html#memory-management). The Python process continues across runs unless restarted. Memory measurements describe the actual run order and machine state. To estimate each design’s standalone memory requirement, a separate measurement in a fresh process would be needed.
 

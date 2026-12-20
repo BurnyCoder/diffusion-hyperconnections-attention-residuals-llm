@@ -2,17 +2,17 @@
 
 ## Progress and key results
 
-**2026-12-20 14:55 UTC** · 20 of 45 trained, 25 training runs left. Validation checks on frozen weights finished for 20 models. 0 of 45 held-out evaluations complete. Saved updates cover 329,319 of 737,280 (44.67%). 407,961 training updates remain (55.33%).
+**2026-12-20 15:37 UTC** · 20 of 45 trained, 25 training runs left. Validation checks on frozen weights finished for 20 models. 0 of 45 held-out evaluations complete. Saved updates cover 336,692 of 737,280 (45.67%). 400,588 training updates remain (54.33%).
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T21 (block diffusion, Direct hybrid, seed 29) has 1,639 saved updates. At update 1,639, validation loss was 2.84074 and token accuracy was 40.22%. Estimated training left for this run is 86.4 minutes. Next in order is T44 (block diffusion, MSAR, seed 29).
+**First unfinished training run** · T21 (block diffusion, Direct hybrid, seed 29) has 9,012 saved updates. At update 9,012, validation loss was 1.99051 and token accuracy was 52.20%. Estimated training left for this run is 43.2 minutes. Next in order is T44 (block diffusion, MSAR, seed 29).
 
 **Last completed training** · T19 (masked diffusion, mHC, seed 29) reached 2.00800 validation loss and 52.27% token accuracy in 32.1 active minutes. Mean GPU use was 91.4% and mean CPU use was 0.95 cores. Peak tensor allocation was 0.87 GiB and peak process RAM was 1.90 GiB.
 
-**Time and cost** · 12.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.681 kWh. Partial runs add about 0.009 kWh through their saved steps. Matched runs suggest about 0.952 kWh for remaining updates.
+**Time and cost** · 12.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.681 kWh. Partial runs add about 0.047 kWh through their saved steps. Matched runs suggest about 0.912 kWh for remaining updates.
 
-**Time remaining** · About 17.8 h of active training remain. Including the median 3.0 min between runs gives about 19.0 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
+**Time remaining** · About 17.1 h of active training remain. Including the median 3.0 min between runs gives about 18.3 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -41,7 +41,7 @@
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 0/15 | 245,760 | 0.0 | 0.00 |
-| 29 | 5/15 | 0/15 | 83,559 | 452.1 | 7.53 |
+| 29 | 5/15 | 0/15 | 90,932 | 408.8 | 6.81 |
 | 43 | 0/15 | 0/15 | 0 | 618.0 | 10.30 |
 
 ### Measured training time, hardware and energy
@@ -70,7 +70,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T15 | 29 | Masked | Standard | 12.8 | 83.1 | 0.40 | 3.24 | 0.96 | 2.52 | 22.20 | 10.60 |
 | T17 | 29 | Masked | AttnRes | 24.3 | 90.6 | 0.72 | 3.61 | 0.96 | 1.65 | 21.10 | 20.80 |
 | T19 | 29 | Masked | mHC | 32.1 | 91.4 | 0.87 | 3.73 | 0.95 | 1.90 | 21.54 | 27.71 |
-| T21* | 29 | Block | Direct hybrid | 9.4 | 97.5 | 2.16 | 5.21 | 0.77 | 2.52 | 22.75 | 8.62 |
+| T21* | 29 | Block | Direct hybrid | 51.7 | 97.0 | 2.16 | 5.21 | 0.77 | 2.53 | 23.33 | 47.32 |
 
 Loss is the mean negative log probability of the hidden reference tokens. A pair counts as correct only when both answers follow the changed fact. A dash means unmeasured.
 
@@ -96,7 +96,7 @@ Loss is the mean negative log probability of the hidden reference tokens. A pair
 | T15 | 29 | Masked | Standard | 6,099,648 | 16384 | 2.0534 | 51.4% | — | — | — | — | 202200 | 0.40 |
 | T17 | 29 | Masked | AttnRes | 6,104,448 | 16384 | 2.0221 | 52.4% | — | — | — | — | 104317 | 0.72 |
 | T19 | 29 | Masked | mHC | 6,542,664 | 16384 | 2.0080 | 52.3% | — | — | — | — | 78156 | 0.87 |
-| T21 | 29 | Block | Direct hybrid | 6,547,464 | 1639 | 2.8407 | 40.2% | — | — | — | — | 25511 | 2.16 |
+| T21 | 29 | Block | Direct hybrid | 6,547,464 | 9012 | 1.9905 | 52.2% | — | — | — | — | 25456 | 2.16 |
 
 - [T01 · Masked · Direct hybrid · seed 17](T01/experiment.md) · [Observations](T01/learnings.md)
 - [T37 · Masked · MSAR · seed 17](T37/experiment.md) · [Observations](T37/learnings.md)
