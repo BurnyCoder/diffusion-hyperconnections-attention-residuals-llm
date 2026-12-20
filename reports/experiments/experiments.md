@@ -8,10 +8,12 @@ Loss is the mean negative log probability of the hidden reference tokens. A pair
 | T37 | 17 | Masked | MSAR | 16384 | 1.9926 | 52.9% | — | — | — | — | 62060 | 0.72 |
 | T03 | 17 | Masked | Standard | 16384 | 2.0389 | 52.3% | — | — | — | — | 197146 | 0.40 |
 | T05 | 17 | Masked | AttnRes | 16384 | 2.0179 | 52.0% | — | — | — | — | 101975 | 0.72 |
+| T07 | 17 | Masked | mHC | 0 | 8.3383 | 0.0% | — | — | — | — | — | — |
 
 - [T01 · Masked · Direct hybrid · seed 17](T01/experiment.md) · [Observations](T01/learnings.md)
 - [T37 · Masked · MSAR · seed 17](T37/experiment.md) · [Observations](T37/learnings.md)
 - [T03 · Masked · Standard · seed 17](T03/experiment.md) · [Observations](T03/learnings.md)
 - [T05 · Masked · AttnRes · seed 17](T05/experiment.md) · [Observations](T05/learnings.md)
+- [T07 · Masked · mHC · seed 17](T07/experiment.md) · [Observations](T07/learnings.md)
 
 [Eight core combinations](../combinations.md) · [Schedule](../runs.md) · [Hyperparameters and objectives](../architecture.md) · [Data](../../results/data/manifest.json)
