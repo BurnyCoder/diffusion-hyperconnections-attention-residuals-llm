@@ -2,17 +2,15 @@
 
 ## Progress and key results
 
-**2026-12-20 11:43 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 241,664 of 737,280 (32.78%). 495,616 training updates remain (67.22%).
+**2026-12-20 11:50 UTC** · 15 of 45 trained, 30 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 245,760 of 737,280 (33.33%). 491,520 training updates remain (66.67%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T06 (autoregression, mHC, seed 17) has 12,288 saved updates. At update 12,288, validation loss was 1.43973 and token accuracy was 62.37%. Estimated training left for this run is 7.8 minutes. Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
+**First unfinished training run** · T13 (masked diffusion, Direct hybrid, seed 29). Estimated training left for this run is 47.8 minutes. Next in order is T39 (masked diffusion, MSAR, seed 29).
 
-**Last completed training** · T04 (autoregression, AttnRes, seed 17) reached 1.41362 validation loss and 62.56% token accuracy in 24.1 active minutes. Mean GPU use was 85.9% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 1.92 GiB.
+**Last completed training** · T06 (autoregression, mHC, seed 17) reached 1.39802 validation loss and 63.26% token accuracy in 31.2 active minutes. Mean GPU use was 89.5% and mean CPU use was 0.95 cores. Peak tensor allocation was 0.87 GiB and peak process RAM was 2.02 GiB.
 
-**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.520 kWh. Partial runs add about 0.021 kWh through their saved steps.
-
-**Time remaining** · About 20.8 h of active training remain. Using pilot estimates for unmeasured designs gives 21.3 h. Including the median 3.0 min between runs gives about 22.3 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
+**Time and cost** · 10.34 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.548 kWh. Estimated training left is 20.7 h using observed rates and 20.7 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -22,7 +20,7 @@
 
 **Block diffusion** · For seed 17, hybrid loss was 0.04417 (+0.03026 to +0.05842) lower than standard residuals, 0.00315 (−0.00938 to +0.01551) lower than mHC alone, 0.01487 (+0.00063 to +0.02888) lower than AttnRes alone and 0.01940 (+0.00486 to +0.03402) lower than MSAR. The joint gain fell short of the sum of the separate gains by 0.02615 (+0.00663 to +0.04580).
 
-**Autoregression** · For seed 17, hybrid loss was 0.01749 (+0.00555 to +0.02953) lower than standard residuals, 0.01930 (+0.00565 to +0.03318) lower than AttnRes alone and 0.00603 (−0.00847 to +0.02056) higher than MSAR.
+**Autoregression** · For seed 17, hybrid loss was 0.01749 (+0.00555 to +0.02953) lower than standard residuals, 0.00370 (−0.00973 to +0.01711) lower than mHC alone, 0.01930 (+0.00565 to +0.03318) lower than AttnRes alone and 0.00603 (−0.00847 to +0.02056) higher than MSAR. The joint gain exceeded the sum of the separate gains by 0.00551 (−0.01355 to +0.02445).
 
 **AttnRes alone** · Standard loss minus AttnRes loss on validation. Positive favors AttnRes. Masked diffusion (seed 17) +0.02093 (+0.00506 to +0.03675). Block diffusion (seed 17) +0.02930 (+0.01423 to +0.04486). Autoregression (seed 17) −0.00181 (−0.01615 to +0.01239).
 
@@ -30,15 +28,19 @@
 
 **Block comparison** · On seed 17, the block gain minus the autoregressive gain was +0.02668 (+0.00776 to +0.04521) on validation. The document interval is above zero.
 
+**Three-way interaction** · On seed 17, the masked interaction minus the autoregressive interaction was −0.02505 (−0.05276 to +0.00325) on validation. The direction is uncertain.
+
+**Block interaction** · On seed 17, the block interaction minus the autoregressive interaction was −0.03166 (−0.05974 to −0.00470) on validation. The document interval is below zero.
+
 [Progress and hardware](progress.md) · [Model sizes](parameters.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md)
 
 ### Remaining training by seed
 
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
-| 17 | 14/15 | 0/15 | 241,664 | 7.8 | 0.13 |
-| 29 | 0/15 | 0/15 | 0 | 620.4 | 10.34 |
-| 43 | 0/15 | 0/15 | 0 | 620.4 | 10.34 |
+| 17 | 15/15 | 0/15 | 245,760 | 0.0 | 0.00 |
+| 29 | 0/15 | 0/15 | 0 | 620.2 | 10.34 |
+| 43 | 0/15 | 0/15 | 0 | 620.2 | 10.34 |
 
 ## Model sizes
 
@@ -85,7 +87,7 @@ Each row compares the same validation stories, seed and number of training updat
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 17 | Masked | 2.03888 | 2.00439 | 2.01795 | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
 | 17 | Block | 1.83447 | 1.79345 | 1.80517 | 1.79030 | 1.80970 | +0.04417 | -0.01940 |
-| 17 | AR | 1.41181 | — | 1.41362 | 1.39433 | 1.38830 | +0.01749 | +0.00603 |
+| 17 | AR | 1.41181 | 1.39802 | 1.41362 | 1.39433 | 1.38830 | +0.01749 | +0.00603 |
 
 ### Measured training time, hardware and energy
 
@@ -107,7 +109,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T38 | 17 | AR | MSAR | 37.5 | 91.9 | 0.72 | 4.36 | 0.97 | 2.54 | 23.77 | 33.93 |
 | T02 | 17 | AR | Standard | 12.5 | 80.6 | 0.40 | 4.06 | 0.97 | 1.84 | 23.65 | 10.86 |
 | T04 | 17 | AR | AttnRes | 24.1 | 85.9 | 0.72 | 4.48 | 0.97 | 1.92 | 24.47 | 21.79 |
-| T06* | 17 | AR | mHC | 23.5 | 88.8 | 0.87 | 4.48 | 0.95 | 2.02 | 25.10 | 21.24 |
+| T06 | 17 | AR | mHC | 31.2 | 89.5 | 0.87 | 4.48 | 0.95 | 2.02 | 25.10 | 28.16 |
 
 [Matched examples](validation.md) · [Validation control intervals](interventions.md) · [All held-out outcomes](endpoints.md)
 
@@ -129,6 +131,6 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T38 | 17 | AR | MSAR | 6,298,675 | 16384 | 1.3883 | 63.6% | — | — | — | — | 64038 | 0.72 |
 | T02 | 17 | AR | Standard | 6,099,648 | 16384 | 1.4118 | 63.3% | — | — | — | — | 197831 | 0.40 |
 | T04 | 17 | AR | AttnRes | 6,104,448 | 16384 | 1.4136 | 62.6% | — | — | — | — | 99716 | 0.72 |
-| T06 | 17 | AR | mHC | 6,542,664 | 12288 | 1.4397 | 62.4% | — | — | — | — | 76483 | 0.87 |
+| T06 | 17 | AR | mHC | 6,542,664 | 16384 | 1.3980 | 63.3% | — | — | — | — | 76929 | 0.87 |
 
 [Paper](paper.pdf) · [Hypotheses and limits](preregistration.md) · [Evidence](../results/)
