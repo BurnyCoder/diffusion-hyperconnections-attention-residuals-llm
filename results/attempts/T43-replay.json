@@ -1,0 +1,19 @@
+{
+  "run": "T43",
+  "utc": "2026-12-20T05:37:32.995+00:00",
+  "from_step": 4917,
+  "to_step": 4992,
+  "steps": 76,
+  "exact_training_fields_match": 76,
+  "max_abs_delta": {
+    "objective": 0.0,
+    "grad_norm": 0.0,
+    "qkv_grad_norm": 0.0,
+    "lr": 0.0,
+    "targets": 0,
+    "processed": 0,
+    "microbatch": 0
+  },
+  "first_restart_update_utc": "2026-12-20T05:36:38.446+00:00",
+  "last_replayed_update_utc": "2026-12-20T05:36:58.326+00:00"
+}

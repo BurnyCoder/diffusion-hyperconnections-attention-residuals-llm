@@ -5,7 +5,35 @@ import math
 import numpy as np
 import pytest
 
+from residual_lab.context import RESULTS, digest, read
 from residual_lab.integrity import check_panel, check_updates, records, target_count
+
+
+def test_block_msar_recovery():
+    """Verify recorded training fields, keeping the older timings separate from the retained trajectory."""
+    root = RESULTS / "attempts"
+    recovery = read(root / "T43-storage.json")
+    receipt = read(root / "T43-replay.json")
+    old = root / "T43-discarded.jsonl.zst"
+    assert digest(old) == recovery["discarded_archive_sha256"]
+    before = list(records(old))
+    after = list(records(root / "T43-retained.jsonl.zst"))
+    assert len(before) == len(after) == receipt["steps"] == recovery["discarded_updates"]
+    assert receipt["from_step"] == recovery["checkpoint"]["step"] + 1
+    assert receipt["to_step"] == recovery["last_step_observed"]
+    fields = ("objective", "grad_norm", "qkv_grad_norm", "lr", "targets", "processed", "microbatch")
+    steps = range(receipt["from_step"], receipt["to_step"] + 1)
+    for i, a, b in zip(steps, before, after, strict=True):
+        assert a["step"] == b["step"] == i
+        assert a["utc"] < recovery["utc"] < b["utc"] < receipt["utc"]
+        assert all(a[key] == b[key] for key in fields)
+    assert receipt["max_abs_delta"] == dict.fromkeys(fields, 0)
+    assert receipt["exact_training_fields_match"] == len(before)
+    assert sum(a["seconds"] for a in before) == pytest.approx(recovery["discarded_update_seconds"])
+    # A live run has no final archive yet. Once exported, only the retained updates may remain.
+    final = RESULTS / "T43/updates.jsonl.zst"
+    if final.exists():
+        assert [x for x in records(final) if x["step"] in steps] == after
 
 
 def panel():
