@@ -1,10 +1,10 @@
 # Research progress
 
-Snapshot 2026-12-20T21:10:36.482+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T21:13:44.452+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 ## Progress and key results
 
-**2026-12-20 21:10 UTC** · 25 of 25 active runs trained, 25 checked, 20 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
+**2026-12-20 21:13 UTC** · 25 of 25 active runs trained, 25 checked, 21 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
 
 **Held-out question** · Masked minus autoregressive hybrid gain on held-out stories was +0.02849 nats per token (paired 95% document interval +0.02092 to +0.03618). With 1 of 3 matched seeds the primary decision is unresolved.
 
@@ -18,25 +18,25 @@ Snapshot 2026-12-20T21:10:36.482+00:00. [Local monitor](http://127.0.0.1:8765/) 
 
 **Test · FineWeb-Edu** · Positive favors the second design. Masked diffusion (seeds 17, 29), standard − hybrid +0.18030, mHC − hybrid +0.02245 (mean ranking reversed from stories) (ranking changed across seeds), AttnRes − hybrid +0.06182, hybrid − MSAR −0.09029. Block diffusion (seed 17), standard − hybrid +0.01207, mHC − hybrid −0.04386 (mean ranking reversed from stories), AttnRes − hybrid +0.02264, hybrid − MSAR −0.01639. Autoregression (seed 17), standard − hybrid +0.06494, mHC − hybrid −0.01076 (mean ranking reversed from stories), AttnRes − hybrid +0.03447, hybrid − MSAR +0.07995.
 
-**Test · Fact changes** · Across 20 evaluated models, both answers were correct for 48.4% to 76.6% of recall pairs. On two-fact questions, models scored 57.8% to 84.4% when just one candidate location appeared and 1.6% to 7.8% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability.
+**Test · Fact changes** · Across 21 evaluated models, both answers were correct for 48.4% to 76.6% of recall pairs. On two-fact questions, models scored 57.8% to 84.4% when just one candidate location appeared and 0.8% to 7.8% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability.
 
-**Test · Faster generation** · At batch size one, revealing four high-confidence positions per pass produced 3.24× to 3.99× as many tokens per second as revealing one. Reference loss rose for 15 of 15 diffusion models (change +0.78848 to +0.92472 nats per token on the fixed timing subset). The main score always reveals one position at a time from left to right.
+**Test · Faster generation** · At batch size one, revealing four high-confidence positions per pass produced 3.23× to 3.99× as many tokens per second as revealing one. Reference loss rose for 16 of 16 diffusion models (change +0.78848 to +0.92472 nats per token on the fixed timing subset). The main score always reveals one position at a time from left to right.
 
-**Latest held-out scores** · T19 (masked diffusion, mHC, seed 29) reached 2.03770 nats per token on TinyStories and 6.21907 on FineWeb-Edu. Both answers were correct for 76.6% of recall pairs and 43.4% of deduction pairs.
+**Latest held-out scores** · T21 (block diffusion, Direct hybrid, seed 29) reached 1.83451 nats per token on TinyStories and 6.11550 on FineWeb-Edu. Both answers were correct for 68.4% of recall pairs and 41.0% of deduction pairs.
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
 **Published weights** · Replayed 25 of 25 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 25 of 25 replays.
 
-**First pending evaluation** · T21 (block diffusion, Direct hybrid, seed 29). 5 evaluations left.
+**First pending evaluation** · T44 (block diffusion, MSAR, seed 29). 4 evaluations left.
 
 **Last completed training** · T24 (block diffusion, mHC, seed 29) reached 1.80014 validation loss and 55.93% token accuracy in 65.7 active minutes. Updates averaged 94.8% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM.
 
-**Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Timed generation took 16.10 min within the evaluations and used an estimated 10.07 GPU Wh. This excludes scoring and warmups.
+**Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Timed generation took 17.38 min within the evaluations and used an estimated 10.73 GPU Wh. This excludes scoring and warmups.
 
-**Held-out timing** · Completed evaluations took 31.4 min excluding gaps. About 8.4 min of evaluation remain using matched times for 5 of 5 jobs and planned minutes for the rest. Including typical gaps gives 0.21 h from the next start.
+**Held-out timing** · Completed evaluations took 33.5 min excluding gaps. About 6.3 min of evaluation remain using matched times for 4 of 4 jobs and planned minutes for the rest. Including typical gaps gives 0.16 h from the next start.
 
-**Time remaining** · Held-out evaluation has a separate 7.9 h allowance. Final review and publication take additional time.
+**Time remaining** · Held-out evaluation has a separate 6.3 h allowance. Final review and publication take additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -81,7 +81,7 @@ Values are mean held-out loss differences in nats per token. Parentheses count m
 | Seed | Trained | Tested | Postponed | Saved updates | Train min left | Training h left |
 | --- | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
-| 29 | 10/10 | 5/10 | 5 | 163,840 | 0.0 | 0.00 |
+| 29 | 10/10 | 6/10 | 5 | 163,840 | 0.0 | 0.00 |
 | 43 | — | — | 15 | 0 | 0.0 | 0.00 |
 
 ## Model sizes
@@ -102,9 +102,9 @@ The hybrid has more parameters than the standard model, so a gain could reflect 
 
 The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. The initial projection including overhead was 108.05 hours.
 
-Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **0.0 minutes (0.00 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 475.0 minutes (7.92 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
+Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **0.0 minutes (0.00 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 380.0 minutes (6.33 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
-The sum of planning allowances for unfinished training and evaluations is 475.0 minutes (7.92 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
+The sum of planning allowances for unfinished training and evaluations is 380.0 minutes (6.33 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
 
 One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. Device activity, memory, temperature and power include other processes. Allocation measures live tensors and reservation includes the PyTorch cache. Memory columns are measured peaks. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
 
@@ -166,7 +166,7 @@ System RAM covers all processes. GPU Wh estimates whole-device energy during syn
 | T15 | evaluated | 0.215 | 0.214 | 202200 | 83.1 | 0.40 | 0.60 | 3.24 | 0.96 | 2.52 | 22.20 | 10.60 | 74 | 57.5 | 0.3 | 65.7 |
 | T17 | evaluated | 0.405 | 0.405 | 104317 | 90.6 | 0.72 | 0.97 | 3.61 | 0.96 | 1.65 | 21.10 | 20.80 | 74 | 58.2 | 2.7 | 99.0 |
 | T19 | evaluated | 0.535 | 0.534 | 78156 | 91.4 | 0.87 | 1.09 | 3.73 | 0.95 | 1.90 | 21.54 | 27.71 | 74 | 58.1 | 7.4 | 131.6 |
-| T21 | trained | 1.569 | 1.569 | 25461 | 97.0 | 2.16 | 2.55 | 5.21 | 0.77 | 2.53 | 23.33 | 85.94 | 74 | 58.7 | 11.4 | — |
+| T21 | evaluated | 1.569 | 1.569 | 25461 | 97.0 | 2.16 | 2.55 | 5.21 | 0.77 | 2.53 | 23.33 | 85.94 | 74 | 58.7 | 11.4 | 124.1 |
 | T44 | trained | 1.266 | 1.266 | 31449 | 96.2 | 0.68 | 1.07 | 3.72 | 0.80 | 2.58 | 23.50 | 69.44 | 74 | 58.6 | 7.3 | — |
 | T22 | trained | 0.359 | 0.359 | 114137 | 89.9 | 0.60 | 0.90 | 3.54 | 0.97 | 2.61 | 23.30 | 18.91 | 74 | 57.9 | 0.3 | — |
 | T23 | trained | 0.800 | 0.800 | 50131 | 95.4 | 1.25 | 1.62 | 4.24 | 0.97 | 2.61 | 23.28 | 43.56 | 74 | 58.6 | 2.0 | — |
@@ -218,6 +218,7 @@ Eval min covers evaluation after loading weights. Gen s counts only synchronized
 | T15 | 1.10 | 32.92 | 74.2 | 0.034 | 0.109 | 2.64 | 0.90 | 1.85 | 23.71 | 0.3635 |
 | T17 | 1.65 | 44.96 | 79.8 | 0.034 | 0.111 | 2.63 | 0.92 | 1.85 | 22.76 | 0.5499 |
 | T19 | 2.19 | 64.54 | 85.4 | 0.036 | 0.111 | 2.64 | 0.92 | 1.86 | 22.80 | 0.7874 |
+| T21 | 2.07 | 76.61 | 82.2 | 0.042 | 0.234 | 2.77 | 0.85 | 1.89 | 23.15 | 0.6569 |
 
 [Timings and hardware for each reveal rule and batch size](compute.md#generation-by-policy-and-batch-size)
 
