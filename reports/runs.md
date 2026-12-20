@@ -2,17 +2,17 @@
 
 ## Progress and key results
 
-**2026-12-20 11:39 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 239,207 of 737,280 (32.44%). 498,073 training updates remain (67.56%).
+**2026-12-20 11:43 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 241,664 of 737,280 (32.78%). 495,616 training updates remain (67.22%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T06 (autoregression, mHC, seed 17) has 9,831 saved updates. At update 9,831, validation loss was 1.50004 and token accuracy was 61.33%. Estimated training left for this run is 12.6 minutes. Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
+**First unfinished training run** · T06 (autoregression, mHC, seed 17) has 12,288 saved updates. At update 12,288, validation loss was 1.43973 and token accuracy was 62.37%. Estimated training left for this run is 7.8 minutes. Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
 
 **Last completed training** · T04 (autoregression, AttnRes, seed 17) reached 1.41362 validation loss and 62.56% token accuracy in 24.1 active minutes. Mean GPU use was 85.9% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 1.92 GiB.
 
-**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.520 kWh. Partial runs add about 0.017 kWh through their saved steps.
+**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.520 kWh. Partial runs add about 0.021 kWh through their saved steps.
 
-**Time remaining** · About 20.9 h of active training remain. Using pilot estimates for unmeasured designs gives 21.5 h. Including the median 3.0 min between runs gives about 22.4 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
+**Time remaining** · About 20.8 h of active training remain. Using pilot estimates for unmeasured designs gives 21.3 h. Including the median 3.0 min between runs gives about 22.3 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -36,9 +36,9 @@
 
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
-| 17 | 14/15 | 0/15 | 239,207 | 12.6 | 0.21 |
-| 29 | 0/15 | 0/15 | 0 | 620.5 | 10.34 |
-| 43 | 0/15 | 0/15 | 0 | 620.5 | 10.34 |
+| 17 | 14/15 | 0/15 | 241,664 | 7.8 | 0.13 |
+| 29 | 0/15 | 0/15 | 0 | 620.4 | 10.34 |
+| 43 | 0/15 | 0/15 | 0 | 620.4 | 10.34 |
 
 ## Model sizes
 
@@ -74,7 +74,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T38 | 17 | AR | MSAR | 37.5 | 91.9 | 0.72 | 4.36 | 0.97 | 2.54 | 23.77 | 33.93 |
 | T02 | 17 | AR | Standard | 12.5 | 80.6 | 0.40 | 4.06 | 0.97 | 1.84 | 23.65 | 10.86 |
 | T04 | 17 | AR | AttnRes | 24.1 | 85.9 | 0.72 | 4.48 | 0.97 | 1.92 | 24.47 | 21.79 |
-| T06* | 17 | AR | mHC | 18.9 | 88.0 | 0.87 | 4.48 | 0.95 | 2.02 | 25.10 | 17.08 |
+| T06* | 17 | AR | mHC | 23.5 | 88.8 | 0.87 | 4.48 | 0.95 | 2.02 | 25.10 | 21.24 |
 
 <!-- original matrix -->
 The [compute report](compute.md) gives two estimates of training time remaining, the per-seed breakdown and GPU energy during recorded updates. The [live monitor](http://127.0.0.1:8765/#monitor) shows the current update and resource readings.
