@@ -1,8 +1,8 @@
 # T44 · Block · MSAR · seed 29
 
-Status **partial** · [6,298,675 parameters](../../parameters.md) · [Machine record](../../../results/T44/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
+Status **trained** · [6,298,675 parameters](../../parameters.md) · [Machine record](../../../results/T44/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
-Validation loss changed by -6.32201 nats per token from initialization to update 9,012. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+Validation loss changed by -6.49881 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
 The microbatch contains 8 windows, accumulated 8 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
@@ -20,6 +20,15 @@ The microbatch contains 8 windows, accumulated 8 times. A shared learning rate a
 | 7373 | 2.06762 | 7.906 | 51.4% | 34.11 |
 | 8192 | 2.01730 | 7.518 | 52.4% | 37.89 |
 | 9012 | 1.99293 | 7.337 | 53.0% | 41.68 |
+| 9831 | 1.95817 | 7.086 | 52.9% | 45.47 |
+| 10650 | 1.93519 | 6.925 | 54.0% | 49.27 |
+| 11469 | 1.90695 | 6.732 | 54.1% | 53.05 |
+| 12288 | 1.88421 | 6.581 | 54.5% | 56.83 |
+| 13108 | 1.85631 | 6.400 | 55.0% | 60.66 |
+| 13927 | 1.84540 | 6.331 | 55.2% | 64.47 |
+| 14746 | 1.83071 | 6.238 | 55.4% | 68.30 |
+| 15565 | 1.82439 | 6.199 | 55.5% | 72.12 |
+| 16384 | 1.81613 | 6.148 | 55.8% | 75.94 |
 
 ## Validation example
 
@@ -29,9 +38,8 @@ The generated continuation is sampled without reference answers. Its tokens can 
 One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.
 In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
 
-**Sample**  drum every day. He forgot the language all day long, making the way up, and how the bird gave the music to it.
-The bird showed
+**Sample**  drum every day. He forgot the song and made it even more fun. The bird was happy that the drum gave Tim a friend to relax. They became good
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 
-Final weights pending · [Experiment index](../experiments.md).
+[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T44) · [Recomputed validation and update counts](../../../results/T44/integrity.json) · [Experiment index](../experiments.md).
