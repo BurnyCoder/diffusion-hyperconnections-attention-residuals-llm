@@ -152,6 +152,11 @@ def render(data):
                     raise ValueError(f"{panel} / {group} chart differs from evidence")
         if data["trained"]:
             page.wait_for_selector("#reader:not([hidden])")
+            for side in "AB":
+                name = page.locator("#model" + side).input_value()
+                if name:
+                    row = next(r for r in data["runs"] if r["id"] == name)
+                    assert f"{row['parameters']:,} parameters" in page.locator("#answer" + side).inner_text()
             page.locator("#stories").screenshot(path=FIGURES / "stories.png")
             page.select_option("#storyIndex", "15")
             page.locator("#strips button").nth(31).click()

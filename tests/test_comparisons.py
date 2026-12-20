@@ -10,6 +10,7 @@ def toy(name, style, value, step=10, seed="17"):
         seed=seed,
         family="masked",
         residual=style,
+        parameters=1712 if style == "hybrid" else 1612,
         stage="trained" if step == 10 else "partial",
         validation=[
             dict(
@@ -64,6 +65,8 @@ def test_examples_share_a_reference_and_preserve_markdown():
     """Untrusted generated text must not inject table cells or embedded HTML."""
     group = grouped(dict(runs=[toy("T01", "hybrid", 2.0), toy("T03", "standard", 3.0)], updates=10))
     text = stories(group["17", "masked"])
+    assert "| T01 | Direct hybrid | 1,712 |" in text
+    assert "| T03 | Standard | 1,612 |" in text
     assert "T01" in text and "T03" in text and "<model>" not in text and " |story" not in text
 
 

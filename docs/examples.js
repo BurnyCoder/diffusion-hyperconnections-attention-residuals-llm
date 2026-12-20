@@ -70,7 +70,8 @@ function readStory() {
       answer.append(node("p", "The next completed model will appear here.", "note"));
       return null;
     }
-    answer.append(node("p", response.generated, "continuation"));
+    answer.append(node("p", sizeOf(run.residual)+" parameters", "note"),
+      node("p", response.generated, "continuation"));
     const link = node("a", "Read the recorded samples ↗");
     link.href = data.repo + "/blob/main/results/" + id + "/validation/" + data.updates + ".json";
     answer.append(link);
