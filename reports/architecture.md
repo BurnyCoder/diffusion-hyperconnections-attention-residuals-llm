@@ -16,7 +16,7 @@ Use a dense, pre-normalized Transformer trained from scratch. Twelve layers give
 | Context | 128 text tokens from one document. Use 16 tokens per diffusion block and four residual sublayers per AttnRes block. |
 | Initialization | Zero biases where present, standard deviation 0.02 for shared embedding and linear weights. Scale attention output and feed-forward down projections by 1/√24. No backbone linear biases or dropout. |
 
-**Capacity check.** Count every unique parameter once. Estimates assume affine backbone RMSNorm, parameter-free RMS normalization inside residual routing, a mean over final mHC streams, and an extra AttnRes query at the output. Verify the counts against the constructed models before training.
+**Capacity check.** The original four estimates below use affine backbone RMSNorm, parameter-free RMS normalization inside residual routing, a mean over final mHC streams and an extra AttnRes query at the output. All four and the separate MSAR estimate below agree with the [checkpoint dimensions](parameters.md). The [independent formula check](../tests/test_parameters.py) computes every count from the selected dimensions, counting each shared parameter once.
 
 | Residual design | Estimated parameters | Added parameters |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ Keep token positions separate when computing residual weights. Rebuild the depth
 
 **Initialization and numerics.** Follow [the reference operations](https://github.com/Interactive-Active-AI/NextTransformer/blob/92e6f1c08b0f2a747b7de2a5886671bef685f438/nexttransformer/methods/msar/ops.py#L17-L73). Zero the convolution weights, depth queries and fusion biases. Initialize the fusion projection from a zero-mean normal distribution with standard deviation 0.006 and its learned scale at 0.01. Use the non-affine depth key normalization with epsilon 10⁻⁶ and handle a zero fusion vector before computing the reciprocal square root. Preserve the shared backbone’s normalization.
 
-**Count the implemented model.** [Appendix C](https://arxiv.org/html/2610.13630v1#A3) counts a reader at each sublayer. The executable reference skips the first. With L residual sublayers and width d, use 24dL convolution parameters plus (20d + 5)(L − 1) reader parameters. For L = 24 and d = 192 this adds 199,027 to 6,099,648, giving **6,298,675 parameters**. Verify that count before training. The eight-layer fallback with width 128 and feed-forward width 384 gives 2,318,027.
+**Count the implemented model.** [Appendix C](https://arxiv.org/html/2610.13630v1#A3) counts a reader at each sublayer. The [executable reference](https://github.com/Interactive-Active-AI/NextTransformer/tree/92e6f1c08b0f2a747b7de2a5886671bef685f438/nexttransformer/methods/msar) skips the first. With L Transformer layers, let N = 2L be the number of residual sublayers. At width d, the model uses 24dN convolution parameters plus (20d + 5)(N − 1) reader parameters. For N = 24 and d = 192 this adds 199,027 to 6,099,648, giving [**6,298,675 parameters**](../results/T37/train.json). The unused eight-layer fallback with width 128 and feed-forward width 384 would give 2,318,027.
 
 ### Keep diffusion inputs separate
 

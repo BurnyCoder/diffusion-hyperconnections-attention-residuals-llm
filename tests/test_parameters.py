@@ -5,9 +5,35 @@ from math import prod
 import pytest
 from pypdf import PdfReader
 
-from residual_lab.context import HOME, RESULTS, ROOT, RUNS, read
+from residual_lab.context import HOME, RESULTS, ROOT, RUNS, STUDY, read
 from residual_lab.parameters import RECORD, checkpoint, counts
 from residual_lab.publish import model_card
+
+
+def test_architecture_equations():
+    """Derive counts from the selected dimensions independently of the shape inventory.
+
+    See reports/architecture.md and https://arxiv.org/html/2610.13630v1#A3.
+    """
+    backbone = STUDY["models"][read(RESULTS / "schedule.json")["size"]]
+    d, f, layers = (backbone[k] for k in ("width", "ffn", "layers"))
+    sublayers = 2 * layers
+    # One embedding, four attention matrices, three FFN matrices and the normalization scales.
+    base = (STUDY["text_vocab"] + 2) * d + layers * (4 * d**2 + 3 * d * f + 2 * d) + d
+    streams = STUDY["streams"]
+    gates = streams**2 + 2 * streams
+    mhc = sublayers * (gates * (streams * d + 1) + 3)
+    depth = (sublayers + 1) * d
+    # MSAR writes filtered sources at every sublayer but skips the first fusion reader.
+    writers = sublayers * d * (4 + 8 + 12)
+    readers = (sublayers - 1) * (4 * d + 4 * d * 4 + 4 + 1)
+    assert counts() == dict(
+        standard=base,
+        mhc=base + mhc,
+        attnres=base + depth,
+        hybrid=base + mhc + depth,
+        msar=base + writers + readers,
+    )
 
 
 def test_shape_sums_and_all_completed_runs():
