@@ -5,3 +5,4 @@
 - [T01](T01/learnings.md) · Validation loss changed by -6.33526 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 - [T37](T37/learnings.md) · Validation loss changed by -6.33393 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 - [T03](T03/learnings.md) · Validation loss changed by -6.29911 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+- [T05](T05/learnings.md) · Validation loss changed by -5.62280 nats per token from initialization to update 3,277. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.

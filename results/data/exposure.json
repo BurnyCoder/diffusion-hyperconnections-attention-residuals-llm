@@ -1,0 +1,51 @@
+{
+  "manifest": "e5d7e559bca4b935309eaeada3a76ea82e93ca6dd2b51eebfe09199010c10ef8",
+  "schedule": "9533688fe223ae7ff73853a8b1aeaba8ff6996111769083e53a89e242132711b",
+  "windows": 1048576,
+  "width": 128,
+  "visits": [
+    540210,
+    1108760,
+    759251,
+    172822
+  ],
+  "overlap": [
+    {
+      "seeds": [
+        17,
+        29
+      ],
+      "shared_stories": 425898,
+      "identical_windows": 15453,
+      "shared_tokens": 44233417
+    },
+    {
+      "seeds": [
+        17,
+        43
+      ],
+      "shared_stories": 426006,
+      "identical_windows": 15135,
+      "shared_tokens": 44237806
+    },
+    {
+      "seeds": [
+        29,
+        43
+      ],
+      "shared_stories": 425813,
+      "identical_windows": 15014,
+      "shared_tokens": 44244021
+    },
+    {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "shared_stories": 172822,
+      "identical_windows": 1332,
+      "shared_tokens": 16046666
+    }
+  ]
+}
