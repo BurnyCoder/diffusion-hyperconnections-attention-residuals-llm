@@ -1,0 +1,51 @@
+# How did the gains change during training?
+
+This [post hoc comparison](amendments.md) uses the monitored stories. It includes every finished pair with the same training seed, objective and source windows. Other comparisons remain pending. See the [ordered runs](runs.md) and [held-out decision](preregistration.md).
+
+## Time to the standard model’s final loss
+
+Take the standard model’s final validation loss in nats per target token as the reference for that group. For each model, including standard, find the first recorded loss at or below the unrounded reference. Time includes validation on the retained trajectory. The ratio divides active time to this observation by the standard model’s time to its own first match. A ratio above one means slower. A dash means no recorded match. The last column checks whether the endpoint also meets the reference.
+
+A first match can be temporary. These times depend on the spacing of the checks and this GPU. The comparison does not locate the first crossing between checks, change stopping or show a compute saving.
+
+| Objective · seed | Run | Design | Reference | Update | Source tokens | Minutes | Time ratio | At end? |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Masked · 17 | [T03](../results/T03/train.json) | Standard | 2.03888 | 16,384 | 134,217,728 | 13.30 | 1.00× | Yes |
+| Masked · 17 | [T07](../results/T07/train.json) | mHC | 2.03888 | 13,927 | 114,089,984 | 27.52 | 2.07× | Yes |
+| Masked · 17 | [T05](../results/T05/train.json) | AttnRes | 2.03888 | 15,565 | 127,508,480 | 23.71 | 1.78× | Yes |
+| Masked · 17 | [T01](../results/T01/train.json) | Direct hybrid | 2.03888 | 14,746 | 120,799,232 | 42.83 | 3.22× | Yes |
+| Masked · 17 | [T37](../results/T37/train.json) | MSAR | 2.03888 | 13,927 | 114,089,984 | 34.07 | 2.56× | Yes |
+
+## Validation advantage at equal exposure
+
+Following [Wang, Eq. 4](https://aclanthology.org/2026.babylm-main.68.pdf#page=5), subtract the alternative’s loss from standard loss at the same update. Positive values favor the alternative. The same documents and models recur along each line. These points are dependent. Lines connect scheduled measurements. The points at zero tokens describe initialization.
+
+![Validation advantage over standard at matched updates](../docs/figures/validation-gains.svg)
+
+### Masked · 17
+
+| Update | Tokens | mHC | AttnRes | Direct hybrid | MSAR |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 0 | -0.00030 | +0.00885 | -0.00026 | +0.01143 |
+| 820 | 6,717,440 | +0.02065 | -0.04986 | +0.03240 | -0.12349 |
+| 1639 | 13,426,688 | +0.07412 | +0.06111 | +0.08216 | +0.04965 |
+| 2458 | 20,135,936 | +0.07490 | +0.07524 | +0.09712 | +0.07792 |
+| 3277 | 26,845,184 | +0.06413 | +0.06972 | +0.09580 | +0.10416 |
+| 4096 | 33,554,432 | +0.08834 | +0.06297 | +0.10189 | +0.08235 |
+| 4916 | 40,271,872 | +0.06723 | +0.05574 | +0.07393 | +0.06975 |
+| 5735 | 46,981,120 | +0.06499 | +0.05549 | +0.06396 | +0.09080 |
+| 6554 | 53,690,368 | +0.07485 | +0.05888 | +0.07388 | +0.08581 |
+| 7373 | 60,399,616 | +0.07921 | +0.05266 | +0.06711 | +0.07792 |
+| 8192 | 67,108,864 | +0.05788 | +0.03408 | +0.06107 | +0.07465 |
+| 9012 | 73,826,304 | +0.04536 | +0.03589 | +0.05159 | +0.06924 |
+| 9831 | 80,535,552 | +0.04724 | +0.02408 | +0.04458 | +0.06328 |
+| 10650 | 87,244,800 | +0.05139 | +0.02852 | +0.04714 | +0.06180 |
+| 11469 | 93,954,048 | +0.06066 | +0.03242 | +0.05115 | +0.06548 |
+| 12288 | 100,663,296 | +0.04833 | +0.03200 | +0.05125 | +0.05757 |
+| 13108 | 107,380,736 | +0.04576 | +0.02685 | +0.04071 | +0.05201 |
+| 13927 | 114,089,984 | +0.04505 | +0.03117 | +0.04039 | +0.05507 |
+| 14746 | 120,799,232 | +0.04274 | +0.02709 | +0.04166 | +0.05956 |
+| 15565 | 127,508,480 | +0.04069 | +0.02628 | +0.04125 | +0.05023 |
+| 16384 | 134,217,728 | +0.03449 | +0.02093 | +0.03589 | +0.04625 |
+
+[Machine-readable comparison](../results/trajectories.json) · [Code](../src/residual_lab/trajectories.py) · [First masked group review](reviews/14-trajectory.md) · [Final paired intervals](validation-effects.md) · [Loss by active time](../docs/figures/nll-minutes.svg)

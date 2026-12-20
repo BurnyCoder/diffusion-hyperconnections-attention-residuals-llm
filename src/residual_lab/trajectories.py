@@ -165,6 +165,8 @@ def publish_trajectories(data, directory):
     else:
         sections.append("No complete validation pair yet.")
     sections.append(
-        "[Machine-readable comparison](../results/trajectories.json) · [Code](../src/residual_lab/trajectories.py) · [Final paired intervals](validation-effects.md) · [Loss by active time](../docs/figures/nll-minutes.svg)"
+        "[Machine-readable comparison](../results/trajectories.json) · [Code](../src/residual_lab/trajectories.py) · "
+        "[First masked group review](reviews/14-trajectory.md) · [Final paired intervals](validation-effects.md) · "
+        "[Loss by active time](../docs/figures/nll-minutes.svg)"
     )
     save(directory / "reports/trajectories.md", "\n\n".join(sections))
