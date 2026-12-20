@@ -1,10 +1,10 @@
 # Research progress
 
-Snapshot 2026-12-20T11:07:41.164+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T11:09:27.152+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 ## Progress and key results
 
-**2026-12-20 11:07 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 13 models. 0 of 45 held-out evaluations complete. Saved updates cover 229,376 of 737,280 (31.11%).
+**2026-12-20 11:09 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 229,376 of 737,280 (31.11%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
@@ -90,7 +90,7 @@ Update time covers synchronized optimizer steps. Active time includes validation
 | T08 | trained | 0.778 | 0.777 | 51952 | 86.7 | 1.18 | 1.59 | 5.42 | 0.78 | 2.03 | 75 | 57.5 | 3.9 | — |
 | T38 | trained | 0.626 | 0.625 | 64038 | 91.9 | 0.72 | 1.17 | 4.36 | 0.97 | 2.54 | 74 | 58.3 | 2.1 | — |
 | T02 | trained | 0.209 | 0.208 | 197831 | 80.6 | 0.40 | 0.75 | 4.06 | 0.97 | 1.84 | 74 | 57.6 | 0.3 | — |
-| T04 | trained | 0.403 | 0.402 | 99716 | 85.9 | 0.72 | 1.12 | 4.48 | 0.97 | 1.92 | 75 | 58.3 | — | — |
+| T04 | trained | 0.403 | 0.402 | 99716 | 85.9 | 0.72 | 1.12 | 4.48 | 0.97 | 1.92 | 75 | 58.3 | 0.7 | — |
 | T06 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T13 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T39 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
