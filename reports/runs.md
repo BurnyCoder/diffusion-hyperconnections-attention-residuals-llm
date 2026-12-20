@@ -2,29 +2,29 @@
 
 ## Progress and key results
 
-**2026-12-20 13:42 UTC** · 18 of 45 trained, 27 training runs left. Validation checks on frozen weights finished for 18 models. 0 of 45 held-out evaluations complete. Saved updates cover 294,912 of 737,280 (40.00%). 442,368 training updates remain (60.00%).
+**2026-12-20 14:08 UTC** · 19 of 45 trained, 26 training runs left. Validation checks on frozen weights finished for 18 models. 0 of 45 held-out evaluations complete. Saved updates cover 311,296 of 737,280 (42.22%). 425,984 training updates remain (57.78%).
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T17 (masked diffusion, AttnRes, seed 29). Estimated training left for this run is 25.0 minutes. Next in order is T19 (masked diffusion, mHC, seed 29).
+**First unfinished training run** · T19 (masked diffusion, mHC, seed 29). Estimated training left for this run is 32.4 minutes. Next in order is T21 (block diffusion, Direct hybrid, seed 29).
 
-**Last completed training** · T15 (masked diffusion, Standard, seed 29) reached 2.05337 validation loss and 51.38% token accuracy in 12.8 active minutes. Mean GPU use was 83.1% and mean CPU use was 0.96 cores. Peak tensor allocation was 0.40 GiB and peak process RAM was 2.52 GiB.
+**Last completed training** · T17 (masked diffusion, AttnRes, seed 29) reached 2.02212 validation loss and 52.39% token accuracy in 24.3 active minutes. Mean GPU use was 90.6% and mean CPU use was 0.96 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 1.65 GiB.
 
-**Time and cost** · 11.97 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.633 kWh. Matched runs suggest about 1.010 kWh for remaining updates.
+**Time and cost** · 12.37 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.654 kWh. Matched runs suggest about 0.988 kWh for remaining updates.
 
-**Time remaining** · About 19.0 h of active training remain. Including the median 3.0 min between runs gives about 20.3 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
+**Time remaining** · About 18.5 h of active training remain. Including the median 3.3 min between runs gives about 19.9 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
-**Masked diffusion** · For seeds 17, 29, mean hybrid loss was 0.04156 (+0.02850 to +0.05457) lower than standard residuals and 0.01183 (−0.00020 to +0.02403) lower than MSAR (ranking changed across seeds). For seed 17, mean hybrid loss was 0.00140 (−0.01235 to +0.01553) lower than mHC alone and 0.01495 (+0.00105 to +0.02910) lower than AttnRes alone. The joint gain fell short of the sum of the separate gains by 0.01954 (−0.00025 to +0.03903).
+**Masked diffusion** · For seeds 17, 29, mean hybrid loss was 0.04156 (+0.02850 to +0.05457) lower than standard residuals, 0.01547 (+0.00417 to +0.02700) lower than AttnRes alone and 0.01183 (−0.00020 to +0.02403) lower than MSAR (ranking changed across seeds). For seed 17, mean hybrid loss was 0.00140 (−0.01235 to +0.01553) lower than mHC alone. The joint gain fell short of the sum of the separate gains by 0.01954 (−0.00025 to +0.03903).
 
 **Block diffusion** · For seed 17, mean hybrid loss was 0.04417 (+0.03026 to +0.05842) lower than standard residuals, 0.00315 (−0.00938 to +0.01551) lower than mHC alone, 0.01487 (+0.00063 to +0.02888) lower than AttnRes alone and 0.01940 (+0.00486 to +0.03402) lower than MSAR. The joint gain fell short of the sum of the separate gains by 0.02615 (+0.00663 to +0.04580).
 
 **Autoregression** · For seed 17, mean hybrid loss was 0.01749 (+0.00555 to +0.02953) lower than standard residuals, 0.00370 (−0.00973 to +0.01711) lower than mHC alone, 0.01930 (+0.00565 to +0.03318) lower than AttnRes alone and 0.00603 (−0.00847 to +0.02056) higher than MSAR. The joint gain exceeded the sum of the separate gains by 0.00551 (−0.01355 to +0.02445).
 
-**AttnRes alone** · Standard loss minus AttnRes loss on validation. Positive favors AttnRes. Masked diffusion (seed 17) +0.02093 (+0.00506 to +0.03675). Block diffusion (seed 17) +0.02930 (+0.01423 to +0.04486). Autoregression (seed 17) −0.00181 (−0.01615 to +0.01239).
+**AttnRes alone** · Standard loss minus AttnRes loss on validation. Positive favors AttnRes. Masked diffusion (seeds 17, 29) +0.02610 (+0.01388 to +0.03816). Block diffusion (seed 17) +0.02930 (+0.01423 to +0.04486). Autoregression (seed 17) −0.00181 (−0.01615 to +0.01239).
 
 **Gain by objective** · On seed 17, the masked gain minus the autoregressive gain was +0.01840 (−0.00159 to +0.03883) on validation. The direction is uncertain.
 
@@ -41,8 +41,8 @@
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 0/15 | 245,760 | 0.0 | 0.00 |
-| 29 | 3/15 | 0/15 | 49,152 | 519.0 | 8.65 |
-| 43 | 0/15 | 0/15 | 0 | 618.5 | 10.31 |
+| 29 | 4/15 | 0/15 | 65,536 | 494.0 | 8.23 |
+| 43 | 0/15 | 0/15 | 0 | 618.1 | 10.30 |
 
 ## Model sizes
 
@@ -82,6 +82,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T13 | 29 | Masked | Direct hybrid | 45.6 | 93.4 | 1.18 | 4.05 | 0.82 | 1.83 | 21.62 | 39.80 |
 | T39 | 29 | Masked | MSAR | 39.3 | 93.2 | 0.72 | 3.64 | 0.96 | 2.51 | 22.19 | 34.47 |
 | T15 | 29 | Masked | Standard | 12.8 | 83.1 | 0.40 | 3.24 | 0.96 | 2.52 | 22.20 | 10.60 |
+| T17 | 29 | Masked | AttnRes | 24.3 | 90.6 | 0.72 | 3.61 | 0.96 | 1.65 | 21.10 | 20.80 |
 
 <!-- original matrix -->
 The [compute report](compute.md) gives two estimates of training time remaining, the per-seed breakdown and GPU energy during recorded updates. The [live monitor](http://127.0.0.1:8765/#monitor) shows the current update and resource readings.
