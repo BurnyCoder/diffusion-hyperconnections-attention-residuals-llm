@@ -13,7 +13,7 @@
   "block_multiplier": 1.9268246415689558,
   "matched_designs": 5,
   "pilot_fallback": 0.0,
-  "evaluation": 28.333333333333332,
+  "evaluation": 27.25,
   "observed": 25,
   "watt_hours": {
     "T01": 40.12351918415948,
@@ -72,5 +72,15 @@
     2.4561833333333336
   ],
   "median_gap": 2.8728083333333334,
-  "queue_hours": 0
+  "queue_hours": 0,
+  "evaluation_timing": {
+    "measured_min": 2.9371768733333736,
+    "pending": 24,
+    "matched_min": {
+      "T13": 2.9371768733333736
+    },
+    "fallback_min": 1570.0,
+    "median_gap_min": null,
+    "queue_min": null
+  }
 }

@@ -2,6 +2,12 @@
 
 Record date, stage, changed rule, reason, data already accessed and affected jobs. The initial register is [preregistration.md](preregistration.md). No amendments at registration.
 
+## Preserving context-removed prompts during evaluation
+
+The [first held-out evaluation](../results/T01/evaluation.json) finished after the [checkpoint freeze](../results/frozen-checkpoints.json). The independent record check stopped publication when the archived text of the control prompt failed to match the frozen input. In the writer, the field named `removed` was reused after scoring to hold the two control decisions. Those decisions now live under `wins` with the intact and random decisions. The original prompt fields remain unchanged.
+
+The [recovery](../src/residual_lab/question_recovery.py) checked the unchanged answers and inputs, matched the exact prompts, candidate order and floating-point scores against the [timestamped log](../results/attempts/T01-reasoning-log.txt), restored the control texts and checked all outcomes. The [original bytes](../results/attempts/T01-reasoning-original.jsonl.zst), [digests and counts](../results/attempts/T01-reasoning.json) and [full archive audit](../results/T01/score-check.json) remain available. No checkpoint, scoring rule, timing, random draw or result was replaced or rerun. [Review and reproduction](reviews/33-reasoning-records.md)
+
 ## Evaluation after T24
 
 On 20 December 2026 at 19:31 UTC the researcher asked to start held-out evaluation after the ongoing T24 run and postpone the remaining autoregressive runs of seed 29 and all runs of seed 43. At the request, [training and validation results were public](https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm/tree/9710214e50aba47031e6bf3664642f9a5e197e96). The story test, web transfer, paired reasoning and timing panels had no model results. Earlier screening and inspection of reasoning templates are documented separately below.

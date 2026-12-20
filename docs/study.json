@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T20:05:18.220+00:00",
+  "utc": "2026-12-20T20:12:33.407+00:00",
   "runs": [
     {
       "order": "1",
@@ -13,7 +13,7 @@
       "accumulation": "4",
       "vram_gib": "3.00",
       "extras": "C U I D S",
-      "stage": "trained",
+      "stage": "evaluated",
       "step": 16384,
       "parameters": 6547464,
       "projected_min": 45.37472887441516,
@@ -385,10 +385,10 @@
           "elapsed": 2866.2892577000002
         }
       ],
-      "test": null,
-      "web": null,
-      "recall": null,
-      "deduction": null,
+      "test": 2.03589632349723,
+      "web": 6.273140296201504,
+      "recall": 0.546875,
+      "deduction": 0.3671875,
       "tps": 53731.62685450169,
       "gpu": 92.16075710919472,
       "cpu": 0.7778181029904556,
@@ -411,7 +411,8 @@
       },
       "swap": 0.1762926308438182,
       "intervention_seconds": 33.35253039999952,
-      "eval_seconds": null,
+      "eval_seconds": 176.23061240000243,
+      "eval_started": "2026-12-20T20:06:02.270+00:00",
       "replay_exact": true
     },
     {
@@ -11155,13 +11156,17 @@
     "mhc": 6542664
   },
   "trained": 25,
-  "evaluated": 0,
+  "evaluated": 1,
   "updates": 16384,
   "repo": "https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm",
   "collection": "https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2",
   "conclusion": "The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.",
-  "analysis": {},
-  "current": "T24",
+  "analysis": {
+    "test": {},
+    "transfer": {},
+    "transfer_ascii": {}
+  },
+  "current": "T01",
   "pending": null,
   "plan": {
     "utc": "2026-12-20T00:16:08.038+00:00",
@@ -11747,7 +11752,7 @@
     "block_multiplier": 1.9268246415689558,
     "matched_designs": 5,
     "pilot_fallback": 0.0,
-    "evaluation": 28.333333333333332,
+    "evaluation": 27.25,
     "observed": 25,
     "watt_hours": {
       "T01": 40.12351918415948,
@@ -11806,7 +11811,17 @@
       2.4561833333333336
     ],
     "median_gap": 2.8728083333333334,
-    "queue_hours": 0
+    "queue_hours": 0,
+    "evaluation_timing": {
+      "measured_min": 2.9371768733333736,
+      "pending": 24,
+      "matched_min": {
+        "T13": 2.9371768733333736
+      },
+      "fallback_min": 1570.0,
+      "median_gap_min": null,
+      "queue_min": null
+    }
   },
   "coverage": {
     "columns": [
@@ -11822,7 +11837,7 @@
       [
         "17",
         "15/15",
-        "0/15",
+        "1/15",
         "0",
         "245,760",
         "0.0",
@@ -12219,8 +12234,16 @@
   },
   "highlights": [
     [
-      "2026-12-20 20:05 UTC",
-      "25 of 25 active runs trained, 25 checked, 0 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
+      "2026-12-20 20:12 UTC",
+      "25 of 25 active runs trained, 25 checked, 1 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
+    ],
+    [
+      "Held-out question",
+      "The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds."
+    ],
+    [
+      "Latest held-out scores",
+      "T01 (masked diffusion, Direct hybrid, seed 17) reached 2.03590 nats per token on TinyStories and 6.27314 on FineWeb-Edu. Both answers were correct for 54.7% of recall pairs and 36.7% of deduction pairs."
     ],
     [
       "What we see on validation",
@@ -12232,7 +12255,7 @@
     ],
     [
       "First pending evaluation",
-      "T01 (masked diffusion, Direct hybrid, seed 17). 25 evaluations left."
+      "T37 (masked diffusion, MSAR, seed 17). 24 evaluations left."
     ],
     [
       "Last completed training",
@@ -12243,12 +12266,12 @@
       "17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh."
     ],
     [
-      "Time remaining",
-      "Held-out evaluation has a separate 28.3 h allowance. Final review and publication take additional time."
+      "Held-out timing",
+      "Completed evaluations took 2.9 min excluding gaps. About 1572.9 min of evaluation remain using matched times for 1 of 24 jobs and planned minutes for the rest."
     ],
     [
-      "Held-out question",
-      "The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds."
+      "Time remaining",
+      "Held-out evaluation has a separate 27.2 h allowance. Final review and publication take additional time."
     ],
     [
       "How to read validation",

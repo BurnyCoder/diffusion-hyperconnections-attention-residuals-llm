@@ -59,22 +59,24 @@ def questions():
     for task, seed in (("recall", 1), ("deduction", 2)):
         rng = np.random.default_rng([2026, seed])
         for i, k in enumerate(("location", "container")):
-            item = dict(task=task, correct=[0, 1], pair=i, change=k)
+            item = dict(task=task, correct=[0, 1], pair=i, change=k, removed=f"Control prompt {task} {i}")
             items.append(item)
             answers.append(
                 dict(
                     **item,
                     scores=[[-0.8, -1.1], [-1.2, -1.2 + i * 0.4], [-0.7, -1.2]],
-                    intact=[True, bool(i)],
-                    removed=[True, False],
-                    coin=[bool(rng.integers(2) == j) for j in range(2)],
+                    wins=dict(
+                        intact=[True, bool(i)],
+                        removed=[True, False],
+                        coin=[bool(rng.integers(2) == j) for j in range(2)],
+                    ),
                 )
             )
         for mode in ("intact", "removed", "coin"):
-            reports[f"{task}.{mode}"] = pair_summary(np.asarray([x[mode] for x in answers[-2:]]))
+            reports[f"{task}.{mode}"] = pair_summary(np.asarray([x["wins"][mode] for x in answers[-2:]]))
             if task == "deduction":
                 for x in answers[-2:]:
-                    reports[f"{task}_{x['change']}.{mode}"] = pair_summary(np.asarray([x[mode]]))
+                    reports[f"{task}_{x['change']}.{mode}"] = pair_summary(np.asarray([x["wins"][mode]]))
     return items, answers, reports
 
 
@@ -83,7 +85,7 @@ def test_pair_replay():
     check_questions(items, logged, reports)
     for field in ("intact", "coin", "removed"):
         corrupted = deepcopy(logged)
-        corrupted[0][field][1] = not corrupted[0][field][1]
+        corrupted[0]["wins"][field][1] = not corrupted[0]["wins"][field][1]
         with pytest.raises(ValueError):
             check_questions(items, corrupted, reports)
     wrong = deepcopy(reports)
@@ -92,11 +94,52 @@ def test_pair_replay():
         check_questions(items, logged, wrong)
     with pytest.raises(ValueError):
         check_questions(items, logged[::-1], reports)
+    logged[0]["removed"] = "Changed the original control text"
+    with pytest.raises(ValueError, match="Question or answer key"):
+        check_questions(items, logged, reports)
+
+
+def test_score_writer_keeps_the_control_prompt_and_all_decisions():
+    """Run the actual summarizer on synthetic scores and replay the resulting records."""
+    from residual_lab.evaluate import summarize_questions
+
+    original, expected, reports = questions()
+    scored = [{k: v for k, v in row.items() if k != "wins"} for row in expected]
+    assert summarize_questions(scored) == reports
+    assert scored == expected
+    check_questions(original, scored, reports)
 
 
 class ToyDecoder:
     def decode(self, ids):
         return "".join(str(x) for x in ids)
+
+
+def test_control_recovery_requires_exact_log():
+    """A missing or changed control log line cannot validate the repaired archive."""
+    from residual_lab.question_recovery import restore
+
+    class SameLength:
+        def encode(self, text):
+            return type("Encoding", (), {"ids": [0]})
+
+    q = dict(prompts=["one", "two"], answers=["a", "b"], removed="neither", correct=[0, 1])
+    archived = dict(
+        q,
+        scores=[[-2, -3], [-3, -2], [-3, -3]],
+        intact=[True, True],
+        removed=[False, False],
+        coin=[False, True],
+    )
+    lines = [
+        f"timeZ Reasoning prompt={text!r} alternatives={q['answers']!r} logp={values!r}"
+        for text, values in zip(["one", "two", "neither"], archived["scores"], strict=True)
+    ]
+    result = restore([q], [archived], lines, SameLength())
+    assert result[0]["removed"] == "neither" and result[0]["wins"]["removed"] == archived["removed"]
+    for changed in [lines[:-1], lines[::-1], [*lines[:-1], lines[-1].replace("neither", "other")]]:
+        with pytest.raises(ValueError, match="log mismatch"):
+            restore([q], [archived], changed, SameLength())
 
 
 def timing_fixture():

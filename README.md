@@ -18,21 +18,25 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 ## Progress and key results
 
-**2026-12-20 20:05 UTC** · 25 of 25 active runs trained, 25 checked, 0 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
+**2026-12-20 20:12 UTC** · 25 of 25 active runs trained, 25 checked, 1 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
+
+**Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
+
+**Latest held-out scores** · T01 (masked diffusion, Direct hybrid, seed 17) reached 2.03590 nats per token on TinyStories and 6.27314 on FineWeb-Edu. Both answers were correct for 54.7% of recall pairs and 36.7% of deduction pairs.
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
 **Published weights** · Replayed 25 of 25 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 25 of 25 replays.
 
-**First pending evaluation** · T01 (masked diffusion, Direct hybrid, seed 17). 25 evaluations left.
+**First pending evaluation** · T37 (masked diffusion, MSAR, seed 17). 24 evaluations left.
 
 **Last completed training** · T24 (block diffusion, mHC, seed 29) reached 1.80014 validation loss and 55.93% token accuracy in 65.7 active minutes. Updates averaged 94.8% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM.
 
 **Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh.
 
-**Time remaining** · Held-out evaluation has a separate 28.3 h allowance. Final review and publication take additional time.
+**Held-out timing** · Completed evaluations took 2.9 min excluding gaps. About 1572.9 min of evaluation remain using matched times for 1 of 24 jobs and planned minutes for the rest.
 
-**Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
+**Time remaining** · Held-out evaluation has a separate 27.2 h allowance. Final review and publication take additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -74,7 +78,7 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 
 | Seed | Trained | Tested | Postponed | Saved updates | Train min left | Training h left |
 | --- | --- | --- | --- | --- | --- | --- |
-| 17 | 15/15 | 0/15 | 0 | 245,760 | 0.0 | 0.00 |
+| 17 | 15/15 | 1/15 | 0 | 245,760 | 0.0 | 0.00 |
 | 29 | 10/10 | 0/10 | 5 | 163,840 | 0.0 | 0.00 |
 | 43 | — | — | 15 | 0 | 0.0 | 0.00 |
 
@@ -223,7 +227,7 @@ The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percent
 
 | Model | Seed | Family | Residuals | Parameters | Update | Val. NLL ↓ | Val. acc. ↑ | Test NLL ↓ | Web NLL ↓ | Recall pair ↑ | Deduction pair ↑ | Source tok/s | Peak GiB |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 17 | Masked | Direct hybrid | 6,547,464 | 16384 | 2.0030 | 52.5% | — | — | — | — | 53732 | 1.23 |
+| T01 | 17 | Masked | Direct hybrid | 6,547,464 | 16384 | 2.0030 | 52.5% | 2.0359 | 6.2731 | 54.7% | 36.7% | 53732 | 1.23 |
 | T37 | 17 | Masked | MSAR | 6,298,675 | 16384 | 1.9926 | 52.9% | — | — | — | — | 62060 | 0.72 |
 | T03 | 17 | Masked | Standard | 6,099,648 | 16384 | 2.0389 | 52.3% | — | — | — | — | 197146 | 0.40 |
 | T05 | 17 | Masked | AttnRes | 6,104,448 | 16384 | 2.0179 | 52.0% | — | — | — | — | 101975 | 0.72 |
@@ -337,7 +341,7 @@ Train h left uses observed rates for unfinished runs. The other estimates retain
 
 | Order | Run | Seed | Family | Residuals | Parameters | Status | Train h left | Train min est. | Eval min est. | Total min / h est. | Batch | VRAM GiB est. | Extras | Train h observed¹ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | T01 | 17 | Masked | Direct hybrid | 6,547,464 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.80 |
+| 1 | T01 | 17 | Masked | Direct hybrid | 6,547,464 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.80 |
 | 2 | T37 | 17 | Masked | MSAR | 6,298,675 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | 0.67 |
 | 3 | T03 | 17 | Masked | Standard | 6,099,648 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | 0.22 |
 | 4 | T05 | 17 | Masked | AttnRes | 6,104,448 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | 0.42 |
