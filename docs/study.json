@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T20:51:32.445+00:00",
+  "utc": "2026-12-20T20:53:30.949+00:00",
   "runs": [
     {
       "order": "1",
@@ -5365,7 +5365,7 @@
       "accumulation": "4",
       "vram_gib": "2.50",
       "extras": "U",
-      "stage": "trained",
+      "stage": "evaluated",
       "step": 16384,
       "parameters": 6104448,
       "projected_min": 45.37472887441516,
@@ -5737,10 +5737,10 @@
           "elapsed": 1447.9721721000024
         }
       ],
-      "test": null,
-      "web": null,
-      "recall": null,
-      "deduction": null,
+      "test": 1.4459108878796456,
+      "web": 5.8111022525423355,
+      "recall": 0.66796875,
+      "deduction": 0.390625,
       "tps": 99716.47645158425,
       "gpu": 85.88145107025947,
       "cpu": 0.9664578927939703,
@@ -5760,7 +5760,8 @@
       },
       "swap": null,
       "intervention_seconds": 0.6523820000002161,
-      "eval_seconds": null,
+      "eval_seconds": 27.388602300008642,
+      "eval_started": "2026-12-20T20:52:53.488+00:00",
       "replay_exact": true
     },
     {
@@ -11168,7 +11169,7 @@
     "mhc": 6542664
   },
   "trained": 25,
-  "evaluated": 13,
+  "evaluated": 14,
   "updates": 16384,
   "repo": "https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm",
   "collection": "https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2",
@@ -11294,6 +11295,23 @@
         ],
         "documents": 2048
       },
+      "ar.A-J": {
+        "mean": 0.011090343468253806,
+        "ci": [
+          0.005705609115510106,
+          0.016519826311526365
+        ],
+        "decision": "incomplete",
+        "by_seed": {
+          "17": 0.011090343468253806
+        },
+        "sd": null,
+        "range": [
+          0.011090343468253806,
+          0.011090343468253806
+        ],
+        "documents": 2048
+      },
       "ar.J-MSAR": {
         "mean": 0.008151852388234094,
         "ci": [
@@ -11308,6 +11326,23 @@
         "range": [
           0.008151852388234094,
           0.008151852388234094
+        ],
+        "documents": 2048
+      },
+      "ar.A-MSAR": {
+        "mean": 0.019242195856487898,
+        "ci": [
+          0.01346267673405362,
+          0.024938927765057264
+        ],
+        "decision": "incomplete",
+        "by_seed": {
+          "17": 0.019242195856487898
+        },
+        "sd": null,
+        "range": [
+          0.019242195856487898,
+          0.019242195856487898
         ],
         "documents": 2048
       },
@@ -11602,6 +11637,23 @@
         ],
         "documents": 1024
       },
+      "ar.A-J": {
+        "mean": 0.03447424834213392,
+        "ci": [
+          0.014032670163842815,
+          0.05504937081493293
+        ],
+        "decision": "incomplete",
+        "by_seed": {
+          "17": 0.03447424834213392
+        },
+        "sd": null,
+        "range": [
+          0.03447424834213392,
+          0.03447424834213392
+        ],
+        "documents": 1024
+      },
       "ar.J-MSAR": {
         "mean": 0.0799534755505486,
         "ci": [
@@ -11616,6 +11668,23 @@
         "range": [
           0.0799534755505486,
           0.0799534755505486
+        ],
+        "documents": 1024
+      },
+      "ar.A-MSAR": {
+        "mean": 0.11442772389268252,
+        "ci": [
+          0.09167308405460649,
+          0.13690517322056733
+        ],
+        "decision": "incomplete",
+        "by_seed": {
+          "17": 0.11442772389268252
+        },
+        "sd": null,
+        "range": [
+          0.11442772389268252,
+          0.11442772389268252
         ],
         "documents": 1024
       },
@@ -11910,6 +11979,23 @@
         ],
         "documents": 289
       },
+      "ar.A-J": {
+        "mean": 0.017972514004359286,
+        "ci": [
+          -0.019054749830083526,
+          0.05687648734163889
+        ],
+        "decision": "incomplete",
+        "by_seed": {
+          "17": 0.017972514004359286
+        },
+        "sd": null,
+        "range": [
+          0.017972514004359286,
+          0.017972514004359286
+        ],
+        "documents": 289
+      },
       "ar.J-MSAR": {
         "mean": 0.10749680798220539,
         "ci": [
@@ -11924,6 +12010,23 @@
         "range": [
           0.10749680798220539,
           0.10749680798220539
+        ],
+        "documents": 289
+      },
+      "ar.A-MSAR": {
+        "mean": 0.12546932198656469,
+        "ci": [
+          0.08447062765076166,
+          0.16776992248998862
+        ],
+        "decision": "incomplete",
+        "by_seed": {
+          "17": 0.12546932198656469
+        },
+        "sd": null,
+        "range": [
+          0.12546932198656469,
+          0.12546932198656469
         ],
         "documents": 289
       },
@@ -12099,7 +12202,7 @@
       }
     }
   },
-  "current": "T02",
+  "current": "T04",
   "pending": null,
   "plan": {
     "utc": "2026-12-20T00:16:08.038+00:00",
@@ -12794,6 +12897,14 @@
       "container": 0.03125,
       "coin": 0.2109375,
       "removed": 0.0
+    },
+    {
+      "id": "T04",
+      "recall": 0.66796875,
+      "location": 0.7265625,
+      "container": 0.0546875,
+      "coin": 0.2109375,
+      "removed": 0.0
     }
   ],
   "budget": {
@@ -12811,7 +12922,7 @@
     "block_multiplier": 1.9268246415689558,
     "matched_designs": 5,
     "pilot_fallback": 0.0,
-    "evaluation": 14.0,
+    "evaluation": 13.666666666666666,
     "observed": 25,
     "watt_hours": {
       "T01": 40.12351918415948,
@@ -12872,8 +12983,8 @@
     "median_gap": 2.8728083333333334,
     "queue_hours": 0,
     "evaluation_timing": {
-      "measured_min": 20.406225346666908,
-      "pending": 12,
+      "measured_min": 20.86270205166705,
+      "pending": 11,
       "matched_min": {
         "T13": 2.9371768733333736,
         "T39": 2.2087681066666844,
@@ -12886,9 +12997,9 @@
         "T23": 1.4181612516666064,
         "T24": 1.7998548916667156
       },
-      "fallback_min": 40.0,
-      "median_gap_min": 0.9112521383333068,
-      "queue_min": 68.6131668749998
+      "fallback_min": 20.0,
+      "median_gap_min": 0.9224890499999651,
+      "queue_min": 47.81428385333309
     }
   },
   "coverage": {
@@ -12905,7 +13016,7 @@
       [
         "17",
         "15/15",
-        "13/15",
+        "14/15",
         "0",
         "245,760",
         "0.0",
@@ -13483,16 +13594,29 @@
         "1.82",
         "22.72",
         "0.1044"
+      ],
+      [
+        "T04",
+        "0.46",
+        "16.48",
+        "71.3",
+        "0.036",
+        "0.201",
+        "2.72",
+        "0.93",
+        "1.41",
+        "22.22",
+        "0.1187"
       ]
     ],
     "note": "Eval min covers evaluation after loading weights. Gen s counts only synchronized generation batches, excluding warmups. GPU use and CPU cores are batch-duration-weighted sensor readings. Memory is in GiB. VRAM and Reserved are PyTorch peaks since the start of warmups. Device, process RSS and system RAM are sampled maxima. GPU Wh estimates whole-device energy during timed generation only. The estimates exclude scoring and setup times. The sensors can also reflect other processes and activity immediately before each batch. Diffusion runs time three reveal rules and AR times only one. Compare speeds at the same rule and batch size.",
-    "wh": 6.38288398685227,
-    "seconds": 651.154420599807
+    "wh": 6.501546489625796,
+    "seconds": 667.6349609998142
   },
   "highlights": [
     [
-      "2026-12-20 20:51 UTC",
-      "25 of 25 active runs trained, 25 checked, 13 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
+      "2026-12-20 20:53 UTC",
+      "25 of 25 active runs trained, 25 checked, 14 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
     ],
     [
       "Held-out question",
@@ -13512,15 +13636,15 @@
     ],
     [
       "Test · Autoregression",
-      "For seed 17, mean hybrid loss was 0.02221 (+0.01716 to +0.02723) lower than standard residuals and 0.00815 (+0.00233 to +0.01387) higher than MSAR."
+      "For seed 17, mean hybrid loss was 0.02221 (+0.01716 to +0.02723) lower than standard residuals, 0.01109 (+0.00571 to +0.01652) lower than AttnRes alone and 0.00815 (+0.00233 to +0.01387) higher than MSAR."
     ],
     [
       "Test · FineWeb-Edu",
-      "Positive favors the second design. Masked diffusion (seed 17), standard − hybrid +0.20701, mHC − hybrid +0.06737, AttnRes − hybrid +0.08349, hybrid − MSAR −0.11315 (mean ranking reversed from stories). Block diffusion (seed 17), standard − hybrid +0.01207, mHC − hybrid −0.04386 (mean ranking reversed from stories), AttnRes − hybrid +0.02264, hybrid − MSAR −0.01639. Autoregression (seed 17), standard − hybrid +0.06494, hybrid − MSAR +0.07995."
+      "Positive favors the second design. Masked diffusion (seed 17), standard − hybrid +0.20701, mHC − hybrid +0.06737, AttnRes − hybrid +0.08349, hybrid − MSAR −0.11315 (mean ranking reversed from stories). Block diffusion (seed 17), standard − hybrid +0.01207, mHC − hybrid −0.04386 (mean ranking reversed from stories), AttnRes − hybrid +0.02264, hybrid − MSAR −0.01639. Autoregression (seed 17), standard − hybrid +0.06494, AttnRes − hybrid +0.03447, hybrid − MSAR +0.07995."
     ],
     [
       "Test · Fact changes",
-      "Across 13 evaluated models, both answers were correct for 54.3% to 72.7% of recall pairs. On two-fact questions, models scored 57.8% to 83.6% when just one candidate location appeared and 1.6% to 4.7% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability."
+      "Across 14 evaluated models, both answers were correct for 54.3% to 72.7% of recall pairs. On two-fact questions, models scored 57.8% to 83.6% when just one candidate location appeared and 1.6% to 5.5% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability."
     ],
     [
       "Test · Faster generation",
@@ -13528,7 +13652,7 @@
     ],
     [
       "Latest held-out scores",
-      "T02 (autoregression, Standard, seed 17) reached 1.45703 nats per token on TinyStories and 5.84157 on FineWeb-Edu. Both answers were correct for 72.3% of recall pairs and 43.0% of deduction pairs."
+      "T04 (autoregression, AttnRes, seed 17) reached 1.44591 nats per token on TinyStories and 5.81110 on FineWeb-Edu. Both answers were correct for 66.8% of recall pairs and 39.1% of deduction pairs."
     ],
     [
       "What we see on validation",
@@ -13540,7 +13664,7 @@
     ],
     [
       "First pending evaluation",
-      "T04 (autoregression, AttnRes, seed 17). 12 evaluations left."
+      "T06 (autoregression, mHC, seed 17). 11 evaluations left."
     ],
     [
       "Last completed training",
@@ -13548,15 +13672,15 @@
     ],
     [
       "Time and cost",
-      "17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Timed generation took 10.85 min within the evaluations and used an estimated 6.38 GPU Wh. This excludes scoring and warmups."
+      "17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Timed generation took 11.13 min within the evaluations and used an estimated 6.50 GPU Wh. This excludes scoring and warmups."
     ],
     [
       "Held-out timing",
-      "Completed evaluations took 20.4 min excluding gaps. About 58.6 min of evaluation remain using matched times for 10 of 12 jobs and planned minutes for the rest. Including typical gaps gives 1.14 h from the next start."
+      "Completed evaluations took 20.9 min excluding gaps. About 38.6 min of evaluation remain using matched times for 10 of 11 jobs and planned minutes for the rest. Including typical gaps gives 0.80 h from the next start."
     ],
     [
       "Time remaining",
-      "Held-out evaluation has a separate 14.0 h allowance. Final review and publication take additional time."
+      "Held-out evaluation has a separate 13.7 h allowance. Final review and publication take additional time."
     ],
     [
       "How to read validation",
@@ -13632,10 +13756,10 @@
         "AR",
         "+0.02221 (1)",
         "—",
-        "—",
+        "+0.01109 (1)",
         "—",
         "+0.00815 (1)",
-        "—"
+        "+0.01924 (1)"
       ],
       [
         "FineWeb-Edu",
@@ -13662,10 +13786,10 @@
         "AR",
         "+0.06494 (1)",
         "—",
-        "—",
+        "+0.03447 (1)",
         "—",
         "+0.07995 (1)",
-        "—"
+        "+0.11443 (1)"
       ],
       [
         "FineWeb-Edu · ASCII",
@@ -13692,10 +13816,10 @@
         "AR",
         "+0.10371 (1)",
         "—",
-        "—",
+        "+0.01797 (1)",
         "—",
         "+0.10750 (1)",
-        "—"
+        "+0.12547 (1)"
       ]
     ],
     "note": "Values are mean held-out loss differences in nats per token. Parentheses count matched training seeds. Positive differences favor the second design. B is standard, M is mHC, A is AttnRes and J is the hybrid. S is the joint gain minus the sum of the two separate gains. The ASCII subset reuses web documents. Dashes mark missing comparisons."
