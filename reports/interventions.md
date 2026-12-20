@@ -12,6 +12,9 @@ Loss is in nats per token of a hidden continuation. Accuracy is teacher-forced t
 | [T01](../results/T01/diagnostics.json) | Remove depth read | 2.00299 | 3.33246 | +1.32947 | +1.28740 to +1.37307 | 32.9% | 256 |
 | [T01](../results/T01/diagnostics.json) | Uniform depth weights | 2.00299 | 4.42910 | +2.42611 | +2.35948 to +2.49447 | 20.9% | 256 |
 | [T01](../results/T01/diagnostics.json) | Identity transport | 2.00299 | 2.06605 | +0.06306 | +0.05329 to +0.07307 | 51.4% | 256 |
+| [T37](../results/T37/diagnostics.json) | Uniform depth weights | 1.99263 | 6.25136 | +4.25873 | +4.15397 to +4.36267 | 6.6% | 256 |
+| [T37](../results/T37/diagnostics.json) | Copy the raw view | 1.99263 | 7.02390 | +5.03127 | +4.94091 to +5.12163 | 4.4% | 256 |
+| [T37](../results/T37/diagnostics.json) | Average the views | 1.99263 | 5.72609 | +3.73347 | +3.62908 to +3.83977 | 11.5% | 256 |
 
 ## Visible and masked read gates
 
