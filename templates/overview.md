@@ -122,6 +122,8 @@ This is an illustration. The scored items use balanced alternatives and equal to
 
 ### What would count as evidence?
 
+On the [first matched validation seed](reports/reviews/22-first-objective-contrast.md), the hybrid helped both masked diffusion and autoregression. The improvement was larger for masked diffusion, but the paired interval for the difference included zero. Block diffusion showed a clearer advantage over the autoregressive gain on these stories. It is a secondary comparison. [See the estimates and intervals](reports/validation-effects.md).
+
 For each seed we subtract hybrid loss from standard loss in each family. Then we subtract the AR improvement from the masked improvement. A positive difference supports the direction of the primary prediction. The masked improvement itself must be positive to claim a benefit there. We report all seed values and paired document intervals. With three seeds the smallest two-sided exact sign-test probability is 0.25. We also show individual-method comparisons, interactions, transfer and failures.
 
 The model size and training data are deliberately small. Matching source tokens leaves different numbers of predicted targets, additional routing parameters and different compute costs. A bidirectional reconstruction score cannot be read as left-to-right perplexity.
