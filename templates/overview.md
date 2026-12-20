@@ -125,7 +125,7 @@ The [interactive reader](https://burnycoder.github.io/hyperconnections-attention
 | [Block MSAR](https://arxiv.org/html/2610.13630v1#S3.SS3) | Four views of summed outputs from earlier layers | Alternative without persistent stream mixing |
 | Standard | One running sum | Reference for absolute benefit |
 | [Block AttnRes](https://arxiv.org/abs/2603.15031) | A learned weighted average across earlier layer groups | Is depth selection sufficient? |
-| [mHC](https://arxiv.org/abs/2512.24880) | Four persistent streams with near doubly stochastic mixing | Is stream routing sufficient? |
+| [mHC](https://arxiv.org/abs/2512.24880) | Four persistent streams with iterative row and column normalization. [Some column errors remain](reports/interventions.md). | Is stream routing sufficient? |
 
 The direct combination is a published autoregressive ablation. [Alimaskina et al.](https://arxiv.org/abs/2610.18407) tested a related multi-stream architecture for denoising. Our contribution is a controlled comparison with the same held-out continuations. [Literature](reports/literature-review.md) · [Existing results](reports/state-of-the-art-review.md) · [Methods](reports/standardized-methods-review.md) · [Exact architecture](reports/architecture.md).
 

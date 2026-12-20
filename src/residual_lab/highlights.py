@@ -7,6 +7,7 @@ The preregistered verdict comes separately from the held-out analysis in reports
 from .art import LABELS
 from .comparisons import grouped
 from .evaluation_time import timing_text
+from .interpretation import matched_answer, practical_size
 from .scope import included
 from .validation_effects import signed
 
@@ -294,7 +295,11 @@ def highlights(data, effects, budget):
     evaluated = [r for r in complete if r["stage"] == "evaluated"]
     if evaluated:
         recent = evaluated[-1]
+        if answer := matched_answer(data):
+            rows.append(["Test · In plain language", answer])
         rows.append(["Held-out question", data["conclusion"]])
+        if primary := data.get("analysis", {}).get("test", {}).get("D"):
+            rows.append(["Test · Size of the difference", practical_size(primary)])
         rows.extend(held_out_findings(data.get("analysis", {})))
         rows.extend(secondary_findings(data.get("secondary", [])))
         rows.append(

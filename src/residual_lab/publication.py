@@ -15,6 +15,7 @@ from .context import write
 from .examples import snapshot
 from .heldout_plot import forest
 from .highlights import highlights
+from .interpretation import control_figure
 from .outcomes import comparison
 from .paper import manuscript
 from .parameters import span
@@ -108,6 +109,8 @@ def render(data):
     data["heldOut"] = comparison(data["analysis"])
     if plot := forest(data["analysis"].get("test", {})):
         plot.save("held-out")
+    if plot := control_figure(data):
+        plot.save("paired-controls")
     # One atomic snapshot keeps dashboard intervals synchronized with the paper's seed coverage.
     profiles = publish_profiles(data)
     write(
@@ -131,6 +134,19 @@ def render(data):
             raise ValueError("The dashboard parameter counts differ from the weight inventory")
         if page.locator("#edition dd").all_text_contents() != [s for _, s in data["highlights"]]:
             raise ValueError("The dashboard highlights differ from the saved evidence")
+        if data.get("secondary"):
+            page.wait_for_selector("#probeChart")
+            for record in data["runs"]:
+                if record["stage"] != "evaluated":
+                    continue
+                page.select_option("#choose", record["id"])
+                resources = page.locator("#resources").text_content()
+                for label, key in [("Story test", "test"), ("Web test", "web")]:
+                    if f"{label} {record[key]:.5f} nats" not in resources:
+                        raise ValueError(f"{record['id']} {label} differs from the evaluation")
+                if page.locator("#chatRun").get_attribute("href") != "chat.html?run=" + record["id"]:
+                    raise ValueError("Chat URL differs from the selected checkpoint")
+            page.select_option("#choose", data["current"])
         for key, target in [
             ("hardware", "hardwareRows"),
             ("inference", "generationRows"),

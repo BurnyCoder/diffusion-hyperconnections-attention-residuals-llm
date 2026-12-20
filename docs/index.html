@@ -31,6 +31,11 @@
 <p class="note" id="heldNote"></p>
 <div class="table"><table id="heldRows" aria-label="Held-out comparisons and matched seed counts"></table></div>
 <a href="#effects">Compare paired document intervals ↓</a>
+<div id="probePanel" hidden>
+<h3>Fact changes and generation speed</h3>
+<a href="figures/paired-controls.svg" aria-label="Open the full-size figure of paired questions and generation costs"><img id="probeChart" style="width:100%;height:auto" alt="Accuracy for two kinds of paired questions, tokens per second ratios and generation loss changes by checkpoint"></a>
+<a id="probeReport" href="#">Read all controls and uncertainty intervals ↗</a>
+</div>
 </div>
 <h3>Remaining training by seed</h3>
 <div class="table"><table id="seedProgress" aria-label="Training and evaluation progress by seed"></table></div>
@@ -65,6 +70,7 @@
 <a id="compute" href="#">Read the time and energy calculations ↗</a>
 </details>
 <div id="coverage" hidden><progress id="steps" aria-label="Fraction of scheduled training completed"></progress><span id="schedule"></span></div>
+<p class="note" id="resourceScope"></p>
 <div id="resources"></div><div id="plot" role="img"></div>
 <div class="split"><p class="note" id="axisnote"></p><span id="clock" class="note"></span></div>
 <div id="example"></div>

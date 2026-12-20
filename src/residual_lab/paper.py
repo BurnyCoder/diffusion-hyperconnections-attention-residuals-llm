@@ -149,7 +149,7 @@ def manuscript(data, validation=None, profiles=None):
     )
     if data.get("highlights"):
         # Keep the operational record and the longer scientific comparisons readable at full coverage.
-        status, comparisons, tested = [], [], []
+        status, comparisons, tested, secondary = [], [], [], []
         section = status
         for label, statement in data["highlights"]:
             if label == "How to read validation":
@@ -157,6 +157,8 @@ def manuscript(data, validation=None, profiles=None):
             target = tested if label.startswith("Test · ") else section
             if label == "What we see on validation":
                 target = comparisons
+            if label in ("Test · Fact changes", "Test · Faster generation", "Test · Generation"):
+                target = secondary
             target.append(f"<p><b>{escape(label.removeprefix('Test · '))}</b> · {escape(statement)}</p>")
         page(
             "Research progress · training and evaluation",
@@ -187,6 +189,16 @@ def manuscript(data, validation=None, profiles=None):
                 <p>Gain beyond addition measures how much the joint gain exceeds the sum of the two individual gains. The last groups compare gains across objectives. The MSAR gain is hybrid loss minus MSAR loss.</p>
                 <p class="note">{link("reports/endpoints.md", "Underlying estimates by seed")} ·
                 {link("results/analysis.json", "Numeric record")}</p>""",
+            )
+        if secondary:
+            page(
+                "Secondary tests · matched questions and generation",
+                f"""<h2>Fact changes and generation speed</h2>
+                <div class="edition">{"".join(secondary)}</div>
+                <div class="secondary">{fig("paired-controls", "Each row uses the same checkpoint for both question subsets. The speed and loss columns compare reveal policies within a model. Each group of four positions is selected before revealing any of them.")}</div>
+                <p class="note">{link("reports/endpoints.md", "Accuracy intervals, random controls and both batch sizes")} ·
+                {link("reports/reviews/06-reasoning-cues.md", "Lexical shortcut")} ·
+                {link("reports/compute.md", "Hardware use")}</p>""",
             )
         if comparisons:
             page(
