@@ -30,6 +30,8 @@ The [replay command](../src/residual_lab/reproduce.py) resolves one [Hub revisio
 
 With no prompt, the command compares the first validation batch with the score archive and logs all continuations. A custom prompt receives a single 32-token sample with no retry. Use at most 96 study tokens, with a multiple of 16 for block diffusion. The command rejects overlong inputs instead of cropping them. Prompts are written to local logs. Avoid sensitive data. Use `--cpu` for the FP32 reference. Numerical differences or changed random streams can change the samples on other devices or software versions. See [PyTorch reproducibility](https://docs.pytorch.org/docs/stable/notes/randomness.html).
 
+If a Hub transfer fails during a cache write, check free space and access to the destination. For a replay only, a temporary shell setting for `RESLAB_DATA` redirects the [Hub cache](https://huggingface.co/docs/huggingface_hub/guides/manage-cache) to `models/hub` beside that dataset directory. Keep the training configuration unchanged. The Hub also documents [how to disable Xet](https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables#hfhubdisablexet). Retry the same revision and verify the receipt. See the [block hybrid replay](../reports/reviews/15-T09.md#can-the-released-weights-be-reused).
+
 ## Run locally
 
 ```powershell
