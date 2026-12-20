@@ -2,6 +2,12 @@
 
 Record date, stage, changed rule, reason, data already accessed and affected jobs. The initial register is [preregistration.md](preregistration.md). No amendments at registration.
 
+## 20 December 2026 · Illustrative denoising example
+
+During T11 training, before capturing the animation, choose the first already published [T01 validation prefix](../results/T01/validation/16384.json) and the existing validation sampling seed. Show one batch of size one with the [confidence4 policy](../src/residual_lab/score.py). At each step select four hidden positions by maximum token probability, then sample a token at each selected position. Use the existing CPU full-precision path for this illustration so the animation does not share the GPU with the running experiment. Check the [instrumented pass](../src/residual_lab/sampling_trace.py) against the original sampler with the same seed. Keep the first draw regardless of quality.
+
+This is a post-registration illustration. The monitored validation samples use left-to-right revelation on the GPU. Precision, random draws, batch size and the reveal order can change the continuation. No protected data are used. Training, confirmation criteria and generation benchmarks stay unchanged. See [LLaDA's related demonstration](https://github.com/ML-GSAI/LLaDA/blob/main/generate.py) and [sampling precision in masked diffusion](https://arxiv.org/abs/2409.02908).
+
 ## 20 December 2026 · T43 storage interruption
 
 The host reported a [volume warning](https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/msft-volume) after cache-write errors and long gaps between training chunks. No new update was logged for several minutes. The request to save and pause did not complete. The process was stopped after securing the previous complete checkpoint and both of its slots, the [original segment since that checkpoint](../results/attempts/T43-discarded.jsonl.zst) and the [handover record](../results/attempts/T43-storage.json). The warning and stalled updates coincided. The precise cause is unknown.
