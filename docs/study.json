@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T02:45:38.344+00:00",
+  "utc": "2026-12-20T03:16:30.030+00:00",
   "runs": [
     {
       "order": "1",
@@ -1640,12 +1640,12 @@
       "accumulation": "4",
       "vram_gib": "2.25",
       "extras": "C I S",
-      "stage": "partial",
-      "step": 0,
-      "parameters": null,
+      "stage": "trained",
+      "step": 16384,
+      "parameters": 6542664,
       "projected_min": 45.37472887441516,
-      "hours": 0.0011976559722218856,
-      "wall_hours": null,
+      "hours": 0.5394171869166662,
+      "wall_hours": 0.5405380555555556,
       "validation": [
         {
           "step": 0,
@@ -1653,9 +1653,189 @@
           "nll": 8.33828421070939,
           "ppl": 4180.910023142342,
           "accuracy": 0.0003662109375,
+          "seconds": 4.307768200000282,
+          "elapsed": 4.3115524999993795
+        },
+        {
+          "step": 820,
+          "utc": "2026-12-20T02:45:42.102+00:00",
+          "nll": 3.7849604668721213,
+          "ppl": 44.03392972536502,
+          "accuracy": 0.2890625,
+          "seconds": 3.8315357999999833,
+          "elapsed": 98.64003409999714
+        },
+        {
+          "step": 1639,
+          "utc": "2026-12-20T02:47:19.963+00:00",
+          "nll": 3.164957748830801,
+          "ppl": 23.68774317684267,
+          "accuracy": 0.3499755859375,
+          "seconds": 4.010352900000726,
+          "elapsed": 196.5011646999992
+        },
+        {
+          "step": 2458,
+          "utc": "2026-12-20T02:48:57.321+00:00",
+          "nll": 2.8636031148035315,
+          "ppl": 17.524556305614208,
+          "accuracy": 0.390869140625,
+          "seconds": 3.8481306999965454,
+          "elapsed": 293.858423499998
+        },
+        {
+          "step": 3277,
+          "utc": "2026-12-20T02:50:32.990+00:00",
+          "nll": 2.711927404621399,
+          "ppl": 15.05827094394481,
+          "accuracy": 0.4114990234375,
+          "seconds": 3.9580936999991536,
+          "elapsed": 389.52881389999675
+        },
+        {
+          "step": 4096,
+          "utc": "2026-12-20T02:52:11.975+00:00",
+          "nll": 2.5470497140742623,
+          "ppl": 12.769374847563327,
+          "accuracy": 0.43603515625,
+          "seconds": 4.05413899999985,
+          "elapsed": 488.5125855999977
+        },
+        {
+          "step": 4916,
+          "utc": "2026-12-20T02:53:52.428+00:00",
+          "nll": 2.462091992135278,
+          "ppl": 11.729323544187825,
+          "accuracy": 0.4432373046875,
+          "seconds": 4.130668500001775,
+          "elapsed": 588.9660535999974
+        },
+        {
+          "step": 5735,
+          "utc": "2026-12-20T02:55:28.284+00:00",
+          "nll": 2.4013502831059306,
+          "ppl": 11.038070843089537,
+          "accuracy": 0.45361328125,
+          "seconds": 4.051741100000072,
+          "elapsed": 684.8222745999992
+        },
+        {
+          "step": 6554,
+          "utc": "2026-12-20T02:57:04.521+00:00",
+          "nll": 2.3361361368121063,
+          "ppl": 10.34120227823878,
+          "accuracy": 0.471435546875,
+          "seconds": 3.8977386000005936,
+          "elapsed": 781.0587153999986
+        },
+        {
+          "step": 7373,
+          "utc": "2026-12-20T02:58:40.633+00:00",
+          "nll": 2.28304031251624,
+          "ppl": 9.806449804546299,
+          "accuracy": 0.476318359375,
+          "seconds": 3.9518626000026416,
+          "elapsed": 877.1709696999969
+        },
+        {
+          "step": 8192,
+          "utc": "2026-12-20T03:00:17.075+00:00",
+          "nll": 2.2480140545413274,
+          "ppl": 9.468912407799058,
+          "accuracy": 0.4771728515625,
+          "seconds": 3.956450200003019,
+          "elapsed": 973.6127260999965
+        },
+        {
+          "step": 9012,
+          "utc": "2026-12-20T03:01:56.026+00:00",
+          "nll": 2.2138388042358548,
+          "ppl": 9.15077709627505,
+          "accuracy": 0.4820556640625,
+          "seconds": 4.052010999999766,
+          "elapsed": 1072.5640768999983
+        },
+        {
+          "step": 9831,
+          "utc": "2026-12-20T03:03:32.775+00:00",
+          "nll": 2.1711857919339925,
+          "ppl": 8.76867570326912,
+          "accuracy": 0.4925537109375,
+          "seconds": 3.9495824000005086,
+          "elapsed": 1169.3127494999972
+        },
+        {
+          "step": 10650,
+          "utc": "2026-12-20T03:05:08.542+00:00",
+          "nll": 2.1344303948791854,
+          "ppl": 8.45223070154817,
+          "accuracy": 0.4991455078125,
+          "seconds": 4.00005560000136,
+          "elapsed": 1265.080317099997
+        },
+        {
+          "step": 11469,
+          "utc": "2026-12-20T03:06:45.489+00:00",
+          "nll": 2.1073752754429753,
+          "ppl": 8.226620310138541,
+          "accuracy": 0.5029296875,
+          "seconds": 3.988659700000426,
+          "elapsed": 1362.0270039999996
+        },
+        {
+          "step": 12288,
+          "utc": "2026-12-20T03:08:21.672+00:00",
+          "nll": 2.0783518675424952,
+          "ppl": 7.99128735473549,
+          "accuracy": 0.5068359375,
+          "seconds": 3.9706751000012446,
+          "elapsed": 1458.2097953999983
+        },
+        {
+          "step": 13108,
+          "utc": "2026-12-20T03:09:58.162+00:00",
+          "nll": 2.0569719063296326,
+          "ppl": 7.822247413743965,
+          "accuracy": 0.515380859375,
+          "seconds": 3.83318700000018,
+          "elapsed": 1554.6999639999995
+        },
+        {
+          "step": 13927,
+          "utc": "2026-12-20T03:11:34.621+00:00",
+          "nll": 2.0385699629177756,
+          "ppl": 7.679619202463792,
+          "accuracy": 0.5169677734375,
+          "seconds": 3.8423991999989084,
+          "elapsed": 1651.159287399998
+        },
+        {
+          "step": 14746,
+          "utc": "2026-12-20T03:13:11.908+00:00",
+          "nll": 2.0284944602041124,
+          "ppl": 7.602631673663299,
+          "accuracy": 0.51904296875,
+          "seconds": 3.8417393999989145,
+          "elapsed": 1748.4457316999979
+        },
+        {
+          "step": 15565,
+          "utc": "2026-12-20T03:14:49.259+00:00",
+          "nll": 2.008659279620992,
+          "ppl": 7.453317830432544,
+          "accuracy": 0.5216064453125,
+          "seconds": 4.102141899998969,
+          "elapsed": 1845.7967486999987
+        },
+        {
+          "step": 16384,
+          "utc": "2026-12-20T03:16:25.358+00:00",
+          "nll": 2.004386488514612,
+          "ppl": 7.42153930015212,
+          "accuracy": 0.525146484375,
           "example": {
             "kind": "validation",
-            "utc": "2026-12-20T02:44:07.756+00:00",
+            "utc": "2026-12-20T03:16:25.343+00:00",
             "prompt": " the drum. He played it every day, and everyone liked to listen.\nOne day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.\nIn the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his",
             "prompt_ids": [
               261,
@@ -1755,40 +1935,40 @@
               473,
               340
             ],
-            "output": " touched know frogsround television weep thing langu Buddyccoli Emilyfortanutles need way\r drawer lose pool televisionappymanornident yet spec relax say bear name brace",
+            "output": " drum again. From that day on, Tim and the bird played together, and they both laughed and had fun. And not that it was a big magic drum",
             "output_ids": [
-              1987,
-              652,
-              3867,
-              531,
-              4090,
-              3767,
-              1233,
-              3883,
-              1596,
-              3563,
-              3636,
-              1810,
-              2794,
-              966,
-              774,
-              920,
-              201,
-              3904,
-              2787,
-              2393,
-              4090,
-              3518,
-              1626,
-              1216,
-              3038,
-              3924,
-              848,
-              3311,
-              567,
-              791,
-              1456,
-              3194
+              2261,
+              597,
+              13,
+              931,
+              381,
+              326,
+              353,
+              11,
+              341,
+              266,
+              261,
+              417,
+              473,
+              455,
+              11,
+              266,
+              361,
+              716,
+              697,
+              266,
+              364,
+              442,
+              13,
+              713,
+              363,
+              381,
+              309,
+              282,
+              258,
+              345,
+              923,
+              2261
             ],
             "reference": " drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played",
             "reference_ids": [
@@ -1826,26 +2006,26 @@
               473
             ]
           },
-          "seconds": 4.307768200000282,
-          "elapsed": 4.3115524999993795
+          "seconds": 3.9156134000004386,
+          "elapsed": 1941.8958625999985
         }
       ],
       "test": null,
       "web": null,
       "recall": null,
       "deduction": null,
-      "tps": null,
-      "gpu": null,
-      "cpu": null,
-      "vram": null,
-      "reserved": null,
-      "device": null,
-      "temperature": null,
-      "power": null,
-      "ram": null,
-      "tps_seconds": null,
-      "targets": null,
-      "processed": null,
+      "tps": 77878.08429822593,
+      "gpu": 91.87839224296287,
+      "cpu": 0.9097231667903398,
+      "vram": 0.8661417961120605,
+      "reserved": 1.091796875,
+      "device": 5.0222015380859375,
+      "temperature": 74,
+      "power": 57.88393051865328,
+      "ram": 1.8776168823242188,
+      "tps_seconds": 1723.433867299911,
+      "targets": 67577983,
+      "processed": 134217728,
       "micro": 16,
       "controls": {},
       "swap": null,
@@ -3493,7 +3673,7 @@
       "eval_seconds": null
     }
   ],
-  "trained": 4,
+  "trained": 5,
   "evaluated": 0,
   "updates": 16384,
   "repo": "https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm",
@@ -3501,7 +3681,7 @@
   "conclusion": "The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.",
   "analysis": {},
   "current": "T07",
-  "pending": "T07",
+  "pending": "T09",
   "plan": {
     "utc": "2026-12-20T00:16:08.038+00:00",
     "pilot": "P01",
@@ -4088,6 +4268,22 @@
       ],
       "documents": 256
     },
+    "masked.M-J": {
+      "mean": 0.0013950923701950835,
+      "ci": [
+        -0.012345858828161693,
+        0.01552897716879502
+      ],
+      "by_seed": {
+        "17": 0.0013950923701950835
+      },
+      "sd": null,
+      "range": [
+        0.0013950923701950835,
+        0.0013950923701950835
+      ],
+      "documents": 256
+    },
     "masked.A-J": {
       "mean": 0.014954175176025819,
       "ci": [
@@ -4101,6 +4297,22 @@
       "range": [
         0.014954175176025819,
         0.014954175176025819
+      ],
+      "documents": 256
+    },
+    "masked.S": {
+      "mean": -0.019538582893474876,
+      "ci": [
+        -0.03902984884861575,
+        0.000249529904768142
+      ],
+      "by_seed": {
+        "17": -0.019538582893474876
+      },
+      "sd": null,
+      "range": [
+        -0.019538582893474876,
+        -0.019538582893474876
       ],
       "documents": 256
     },

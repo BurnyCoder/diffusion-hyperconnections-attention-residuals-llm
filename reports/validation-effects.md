@@ -15,7 +15,9 @@ D subtracts the autoregressive gain G from the masked diffusion gain. The three-
 | Contrast | 17 | 29 | 43 | Mean | Seed SD | 95% document interval |
 | --- | --- | --- | --- | --- | --- | --- |
 | masked.G | +0.03589 | — | — | +0.03589 | — | +0.02010 to +0.05194 |
+| masked.M-J | +0.00140 | — | — | +0.00140 | — | −0.01235 to +0.01553 |
 | masked.A-J | +0.01495 | — | — | +0.01495 | — | +0.00105 to +0.02910 |
+| masked.S | −0.01954 | — | — | −0.01954 | — | −0.03903 to +0.00025 |
 | masked.J-MSAR | +0.01036 | — | — | +0.01036 | — | −0.00592 to +0.02621 |
 | masked.A-MSAR | +0.02532 | — | — | +0.02532 | — | +0.00929 to +0.04148 |
 
