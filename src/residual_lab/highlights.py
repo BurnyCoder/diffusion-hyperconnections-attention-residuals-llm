@@ -195,6 +195,7 @@ def markdown_summary(rows, reports="reports/"):
         f"[{label}]({reports}{filename}.md)"
         for label, filename in [
             ("Progress and hardware", "progress"),
+            ("Model sizes", "parameters"),
             ("Time assumptions", "compute"),
             ("Paired validation scores", "validation-effects"),
             ("All held-out results", "endpoints"),

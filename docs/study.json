@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T08:55:44.140+00:00",
+  "utc": "2026-12-20T08:57:11.725+00:00",
   "runs": [
     {
       "order": "1",
@@ -5503,6 +5503,13 @@
       "eval_seconds": null
     }
   ],
+  "sizes": {
+    "hybrid": 6547464,
+    "msar": 6298675,
+    "standard": 6099648,
+    "attnres": 6104448,
+    "mhc": 6542664
+  },
   "trained": 10,
   "evaluated": 0,
   "updates": 16384,
@@ -6083,7 +6090,7 @@
   },
   "highlights": [
     [
-      "2026-12-20 08:55 UTC",
+      "2026-12-20 08:57 UTC",
       "10 of 45 trained, 35 training runs left. Validation checks on frozen weights finished for 10 models. 0 of 45 held-out evaluations complete. Saved updates cover 163,840 of 737,280 (22.22%)."
     ],
     [

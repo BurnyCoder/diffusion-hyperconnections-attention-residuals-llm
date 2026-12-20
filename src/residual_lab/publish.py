@@ -17,6 +17,7 @@ from .combinations import markdown
 from .comparisons import validation_table
 from .context import HOME, RESULTS, ROOT, RUNS, STUDY, digest, now, read, write
 from .highlights import markdown_summary
+from .parameters import span, summary
 from .reports import COLLECTION, HUB, PAGES, REPO, generate, inventory, results_table
 from .state import commit_id
 
@@ -113,7 +114,7 @@ def github(title):
 def model_card(data, sha):
     """Use absolute provenance links on the Hub and never label a pending run as available."""
     links = [
-        f"- [{r['id']} · {r['family']} · {r['residual']} · seed {r['seed']}]({HUB}/tree/main/checkpoints/{r['id']})"
+        f"- [{r['id']} · {r['family']} · {r['residual']} · seed {r['seed']} · {r['parameters']:,} parameters]({HUB}/tree/main/checkpoints/{r['id']})"
         for r in data["runs"]
         if r["stage"] in ("trained", "evaluated")
     ]
@@ -136,7 +137,9 @@ datasets:
 
 Libor “Burny” Burian · Hypercurious Lab
 
-This study compares full masked diffusion, block diffusion and causal next-token prediction. The five residual paths are standard, manifold-constrained hyper-connections, Block Attention Residuals, their direct sum and Multi-Stream Attention Residuals. TinyStories supplies all training examples. FineWeb-Edu is for evaluation only.
+Each model has **{span(data["sizes"])} parameters**. This study compares full masked diffusion, block diffusion and causal next-token prediction. The five residual paths are standard, manifold-constrained hyper-connections, Block Attention Residuals, their direct sum and Multi-Stream Attention Residuals. TinyStories supplies all training examples. FineWeb-Edu is for evaluation only.
+
+{summary(data, f"{REPO}/blob/{sha}/reports/")}
 
 {markdown_summary(data["highlights"], f"{REPO}/blob/{sha}/reports/")}
 
@@ -175,7 +178,8 @@ These research checkpoints learn from synthetic English stories and may produce 
 def upload(title="Publish study evidence and checkpoint index"):
     """Mirror tracked evidence and verified weights. Never upload local optimizer files."""
     data = read(ROOT / "docs/study.json")
-    if data["runs"] != inventory()["runs"]:
+    current = inventory()
+    if any(data[key] != current[key] for key in ("runs", "sizes")):
         raise RuntimeError("Run ledger changed after rendering. Refresh the publication first.")
     sha = commit_id()
     api = HfApi()

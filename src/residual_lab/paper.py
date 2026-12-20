@@ -9,6 +9,7 @@ from .comparisons import STYLES, grouped, matched_story
 from .context import RESULTS, ROOT, STUDY, read
 from .denoising_art import TRACE, transcript
 from .mechanisms import intervention_figure
+from .parameters import span
 from .reports import PAGES, REPO, REPORTS, fmt, pct, save
 from .validation_effects import display_rows, signed
 
@@ -107,6 +108,8 @@ def manuscript(data, validation=None, profiles=None):
 
     plan = data["plan"]
     settings = STUDY["models"][plan.get("size", "default")]
+    sizes = data["sizes"]
+    extra = sizes["hybrid"] - sizes["standard"]
     prefix = "Selected" if plan else "Proposed"
     stage = f"{data['trained']} of {len(data['runs'])} training runs complete. {data['evaluated']} held-out evaluations complete."
     conclusion = escape(data["conclusion"])
@@ -117,7 +120,7 @@ def manuscript(data, validation=None, profiles=None):
         f"""
     <h1>Do residual streams and depth attention help text diffusion more than autoregression?</h1>
     <div class="authors"><b>Libor “Burny” Burian</b> &nbsp;·&nbsp; Hypercurious Lab<br>burian.lib@gmail.com &nbsp;·&nbsp; {day} &nbsp;·&nbsp; {link("reports/preregistration.md", "Preregistration")}</div>
-    <div class="abstract"><b>Abstract.</b> A denoising language model must preserve observed text while inferring missing words. We ask whether four persistent residual streams and learned attention over earlier layers improve its continuation likelihood more than they improve a causal model. Our design crosses three language objectives with five residual paths in small Transformers, using matched training windows and three seeds. We score the same hidden continuation one token at a time. {stage} {conclusion}</div>
+    <div class="abstract"><b>Abstract.</b> A denoising language model must preserve observed text while inferring missing words. We ask whether four persistent residual streams and learned attention over earlier layers improve its continuation likelihood more than they improve a causal model. We cross three objectives with five residual paths in Transformers with {span(sizes)} parameters, using matched training windows and three seeds. We score the same hidden continuation one token at a time. {stage} {conclusion}</div>
     <h2>1 &nbsp; Question and motivation</h2>
     <p>Adding a sublayer output to a running state is inexpensive. It also forces later layers to recover the information they need from a single sum. Manifold-constrained hyper-connections (mHC) keep several states. Block Attention Residuals (AttnRes) retrieve earlier states by depth. A third design, Multi-Stream Attention Residuals (MSAR), computes several views of each source. {cite(1, 2, 3)}</p>
     <p>The hybrid could help a denoiser route evidence differently at visible and masked positions. The mechanisms could also be redundant. We measure the gain from the combination, whether it exceeds the component gains added together, and whether the effect depends on the prediction objective. {cite(4)}</p>
@@ -177,7 +180,8 @@ def manuscript(data, validation=None, profiles=None):
     <div class="eq">ℓ = − (1 / k) ∑<sub>i ∈ masked</sub> log p<sub>θ</sub>(x<sub>i</sub> | corrupted input, permitted context)</div>
     <p>A noisy block reads itself and strictly earlier clean blocks. A clean block reads itself and earlier clean blocks. Convolution lag taps must obey the same boundary. A noisy position reads the current noisy block and, for earlier lags, only clean history. We compare packed logits and derivatives to explicit clean-prefix computations. {cite(6, 11)}</p>
     <h3>3.3 &nbsp; Shared training recipe</h3>
-    <p>{prefix} backbone of {settings["layers"]} layers, width {settings["width"]}, {settings["heads"]} attention heads, rotary positions, pre-RMSNorm, and a {settings["ffn"]}-unit SwiGLU. The tied output has 4,094 text classes. Start and mask symbols are input-only. AdamW uses β = (0.9, 0.95), a peak rate of 0.0006, 5% warm-up, cosine decay, norm clipping at one and 0.1 decay on dense branch weights. Each update uses 64 crops of 128 tokens. {link("reports/architecture.md", "Exact implementation choices")}</p>""",
+    <p>{prefix} backbone of {settings["layers"]} layers, width {settings["width"]}, {settings["heads"]} attention heads, rotary positions, pre-RMSNorm, and a {settings["ffn"]}-unit SwiGLU. The tied output has 4,094 text classes. Start and mask symbols are input-only. AdamW uses β = (0.9, 0.95), a peak rate of 0.0006, 5% warm-up, cosine decay, norm clipping at one and 0.1 decay on dense branch weights. Each update uses 64 crops of 128 tokens. {link("reports/architecture.md", "Exact implementation choices")}</p>
+    <p class="note">Counting the shared embedding once, the hybrid has {sizes["hybrid"]:,} parameters, {extra:,} more than standard (+{100 * extra / sizes["standard"]:.2f}%). Appendix A lists every model. {link("reports/parameters.md", "Checkpoint tensor counts")}</p>""",
     )
     page(
         "Endpoints and uncertainty",
@@ -248,7 +252,8 @@ def manuscript(data, validation=None, profiles=None):
                     r["id"],
                     LABELS[r["family"]],
                     LABELS[r["residual"]],
-                    fmt(p.get("nll")),
+                    f"{sizes[r['residual']]:,}",
+                    fmt(p.get("nll")) + ("*" if p and r["stage"] not in ("trained", "evaluated") else ""),
                     fmt(r["test"]),
                     fmt(r["web"]),
                     pct(r["recall"]),
@@ -260,8 +265,8 @@ def manuscript(data, validation=None, profiles=None):
             f"Appendix A · Seed {seed}",
             f"""
         <h2>Checkpoint coverage &nbsp;·&nbsp; seed {seed}</h2>
-        <p>Every row uses a common seed for shared weights and document order. The order follows the preregistered matrix. A dash means no result is available for that measure.</p>
-        {html_table(["ID", "Family", "Path", "Val.", "Story", "Web", "Recall", "Deduce", "Hours"], rows)}
+        <p>The seed fixes shared initialization and document order. Parameters describe each design, including planned runs. A dash means unmeasured. An asterisk marks partial validation.</p>
+        {html_table(["ID", "Family", "Path", "Parameters", "Val.", "Story", "Web", "Recall", "Deduce", "Hours"], rows)}
         <p class="note">Validation, held-out story and educational web losses are in nats per token, lower is better. The two accuracy columns give the fraction of complete counterfactual pairs answered correctly, higher is better. Hours count active training including validation and exclude interruptions. {link("reports/experiments/experiments.md", "Evidence by checkpoint")}</p>
         <h3>Controls and interpretation</h3>
         <p>A deterministic prediction on the identical removed-fact prompt cannot get both right. Independent random choices have expected individual accuracy 50% and pair accuracy 25%. A strict tie counts as a miss. Pair bootstraps resample both contexts together.</p>

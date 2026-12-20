@@ -1,6 +1,6 @@
 # T11 · Block · AttnRes · seed 17
 
-Status **trained**. [Machine record](../../../results/T11/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
+Status **trained** · [6,104,448 parameters](../../parameters.md) · [Machine record](../../../results/T11/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
 Validation loss changed by -6.54229 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 

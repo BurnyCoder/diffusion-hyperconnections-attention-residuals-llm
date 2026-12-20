@@ -1,6 +1,6 @@
 # T12 · Block · mHC · seed 17
 
-Status **trained**. [Machine record](../../../results/T12/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
+Status **trained** · [6,542,664 parameters](../../parameters.md) · [Machine record](../../../results/T12/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
 Validation loss changed by -6.56930 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 

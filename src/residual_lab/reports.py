@@ -6,6 +6,7 @@ from statistics import mean
 
 from .art import LABELS, figures
 from .context import RESULTS, ROOT, RUNS, STUDY, now, read
+from .parameters import counts, span, summary
 
 REPORTS = ROOT / "reports"
 REPO = "https://github.com/" + STUDY["github"]
@@ -119,6 +120,7 @@ def inventory():
     return dict(
         utc=now(),
         runs=rows,
+        sizes=counts(rows),
         trained=trained,
         evaluated=evaluated,
         updates=n,
@@ -191,6 +193,7 @@ def matrix(data):
                 r["seed"],
                 LABELS[r["family"]],
                 LABELS[r["residual"]],
+                f"{data['sizes'][r['residual']]:,}",
                 r["stage"],
                 fmt(r["projected_min"], 1),
                 r["eval_minutes"],
@@ -209,6 +212,7 @@ def matrix(data):
             "Seed",
             "Family",
             "Residuals",
+            "Parameters",
             "Status",
             "Train min est.",
             "Eval min est.",
@@ -234,6 +238,7 @@ def results_table(data, all_rows=False):
                 r["seed"],
                 LABELS[r["family"]],
                 LABELS[r["residual"]],
+                f"{data['sizes'][r['residual']]:,}",
                 "—" if r["step"] is None else r["step"],
                 fmt(p.get("nll"), 4),
                 pct(p.get("accuracy")),
@@ -254,6 +259,7 @@ def results_table(data, all_rows=False):
             "Seed",
             "Family",
             "Residuals",
+            "Parameters",
             "Update",
             "Val. NLL ↓",
             "Val. acc. ↑",
@@ -328,7 +334,7 @@ def records(data):
             )
         text = f"""# {label}
 
-Status **{r["stage"]}**. [Machine record](../../../results/{run}/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
+Status **{r["stage"]}** · [{data["sizes"][r["residual"]]:,} parameters](../../parameters.md) · [Machine record](../../../results/{run}/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
 {observation}
 
@@ -377,10 +383,12 @@ def generate():
     from .endpoints import publish_endpoints
     from .exposure import publish_exposure
     from .highlights import markdown_summary
+    from .parameters import publish as publish_parameters
     from .probe_check import publish_structure
     from .publication import render
 
     data = inventory()
+    publish_parameters(data)
     publish_table(ROOT)
     validation_report(data)
     diagnostics(data)
@@ -392,7 +400,7 @@ def generate():
     render(data)
     records(data)
     short = schedule_note(data)
-    update = markdown_summary(data["highlights"], "")
+    update = markdown_summary(data["highlights"], "") + "\n\n" + summary(data, "")
     # Keep the original allowances and ordered schedule intact below the changing summary.
     path = REPORTS / "runs.md"
     marker = "<!-- original matrix -->"
@@ -436,9 +444,11 @@ def generate():
         "VRAM columns are original allowances. See [measurements](reports/progress.md) for GPU, CPU and RAM. "
         "A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks)."
     )
-    lead = markdown_summary(data["highlights"]) + "\n\n" + validation_table(data)
-    overview = intro.replace("{{STATUS}}", top).replace(
-        "<!-- combinations -->", lead + "\n\n<!-- combinations -->"
+    lead = "\n\n".join([markdown_summary(data["highlights"]), validation_table(data), summary(data)])
+    overview = (
+        intro.replace("{{SIZES}}", span(data["sizes"]))
+        .replace("{{STATUS}}", top)
+        .replace("<!-- combinations -->", lead + "\n\n<!-- combinations -->")
     )
     overview += (
         """## Running the study
@@ -501,7 +511,7 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
             [
                 [
                     r["id"],
-                    r["parameters"],
+                    f"{r['parameters']:,}",
                     r["step"] * 8192,
                     r["processed"],
                     r["targets"],

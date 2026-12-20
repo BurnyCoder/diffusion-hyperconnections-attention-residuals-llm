@@ -114,10 +114,12 @@ def matched_story(group):
 def stories(group):
     """Display the first preassigned validation example from every available model."""
     ref, rows = matched_story(group)
+    sizes = {item["id"]: item["parameters"] for item in group.values()}
     for row in rows:
+        row.insert(2, f"{sizes[row[0]]:,}")
         row[-1] = quoted(row[-1])
     return f"**Same prefix** {quoted(ref[0])}\n\n**Reference** {quoted(ref[1])}\n\n" + table(
-        rows, ["Model", "Residuals", "Panel loss", "Panel accuracy", "Sampled continuation"]
+        rows, ["Model", "Residuals", "Parameters", "Panel loss", "Panel accuracy", "Sampled continuation"]
     )
 
 
