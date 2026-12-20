@@ -1,8 +1,8 @@
 # T01 · Masked · Direct hybrid · seed 17
 
-Status **partial**. [Machine record](../../../results/T01/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
+Status **trained**. [Machine record](../../../results/T01/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
-Validation loss changed by -6.30867 nats per token from initialization to update 14,746. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+Validation loss changed by -6.33526 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
 The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
@@ -27,6 +27,8 @@ The microbatch contains 16 windows, accumulated 4 times. A shared learning rate 
 | 13108 | 2.06202 | 7.862 | 52.0% | 37.41 |
 | 13927 | 2.04324 | 7.716 | 52.0% | 40.10 |
 | 14746 | 2.02958 | 7.611 | 52.0% | 42.83 |
+| 15565 | 2.00810 | 7.449 | 52.5% | 45.32 |
+| 16384 | 2.00299 | 7.411 | 52.5% | 47.77 |
 
 ## Validation example
 
@@ -36,8 +38,8 @@ The generated continuation is sampled without reference answers. Its tokens can 
 One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.
 In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
 
-**Sample**  drum again. From that day on, Tim and the bird played together, and they both had lots of fun. And from that day on, Tim would run
+**Sample**  drum again. From that day on, Tim and the bird played together, and they both laughed and had fun. And from that day on, Tim and the
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 
-Final weights pending · [Experiment index](../experiments.md).
+[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T01) · [Experiment index](../experiments.md).
