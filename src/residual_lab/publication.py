@@ -10,6 +10,7 @@ from pypdf import PdfReader
 
 from .art import FIGURES, LABELS
 from .combinations import KEY, LIMIT, TITLE, html_combinations
+from .context import write
 from .examples import snapshot
 from .paper import manuscript
 from .reports import REPORTS
@@ -88,6 +89,8 @@ def render(data):
     """Reject overflowing pages, missing local images, browser errors and omitted disclosures."""
     vectors = snapshot(data, FIGURES.parent / "examples.json")
     validation = publish_validation(data, vectors, REPORTS.parent)
+    # One atomic snapshot keeps dashboard intervals synchronized with the paper's seed coverage.
+    write(FIGURES.parent / "study.json", dict(data, validation_effects=validation))
     manuscript(data, validation)
     with server(0) as site, sync_playwright() as pw:
         thread = threading.Thread(target=site.serve_forever, daemon=True)
@@ -104,6 +107,19 @@ def render(data):
         page.wait_for_function("() => Array.from(document.images).every(i=>i.complete && i.naturalWidth)")
         page.screenshot(path=FIGURES / "dashboard.png")
         page.locator("#combinations").screenshot(path=FIGURES / "combinations.png")
+        # A pending split must never reuse the previous graph. Verify each selectable group.
+        page.locator("#effects").screenshot(path=FIGURES / "effects.png")
+        for panel in ("test", "transfer", "transfer_ascii", "validation"):
+            expected = validation if panel == "validation" else data["analysis"].get(panel, {})
+            page.select_option("#effectPanel", panel)
+            for group in ("ar", "block", "across", "masked"):
+                page.select_option("#effectGroup", group)
+                keys = page.locator("#effectRows [data-effect]").evaluate_all(
+                    "rows => rows.map(row => row.dataset.effect)"
+                )
+                wanted = {k for k in expected if (k.split(".")[0] if "." in k else "across") == group}
+                if set(keys) != wanted or len(keys) != len(wanted):
+                    raise ValueError(f"{panel} / {group} chart differs from evidence")
         if data["trained"]:
             page.wait_for_selector("#reader:not([hidden])")
             page.locator("#stories").screenshot(path=FIGURES / "stories.png")
