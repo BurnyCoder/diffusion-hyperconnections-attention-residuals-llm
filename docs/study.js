@@ -93,19 +93,22 @@ function showWorkload(){
   const active=data.runs.find(r=>r.id===live?.run);
   const newer=active&&live.phase==="training"?Math.max(0,live.step-(active.step||0)):0;
   const done=budget.updates+newer;
-  byId("overall").textContent=num(100*done/budget.total,2)+"% of all training updates · "+
-    done.toLocaleString("en-US")+" of "+budget.total.toLocaleString("en-US")+" · Time and energy";
+  const activeTotal=budget.active_total ?? budget.total;
+  byId("overall").textContent=num(100*done/activeTotal,2)+"% of active training updates · "+
+    done.toLocaleString("en-US")+" of "+activeTotal.toLocaleString("en-US")+
+    " · "+num(100*done/budget.total,2)+"% of original plan";
   byId("hours").replaceChildren(...Object.entries(budget.seed_hours).map(([seed,hours])=>{
     const jobs=data.runs.filter(r=>String(r.seed)===seed);
     const trained=jobs.filter(r=>["trained","evaluated"].includes(r.stage)).length;
     const card=node("div");
-    card.append(node("b","Seed "+seed),node("span",trained+" / "+jobs.length+" trained"),
-      node("strong",num(hours,2)+" h left"));
+    const later=jobs.filter(r=>r.stage==="postponed").length;
+    card.append(node("b","Seed "+seed),node("span",trained+" trained · "+later+" postponed"),
+      node("strong",later===jobs.length?"Postponed":num(hours,2)+" training h left"));
     return card;
   }));
   const published=Object.fromEntries(data.highlights||[]);
   byId("estimates").textContent="Published snapshot · "+(published["Time remaining"]||
-    (budget.evaluation?num(budget.evaluation,1)+" h evaluation allowance.":"Training and evaluation complete."));
+    (budget.evaluation?num(budget.evaluation,1)+" h evaluation allowance.":"Active evaluations complete. Postponed runs remain inactive."));
   byId("powerUse").textContent=(published["Time and cost"]||"")+
     " GPU measurements include other activity on this device and exclude the rest of the computer.";
   byId("compute").href=data.repo+"/blob/main/reports/compute.md";
@@ -172,10 +175,11 @@ function render(){
   const step=local?.step??current.step,stage=local?.phase||current.stage;
   const sensor=local?.latest?.sensors;
   byId("metrics").replaceChildren();
-  for(const [k,v,hint] of [["Checkpoints",data.trained+" / "+data.runs.length,"Completed training"],
+  const eligible=data.runs.filter(r=>r.stage!=="postponed").length;
+  for(const [k,v,hint] of [["Checkpoints",data.trained+" / "+eligible,(data.runs.length-eligible)+" postponed"],
     ["Study design","3 × 5","Objectives × residuals"],
     ["Shared schedule",data.updates?data.updates.toLocaleString("en-US"):"Pending",data.updates?"Updates per model":"Awaiting pilot"],
-    ["Held-out panels",data.evaluated+" / "+data.runs.length,"Completed evaluations"]]){
+    ["Held-out panels",data.evaluated+" / "+eligible,"Completed evaluations"]]){
     const cell=node("div",null,"metric");cell.append(node("small",k),node("strong",v),node("p",hint));byId("metrics").append(cell);
   }
   showActivity(local,current,step);

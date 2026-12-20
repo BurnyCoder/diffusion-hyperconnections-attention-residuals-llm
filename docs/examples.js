@@ -7,6 +7,11 @@ let cases, position = 0;
 function updateEvidence() {
   for (const cell of document.querySelectorAll("[data-score]")) {
     const row = data.runs.find(r => r.id === cell.dataset.score);
+    if (row?.stage === "postponed") {
+      cell.textContent = "Postponed";
+      cell.title = "Outside the current evaluation through T24";
+      continue;
+    }
     const final = row?.validation.at(-1);
     const available = ["trained", "evaluated"].includes(row?.stage) && final?.step === data.updates;
     cell.textContent = available ? num(final.nll, 3) : "—";

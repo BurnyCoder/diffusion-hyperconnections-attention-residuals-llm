@@ -15,6 +15,7 @@ from tokenizers import Tokenizer
 from .context import CORPUS, RESULTS, RUNS, STUDY, digest, read, setup_log, write
 from .integrity import check_panel, records
 from .numeric_checks import check_interval, require, same
+from .scope import POSTPONED, SCOPE_HASH
 
 
 def check_tokens(rows, labels, score, family, rule):
@@ -128,6 +129,8 @@ def replay(row, evidence, force=False):
     freeze = read(RESULTS / "frozen-checkpoints.json")
     plan = read(RESULTS / "schedule.json")
     require(freeze["plan"] == fingerprint(plan), "Changed schedule after freeze")
+    require(freeze.get("scope") == SCOPE_HASH, "Changed evaluation scope")
+    require(freeze["postponed"] == sorted(POSTPONED) and name not in POSTPONED, "Postponed checkpoint")
     require(freeze["checkpoints"][name] == evidence["checkpoint"], "Weights changed after freeze")
     require(read(root / "evaluation.json") == evidence, "Evaluation summary changed")
     source = RESULTS / "data" / "manifest.json"
@@ -138,7 +141,7 @@ def replay(row, evidence, force=False):
     files.extend(f"generation-{e['rule']}-{e['batch']}" for e in evidence["generation"])
     archives = {base: root / (base + ".jsonl.zst") for base in files}
     hashes = {p.name: digest(p) for p in [root / "evaluation.json", *archives.values()]}
-    stamp = dict(corpus=plan["corpus"], checkpoint=evidence["checkpoint"], archives=hashes)
+    stamp = dict(corpus=plan["corpus"], scope=SCOPE_HASH, checkpoint=evidence["checkpoint"], archives=hashes)
     record = root / "score-check.json"
     if record.exists():
         require(read(record)["inputs"] == stamp, "Changed evaluation archive")

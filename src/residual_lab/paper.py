@@ -115,7 +115,11 @@ def manuscript(data, validation=None, profiles=None):
     sizes = data["sizes"]
     extra = sizes["hybrid"] - sizes["standard"]
     prefix = "Selected" if plan else "Proposed"
-    stage = f"{data['trained']} of {len(data['runs'])} training runs complete. {data['evaluated']} held-out evaluations complete."
+    deferred = sum(r["stage"] == "postponed" for r in data["runs"])
+    size = len(data["runs"]) - deferred
+    stage = (
+        f"{data['trained']}/{size} trained, {data['evaluated']}/{size} evaluated and {deferred} postponed."
+    )
     conclusion = escape(data["conclusion"])
     external = read(RESULTS / "literature/pairings.json")
     pile = external["qin"]["values"]
@@ -124,7 +128,7 @@ def manuscript(data, validation=None, profiles=None):
         f"""
     <h1>Do residual streams and depth attention help text diffusion more than autoregression?</h1>
     <div class="authors"><b>Libor “Burny” Burian</b> &nbsp;·&nbsp; Hypercurious Lab<br>burian.lib@gmail.com &nbsp;·&nbsp; {day} &nbsp;·&nbsp; {link("reports/preregistration.md", "Preregistration")}</div>
-    <div class="abstract"><b>Abstract.</b> Does combining four residual streams with attention over layers improve continuation likelihood more for masked diffusion than for a causal model? We cross three objectives and five residual paths in {span(sizes)}-parameter Transformers. We match training windows within each of three seeds and score the same continuation token by token. {stage} {conclusion}</div>
+    <div class="abstract"><b>Abstract.</b> Does combining residual streams with depth attention help masked diffusion more than causal prediction? We test three objectives and five residual paths in {span(sizes)}-parameter Transformers. The amended design pairs objectives only on seed 17. {stage} {conclusion}</div>
     <h2>1 &nbsp; Question and motivation</h2>
     <p>A residual sum is cheap but compresses a layer's history into one state. Manifold-constrained hyper-connections (mHC) keep several states. Block Attention Residuals (AttnRes) retrieve earlier layers. Multi-Stream Attention Residuals (MSAR) construct several views of each source. {cite(1, 2, 3)}</p>
     <p>A denoiser must retain visible text while predicting missing tokens. The two paths might route evidence differently at these positions or duplicate each other. We test the hybrid's gain, whether it exceeds the sum of the separate gains and how both depend on the objective. {cite(4)}</p>
@@ -156,7 +160,7 @@ def manuscript(data, validation=None, profiles=None):
             f"""<h2>Progress and key results</h2><div class="edition">{"".join(status)}</div>
             <h3>Remaining training by seed</h3>
             {html_table(SEED_COLUMNS, seed_rows(data, data["budget"]))}
-            <p class="note">Forecasts use observed rates where possible. Training progress counts scheduled optimizer updates. Held-out tests, review and publication have separate clocks. Appendix A lists measured hardware and energy by model.</p>
+            <p class="note">After observing validation and before testing, the researcher requested the {link("reports/amendments.md#evaluation-after-t24", "T24 cutoff")}. Counts exclude postponed jobs. The original three-seed decision remains unresolved. Appendix A reports hardware and energy.</p>
             <p class="note">{link("reports/progress.md", "Run ledger")} ·
             {link("reports/compute.md", "Time and energy assumptions")} ·
             {link("reports/validation-effects.md", "Matched validation contrasts")} ·
@@ -259,7 +263,7 @@ def manuscript(data, validation=None, profiles=None):
     <h3>What would distinguish the mechanisms?</h3>
     <p>Removing a read tests sensitivity to altered inputs. Separate training runs test the effect of omitting that pathway from the start. A nonpositive swapped-minus-matched gate effect fails the role-matching prediction.</p>
     <h2>6 &nbsp; Limitations and conclusion</h2>
-    <p>Routing adds parameters. Matched source tokens leave different target counts and an extra clean view for block diffusion. Fixed order can confound speed with thermal drift. Three seeds give limited evidence about retraining variability. Synthetic fact pairs test sensitivity to controlled wording and cannot establish general reasoning ability.</p>
+    <p>Routing adds parameters. Target counts and block processing costs differ. Fixed order can confound speed with thermal drift. Diffusion uses seeds 17 and 29. Only seed 17 includes autoregression. Synthetic fact pairs cannot establish general reasoning ability.</p>
     <p>The primary comparison needs held-out scores for all twelve contributing checkpoints. Validation curves only describe optimization. The appendix includes missing cells and unfavorable results.</p>
     <p class="note">One local GPU, zero cloud rental. Device sensors measure power. Electricity cost is unknown. {link("reports/runs.md", "Resource assumptions")}</p>""",
     )
@@ -286,7 +290,7 @@ def manuscript(data, validation=None, profiles=None):
             f"Appendix A · Seed {seed}",
             f"""
         <h2>Checkpoint coverage &nbsp;·&nbsp; seed {seed}</h2>
-        <p>The seed fixes shared initialization and document order. Parameters describe each design, including planned runs. A dash means unmeasured. An asterisk marks partial validation.</p>
+        <p>The seed fixes initialization and document order. Seed 29 autoregression and seed 43 are postponed. A dash means unmeasured. An asterisk marks partial validation.</p>
         {html_table(["ID", "Family", "Path", "Parameters", "Val.", "Story", "Web", "Recall", "Deduce", "Hours"], rows)}
         <p class="note">Validation, held-out story and educational web losses are in nats per token, lower is better. The two accuracy columns give the fraction of complete counterfactual pairs answered correctly, higher is better. Hours count active training including validation and exclude interruptions. {link("reports/experiments/experiments.md", "Evidence by checkpoint")}</p>
         <h3>Controls and interpretation</h3>

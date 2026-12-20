@@ -74,7 +74,7 @@ def test_progress_costs_across_publications():
     for row in data["runs"]:
         name = row["id"]
         completed = row["stage"] in ("trained", "evaluated")
-        assert (name in budget["hours_left"]) != completed
+        assert (name in budget["hours_left"]) == (not completed and row["stage"] != "postponed")
         if not completed:
             continue
         training = read(RESULTS / name / "train.json")

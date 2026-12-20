@@ -8,6 +8,7 @@ from .art import LABELS, figures
 from .context import RESULTS, ROOT, RUNS, STUDY, now, read
 from .monitoring import exact_replay, matching_status
 from .parameters import counts, span, summary
+from .scope import POSTPONED, included
 
 REPORTS = ROOT / "reports"
 REPO = "https://github.com/" + STUDY["github"]
@@ -57,6 +58,10 @@ def inventory():
         )
         if (folder / "halt.json").exists():
             stage = "halted"
+        if config["id"] in POSTPONED:
+            if stage != "planned":
+                raise ValueError(f"Unexpected evidence for postponed {config['id']}")
+            stage = "postponed"
         panels = training.get("validation", validation.get("panels", []))
         for point in panels[:-1]:
             point.pop("example", None)
@@ -115,8 +120,9 @@ def inventory():
     trained = sum(r["stage"] in ("trained", "evaluated") for r in rows)
     evaluated = sum(r["stage"] == "evaluated" for r in rows)
     seen = [r["id"] for r in rows if r["validation"]]
-    pending = next((r["id"] for r in rows if r["stage"] not in ("trained", "evaluated")), None)
-    current = seen[-1] if seen else rows[0]["id"]
+    pending = next((r["id"] for r in included(rows) if r["stage"] not in ("trained", "evaluated")), None)
+    tested = [r["id"] for r in rows if r["stage"] == "evaluated"]
+    current = (tested or seen or [rows[0]["id"]])[-1]
     conclusion = primary(test_stats)
     manifest = read(RESULTS / "data/manifest.json")
     return dict(
@@ -142,7 +148,7 @@ def inventory():
 def forecast(data):
     """Apply observed active minutes only to matching objectives and residual paths."""
     training = evaluation = 0.0
-    for r in data["runs"]:
+    for r in included(data["runs"]):
         if r["stage"] != "evaluated":
             evaluation += float(r["eval_minutes"])
         if r["stage"] in ("trained", "evaluated"):
@@ -541,8 +547,9 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
             "Final eval s",
         ],
     )
-    remaining = sum(r["projected_min"] for r in data["runs"] if r["stage"] not in ("trained", "evaluated"))
-    remaining += sum(float(r["eval_minutes"]) for r in data["runs"] if r["stage"] != "evaluated")
+    active = included(data["runs"])
+    remaining = sum(r["projected_min"] for r in active if r["stage"] not in ("trained", "evaluated"))
+    remaining += sum(float(r["eval_minutes"]) for r in active if r["stage"] != "evaluated")
     train_min, eval_min = forecast(data)
     finished = [r for r in data["runs"] if r["stage"] in ("trained", "evaluated")]
     work = (

@@ -1,0 +1,9 @@
+{
+  "requested_utc": "2026-12-20T19:31:59+00:00",
+  "through": "T24",
+  "postponed": [
+    {"seed": "29", "family": "ar"},
+    {"seed": "43"}
+  ],
+  "reason": "The researcher requested held-out evaluation after the ongoing T24 run and postponed all later training. Validation was visible. Held-out scores were still sealed."
+}

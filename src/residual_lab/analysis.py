@@ -5,7 +5,8 @@ See reports/preregistration.md and https://docs.scipy.org/doc/scipy/reference/ge
 
 import numpy as np
 
-from .context import RESULTS, RUNS, STUDY, read, write
+from .context import RESULTS, STUDY, read, write
+from .scope import ACTIVE
 
 
 def interval(values):
@@ -90,7 +91,7 @@ def aggregate():
     all_results = {}
     for split in ("test", "transfer", "transfer_ascii"):
         cells = {}
-        for row in RUNS:
+        for row in ACTIVE:
             path = RESULTS / row["id"] / "evaluation.json"
             if not path.exists():
                 continue

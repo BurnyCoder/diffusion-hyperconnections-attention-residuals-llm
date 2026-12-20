@@ -18,19 +18,19 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 ## Progress and key results
 
-**2026-12-20 19:28 UTC** · 24 of 45 trained, 21 training runs left. Validation checks on frozen weights finished for 24 models. 0 of 45 held-out evaluations complete. Saved updates cover 401,408 of 737,280 (54.44%). 335,872 training updates remain (45.56%).
+**2026-12-20 19:44 UTC** · 24 of 25 active runs trained, 24 checked, 0 of 25 held-out evaluations complete. Saved 405,504 of 409,600 active updates (99.00% active, 55.00% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
 **Published weights** · Replayed 24 of 24 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 24 of 24 replays.
 
-**First unfinished training run** · T24 (block diffusion, mHC, seed 29) has 8,192 saved updates. At update 8,192, validation loss was 2.00088 and token accuracy was 52.81%. Estimated training left for this run is 33.0 minutes. Updates averaged 95.9% GPU use and 0.86 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 4.55 for the whole GPU, 2.62 for process RAM and 23.73 for system RAM. Next in order is T20 (autoregression, Direct hybrid, seed 29).
+**First unfinished training run** · T24 (block diffusion, mHC, seed 29) has 12,288 saved updates. At update 12,288, validation loss was 1.86980 and token accuracy was 54.59%. Estimated training left for this run is 16.5 minutes. Updates averaged 95.1% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM.
 
 **Last completed training** · T23 (block diffusion, AttnRes, seed 29) reached 1.82421 validation loss and 55.32% token accuracy in 48.0 active minutes. Updates averaged 95.4% GPU use and 0.97 CPU cores. Peaks in GiB were 1.25 for GPU tensors, 4.24 for the whole GPU, 2.61 for process RAM and 23.28 for system RAM.
 
-**Time and cost** · 16.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.899 kWh. Partial runs add about 0.030 kWh through their saved steps. Matched runs suggest about 0.713 kWh for remaining updates.
+**Time and cost** · 16.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.899 kWh. Partial runs add about 0.045 kWh through their saved steps. Matched runs suggest about 0.015 kWh for remaining updates.
 
-**Time remaining** · About 13.3 h of active training remain. Including the median 2.9 min between runs gives about 14.3 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
+**Time remaining** · About 0.3 h of active training remain. Held-out evaluation has a separate 28.3 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -52,7 +52,7 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 **Block interaction** · On seed 17, the block interaction minus the autoregressive interaction was −0.03166 (−0.05974 to −0.00470) on validation. The document interval is below zero.
 
-[Progress and hardware](reports/progress.md) · [Model sizes](reports/parameters.md) · [Time assumptions](reports/compute.md) · [Paired validation scores](reports/validation-effects.md) · [All held-out results](reports/endpoints.md)
+[Progress and hardware](reports/progress.md) · [Model sizes](reports/parameters.md) · [Time assumptions](reports/compute.md) · [Paired validation scores](reports/validation-effects.md) · [All held-out results](reports/endpoints.md) · [Evaluation amendment](reports/amendments.md)
 
 ### Matched final validation loss
 
@@ -64,19 +64,19 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | 17<br>Block | T10<br>1.83447 | T12<br>1.79345 | T11<br>1.80517 | T09<br>1.79030 | T43<br>1.80970 | +0.04417 | -0.01940 |
 | 17<br>AR | T02<br>1.41181 | T06<br>1.39802 | T04<br>1.41362 | T08<br>1.39433 | T38<br>1.38830 | +0.01749 | +0.00603 |
 | 29<br>Masked | T15<br>2.05337 | T19<br>2.00800 | T17<br>2.02212 | T13<br>2.00614 | T39<br>2.04016 | +0.04724 | -0.03402 |
-| 29<br>Block | T22<br>1.83315 | T24<br>50% saved | T23<br>1.82421 | T21<br>1.81678 | T44<br>1.81613 | +0.01637 | +0.00065 |
-| 29<br>AR | T14<br>Planned | T18<br>Planned | T16<br>Planned | T20<br>Planned | T40<br>Planned | — | — |
-| 43<br>Masked | T27<br>Planned | T31<br>Planned | T29<br>Planned | T25<br>Planned | T41<br>Planned | — | — |
-| 43<br>Block | T34<br>Planned | T36<br>Planned | T35<br>Planned | T33<br>Planned | T45<br>Planned | — | — |
-| 43<br>AR | T26<br>Planned | T30<br>Planned | T28<br>Planned | T32<br>Planned | T42<br>Planned | — | — |
+| 29<br>Block | T22<br>1.83315 | T24<br>75% saved | T23<br>1.82421 | T21<br>1.81678 | T44<br>1.81613 | +0.01637 | +0.00065 |
+| 29<br>AR | T14<br>Postponed | T18<br>Postponed | T16<br>Postponed | T20<br>Postponed | T40<br>Postponed | — | — |
+| 43<br>Masked | T27<br>Postponed | T31<br>Postponed | T29<br>Postponed | T25<br>Postponed | T41<br>Postponed | — | — |
+| 43<br>Block | T34<br>Postponed | T36<br>Postponed | T35<br>Postponed | T33<br>Postponed | T45<br>Postponed | — | — |
+| 43<br>AR | T26<br>Postponed | T30<br>Postponed | T28<br>Postponed | T32<br>Postponed | T42<br>Postponed | — | — |
 
 ### Remaining training by seed
 
-| Seed | Trained | Tested | Saved updates | Training min left | Training h left |
-| --- | --- | --- | --- | --- | --- |
-| 17 | 15/15 | 0/15 | 245,760 | 0.0 | 0.00 |
-| 29 | 9/15 | 0/15 | 155,648 | 184.9 | 3.08 |
-| 43 | 0/15 | 0/15 | 0 | 615.9 | 10.26 |
+| Seed | Trained | Tested | Postponed | Saved updates | Train min left | Training h left |
+| --- | --- | --- | --- | --- | --- | --- |
+| 17 | 15/15 | 0/15 | 0 | 245,760 | 0.0 | 0.00 |
+| 29 | 9/10 | 0/10 | 5 | 159,744 | 16.5 | 0.27 |
+| 43 | — | — | 15 | 0 | 0.0 | 0.00 |
 
 ## Model sizes
 
@@ -199,7 +199,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T44 | 29 | Block | MSAR | 75.9 | 96.2 | 0.68 | 3.72 | 0.80 | 2.58 | 23.50 | 69.44 |
 | T22 | 29 | Block | Standard | 21.5 | 89.9 | 0.60 | 3.54 | 0.97 | 2.61 | 23.30 | 18.91 |
 | T23 | 29 | Block | AttnRes | 48.0 | 95.4 | 1.25 | 4.24 | 0.97 | 2.61 | 23.28 | 43.56 |
-| T24* | 29 | Block | mHC | 32.5 | 95.9 | 1.50 | 4.55 | 0.86 | 2.62 | 23.73 | 30.00 |
+| T24* | 29 | Block | mHC | 49.2 | 95.1 | 1.50 | 5.15 | 0.85 | 2.62 | 26.82 | 44.87 |
 
 ## Reproduce the corpus
 
@@ -247,7 +247,7 @@ The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percent
 | T44 | 29 | Block | MSAR | 6,298,675 | 16384 | 1.8161 | 55.8% | — | — | — | — | 31449 | 0.68 |
 | T22 | 29 | Block | Standard | 6,099,648 | 16384 | 1.8331 | 55.4% | — | — | — | — | 114137 | 0.60 |
 | T23 | 29 | Block | AttnRes | 6,104,448 | 16384 | 1.8242 | 55.3% | — | — | — | — | 50131 | 1.25 |
-| T24 | 29 | Block | mHC | 6,542,664 | 8192 | 2.0009 | 52.8% | — | — | — | — | 36657 | 1.50 |
+| T24 | 29 | Block | mHC | 6,542,664 | 12288 | 1.8698 | 54.6% | — | — | — | — | 36572 | 1.50 |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -310,7 +310,9 @@ The model size and training data are deliberately small. Matching source tokens 
 
 ## Run order and data
 
-Use seeds 17, 29 and 43 in sequence. For each seed start with masked diffusion, then block diffusion, then AR. Within each family train the hybrid, MSAR, standard, AttnRes and mHC, in that order. The **Order** column of [the schedule](config/runs.csv) controls execution. Stable IDs identify models, even when their order differs.
+The [registered order](config/runs.csv) covers seeds 17, 29 and 43. Each seed starts with masked diffusion, then block diffusion, then AR. Each family tests the hybrid, MSAR, standard, AttnRes and mHC, in that order. Stable IDs identify models, even when their order differs.
+
+**Current scope.** The researcher requested [evaluation after T24](reports/amendments.md#evaluation-after-t24), after seeing validation and before any held-out scores. We retain all models through T24. The seed-29 autoregressive runs and all seed-43 runs are postponed. Only seed 17 can compare diffusion and autoregressive gains directly. The original three-seed decision remains unresolved.
 
 Only [TinyStories GPT-4 Clean](https://huggingface.co/datasets/karpathy/tinystories-gpt4-clean/tree/0397e27157956705a0260709da3095bb9c43d6a7) supplies training stories and the tokenizer fit. [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT) is a transfer set. Keep the two corpora separate. See [data terms and software notices](NOTICE.md).
 
@@ -323,8 +325,8 @@ Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a
 1. Publish the design and review it against the primary sources.
 2. Build the data screen, models, scoring tools, restartable training and visual reporting. Publish code before executing initial tests.
 3. Confirm small-instance losses and gradients, masks, direct and cached execution, recovery and resource estimates.
-4. Lock the tier, train the matrix and publish validation checkpoints. Keep the final tests sealed.
-5. Freeze available endpoints, score held-out panels and audit all claims.
+4. Lock the tier, train through T24 and publish validation checkpoints. Keep the final tests sealed until that set is fixed.
+5. Freeze the [specified models](config/held-out-scope.json), score their held-out panels and audit all claims. Leave postponed rows inactive.
 ## Running the study
 
 Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, local monitoring, testing and publication. Use `uv run reslab render` to rebuild all evidence views. Running the dashboard locally with `uv run reslab serve` shows live examples and telemetry on [localhost](http://127.0.0.1:8765/). The public website uses the latest published snapshot.
@@ -359,24 +361,24 @@ Train h left uses observed rates for unfinished runs. The other estimates retain
 | 22 | T44 | 29 | Block | MSAR | 6,298,675 | trained | — | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | 1.27 |
 | 23 | T22 | 29 | Block | Standard | 6,099,648 | trained | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | 0.36 |
 | 24 | T23 | 29 | Block | AttnRes | 6,104,448 | trained | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | 0.80 |
-| 25 | T24 | 29 | Block | mHC | 6,542,664 | partial | 0.55 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | 0.54 |
-| 26 | T20 | 29 | AR | Direct hybrid | 6,547,464 | planned | 0.78 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — |
-| 27 | T40 | 29 | AR | MSAR | 6,298,675 | planned | 0.63 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
-| 28 | T14 | 29 | AR | Standard | 6,099,648 | planned | 0.21 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
-| 29 | T16 | 29 | AR | AttnRes | 6,104,448 | planned | 0.40 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
-| 30 | T18 | 29 | AR | mHC | 6,542,664 | planned | 0.52 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
-| 31 | T25 | 43 | Masked | Direct hybrid | 6,547,464 | planned | 0.78 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — |
-| 32 | T41 | 43 | Masked | MSAR | 6,298,675 | planned | 0.66 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
-| 33 | T27 | 43 | Masked | Standard | 6,099,648 | planned | 0.22 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
-| 34 | T29 | 43 | Masked | AttnRes | 6,104,448 | planned | 0.41 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |
-| 35 | T31 | 43 | Masked | mHC | 6,542,664 | planned | 0.54 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — |
-| 36 | T33 | 43 | Block | Direct hybrid | 6,547,464 | planned | 1.58 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
-| 37 | T45 | 43 | Block | MSAR | 6,298,675 | planned | 1.28 | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
-| 38 | T34 | 43 | Block | Standard | 6,099,648 | planned | 0.36 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
-| 39 | T35 | 43 | Block | AttnRes | 6,104,448 | planned | 0.80 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |
-| 40 | T36 | 43 | Block | mHC | 6,542,664 | planned | 1.10 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | — |
-| 41 | T32 | 43 | AR | Direct hybrid | 6,547,464 | planned | 0.78 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — |
-| 42 | T42 | 43 | AR | MSAR | 6,298,675 | planned | 0.63 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
-| 43 | T26 | 43 | AR | Standard | 6,099,648 | planned | 0.21 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
-| 44 | T28 | 43 | AR | AttnRes | 6,104,448 | planned | 0.40 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
-| 45 | T30 | 43 | AR | mHC | 6,542,664 | planned | 0.52 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
+| 25 | T24 | 29 | Block | mHC | 6,542,664 | partial | 0.27 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | 0.82 |
+| 26 | T20 | 29 | AR | Direct hybrid | 6,547,464 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — |
+| 27 | T40 | 29 | AR | MSAR | 6,298,675 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
+| 28 | T14 | 29 | AR | Standard | 6,099,648 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
+| 29 | T16 | 29 | AR | AttnRes | 6,104,448 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
+| 30 | T18 | 29 | AR | mHC | 6,542,664 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
+| 31 | T25 | 43 | Masked | Direct hybrid | 6,547,464 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — |
+| 32 | T41 | 43 | Masked | MSAR | 6,298,675 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
+| 33 | T27 | 43 | Masked | Standard | 6,099,648 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
+| 34 | T29 | 43 | Masked | AttnRes | 6,104,448 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |
+| 35 | T31 | 43 | Masked | mHC | 6,542,664 | postponed | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — |
+| 36 | T33 | 43 | Block | Direct hybrid | 6,547,464 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
+| 37 | T45 | 43 | Block | MSAR | 6,298,675 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
+| 38 | T34 | 43 | Block | Standard | 6,099,648 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
+| 39 | T35 | 43 | Block | AttnRes | 6,104,448 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |
+| 40 | T36 | 43 | Block | mHC | 6,542,664 | postponed | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | — |
+| 41 | T32 | 43 | AR | Direct hybrid | 6,547,464 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — |
+| 42 | T42 | 43 | AR | MSAR | 6,298,675 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
+| 43 | T26 | 43 | AR | Standard | 6,099,648 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
+| 44 | T28 | 43 | AR | AttnRes | 6,104,448 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
+| 45 | T30 | 43 | AR | mHC | 6,542,664 | postponed | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |

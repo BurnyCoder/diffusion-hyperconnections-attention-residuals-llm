@@ -7,6 +7,7 @@ The preregistered verdict comes separately from the held-out analysis in reports
 from .art import LABELS
 from .comparisons import grouped
 from .evaluation_time import timing_text
+from .scope import included
 from .validation_effects import signed
 
 FAMILIES = {"masked": "Masked diffusion", "block": "Block diffusion", "ar": "Autoregression"}
@@ -183,20 +184,26 @@ def hardware_summary(row):
 
 def highlights(data, effects, budget):
     """Keep live updates distinct from saved progress and partial checkpoints out of comparisons."""
-    total = len(data["runs"])
-    complete = [r for r in data["runs"] if r["stage"] in ("trained", "evaluated")]
+    active = included(data["runs"])
+    total = len(active)
+    postponed = len(data["runs"]) - total
+    complete = [r for r in active if r["stage"] in ("trained", "evaluated")]
     checks = sum(r.get("intervention_seconds") is not None for r in complete)
     progress = (
-        f"{len(complete)} of {total} trained, {total - len(complete)} training runs left. "
-        f"Validation checks on frozen weights finished for {checks} models. "
+        f"{len(complete)} of {total} active runs trained, {checks} checked, "
         f"{data['evaluated']} of {total} held-out evaluations complete."
     )
-    if budget["total"]:
+    active_total = budget.get("active_total", budget["total"])
+    if active_total:
         progress += (
-            f" Saved updates cover {budget['updates']:,} of {budget['total']:,} "
-            f"({100 * budget['updates'] / budget['total']:.2f}%). "
-            f"{budget['total'] - budget['updates']:,} training updates remain "
-            f"({100 * (1 - budget['updates'] / budget['total']):.2f}%)."
+            f" Saved {budget['updates']:,} of {active_total:,} active updates "
+            f"({100 * budget['updates'] / active_total:.2f}% active, "
+            f"{100 * budget['updates'] / budget['total']:.2f}% of the original {budget['total']:,})."
+        )
+    if postponed:
+        progress += (
+            f" {postponed} of the original {len(data['runs'])} runs are postponed. "
+            "The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
         )
     rows = [[data["utc"][:16].replace("T", " ") + " UTC", progress]]
     evaluated = [r for r in complete if r["stage"] == "evaluated"]
@@ -223,7 +230,7 @@ def highlights(data, effects, budget):
                 f"{sum(replays)} of {len(replays)} replays.",
             ]
         )
-    pending = [r for r in data["runs"] if r["stage"] not in ("trained", "evaluated")]
+    pending = [r for r in active if r["stage"] not in ("trained", "evaluated")]
     if pending:
         r = pending[0]
         work = description(r)
@@ -243,7 +250,12 @@ def highlights(data, effects, budget):
         rows.append(["First unfinished training run", work])
     elif data["evaluated"] < total:
         remaining = next(r for r in complete if r["stage"] != "evaluated")
-        rows.append(["First pending evaluation", description(remaining) + "."])
+        rows.append(
+            [
+                "First pending evaluation",
+                description(remaining) + f". {total - data['evaluated']} evaluations left.",
+            ]
+        )
     if complete:
         r = complete[-1]
         point = r["validation"][-1]
@@ -309,6 +321,7 @@ def markdown_summary(rows, reports="reports/", analysis=None):
             ("Time assumptions", "compute"),
             ("Paired validation scores", "validation-effects"),
             ("All held-out results", "endpoints"),
+            ("Evaluation amendment", "amendments"),
         ]
     )
     return f"## Progress and key results\n\n{text}\n\n{refs}" + panel_markdown(analysis or {}, reports)

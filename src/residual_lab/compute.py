@@ -12,6 +12,7 @@ from .art import LABELS
 from .context import write
 from .evaluation_time import evaluation_timing, timing_text
 from .reports import fmt, forecast, save, table
+from .scope import included
 
 
 def queue_estimate(rows, remaining):
@@ -48,7 +49,7 @@ def remaining_energy(rows, energy, remaining, updates):
 
 def resources(data):
     """Use completed times first. Estimate a new design's pace from its first quarter or later."""
-    rows, n = data["runs"], data["updates"]
+    rows, n = included(data["runs"]), data["updates"]
     finished = [r for r in rows if r["stage"] in ("trained", "evaluated")]
     rates = defaultdict(list)
     for r in finished:
@@ -64,7 +65,7 @@ def resources(data):
         if family == "block" and active.get(("masked", design))
     ]
     multiplier = mean(ratios) if ratios else 2.5
-    by_seed = dict.fromkeys((r["seed"] for r in rows), 0.0)
+    by_seed = dict.fromkeys((r["seed"] for r in data["runs"]), 0.0)
     remaining = {}
     for r in rows:
         if r["stage"] in ("trained", "evaluated"):
@@ -89,7 +90,8 @@ def resources(data):
     training, evaluation = forecast(data)
     return dict(
         updates=sum(r["step"] or 0 for r in rows),
-        total=n * len(rows) if n else None,
+        total=n * len(data["runs"]) if n else None,
+        active_total=n * len(rows) if n else None,
         active=sum(r["hours"] for r in finished),
         remaining=sum(by_seed.values()),
         seed_hours=by_seed,
@@ -108,7 +110,15 @@ def resources(data):
     )
 
 
-SEED_COLUMNS = ["Seed", "Trained", "Tested", "Saved updates", "Training min left", "Training h left"]
+SEED_COLUMNS = [
+    "Seed",
+    "Trained",
+    "Tested",
+    "Postponed",
+    "Saved updates",
+    "Train min left",
+    "Training h left",
+]
 HARDWARE_COLUMNS = [
     "Run",
     "Seed",
@@ -139,15 +149,17 @@ def seed_rows(data, info):
     """Keep actual training coverage, test coverage and projected remaining time distinct."""
     rows = []
     for seed, hours in info["seed_hours"].items():
-        subset = [r for r in data["runs"] if r["seed"] == seed]
+        jobs = [r for r in data["runs"] if r["seed"] == seed]
+        subset = included(jobs)
         finished = sum(r["stage"] in ("trained", "evaluated") for r in subset)
         completed = sum(r["stage"] == "evaluated" for r in subset)
         updates = sum(r["step"] or 0 for r in subset)
         rows.append(
             [
                 seed,
-                f"{finished}/{len(subset)}",
-                f"{completed}/{len(subset)}",
+                f"{finished}/{len(subset)}" if subset else "—",
+                f"{completed}/{len(subset)}" if subset else "—",
+                str(len(jobs) - len(subset)),
                 f"{updates:,}",
                 f"{hours * 60:.1f}",
                 f"{hours:.2f}",
@@ -245,7 +257,7 @@ def publish_resources(data, directory):
         )
     body = f"""# Time and GPU energy
 
-Snapshot {data["utc"]}. The [ordered matrix](../README.md#ordered-run-matrix) and [preregistered rules](preregistration.md) fix the work. Neither estimate changes the budget. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
+Snapshot {data["utc"]}. The [ordered matrix](../README.md#ordered-run-matrix) retains every original job. The [scope amendment](amendments.md#evaluation-after-t24) postpones later training. Denominators, remaining time and energy here exclude postponed jobs. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
 
 {breakdown}
 

@@ -148,7 +148,9 @@ The model size and training data are deliberately small. Matching source tokens 
 
 ## Run order and data
 
-Use seeds 17, 29 and 43 in sequence. For each seed start with masked diffusion, then block diffusion, then AR. Within each family train the hybrid, MSAR, standard, AttnRes and mHC, in that order. The **Order** column of [the schedule](config/runs.csv) controls execution. Stable IDs identify models, even when their order differs.
+The [registered order](config/runs.csv) covers seeds 17, 29 and 43. Each seed starts with masked diffusion, then block diffusion, then AR. Each family tests the hybrid, MSAR, standard, AttnRes and mHC, in that order. Stable IDs identify models, even when their order differs.
+
+**Current scope.** The researcher requested [evaluation after T24](reports/amendments.md#evaluation-after-t24), after seeing validation and before any held-out scores. We retain all models through T24. The seed-29 autoregressive runs and all seed-43 runs are postponed. Only seed 17 can compare diffusion and autoregressive gains directly. The original three-seed decision remains unresolved.
 
 Only [TinyStories GPT-4 Clean](https://huggingface.co/datasets/karpathy/tinystories-gpt4-clean/tree/0397e27157956705a0260709da3095bb9c43d6a7) supplies training stories and the tokenizer fit. [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT) is a transfer set. Keep the two corpora separate. See [data terms and software notices](NOTICE.md).
 
@@ -161,5 +163,5 @@ Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a
 1. Publish the design and review it against the primary sources.
 2. Build the data screen, models, scoring tools, restartable training and visual reporting. Publish code before executing initial tests.
 3. Confirm small-instance losses and gradients, masks, direct and cached execution, recovery and resource estimates.
-4. Lock the tier, train the matrix and publish validation checkpoints. Keep the final tests sealed.
-5. Freeze available endpoints, score held-out panels and audit all claims.
+4. Lock the tier, train through T24 and publish validation checkpoints. Keep the final tests sealed until that set is fixed.
+5. Freeze the [specified models](config/held-out-scope.json), score their held-out panels and audit all claims. Leave postponed rows inactive.
