@@ -24,7 +24,13 @@ def test_corrupt(family, n):
         if family == "block":
             assert np.array_equal(data[:, 128:], ids)
         assert not np.array_equal(data, corrupt(ids, family, 29, 81)[0])
-    np.testing.assert_allclose(w.reshape(-1, n).sum(-1), n / 128, rtol=3e-7)
+        indicators = mask.reshape(-1, n)
+        expected = (indicators / indicators.sum(1, keepdims=True)) * (n / 128)
+        np.testing.assert_array_equal(w.reshape(-1, n), expected.astype(np.float32))
+    # Accumulate in double precision to avoid layout-dependent roundoff in the test oracle.
+    # https://numpy.org/doc/stable/reference/generated/numpy.sum.html#notes
+    mass = w.reshape(-1, n).sum(-1, dtype=np.float64)
+    np.testing.assert_allclose(mass, n / 128, rtol=6e-8)
     pred = torch.randn(64, 128, 4094)
     want = torch.log_softmax(pred, -1).gather(-1, torch.tensor(ids)[..., None]).squeeze(-1)
     torch.testing.assert_close(

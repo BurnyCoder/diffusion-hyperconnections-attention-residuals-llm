@@ -5,6 +5,7 @@ import torch
 
 from residual_lab.model import Transformer
 from residual_lab.residuals import sinkhorn_reference
+from residual_lab.score import Policy
 
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="NVIDIA GPU required")
 
@@ -42,3 +43,22 @@ def test_hybrid_accelerated_forward_backward():
     torch.testing.assert_close(result, expected, rtol=1e-4, atol=1e-5)
     for a, b in zip(grads, actual, strict=True):
         torch.testing.assert_close(a, b, rtol=1e-3, atol=1e-5)
+
+
+@pytest.mark.parametrize("family", ["ar", "masked", "block"])
+@torch.no_grad()
+def test_scoring_replay(family):
+    """Verify BF16 graph replay for repeated documents and overwritten KV history."""
+    torch.manual_seed(110)
+    net = Transformer("hybrid", 17, layers=2, width=64, heads=1, ffn=128).cuda().eval()
+    net.fast = net.amp = True
+    direct = Policy(net, family, 2, graph=False)
+    captured = Policy(net, family, 2)
+    for _ in range(2):
+        x = torch.randint(0, 4094, (2, 128), device="cuda")
+        for a, b in zip(direct.score(x), captured.score(x), strict=True):
+            torch.testing.assert_close(a, b, rtol=1e-5, atol=1e-6)
+        torch.cuda.manual_seed(291)
+        example = direct.generate(x[:, :96])
+        torch.cuda.manual_seed(291)
+        assert torch.equal(example, captured.generate(x[:, :96]))

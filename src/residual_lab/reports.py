@@ -57,7 +57,7 @@ def inventory():
         expected = (
             n * schedule["seconds"] * (2.5 if config["family"] == "block" else 1) / 60
             if n
-            else float(config["train_minutes"])
+            else 8192 * (1 if config["family"] == "block" else 0.4) / 60
         )
         row = dict(
             **config,
