@@ -1,8 +1,8 @@
 # T09 · Block · Direct hybrid · seed 17
 
-Status **partial**. [Machine record](../../../results/T09/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
+Status **trained**. [Machine record](../../../results/T09/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
-Validation loss changed by -6.34590 nats per token from initialization to update 8,192. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+Validation loss changed by -6.57247 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
 The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
@@ -19,6 +19,16 @@ The microbatch contains 16 windows, accumulated 4 times. A shared learning rate 
 | 6554 | 2.09355 | 8.114 | 50.9% | 38.49 |
 | 7373 | 2.04274 | 7.712 | 51.5% | 43.18 |
 | 8192 | 2.01687 | 7.515 | 52.0% | 47.91 |
+| 9012 | 1.96057 | 7.103 | 52.9% | 52.65 |
+| 9831 | 1.93595 | 6.931 | 53.0% | 57.42 |
+| 10650 | 1.91269 | 6.771 | 54.0% | 62.18 |
+| 11469 | 1.88476 | 6.585 | 54.3% | 66.98 |
+| 12288 | 1.84970 | 6.358 | 54.9% | 71.77 |
+| 13108 | 1.82946 | 6.231 | 55.1% | 76.50 |
+| 13927 | 1.82177 | 6.183 | 55.5% | 81.22 |
+| 14746 | 1.80486 | 6.079 | 55.6% | 86.22 |
+| 15565 | 1.79696 | 6.031 | 55.9% | 91.18 |
+| 16384 | 1.79030 | 5.991 | 56.4% | 96.04 |
 
 ## Validation example
 
@@ -28,8 +38,8 @@ The generated continuation is sampled without reference answers. Its tokens can 
 One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.
 In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
 
-**Sample**  drum every day. He forgot the language all day long, saying about their deaf boings. And from that day on, Tim was happy and the same
+**Sample**  drum again. From that day on, Tim and the bird played together, and they both laughed and had fun. And Tim, his film was not fun anymore
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 
-Final weights pending · [Experiment index](../experiments.md).
+[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T09) · [Recomputed validation and update counts](../../../results/T09/integrity.json) · [Experiment index](../experiments.md).
