@@ -22,3 +22,7 @@ th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}th{background:#e8f1ee;colo
 .combos :is(th,td):nth-child(4){width:17%;font-weight:600}
 .combos td:last-child{width:12%;font:12px/1.35 Consolas,monospace}
 .combos tbody tr:last-child{background:#d7f0e7;color:#064f4c}
+.samples :is(th,td){vertical-align:top;padding:5px 4px}
+.samples :is(th,td):last-child{width:60%;text-align:left;overflow-wrap:anywhere}
+.samples td:last-child{font:14px/1.27 Georgia,serif}
+.samples tr td:nth-child(2){font-weight:600;color:#164c4c}

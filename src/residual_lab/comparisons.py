@@ -85,8 +85,8 @@ def quoted(text):
     )
 
 
-def stories(group):
-    """Display the first preassigned validation example from every available model."""
+def matched_story(group):
+    """Keep the original continuations until the paper or Markdown renderer escapes the text."""
     rows = []
     ref = None
     for name in STYLES:
@@ -105,9 +105,17 @@ def stories(group):
                 LABELS[name],
                 fmt(point["nll"], 5),
                 pct(point["accuracy"]),
-                quoted(example["output"]),
+                example["output"],
             ]
         )
+    return ref, rows
+
+
+def stories(group):
+    """Display the first preassigned validation example from every available model."""
+    ref, rows = matched_story(group)
+    for row in rows:
+        row[-1] = quoted(row[-1])
     return f"**Same prefix** {quoted(ref[0])}\n\n**Reference** {quoted(ref[1])}\n\n" + table(
         rows, ["Model", "Residuals", "Panel loss", "Panel accuracy", "Sampled continuation"]
     )

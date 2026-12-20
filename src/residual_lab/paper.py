@@ -5,10 +5,11 @@ from html import escape
 
 from .art import LABELS
 from .combinations import KEY, LEAD, LIMIT, TITLE, html_combinations
+from .comparisons import STYLES, grouped, matched_story
 from .context import RESULTS, ROOT, STUDY, read
 from .mechanisms import intervention_figure
 from .reports import REPO, REPORTS, fmt, pct, save
-from .validation_effects import display_rows
+from .validation_effects import display_rows, signed
 
 
 def html_table(labels, rows):
@@ -252,6 +253,27 @@ def manuscript(data, validation=None):
         <p>A deterministic prediction on the identical removed-fact prompt cannot get both right. Independent random choices have expected individual accuracy 50% and pair accuracy 25%. A strict tie counts as a miss. Pair bootstraps resample both contexts together.</p>
         <p>Only the correct candidate location appears in recall and in the two-fact location-change cases. A lexical preference can suffice. The container-change cases mention both candidate locations. We preserve the pooled result and show both subsets separately. {link("reports/reviews/06-reasoning-cues.md", "Prompt audit")}</p>
         <p class="note">{link("config/runs.csv", "Order and control codes")} · {link("reports/reviews/01-design.md", "Design review")} · {link("reports/amendments.md", "Amendments")}</p>""",
+        )
+    for (seed, family), group in grouped(data).items():
+        if set(group) != set(STYLES):
+            continue
+        # Use the same first preassigned story across all seeds and objectives, including poor samples.
+        (prompt, original), samples = matched_story(group)
+        gains = {
+            k: signed(validation[f"{family}.{k}"]["by_seed"][int(seed)])
+            for k in ("B-M", "B-A", "G", "S", "B-MSAR")
+        }
+        page(
+            f"Appendix A · Matched samples · {LABELS[family]} · seed {seed}",
+            f"""<h2>One prefix, five continuations</h2>
+        <p>At the final update each model draws 32 tokens from the same 96-token prefix of the first validation story. Fixed windows can cut sentences short.</p>
+        <div class="quote"><b>Prefix</b> {escape(prompt)}<br><b>Original continuation</b> {escape(original)}</div>
+        <div class="samples">{html_table(["ID", "Residuals", "Loss", "Top-1", "Sampled continuation"], samples)}</div>
+        <p class="note">Loss (nats/token) and accuracy cover the full validation panel with the true preceding tokens. Samples use the model’s own words. Whitespace is normalized for printing.</p>
+        <h3>Changes from standard residuals</h3>
+        <p>Standard loss minus each model’s loss gives {gains["B-M"]} for mHC, {gains["B-A"]} for AttnRes, {gains["G"]} for the direct hybrid and {gains["B-MSAR"]} for MSAR. Positive values indicate lower loss.</p>
+        <p>The hybrid gain minus both individual gains is <b>{gains["S"]}</b>. This interaction describes one seed on validation. The held-out test uses separate stories.</p>
+        <p class="note">{link("reports/validation.md", "Matched samples")} · {link("reports/validation-effects.md", "Paired document intervals")} · {link("reports/amendments.md", "Exploratory analyses")}</p>""",
         )
     observed_seeds = sorted({x["seed"] for x in observed})
     for seed in observed_seeds:
