@@ -37,11 +37,21 @@ To try a completed checkpoint without rebuilding the corpus, use `uv run python 
 
 ## Current evidence
 
-**1 of 45 trained · 0 evaluated on held-out data.** 44 training runs remain. First unfinished run is T37. The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours. 
+**1 of 45 trained · 0 evaluated on held-out data.** 44 training runs remain. First unfinished run is T37. Saved updates cover 16,384 of 737,280 (2.22%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
 [Interactive explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/) · [Paper](reports/paper.pdf) · [All experiments](reports/experiments/experiments.md) · [Data inventory](results/data/manifest.json)
+
+### Matched final validation loss
+
+Each row compares the same validation stories, seed and number of training updates. Lower loss in nats per target token is better. A positive difference favors the method on the right of the subtraction sign. A dash means the comparison is pending. These descriptive validation results cannot settle the held-out hypothesis.
+
+| Seed | Objective | Standard | mHC | AttnRes | Direct hybrid | MSAR | Standard − hybrid | Hybrid − MSAR |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 17 | Masked | — | — | — | 2.00299 | — | — | — |
+
+[Same prompt across checkpoints](reports/validation.md) · [Intervention effects and intervals](reports/interventions.md) · [Held-out scores, paired effects, reasoning and generation](reports/endpoints.md)
 
 | Model | Seed | Family | Residuals | Update | Val. NLL ↓ | Val. acc. ↑ | Test NLL ↓ | Web NLL ↓ | Recall pair ↑ | Deduction pair ↑ | Source tok/s | Peak GiB |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -60,6 +70,9 @@ The primary comparison is unresolved. It requires masked and autoregressive stan
 ![Validation learning curves](docs/figures/nll-tokens.svg)
 
 [Matched validation inputs, samples and references](reports/experiments/experiments.md)
+
+![Measured training throughput and peak tensor allocation](docs/figures/training-efficiency.svg)
+
 
 
 ## How the experiment works
@@ -114,7 +127,7 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
 
 ## Ordered run matrix
 
-¹ Observed wall hours include initialization of validation panels and checkpoint intervals. Estimated training minutes use the shared timing scenario or locked tier. The evaluation and VRAM columns are original allowances. See [measurements](reports/progress.md) for GPU, CPU and RAM. A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks).
+¹ Observed hours count active training including validation and checkpoint intervals. Setup and replayed work after interruption are excluded. Estimated training minutes use the shared timing scenario or locked tier. The evaluation and VRAM columns are original allowances. See [measurements](reports/progress.md) for GPU, CPU and RAM. A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks).
 
 | Order | Run | Seed | Family | Residuals | Status | Train min est. | Eval min est. | Total min / h est. | Batch | VRAM GiB est. | Extras | Train h observed¹ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
