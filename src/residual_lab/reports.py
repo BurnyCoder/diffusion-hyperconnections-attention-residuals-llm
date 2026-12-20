@@ -382,6 +382,7 @@ def generate():
     from .combinations import markdown, publish_table
     from .comparisons import diagnostics, validation_report, validation_table
     from .endpoints import publish_endpoints
+    from .probe_check import publish_structure
     from .publication import render
 
     data = inventory()
@@ -389,6 +390,7 @@ def generate():
     validation_report(data)
     diagnostics(data)
     publish_endpoints(data)
+    publish_structure()
     figures(data)
     write(ROOT / "docs/study.json", data)
     records(data)

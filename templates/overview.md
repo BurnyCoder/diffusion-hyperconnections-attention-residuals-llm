@@ -58,7 +58,7 @@ The direct combination is a published autoregressive ablation. [Alimaskina et al
 | The bag was in the hall. The box was in the shed. Jo left the key in the **bag**. | The key was in the … | hall |
 | The bag was in the hall. The box was in the shed. Jo left the key in the **box**. | The key was in the … | shed |
 
-This is an illustration. The scored items use balanced alternatives and equal token lengths. Both answers must change correctly within a pair to get credit for that pair. The evaluation also removes the decisive fact and compares with random choices. These probes cannot establish broad reasoning ability.
+This is an illustration. The scored items use balanced alternatives and equal token lengths. Both answers must change correctly within a pair to get credit for that pair. The evaluation also removes the decisive fact and compares with random choices. [A prompt audit](reports/reviews/06-reasoning-cues.md) found that some items can be answered by preferring the only candidate location in the story. We report the original combined score alongside the subset where both locations appear. These probes cannot establish broad reasoning ability.
 
 ### What would count as evidence?
 

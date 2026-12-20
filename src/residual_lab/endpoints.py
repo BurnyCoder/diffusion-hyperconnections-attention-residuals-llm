@@ -29,7 +29,9 @@ def validate_evaluation(e, expected, family):
     if sorted(jobs) != sorted((k, b) for k in required for b in (1, 8)):
         raise ValueError("Incomplete generation timing")
     tasks = {
-        f"{kind}.{control}" for kind in ("recall", "deduction") for control in ("intact", "removed", "coin")
+        f"{kind}.{control}"
+        for kind in ("recall", "deduction", "deduction_location", "deduction_container")
+        for control in ("intact", "removed", "coin")
     }
     if set(e["reasoning"]) != tasks:
         raise ValueError("Missing reasoning baseline or control")
@@ -173,7 +175,9 @@ def sections(evaluations, analysis):
     parts.extend(
         [
             "## Reasoning controls",
-            "Recall retrieves one stated fact. Deduction combines two. Individual accuracy counts correct prompts. "
+            "Recall asks for one stated fact. Deduction asks about two linked facts. The combined deduction score remains the registered measure. "
+            "The additional deduction_location and deduction_container subsets separate prompts mentioning only the correct candidate from prompts mentioning both. "
+            "See the [shortcut analysis](reviews/06-reasoning-cues.md). Individual accuracy counts correct prompts. "
             "Pair accuracy requires strict wins on both versions. Removed uses identical context for opposite labels. "
             "The independent fair coin has expected individual accuracy of one half and expected pair accuracy of one quarter. "
             "The coin rows show realized draws shared across checkpoints. The synthetic templates limit generalization.",

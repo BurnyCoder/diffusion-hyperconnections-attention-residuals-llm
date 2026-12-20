@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T00:52:51.590+00:00",
+  "utc": "2026-12-20T00:56:45.187+00:00",
   "runs": [
     {
       "order": "1",
@@ -14,10 +14,10 @@
       "vram_gib": "3.00",
       "extras": "C U I D S",
       "stage": "partial",
-      "step": 10650,
+      "step": 12288,
       "parameters": null,
       "projected_min": 45.37472887441516,
-      "hours": 0.5092701147777775,
+      "hours": 0.5854221306944444,
       "wall_hours": null,
       "validation": [
         {
@@ -143,9 +143,27 @@
           "nll": 2.1386714002014204,
           "ppl": 8.488152775950994,
           "accuracy": 0.501220703125,
+          "seconds": 6.01011440000002,
+          "elapsed": 1833.3680759
+        },
+        {
+          "step": 11469,
+          "utc": "2026-12-20T00:54:17.654+00:00",
+          "nll": 2.1168834954177056,
+          "ppl": 8.30521387604097,
+          "accuracy": 0.50537109375,
+          "seconds": 5.921558699999878,
+          "elapsed": 1970.5317319999995
+        },
+        {
+          "step": 12288,
+          "utc": "2026-12-20T00:56:34.619+00:00",
+          "nll": 2.075427975039535,
+          "ppl": 7.9679558156281765,
+          "accuracy": 0.513427734375,
           "example": {
             "kind": "validation",
-            "utc": "2026-12-20T00:52:00.467+00:00",
+            "utc": "2026-12-20T00:56:34.600+00:00",
             "prompt": " the drum. He played it every day, and everyone liked to listen.\nOne day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.\nIn the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his",
             "prompt_ids": [
               261,
@@ -245,40 +263,40 @@
               473,
               340
             ],
-            "output": " drum again. He saw a bird was a bird. The bird liked the way, and he said the bird, \"Let's tell you, bear, and",
+            "output": " drum again. From that day on, Tim and the bird played together, and they both laughed and had fun. And not, Tim was happy and less scared",
             "output_ids": [
               2261,
               597,
               13,
-              316,
-              382,
-              258,
-              417,
-              282,
-              258,
-              417,
-              13,
-              284,
-              417,
-              525,
+              931,
+              381,
+              326,
+              353,
+              11,
+              341,
+              266,
               261,
-              920,
+              417,
+              473,
+              455,
               11,
               266,
-              285,
-              323,
-              261,
-              417,
+              361,
+              716,
+              697,
+              266,
+              364,
+              442,
+              13,
+              713,
+              363,
               11,
-              315,
-              903,
-              379,
-              1258,
-              348,
-              11,
-              791,
-              11,
-              266
+              341,
+              282,
+              375,
+              266,
+              1385,
+              599
             ],
             "reference": " drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played",
             "reference_ids": [
@@ -316,8 +334,8 @@
               473
             ]
           },
-          "seconds": 6.01011440000002,
-          "elapsed": 1833.3680759
+          "seconds": 5.960086499999306,
+          "elapsed": 2107.496897199999
         }
       ],
       "test": null,

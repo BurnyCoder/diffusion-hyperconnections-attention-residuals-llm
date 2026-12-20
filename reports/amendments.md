@@ -9,3 +9,9 @@ The [attempt record](../results/attempts/T01-telemetry.json) preserves the extra
 Resume at the saved optimizer state and regenerate the same sample coordinates. Retain the extra wall time separately. No parameters, data choices, objectives or analysis rules changed. Only validation, training and timing were accessible. The final panels remain sealed.
 
 The [replay check](../results/attempts/T01-replay.json) matched the logged loss, gradient norm and learning rate on every replayed update. This checks the recorded precision of these scalars. It does not establish bitwise equality of model parameters.
+
+## 20 December 2026 · Extra reasoning breakdown before evaluation
+
+During T01 training we inspected the frozen synthetic prompts and their answer keys for lexical shortcuts. Training and validation observations existed. No model had scored the reasoning prompts, story test or web panel. This check is an addition after registration. It changes no prompts, answer keys, data selection, training or decision criterion.
+
+Keep the original single-fact and combined two-fact scores. For each checkpoint additionally split the two-fact task by the already stored change field. A change to a location leaves one candidate location in the text. A change to the container leaves both candidate locations in the text. Record intact, removed and random-control performance for both subsets using the same paired intervals. The random-control rows must be subsets of the original draws. Label these breakdowns descriptive. They cannot establish a causal effect of word overlap because the templates and changed facts differ. [Motivation from prior work on shortcuts](https://aclanthology.org/P19-1334/) · [Probe generator](../src/residual_lab/probes.py)

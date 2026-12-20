@@ -1,0 +1,35 @@
+{
+  "frozen_sha256": "ebab12af918d4c5de7a78f8e747f720b00006f10b00dc4a8d1faa24355544b83",
+  "groups": [
+    {
+      "task": "recall",
+      "change": "location",
+      "pairs": 256,
+      "unique_prompts": 512,
+      "unique_removed": 192,
+      "first_option_correct": 128,
+      "one_candidate": 512,
+      "both_candidates": 0
+    },
+    {
+      "task": "deduction",
+      "change": "location",
+      "pairs": 128,
+      "unique_prompts": 256,
+      "unique_removed": 128,
+      "first_option_correct": 64,
+      "one_candidate": 256,
+      "both_candidates": 0
+    },
+    {
+      "task": "deduction",
+      "change": "container",
+      "pairs": 128,
+      "unique_prompts": 256,
+      "unique_removed": 128,
+      "first_option_correct": 64,
+      "one_candidate": 0,
+      "both_candidates": 256
+    }
+  ]
+}
