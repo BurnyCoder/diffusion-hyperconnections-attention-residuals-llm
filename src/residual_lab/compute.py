@@ -10,6 +10,7 @@ from statistics import mean, median
 
 from .art import LABELS
 from .context import write
+from .evaluation_time import evaluation_timing, timing_text
 from .reports import fmt, forecast, save, table
 
 
@@ -103,6 +104,7 @@ def resources(data):
         partial_kwh=sum(interim) / 1000 if interim else None,
         forecast_kwh=remaining_energy(rows, energy, remaining, n),
         **queue_estimate(rows, remaining),
+        **evaluation_timing(rows),
     )
 
 
@@ -221,6 +223,18 @@ def publish_resources(data, directory):
                 f"**{info['queue_hours']:.2f} hours to the last export** assuming immediate work on the first "
                 "unfinished run. This scenario excludes new interruptions, final release and held-out work."
             )
+    if clock := info.get("evaluation_timing"):
+        elapsed += (
+            "\n\n## Measured evaluation time\n\n"
+            + timing_text(clock)
+            + "\n\nEach [evaluation](../src/residual_lab/evaluate.py) records elapsed "
+            "[seconds](https://docs.python.org/3/library/time.html#time.monotonic) after loading weights. "
+            "The [projection](../src/residual_lab/evaluation_time.py) averages observed times for the "
+            "same objective and residual design over completed seeds. For each missing match it retains "
+            "the original allowance. Count any current job in full. The median time between evaluation "
+            "starts after subtracting the earlier evaluation's duration estimates the gap for publication, "
+            "verification and setup. We include gaps only between pending jobs and exclude final release."
+        )
     estimate = ""
     if info["forecast_kwh"] is not None and info["hours_left"]:
         estimate = (

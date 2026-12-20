@@ -107,6 +107,8 @@ def inventory():
             intervention_seconds=diagnostics.get("seconds"),
             eval_seconds=evaluation.get("seconds"),
         )
+        if evaluation:
+            row["eval_started"] = evaluation["utc"]
         rows.append(row)
     trained = sum(r["stage"] in ("trained", "evaluated") for r in rows)
     evaluated = sum(r["stage"] == "evaluated" for r in rows)

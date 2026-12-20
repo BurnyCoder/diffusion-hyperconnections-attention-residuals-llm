@@ -6,6 +6,7 @@ import pytest
 
 from residual_lab.compute import resources
 from residual_lab.context import RESULTS, ROOT, read
+from residual_lab.evaluation_time import timing_text
 from residual_lab.integrity import records
 
 
@@ -72,6 +73,52 @@ def test_two_forecasts_and_energy():
     assert info["updates"] == 250 and info["total"] == 600
     assert info["kwh"] == pytest.approx(0.05)
     assert info["observed"] == 2
+    assert "evaluation_timing" not in info
+
+
+def test_evaluation_time_preserves_the_original_allowance_and_matches_both_factors():
+    """Only reuse durations from the same objective and residual design on a different seed."""
+    jobs = [
+        job("masked", 17, hours=1, step=100, stage="evaluated"),
+        job("masked", 29, hours=1, step=100, stage="evaluated"),
+        job("masked", 43, hours=1, step=100, stage="trained"),
+        job("block", 43, hours=1, step=100, stage="trained"),
+        job("masked", 43, "msar", hours=1, step=100, stage="trained"),
+    ]
+    jobs[0].update(eval_started="2026-12-20T23:56:00+00:00", eval_seconds=180)
+    jobs[1].update(eval_started="2026-12-21T00:01:00+00:00", eval_seconds=300)
+    info = resources(dict(runs=jobs, updates=100))
+    assert info["evaluation"] == 3
+    timing = info["evaluation_timing"]
+    assert timing["measured_min"] == 8
+    assert timing["matched_min"] == {"masked43hybrid": 4}
+    assert timing["fallback_min"] == 120
+    assert timing["median_gap_min"] == 2
+    assert timing["pending"] == 3
+    # From the next start, there are only two further between-evaluation gaps.
+    assert timing["queue_min"] == 128
+    text = timing_text(timing)
+    assert "8.0 min" in text and "124.0 min" in text and "1 of 3" in text and "2.13 h" in text
+
+
+def test_evaluation_time_handles_no_data_one_job_and_completion():
+    """Never use training gaps, backfill missing times or predict another publication after completion."""
+    first = job("masked", 17, hours=1, step=100, stage="evaluated")
+    first.update(eval_seconds=90, eval_started="2026-12-20T10:01:00+00:00")
+    second = job("masked", 29, hours=1, step=100, stage="trained")
+    third = job("masked", 43, hours=1, step=100, stage="trained")
+    all_jobs = dict(runs=[first, second, third], updates=100)
+    timing = resources(all_jobs)["evaluation_timing"]
+    assert timing["median_gap_min"] is None and timing["queue_min"] is None
+    assert timing["fallback_min"] == 0
+    assert resources(dict(runs=[first, second], updates=100))["evaluation_timing"]["queue_min"] == 1.5
+    done = resources(dict(runs=[first], updates=100))["evaluation_timing"]
+    assert done["pending"] == done["queue_min"] == 0
+    assert "remain" not in timing_text(done)
+    second.update(stage="evaluated", eval_seconds=90, eval_started="2026-12-20T10:01:10+00:00")
+    assert resources(all_jobs)["evaluation_timing"]["median_gap_min"] is None
+    second["eval_seconds"] = None
+    assert "evaluation_timing" not in resources(all_jobs)
 
 
 def test_training_gaps_and_energy_use_only_matched_finished_runs():
