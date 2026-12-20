@@ -222,11 +222,50 @@ function showHighlights(){
     node("dt",label),node("dd",statement)
   ]));
 }
+// Read the same-origin SVG so the interactive view cannot drift from the README.
+// https://developer.mozilla.org/en-US/docs/Web/API/HTMLObjectElement/contentDocument
+function storyPlayer(){
+  const image=byId("sequence"), play=byId("playStep"), slider=byId("scrub");
+  byId("rawTrace").href=data.repo+"/blob/main/results/examples/T01-confidence4.json";
+  function connect(){
+    const frames=[...(image.contentDocument?.querySelectorAll(".phase")||[])];
+    if(!frames.length||!byId("playback").hidden)return;
+    byId("playback").hidden=false;
+    frames.forEach(frame=>frame.style.animation="none");
+    const last=frames.length-1, motion=matchMedia("(prefers-reduced-motion: reduce)");
+    let active=!motion.matches, timer, index=0;
+    slider.max=last;
+    function show(i,animate=false){
+      clearTimeout(timer);
+      index=i;active=animate;
+      frames.forEach((frame,k)=>frame.style.opacity=k===index?"1":"0");
+      const current=frames[index], title=current.querySelector("text").textContent;
+      const added=[...current.querySelectorAll(".new text:first-of-type")].map(t=>Number(t.textContent));
+      byId("frameName").textContent=title;
+      byId("revealed").textContent=index===0?"Original ending for comparison":index===1?
+        "The model starts with a blank ending.":"New positions  ·  "+added.join(", ");
+      byId("reading").textContent=[...current.querySelectorAll(".reading text")].map(t=>t.textContent).join(" ");
+      slider.value=index;slider.setAttribute("aria-valuetext",title);
+      byId("backStep").disabled=index===0;byId("nextStep").disabled=index===last;
+      play.textContent=active?"Pause":index===last?"Replay":"Play";
+      if(active)timer=setTimeout(()=>show((index+1)%frames.length,true),Number(current.dataset.seconds)*1000);
+    }
+    play.onclick=()=>show(!active&&index===last?0:index,!active);
+    slider.oninput=()=>show(Number(slider.value));
+    byId("backStep").onclick=()=>show(Math.max(0,index-1));
+    byId("nextStep").onclick=()=>show(Math.min(last,index+1));
+    motion.onchange=()=>show(index);
+    show(0,active);
+  }
+  image.addEventListener("load",connect,{once:true});
+  connect();
+}
 async function load(){
   const snapshot=await fetch("study.json",{cache:"no-store"});
   if(!snapshot.ok)throw Error("Snapshot unavailable");
   data=await snapshot.json();
   showHighlights();
+  storyPlayer();
   byId("source").href=data.repo;byId("protocol").href=data.repo+"/blob/main/reports/preregistration.md";
   byId("paper").href=data.repo+"/blob/main/reports/paper.pdf";byId("hub").href=data.collection;
   byId("timeTarget").href=data.repo+"/blob/main/reports/trajectories.md";

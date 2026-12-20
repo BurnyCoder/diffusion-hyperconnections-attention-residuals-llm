@@ -36,6 +36,10 @@ If a Hub transfer fails during a cache write, check free space and access to the
 
 The [display protocol](../reports/amendments.md#20-december-2026--illustrative-denoising-example) fixes the prefix, checkpoint and random seed before the demonstration. Run `uv run python -m residual_lab.sampling_trace --hub --record tmp/trace.json` with a fresh output name. Omit `--hub` to use the locally saved model. This uses the [same sampler](../src/residual_lab/score.py) as the experiment. It logs the prompt, each model input, the probabilities used to choose positions, the unedited output and an independent call with recording disabled. Only the prompt is passed to the generator.
 
+The [saved trajectory](../results/examples/T01-confidence4.json) includes the input to each forward pass and the highest token probability at each remaining blank. The four largest such probabilities choose locations. A sampled token need not be the most probable token. The [renderer](../src/residual_lab/denoising_art.py) compares consecutive inputs, checks the chosen positions, then displays the saved tokens unchanged. Run `uv run reslab render` to rebuild the [animated SVG](figures/denoising.svg) without inference. The reference frame is for the reader. The entire ending is masked before generation begins.
+
+The [interactive version](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) supports pausing, moving by a single round and replaying. The README uses a [relative image path](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#images) and [CSS keyframes](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes). With [reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion), the standalone image shows the completed sample and the interactive version waits for input.
+
 ## Run locally
 
 ```powershell

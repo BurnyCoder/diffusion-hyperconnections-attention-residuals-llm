@@ -59,6 +59,22 @@
 <div id="example"></div>
 <details id="events" hidden><summary>Recent local activity</summary><pre id="terminal"></pre></details>
 <div id="controls" hidden><h3>Frozen validation controls</h3><div id="comparisons"></div><p class="note">Each value shows changed loss minus intact loss in nats per hidden token. Positive changes indicate worse predictions. The gate swap compares swapped with matched role means on masked reconstruction. The 95% intervals resample paired stories for this checkpoint. They exclude training variation.</p></div></section>
+<section class="band" id="denoising" aria-labelledby="diffusionTitle">
+<div class="split"><div><div class="eyebrow">T01 &nbsp; / &nbsp; First validation story</div>
+<h2 id="diffusionTitle">Watch the model fill the gaps</h2></div>
+<a href="#stories">Compare continuations ↓</a></div>
+<p>First the original ending disappears. The model reads the prompt and picks four hidden positions per round. It samples a token at each of those positions. Earlier choices stay fixed.</p>
+<div class="replay">
+<object id="sequence" data="figures/denoising.svg" type="image/svg+xml" aria-label="Animated story generation with a masked hybrid model"><a href="figures/denoising.svg">Open the animation</a></object>
+<div class="transport">
+<div id="playback" hidden>
+<div class="split"><b id="frameName"></b><button type="button" id="playStep">Play</button></div>
+<input id="scrub" type="range" min="0" step="1" value="0" aria-label="Select an animation frame">
+<div class="split"><button type="button" id="backStep">← Previous</button><button type="button" id="nextStep">Next →</button></div>
+<p id="revealed"></p><p id="reading"></p></div>
+<p class="note">Each tile is one token. A gap in the reading line can cover several tokens. This CPU sample uses the confidence-based reveal order. It is separate from the left-to-right scoring below.</p>
+<a id="rawTrace" href="#">See the recorded decisions ↗</a></div>
+</div></section>
 <section class="band" id="stories" aria-labelledby="sampleTitle">
 <div class="split"><div><div class="eyebrow">Validation &nbsp; / &nbsp; Same prompt</div><h2 id="sampleTitle">How does the story end?</h2></div>
 <label>Story <select id="storyIndex" aria-label="Fixed validation story"></select></label></div>
