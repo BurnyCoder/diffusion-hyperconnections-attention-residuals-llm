@@ -30,6 +30,39 @@ def test_recover_metrics():
             check_panel(labels, pred, scores, point)
 
 
+def test_paired_control_replay():
+    """Keep the original document pairing, sign and lower and upper confidence limits."""
+    from residual_lab.analysis import interval
+    from residual_lab.integrity import check_change
+
+    delta = np.linspace(-0.2, 0.1, 128)
+    observed = dict(mean=delta.mean(), per_document=delta.tolist(), ci=interval(delta))
+    check_change(delta, observed)
+    for bad in (dict(mean=-delta.mean()), dict(per_document=delta[::-1].tolist()), dict(ci=[0, 0])):
+        with pytest.raises(ValueError):
+            check_change(delta, {**observed, **bad})
+
+
+def test_reconstruction_audit():
+    """Wrong sign on a swap and identical means with reordered documents must both fail."""
+    from residual_lab.diagnose import paired_change
+    from residual_lab.integrity import check_reconstruction
+
+    x = np.arange(128, dtype=float) / 64
+    loss = dict(intact=x, match=x + 0.1, swap=x + 0.05, **{"global": x + 0.08})
+    r = dict(
+        per_document=loss,
+        masked_ce={k: v.mean() for k, v in loss.items()},
+        effects={k: paired_change(v, x) for k, v in loss.items() if k != "intact"},
+        swap_minus_match=paired_change(loss["swap"], loss["match"]),
+    )
+    check_reconstruction(r)
+    with pytest.raises(ValueError):
+        check_reconstruction({**r, "swap_minus_match": paired_change(loss["match"], loss["swap"])})
+    with pytest.raises(ValueError):
+        check_reconstruction({**r, "per_document": {**loss, "match": loss["match"][::-1]}})
+
+
 def test_archive_replay(tmp_path):
     """The result decoder reads independent JSON lines across buffer boundaries."""
     from residual_lab.evaluate import dump_records
@@ -38,6 +71,33 @@ def test_archive_replay(tmp_path):
     rows = [dict(step=i, loss=np.arange(128).tolist()) for i in range(500)]
     dump_records(path, rows)
     assert list(records(path)) == rows
+
+
+def test_archived_control_pairing(tmp_path):
+    """Reconstruct a complete uniform-attention control and reject a changed archive."""
+    from residual_lab.context import digest
+    from residual_lab.diagnose import paired_change
+    from residual_lab.evaluate import dump_records
+    from residual_lab.integrity import check_controls
+
+    labels, pred, logp, summary = panel()
+    path = tmp_path / "controls.jsonl.zst"
+    item = dict(control="uniform", logp=logp.tolist(), predictions=pred.tolist())
+    dump_records(path, [item])
+    train = dict(row=dict(family="ar", residual="attnres"), weights=dict(sha256="model"))
+    ref = np.array([0.3, 0.5])
+    control = {**summary, "delta": paired_change(-logp.mean(1), ref)}
+    info = dict(
+        checkpoint="model", intact=ref.mean(), controls_sha256=digest(path), controls={"uniform": control}
+    )
+    check_controls(tmp_path, train, info, labels, ref)
+    with pytest.raises(ValueError):
+        check_controls(tmp_path, train, info, labels, ref[::-1])
+    dump_records(path, [item, item])
+    with pytest.raises(ValueError):
+        check_controls(tmp_path, train, info, labels, ref)
+    with pytest.raises(ValueError):
+        check_controls(tmp_path, train, {**info, "controls_sha256": digest(path)}, labels, ref)
 
 
 def test_missing_or_unpaired_predictions(tmp_path):

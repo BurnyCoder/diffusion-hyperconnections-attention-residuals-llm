@@ -103,6 +103,9 @@ def routing(net, family, validation, swap):
 
 def diagnose(row):
     """Keep the original validation score fixed. Reuse its token log probabilities for pairing."""
+    from .evaluate import dump_records
+    from .integrity import check_controls
+
     folder = RESULTS / row["id"]
     path = folder / "diagnostics.json"
     if path.exists():
@@ -117,6 +120,7 @@ def diagnose(row):
         reference = -raw["logp"].astype(float).mean(1)
     data = panel_tensor("validation")
     results = dict(utc=now(), checkpoint=train["weights"]["sha256"], intact=final["nll"], controls={})
+    archive = []
     if net.mixers:
         monitor.update("Checking residual routing on validation stories")
         results["routing"] = routing(net, row["family"], data, "S" in row["extras"])
@@ -133,6 +137,13 @@ def diagnose(row):
             began = time.monotonic()
             policy = Policy(net, row["family"], 16, control=control)
             scored = score_windows(policy, data)
+            archive.append(
+                dict(
+                    control=control,
+                    logp=scored["logp"].tolist(),
+                    predictions=scored["predictions"].tolist(),
+                )
+            )
             vector = -scored["logp"].astype(float).mean(1)
             results["controls"][control] = dict(
                 nll=scored["nll"],
@@ -155,6 +166,11 @@ def diagnose(row):
             del policy
             free()
     results["seconds"] = time.monotonic() - begun
+    if archive:
+        path_scores = folder / "controls.jsonl.zst"
+        dump_records(path_scores, archive)
+        results["controls_sha256"] = digest(path_scores)
+    check_controls(folder, train, results, data[:, 96:].cpu().numpy(), reference)
     write(path, results)
     monitor.update(
         "Validation controls complete",

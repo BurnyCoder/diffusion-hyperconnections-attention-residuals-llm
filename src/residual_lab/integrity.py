@@ -57,9 +57,70 @@ def check_panel(labels, predictions, logp, point):
     require(not np.any((logp < -math.log(STUDY["text_vocab"]) - 1e-5) & correct), "Impossible maximum")
     loss = -logp.astype(np.float64).mean(axis=1).mean().item()
     same(loss, point["nll"], "Loss")
-    same(math.exp(loss), point["ppl"], "Perplexity")
+    if "ppl" in point:
+        same(math.exp(loss), point["ppl"], "Perplexity")
     same(correct.mean().item(), point["accuracy"], "Accuracy")
     return dict(correct=int(correct.sum()), scored=int(correct.size), nll=loss)
+
+
+def check_change(delta, reported):
+    """Recreate paired intervals in a single draw matrix, independently of the batched analysis."""
+    data = np.asarray(delta, dtype=np.float64)
+    require(data.ndim == 1 and np.isfinite(data).all(), "Nonfinite control effect")
+    require(np.array_equal(data, reported["per_document"]), "Unpaired control documents")
+    same(math.fsum(data) / len(data), reported["mean"], "Control change")
+    rng = np.random.default_rng(STUDY["seeds_for_bootstrap"])
+    indices = rng.integers(len(data), size=(STUDY["draws"], len(data)), dtype=np.int32)
+    limits = np.quantile(np.take(data, indices).mean(1), [0.025, 0.975])
+    for boundary, value in zip(limits, reported["ci"], strict=True):
+        same(boundary, value, "Paired control interval")
+
+
+def check_reconstruction(routing):
+    """The reconstruction diagnostic excludes the calibration documents and uses its own target set."""
+    scores = {k: np.asarray(v, dtype=float) for k, v in routing["per_document"].items()}
+    require(set(scores) == {"intact", "match", "swap", "global"}, "Missing role replacement")
+    for name, vec in scores.items():
+        require(vec.shape == (128,) and (vec >= 0).all(), "Incorrect reconstruction panel")
+        same(vec.mean(), routing["masked_ce"][name], "Reconstruction")
+        if name != "intact":
+            check_change(vec - scores["intact"], routing["effects"][name])
+    check_change(scores["swap"] - scores["match"], routing["swap_minus_match"])
+
+
+def check_controls(folder, train, result, labels, reference):
+    """Recover every registered frozen intervention from the compressed prediction records."""
+    row = train["row"]
+    expected = {
+        "hybrid": {"no_stream", "no_depth", "uniform", "identity"},
+        "mhc": {"identity"},
+        "attnres": {"uniform"},
+        "msar": {"uniform", "copies", "average"},
+        "standard": set(),
+    }[row["residual"]]
+    require(train["weights"]["sha256"] == result["checkpoint"], "Different control weights")
+    require(set(result["controls"]) == expected, "Missing control")
+    same(reference.mean(), result["intact"], "Intact reference")
+    role_test = row["family"] == "masked" and row["residual"] in ("hybrid", "mhc")
+    routing = result.get("routing", {})
+    require(("masked_ce" in routing) == role_test, "Incorrect role diagnostic")
+    if row["residual"] in ("hybrid", "mhc"):
+        require(routing["instrumentation_max_abs"] == 0, "Instrumentation changed logits")
+    if role_test:
+        check_reconstruction(routing)
+    if not expected:
+        return
+    archive = folder / "controls.jsonl.zst"
+    require(digest(archive) == result["controls_sha256"], "Changed control scores")
+    for item in records(archive):
+        name = item["control"]
+        require(name in expected, "Unknown or duplicate control")
+        expected.remove(name)
+        actual = result["controls"][name]
+        logp = np.asarray(item["logp"], dtype=np.float64)
+        check_panel(labels, np.asarray(item["predictions"]), logp, actual)
+        check_change(-logp.mean(1) - reference, actual["delta"])
+    require(not expected, "Incomplete control archive")
 
 
 def target_count(row, step):
@@ -190,6 +251,7 @@ def audit(row, publish=False):
     results = []
     for p, (step, logp, pred) in zip(points, arrays, strict=True):
         require(p["step"] == step, "Wrong validation update")
+        require("ppl" in p, "Validation perplexity missing")
         result = check_panel(windows[:, 96:], pred, logp, p)
         count = check_examples(folder, p, windows, tokenizer)
         results.append(dict(step=step, examples=count, **result))
@@ -202,6 +264,8 @@ def audit(row, publish=False):
         panels=results,
     )
     if complete:
+        if (folder / "diagnostics.json").exists():
+            check_controls(folder, train, read(folder / "diagnostics.json"), windows[:, 96:], -logp.mean(1))
         report["archives"] = {
             name: digest(folder / name)
             for name in ("updates.jsonl.zst", "validation.jsonl.zst", "predictions.jsonl.zst", "train.json")
