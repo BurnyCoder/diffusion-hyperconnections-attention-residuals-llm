@@ -12,7 +12,7 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/), run `uv s
 
 ## Current evidence
 
-**0 of 45 trained · 0 evaluated on held-out data.** 45 training runs remain. First unfinished run is T01. The common training tier awaits hardware calibration. 
+**0 of 45 trained · 0 evaluated on held-out data.** 45 training runs remain. First unfinished run is T01. The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours. 
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -89,48 +89,48 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
 
 | Order | Run | Seed | Family | Residuals | Status | Train min est. | Eval min est. | Total min / h est. | Batch | VRAM GiB est. | Extras | Train h observed¹ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | T01 | 17 | Masked | Direct hybrid | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 3.00 | C U I D S | — |
-| 2 | T37 | 17 | Masked | MSAR | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 4.50 | C U X | — |
-| 3 | T03 | 17 | Masked | Standard | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 1.75 | C | — |
-| 4 | T05 | 17 | Masked | AttnRes | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.50 | C U | — |
-| 5 | T07 | 17 | Masked | mHC | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.25 | C I S | — |
-| 6 | T09 | 17 | Block | Direct hybrid | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 4.75 | C U I D | — |
-| 7 | T43 | 17 | Block | MSAR | planned | 136.5 | 95 | 231.5 / 3.86 | 8 × 8 | 4.50 | C U X | — |
-| 8 | T10 | 17 | Block | Standard | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 2.25 | C | — |
-| 9 | T11 | 17 | Block | AttnRes | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.50 | C U | — |
-| 10 | T12 | 17 | Block | mHC | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.25 | C I | — |
-| 11 | T08 | 17 | AR | Direct hybrid | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 3.00 | U I D | — |
-| 12 | T38 | 17 | AR | MSAR | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 4.50 | U X | — |
-| 13 | T02 | 17 | AR | Standard | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 1.75 | — | — |
-| 14 | T04 | 17 | AR | AttnRes | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.50 | U | — |
-| 15 | T06 | 17 | AR | mHC | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.25 | I | — |
-| 16 | T13 | 29 | Masked | Direct hybrid | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 3.00 | C U I D S | — |
-| 17 | T39 | 29 | Masked | MSAR | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 4.50 | C U X | — |
-| 18 | T15 | 29 | Masked | Standard | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 1.75 | C | — |
-| 19 | T17 | 29 | Masked | AttnRes | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.50 | C U | — |
-| 20 | T19 | 29 | Masked | mHC | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.25 | C I S | — |
-| 21 | T21 | 29 | Block | Direct hybrid | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 4.75 | C U I D | — |
-| 22 | T44 | 29 | Block | MSAR | planned | 136.5 | 95 | 231.5 / 3.86 | 8 × 8 | 4.50 | C U X | — |
-| 23 | T22 | 29 | Block | Standard | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 2.25 | C | — |
-| 24 | T23 | 29 | Block | AttnRes | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.50 | C U | — |
-| 25 | T24 | 29 | Block | mHC | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.25 | C I | — |
-| 26 | T20 | 29 | AR | Direct hybrid | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 3.00 | U I D | — |
-| 27 | T40 | 29 | AR | MSAR | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 4.50 | U X | — |
-| 28 | T14 | 29 | AR | Standard | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 1.75 | — | — |
-| 29 | T16 | 29 | AR | AttnRes | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.50 | U | — |
-| 30 | T18 | 29 | AR | mHC | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.25 | I | — |
-| 31 | T25 | 43 | Masked | Direct hybrid | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 3.00 | C U I D S | — |
-| 32 | T41 | 43 | Masked | MSAR | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 4.50 | C U X | — |
-| 33 | T27 | 43 | Masked | Standard | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 1.75 | C | — |
-| 34 | T29 | 43 | Masked | AttnRes | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.50 | C U | — |
-| 35 | T31 | 43 | Masked | mHC | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.25 | C I S | — |
-| 36 | T33 | 43 | Block | Direct hybrid | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 4.75 | C U I D | — |
-| 37 | T45 | 43 | Block | MSAR | planned | 136.5 | 95 | 231.5 / 3.86 | 8 × 8 | 4.50 | C U X | — |
-| 38 | T34 | 43 | Block | Standard | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 2.25 | C | — |
-| 39 | T35 | 43 | Block | AttnRes | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.50 | C U | — |
-| 40 | T36 | 43 | Block | mHC | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.25 | C I | — |
-| 41 | T32 | 43 | AR | Direct hybrid | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 3.00 | U I D | — |
-| 42 | T42 | 43 | AR | MSAR | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 4.50 | U X | — |
-| 43 | T26 | 43 | AR | Standard | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 1.75 | — | — |
-| 44 | T28 | 43 | AR | AttnRes | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.50 | U | — |
-| 45 | T30 | 43 | AR | mHC | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.25 | I | — |
+| 1 | T01 | 17 | Masked | Direct hybrid | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — |
+| 2 | T37 | 17 | Masked | MSAR | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
+| 3 | T03 | 17 | Masked | Standard | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
+| 4 | T05 | 17 | Masked | AttnRes | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |
+| 5 | T07 | 17 | Masked | mHC | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — |
+| 6 | T09 | 17 | Block | Direct hybrid | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
+| 7 | T43 | 17 | Block | MSAR | planned | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
+| 8 | T10 | 17 | Block | Standard | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
+| 9 | T11 | 17 | Block | AttnRes | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |
+| 10 | T12 | 17 | Block | mHC | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | — |
+| 11 | T08 | 17 | AR | Direct hybrid | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — |
+| 12 | T38 | 17 | AR | MSAR | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
+| 13 | T02 | 17 | AR | Standard | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
+| 14 | T04 | 17 | AR | AttnRes | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
+| 15 | T06 | 17 | AR | mHC | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
+| 16 | T13 | 29 | Masked | Direct hybrid | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — |
+| 17 | T39 | 29 | Masked | MSAR | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
+| 18 | T15 | 29 | Masked | Standard | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
+| 19 | T17 | 29 | Masked | AttnRes | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |
+| 20 | T19 | 29 | Masked | mHC | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — |
+| 21 | T21 | 29 | Block | Direct hybrid | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
+| 22 | T44 | 29 | Block | MSAR | planned | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
+| 23 | T22 | 29 | Block | Standard | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
+| 24 | T23 | 29 | Block | AttnRes | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |
+| 25 | T24 | 29 | Block | mHC | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | — |
+| 26 | T20 | 29 | AR | Direct hybrid | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — |
+| 27 | T40 | 29 | AR | MSAR | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
+| 28 | T14 | 29 | AR | Standard | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
+| 29 | T16 | 29 | AR | AttnRes | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
+| 30 | T18 | 29 | AR | mHC | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
+| 31 | T25 | 43 | Masked | Direct hybrid | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — |
+| 32 | T41 | 43 | Masked | MSAR | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
+| 33 | T27 | 43 | Masked | Standard | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
+| 34 | T29 | 43 | Masked | AttnRes | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |
+| 35 | T31 | 43 | Masked | mHC | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — |
+| 36 | T33 | 43 | Block | Direct hybrid | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
+| 37 | T45 | 43 | Block | MSAR | planned | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
+| 38 | T34 | 43 | Block | Standard | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
+| 39 | T35 | 43 | Block | AttnRes | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |
+| 40 | T36 | 43 | Block | mHC | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | — |
+| 41 | T32 | 43 | AR | Direct hybrid | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | — |
+| 42 | T42 | 43 | AR | MSAR | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
+| 43 | T26 | 43 | AR | Standard | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
+| 44 | T28 | 43 | AR | AttnRes | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
+| 45 | T30 | 43 | AR | mHC | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
