@@ -6,7 +6,7 @@
 <link href="study.css" rel="stylesheet"><script src="study.js" defer></script></head>
 <body>
 <header><nav><a class="brand" href="#top"><span class="mark" aria-hidden="true">⌁</span> Hypercurious Lab</a>
-<div class="links"><a href="#design">Design</a><a href="#monitor">Training</a><a href="#runs">Matrix</a>
+<div class="links"><a href="#design">Design</a><a href="#combinations">All eight</a><a href="#monitor">Training</a><a href="#runs">Matrix</a>
 <a class="external" id="paper" href="paper.pdf">Paper ↗</a></div></nav></header>
 <main id="top">
 <div class="hero"><section><div class="eyebrow"><span class="dot"></span> Language modeling &nbsp; / &nbsp; Research log</div>
@@ -19,6 +19,13 @@
 <img id="route" src="figures/hybrid.svg" alt="Four streams and a depth read feed a shared sublayer">
 <p id="explain"></p><div id="legend"><span>● Stream routing</span><span>● Depth attention</span><span>● Shared computation</span></div></section></div>
 <div class="metrics" id="metrics"></div>
+<section class="band" id="combinations" aria-labelledby="combinationTitle">
+<div class="eyebrow">Three choices &nbsp; / &nbsp; Eight architectures</div>
+<h2 id="combinationTitle">Which combinations have been tested?</h2>
+<p id="prior"></p><p id="key"></p>
+<div class="table"><table><thead><tr><th scope="col">Diffusion</th><th scope="col">mHC</th><th scope="col">AttnRes</th><th scope="col">Architecture</th><th scope="col">Earlier evidence · lower loss is better</th><th scope="col">Our runs</th></tr></thead><tbody id="evidence"></tbody></table></div>
+<p id="limits" class="note"></p>
+<a id="notes" href="#">Read the source comparisons ↗</a></section>
 <section class="band" id="monitor"><div class="split"><div><div class="eyebrow">02 &nbsp; / &nbsp; Checkpoints</div><h2>Training record</h2></div>
 <div class="selectors"><label>Run <select id="choose"></select></label><label>Metric <select id="metric"><option value="nll">Validation loss</option><option value="accuracy">Token accuracy</option><option value="speed">Recent tokens / s</option><option value="objective">Recent train loss</option></select></label></div></div>
 <p id="phase" role="status"></p><div id="resources"></div><div id="plot" role="img"></div>

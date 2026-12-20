@@ -4,7 +4,8 @@ from datetime import datetime
 from html import escape
 
 from .art import LABELS
-from .context import ROOT, STUDY
+from .combinations import KEY, LEAD, LIMIT, TITLE, html_combinations
+from .context import RESULTS, ROOT, STUDY, read
 from .reports import REPO, REPORTS, fmt, pct, save
 
 
@@ -101,6 +102,8 @@ def manuscript(data):
     prefix = "Selected" if plan else "Proposed"
     stage = f"{data['trained']} of {len(data['runs'])} training runs complete. {data['evaluated']} held-out evaluations complete."
     conclusion = escape(data["conclusion"])
+    external = read(RESULTS / "literature/pairings.json")
+    pile = external["qin"]["values"]
     page(
         "Research report · rolling edition",
         f"""
@@ -114,10 +117,22 @@ def manuscript(data):
     <p class="note">Evidence and status are current to this edition. The <a href="{REPO}/tree/main/results">raw records</a> distinguish pilot timing, validation and held-out results.</p>""",
     )
     page(
+        "Comparison design · published evidence",
+        f"""
+    <h2>{TITLE}</h2>
+    <p>{LEAD}</p>
+    <p>{KEY}</p>
+    {html_combinations()}
+    <p class="note"><b>Table 1.</b> {LIMIT} {link("reports/combinations.md", "Source tables and search limits")}</p>
+    <h3>What would count as an improvement?</h3>
+    <p>We first compare each hybrid with its standard residual control. The primary contrast asks whether that gain is larger for masked diffusion than for autoregression. A second comparison asks whether the joint gain exceeds the gains of the two individual components added together.</p>
+    <div class="callout">The earlier results motivate a comparison. The four-stream diffusion precedent used a mixture of permutations. The depth-attention precedent tested memorization at different block sizes with the same grouping. Neither determines the outcome for this hybrid. {link("reports/literature-review.md", "Literature review")}</div>""",
+    )
+    page(
         "Residual architectures",
         f"""
     <h2>2 &nbsp; Related work and residual computation</h2>
-    <p>Qin et al. report a direct sum of mHC and Block AttnRes on a larger autoregressive mixture-of-experts model. Their rounded Pile loss was 1.861 for the sum, 1.867 for AttnRes, 1.871 for mHC and 1.898 for standard residuals. The combined improvement was smaller than the sum of the two gains. Their MSAR model reached 1.847. These values motivate our controls. None measures transfer to our denoisers. {cite(1)}</p>
+    <p>Qin et al. report a direct sum of mHC and Block AttnRes on a larger autoregressive mixture-of-experts model. The combined improvement was smaller than the sum of the two gains in Table 1. Their separate MSAR model reached {pile["msar"]:.3f} Pile loss. These values motivate our controls. None measures transfer to our denoisers. {cite(1)}</p>
     <p>Prior masked diffusion work tested variants of stream mixing. Our {link("reports/literature-review.md", "literature review")} found related depth-attention systems and no verified evaluation of this exact three-way combination. This search cannot establish priority. {cite(4)}</p>
     <div class="cols">{fig("hybrid", "Figure 2. Hybrid. Read both histories, then distribute a common sublayer output to both.")}{fig("msar", "Figure 3. MSAR. Convolve each source, attend over depth within each view, then fuse.")}</div>
     <h3>2.1 &nbsp; Direct hybrid</h3>

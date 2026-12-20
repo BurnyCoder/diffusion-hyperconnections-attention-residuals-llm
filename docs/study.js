@@ -76,6 +76,30 @@ function chart(points,metric) {
     add("title",{},"Update "+s+" · "+fmt(v),c);
   }
 }
+function openRun(id){
+  const button=node("button",id);
+  button.onclick=()=>{manual=true;byId("choose").value=id;render();byId("monitor").scrollIntoView()};
+  return button;
+}
+async function showCombinations(){
+  const response=await fetch("combinations.json",{cache:"no-store"});
+  if(!response.ok)throw Error("Comparison unavailable");
+  const matrix=await response.json();
+  byId("combinationTitle").textContent=matrix.title;
+  byId("prior").textContent=matrix.lead;
+  byId("key").textContent=matrix.key;
+  byId("limits").textContent=matrix.limit+" Select a run to inspect its training record.";
+  byId("notes").href=data.repo+"/blob/main/reports/combinations.md";
+  for(const row of matrix.rows){
+    const r=node("tr",null,row.flags.every(Boolean)?"active":"");
+    for(const present of row.flags)r.append(node("td",present?"Yes":"No",present?"yes":"no"));
+    const ref=node("a",row.credit+" ↗"),claim=node("td",row.claim+" "),runs=node("td");
+    ref.href=row.url;claim.append(ref);
+    for(const id of row.ids)runs.append(openRun(id));
+    r.append(node("td",row.name),claim,runs);
+    byId("evidence").append(r);
+  }
+}
 function render(){
   const current=data.runs.find(r=>r.id===byId("choose").value)||data.runs[0];
   const local=live?.run===current.id?live:null;
@@ -115,9 +139,8 @@ function render(){
     if(byId("seed").value&&row.seed!==byId("seed").value)continue;
     if(byId("filter").value&&row.family!==byId("filter").value)continue;
     const r=node("tr",null,current.id===row.id?"active":"");
-    const cell=node("td"),button=node("button",row.id);
-    button.onclick=()=>{manual=true;byId("choose").value=row.id;render();byId("monitor").scrollIntoView()};
-    cell.append(button);r.append(node("td",row.order),cell);
+    const cell=node("td");
+    cell.append(openRun(row.id));r.append(node("td",row.order),cell);
     for(const field of [row.seed,label[row.family],label[row.residual],live?.run===row.id?live.phase:row.stage,
       num(row.hours,2),num(row.validation.at(-1)?.nll),num(row.test),num(row.web),pct(row.recall),pct(row.deduction)])r.append(node("td",field));
     byId("rows").append(r);
@@ -134,6 +157,7 @@ async function load(){
   for(const id of ["choose","seed","filter","metric"])byId(id).onchange=()=>{if(id==="choose")manual=true;render()};
   byId("style").onchange=design;byId("family").onchange=access;
   design();access();render();
+  showCombinations().catch(error=>{byId("prior").textContent=error.message});
   window.addEventListener("resize",render);
   if(["localhost","127.0.0.1"].includes(location.hostname)&&location.search!=="?snapshot"){
     async function poll(){

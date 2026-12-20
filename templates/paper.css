@@ -17,3 +17,8 @@ th,td{text-align:right;border-bottom:1px solid #d6e0df;padding:7px 5px}
 th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}th{background:#e8f1ee;color:#153e41;font-size:12px}
 .refs li{margin-bottom:8px}.refs{padding-left:22px;font-size:14px}small{font:12px/1.4 "Segoe UI",sans-serif}
 .quote{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid #62a299;padding-left:12px}.compact{font-size:14px}
+.combos td,.combos th{text-align:left;padding:5px}
+.combos :is(th,td):nth-child(-n+3){text-align:center}
+.combos :is(th,td):nth-child(4){width:17%;font-weight:600}
+.combos td:last-child{width:12%;font:12px/1.35 Consolas,monospace}
+.combos tbody tr:last-child{background:#d7f0e7;color:#064f4c}

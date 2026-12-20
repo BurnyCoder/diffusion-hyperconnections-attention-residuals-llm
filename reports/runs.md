@@ -1,5 +1,7 @@
 # Single run matrix
 
+The [eight core combinations](combinations.md) map the three binary choices to their stable run IDs. This is a lookup by architecture. Execution follows the single ordered matrix below.
+
 The [current matrix with locked estimates and measured wall times](../README.md#ordered-run-matrix) and [per-run hardware ledger](progress.md) supersede the illustrative timing scenario for scheduling. The [pilot record](../results/pilot/P01/timing.json) and [schedule decision](../results/schedule.json) contain the raw timings and update count. The registration snapshot below is retained for comparison.
 
 The [machine-readable schedule](../config/runs.csv) fixes the order. The table below is the planning scenario. See [live progress](progress.md) for reached steps, measured resources, dates, cost and failures. Future rows remain pending until verified.

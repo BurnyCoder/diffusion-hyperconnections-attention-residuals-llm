@@ -41,4 +41,21 @@ td button{font:600 14px var(--mono);color:var(--teal);border:0;background:none;t
 tr.active{background:#e8f7f1}footer{padding:42px 0 55px;font-size:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden}
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:30px;padding:35px 0}.lead{max-width:640px}h1{font-size:64px}.metrics{grid-template-columns:1fr 1fr;gap:22px}.metric:nth-child(odd){padding-left:0;border:0}.view,#example:not(:empty){grid-template-columns:1fr;gap:15px}.folio{padding:18px}.links{gap:14px}#route{max-width:575px}.band{padding:30px 0}}
 @media(max-width:560px){nav{padding:12px 0;gap:6px}.links{width:100%;font-size:13px}.brand{font-size:17px}.metric strong{font-size:26px}.metric{padding-left:14px}.metric small,.eyebrow{font-size:10px}.folio{padding:12px}#tokens{gap:2px}#tokens button{font-size:11px;height:36px}.actions{font-size:13px;gap:12px}.split,.selectors{gap:9px}.note{font-size:11px}.external{padding:4px 10px}.selectors label{align-items:flex-start;flex-direction:column}#plot{padding:6px}#legend{gap:6px;font-size:10px}}
+#combinations .table{max-height:none}#combinations a{color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#prior{font-size:18px;max-width:970px}#key{color:var(--muted);max-width:950px}
+#evidence td{font:15px/1.45 "Segoe UI",sans-serif}#evidence td:nth-child(4){font-weight:600}#evidence a{white-space:nowrap}
+#combinations :is(th,td):nth-child(5){white-space:normal;min-width:276px}
+#combinations :is(th,td):nth-child(-n+3){text-align:center}
+#evidence td.yes{font-weight:700;color:var(--teal)}#evidence td.no{color:var(--muted)}
+#evidence tr.active{background:#d6f1e7;box-shadow:inset 4px 0 var(--teal)}
+@media(max-width:930px){
+  #combinations thead{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}
+  #combinations table,#evidence{display:block}
+  #evidence tr{display:grid;grid-template-columns:repeat(3,1fr);padding:16px;border-bottom:1px solid var(--line);gap:10px}
+  #evidence td{padding:0;border:0}#evidence td:nth-child(n+4){grid-column:1/-1}
+  #evidence td:nth-child(4){grid-row:1;font-size:17px}
+  #evidence td:nth-child(1)::before{content:"Diffusion"}#evidence td:nth-child(2)::before{content:"mHC"}#evidence td:nth-child(3)::before{content:"AttnRes"}
+  #evidence td::before{display:block;font:12px var(--mono);color:var(--muted)}
+  #combinations :is(th,td):nth-child(5){min-width:0}#evidence button{padding:6px 12px 4px 0}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

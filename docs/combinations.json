@@ -1,0 +1,136 @@
+{
+  "title": "Diffusion LLM + mHC + Attention Residuals",
+  "lead": "Can we improve text prediction by combining all three? Earlier work reports gains for two pairs, one using mHC-lite. For diffusion with depth attention, we found a related model but no controlled held-out gain.",
+  "key": "Diffusion switches between full-sequence masked diffusion (Yes) and autoregressive next-token prediction (AR, No). mHC means manifold-constrained hyper-connections. AttnRes means Block Attention Residuals.",
+  "limit": "Compare numbers only within a source and metric. The earlier losses come from different corpora, scales and objectives. Run IDs follow seeds 17, 29 and 43. Block diffusion and Multi-Stream Attention Residuals (MSAR) are separate extensions.",
+  "rows": [
+    {
+      "flags": [
+        false,
+        false,
+        false
+      ],
+      "name": "AR baseline",
+      "claim": "Pile loss 1.898.",
+      "url": "https://arxiv.org/html/2610.13630v1#S4.SS4",
+      "credit": "Qin",
+      "ids": [
+        "T02",
+        "T14",
+        "T26"
+      ]
+    },
+    {
+      "flags": [
+        true,
+        false,
+        false
+      ],
+      "name": "Masked diffusion",
+      "claim": "FineWeb-Edu validation reconstruction loss 3.6055.",
+      "url": "https://arxiv.org/html/2610.18407v1#A2",
+      "credit": "Alimaskina",
+      "ids": [
+        "T03",
+        "T15",
+        "T27"
+      ]
+    },
+    {
+      "flags": [
+        false,
+        true,
+        false
+      ],
+      "name": "AR + mHC",
+      "claim": "Pile loss 1.871 vs 1.898 for standard residuals.",
+      "url": "https://arxiv.org/html/2610.13630v1#S4.SS4",
+      "credit": "Qin",
+      "ids": [
+        "T06",
+        "T18",
+        "T30"
+      ]
+    },
+    {
+      "flags": [
+        false,
+        false,
+        true
+      ],
+      "name": "AR + AttnRes",
+      "claim": "Pile loss 1.867 vs 1.898 for standard residuals.",
+      "url": "https://arxiv.org/html/2610.13630v1#S4.SS4",
+      "credit": "Qin",
+      "ids": [
+        "T04",
+        "T16",
+        "T28"
+      ]
+    },
+    {
+      "flags": [
+        false,
+        true,
+        true
+      ],
+      "name": "mHC + AttnRes",
+      "claim": "Direct sum achieved 1.861 Pile loss vs 1.867 for AttnRes alone.",
+      "url": "https://arxiv.org/html/2610.13630v1#S4.SS4",
+      "credit": "Qin",
+      "ids": [
+        "T08",
+        "T20",
+        "T32"
+      ]
+    },
+    {
+      "flags": [
+        true,
+        true,
+        false
+      ],
+      "name": "Diffusion + mHC",
+      "claim": "Four-stream mHC-lite reduced reconstruction loss from 3.6055 to 3.5422. The mixer differs.",
+      "url": "https://arxiv.org/html/2610.18407v1#A2",
+      "credit": "Alimaskina",
+      "ids": [
+        "T07",
+        "T19",
+        "T31"
+      ]
+    },
+    {
+      "flags": [
+        true,
+        false,
+        true
+      ],
+      "name": "Diffusion + AttnRes",
+      "claim": "A related denoiser reached 0.386 training loss at all three block sizes. No held-out gain was established.",
+      "url": "https://arxiv.org/html/2610.12495v1#S5.SS1",
+      "credit": "Kairos",
+      "ids": [
+        "T05",
+        "T17",
+        "T29"
+      ]
+    },
+    {
+      "flags": [
+        true,
+        true,
+        true
+      ],
+      "name": "All three",
+      "claim": "Our search found no verified text diffusion experiment combining both residual methods. This is our main test.",
+      "url": "https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm/blob/main/reports/literature-review.md",
+      "credit": "Review",
+      "ids": [
+        "T01",
+        "T13",
+        "T25"
+      ]
+    }
+  ]
+}

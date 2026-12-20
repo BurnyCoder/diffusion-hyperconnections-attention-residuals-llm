@@ -1,0 +1,42 @@
+{
+  "date_checked": "2026-12-20",
+  "qin": {
+    "title": "Qin et al., Multi-Stream Attention Residuals, Table 2",
+    "url": "https://arxiv.org/html/2610.13630v1#S4.SS4",
+    "metric": "Pile loss",
+    "model": "10B MoE",
+    "values": {
+      "standard": 1.898,
+      "mhc": 1.871,
+      "attnres": 1.867,
+      "hybrid": 1.861,
+      "msar": 1.847
+    }
+  },
+  "alimaskina": {
+    "title": "Alimaskina et al., Multi-Stream Residual Computation in Diffusion Language Models, Table 4",
+    "url": "https://arxiv.org/html/2610.18407v1#A2",
+    "metric": "FineWeb-Edu validation MDLM cross-entropy",
+    "values": {
+      "standard": 3.605514,
+      "mhc_lite_four": 3.542203
+    },
+    "implementation": "https://github.com/brain-lab-research/diffusion-residual-streams/blob/bbe673d65b939bd1904de740d21e1b20860b0c32/textdiffusion/models/mhc_lite.py#L51-L119"
+  },
+  "kairos": {
+    "title": "Kairos, Table 4",
+    "url": "https://arxiv.org/html/2610.12495v1#S5.SS1",
+    "metric": "minimum training loss at four layers by AttnRes block size",
+    "values": {
+      "4": 0.386,
+      "8": 0.386,
+      "16": 0.386
+    },
+    "checkpoint": "https://huggingface.co/ffurfaro/kairos/blob/5b3d67cef3bc54003c0846a417ae9feaa4da3d73/README.md#L36-L47"
+  },
+  "sources": {
+    "mdlm": "https://arxiv.org/abs/2406.07524",
+    "mhc": "https://arxiv.org/abs/2512.24880",
+    "attnres": "https://arxiv.org/abs/2603.15031"
+  }
+}
