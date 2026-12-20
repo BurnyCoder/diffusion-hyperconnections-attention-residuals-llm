@@ -4,15 +4,19 @@ These are the first validation prompts in frozen order. Each model samples a con
 
 ### Matched final validation loss
 
-Each row compares the same validation stories, seed and number of training updates. Lower loss in nats per target token is better. A positive difference favors the method on the right of the subtraction sign. A dash means the comparison is pending. These descriptive validation results cannot settle the held-out hypothesis.
+Each model cell shows a run ID and its final loss or training status. A percentage counts saved updates in an unfinished run. On hold means postponed. Only completed runs contribute to the two differences. Each row compares the same validation stories, seed and number of training updates. Lower loss in nats per target token is better. A positive difference favors the method on the right of the subtraction sign. A dash means the comparison is pending. These descriptive validation results cannot settle the held-out hypothesis.
 
-| Seed | Objective | Standard | mHC | AttnRes | Direct hybrid | MSAR | Standard − hybrid | Hybrid − MSAR |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 17 | Masked | 2.03888 | 2.00439 | 2.01795 | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
-| 17 | Block | 1.83447 | 1.79345 | 1.80517 | 1.79030 | 1.80970 | +0.04417 | -0.01940 |
-| 17 | AR | 1.41181 | 1.39802 | 1.41362 | 1.39433 | 1.38830 | +0.01749 | +0.00603 |
-| 29 | Masked | 2.05337 | 2.00800 | 2.02212 | 2.00614 | 2.04016 | +0.04724 | -0.03402 |
-| 29 | Block | 1.83315 | 1.80014 | 1.82421 | 1.81678 | 1.81613 | +0.01637 | +0.00065 |
+| Seed<br>Objective | Standard | mHC | AttnRes | Direct hybrid | MSAR | Standard − hybrid | Hybrid − MSAR |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 17<br>Masked | T03<br>2.03888 | T07<br>2.00439 | T05<br>2.01795 | T01<br>2.00299 | T37<br>1.99263 | +0.03589 | +0.01036 |
+| 17<br>Block | T10<br>1.83447 | T12<br>1.79345 | T11<br>1.80517 | T09<br>1.79030 | T43<br>1.80970 | +0.04417 | -0.01940 |
+| 17<br>AR | T02<br>1.41181 | T06<br>1.39802 | T04<br>1.41362 | T08<br>1.39433 | T38<br>1.38830 | +0.01749 | +0.00603 |
+| 29<br>Masked | T15<br>2.05337 | T19<br>2.00800 | T17<br>2.02212 | T13<br>2.00614 | T39<br>2.04016 | +0.04724 | -0.03402 |
+| 29<br>Block | T22<br>1.83315 | T24<br>1.80014 | T23<br>1.82421 | T21<br>1.81678 | T44<br>1.81613 | +0.01637 | +0.00065 |
+| 29<br>AR | T14<br>On hold | T18<br>On hold | T16<br>On hold | T20<br>On hold | T40<br>On hold | — | — |
+| 43<br>Masked | T27<br>On hold | T31<br>On hold | T29<br>On hold | T25<br>On hold | T41<br>On hold | — | — |
+| 43<br>Block | T34<br>On hold | T36<br>On hold | T35<br>On hold | T33<br>On hold | T45<br>On hold | — | — |
+| 43<br>AR | T26<br>On hold | T30<br>On hold | T28<br>On hold | T32<br>On hold | T42<br>On hold | — | — |
 
 ## Masked · seed 17
 

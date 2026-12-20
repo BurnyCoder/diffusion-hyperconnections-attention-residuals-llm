@@ -2,17 +2,19 @@
 
 ## Progress and key results
 
-**2026-12-20 20:02 UTC** · 25 of 45 trained, 20 training runs left. Validation checks on frozen weights finished for 25 models. 0 of 45 held-out evaluations complete. Saved updates cover 409,600 of 737,280 (55.56%). 327,680 training updates remain (44.44%).
+**2026-12-20 20:04 UTC** · 25 of 25 active runs trained, 25 checked, 0 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
 
-**What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
+**What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
-**First unfinished training run** · T20 (autoregression, Direct hybrid, seed 29). Estimated training left for this run is 46.6 minutes. Next in order is T40 (autoregression, MSAR, seed 29).
+**Published weights** · Replayed 25 of 25 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 25 of 25 replays.
 
-**Last completed training** · T24 (block diffusion, mHC, seed 29) reached 1.80014 validation loss and 55.93% token accuracy in 65.7 active minutes. Mean GPU use was 94.8% and mean CPU use was 0.85 cores. Peak tensor allocation was 1.50 GiB and peak process RAM was 2.62 GiB.
+**First pending evaluation** · T01 (masked diffusion, Direct hybrid, seed 17). 25 evaluations left.
 
-**Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Matched runs suggest about 0.683 kWh for remaining updates.
+**Last completed training** · T24 (block diffusion, mHC, seed 29) reached 1.80014 validation loss and 55.93% token accuracy in 65.7 active minutes. Updates averaged 94.8% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM.
 
-**Time remaining** · About 12.8 h of active training remain. Including the median 2.9 min between runs gives about 13.7 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
+**Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh.
+
+**Time remaining** · Held-out evaluation has a separate 28.3 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -34,15 +36,15 @@
 
 **Block interaction** · On seed 17, the block interaction minus the autoregressive interaction was −0.03166 (−0.05974 to −0.00470) on validation. The document interval is below zero.
 
-[Progress and hardware](../progress.md) · [Model sizes](../parameters.md) · [Time assumptions](../compute.md) · [Paired validation scores](../validation-effects.md) · [All held-out results](../endpoints.md)
+[Progress and hardware](../progress.md) · [Model sizes](../parameters.md) · [Time assumptions](../compute.md) · [Paired validation scores](../validation-effects.md) · [All held-out results](../endpoints.md) · [Evaluation amendment](../amendments.md)
 
 ### Remaining training by seed
 
-| Seed | Trained | Tested | Saved updates | Training min left | Training h left |
-| --- | --- | --- | --- | --- | --- |
-| 17 | 15/15 | 0/15 | 245,760 | 0.0 | 0.00 |
-| 29 | 10/15 | 0/15 | 163,840 | 151.9 | 2.53 |
-| 43 | 0/15 | 0/15 | 0 | 615.7 | 10.26 |
+| Seed | Trained | Tested | Postponed | Saved updates | Train min left | Training h left |
+| --- | --- | --- | --- | --- | --- | --- |
+| 17 | 15/15 | 0/15 | 0 | 245,760 | 0.0 | 0.00 |
+| 29 | 10/10 | 0/10 | 5 | 163,840 | 0.0 | 0.00 |
+| 43 | — | — | 15 | 0 | 0.0 | 0.00 |
 
 ### Measured training time, hardware and energy
 
