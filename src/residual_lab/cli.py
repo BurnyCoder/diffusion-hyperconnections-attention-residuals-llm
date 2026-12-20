@@ -8,7 +8,7 @@ import time
 from xml.etree import ElementTree
 
 from .context import HOME, LOGS, RESULTS, ROOT, now, read, setup_log, write
-from .scope import ACTIVE
+from .scope import ACTIVE, CONTINUATION, check_origin, manifest
 
 
 def verify_project():
@@ -69,20 +69,32 @@ def check_verification():
 
 
 def execute(stage, external):
-    """Run only the next allowed stage. Never train after opening a held-out panel."""
+    """Within each wave, finish every scheduled job and freeze the roster before evaluation."""
     import torch
 
     from .analysis import aggregate
     from .balance import inspect_balance
     from .diagnose import diagnose
     from .engine import free
-    from .evaluate import SEAL, evaluate, seal
+    from .evaluate import evaluate, seal
     from .integrity import audit
     from .publish import milestone
     from .train import LOCK, calibrate, locked, train
 
     torch.set_num_threads(2)
     check_verification()
+    continuation = stage == "continue"
+    rows = CONTINUATION if continuation else ACTIVE
+    target = RESULTS / manifest(rows[0]["id"])
+    if continuation:
+        check_origin(RESULTS)
+        stage = "queue"
+        if not target.exists() and any((RESULTS / r["id"] / "evaluation.json").exists() for r in rows):
+            raise ValueError("Missing second freeze after evaluation")
+    elif target.exists() and all((RESULTS / r["id"] / "evaluation.json").exists() for r in rows):
+        check_origin(RESULTS)
+        logging.info("First wave complete. The separate continuation command handles the remaining rows.")
+        return
     if stage == "pilot" or (stage == "queue" and not LOCK.exists()):
         if not LOCK.exists():
             plan = calibrate()
@@ -90,8 +102,8 @@ def execute(stage, external):
         if stage == "pilot":
             return
     plan = locked()
-    if stage in ("run", "queue", "diagnose") and not SEAL.exists():
-        for row in ACTIVE:
+    if stage in ("run", "queue", "diagnose") and not target.exists():
+        for row in rows:
             name = row["id"]
             folder = RESULTS / name
             if (HOME / "PAUSE").exists():
@@ -116,25 +128,37 @@ def execute(stage, external):
                 # First run started before this independent archive check was added.
                 audit(row, publish=True)
             needs_diagnostic = not (folder / "diagnostics.json").exists()
+            check_chat = (
+                continuation
+                and external
+                and name not in {item["id"] for item in read(RESULTS / "browser-chat.json")["rows"]}
+            )
             check_transport = (
                 row["residual"] in ("hybrid", "mhc") and not (folder / "balance.json").exists()
             )
-            if (needs_diagnostic or check_transport) and stage in ("diagnose", "queue"):
+            if (needs_diagnostic or check_transport or check_chat) and stage in ("diagnose", "queue"):
                 if needs_diagnostic:
                     diagnose(row)
                     free()
                 if check_transport:
                     inspect_balance(row)
                 free()
+                if check_chat:
+                    subprocess.run(
+                        [sys.executable, "-m", "residual_lab.browser_verify", "--extend", name],
+                        cwd=ROOT,
+                        check=True,
+                    )
                 milestone(f"Report {name} validation controls and frozen checkpoint checks", external)
                 if stage == "diagnose":
                     return
     if stage in ("evaluate", "queue"):
-        fresh = not SEAL.exists()
-        ids = seal()
+        fresh = not target.exists()
+        ids = seal(continuation=continuation)
         if fresh:
-            milestone("Freeze the amended checkpoint set through T24 before held-out evaluation", external)
-        for row in ACTIVE:
+            label = "continuation" if continuation else "first"
+            milestone(f"Freeze the {label} checkpoint set before held-out evaluation", external)
+        for row in rows:
             name = row["id"]
             if name in ids and not (RESULTS / name / "evaluation.json").exists():
                 if (HOME / "PAUSE").exists():
@@ -163,6 +187,7 @@ def main():
             "diagnose",
             "evaluate",
             "queue",
+            "continue",
         ],
     )
     parser.add_argument(

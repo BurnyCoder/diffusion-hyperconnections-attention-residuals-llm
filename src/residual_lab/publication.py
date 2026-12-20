@@ -11,7 +11,7 @@ from pypdf import PdfReader
 from .art import FIGURES, LABELS
 from .combinations import KEY, LIMIT, TITLE, html_combinations
 from .compute import publish_resources
-from .context import write
+from .context import STUDY, write
 from .examples import snapshot
 from .heldout_plot import forest
 from .highlights import highlights
@@ -31,9 +31,7 @@ def poster(data, tall):
     width, height = (1440, 2620) if tall else (1600, 900)
     deferred = sum(r["stage"] == "postponed" for r in data["runs"])
     active = len(data["runs"]) - deferred
-    stage = (
-        f"{data['trained']}/{active} trained · {data['evaluated']}/{active} tested · {deferred} postponed"
-    )
+    stage = f"{data['trained']}/{active} trained · {data['evaluated']}/{active} tested"
     caption = escape(data["conclusion"])
     # Allow three lines for the signed primary estimate, interval and qualification.
     chart_height = 294 if tall else 216 if data["analysis"].get("test", {}).get("D") else 243
@@ -111,6 +109,9 @@ def render(data):
         plot.save("held-out")
     if plot := control_figure(data):
         plot.save("paired-controls")
+        for seed in STUDY["seed_order"]:
+            if subset := control_figure(data, seed):
+                subset.save(f"paired-controls-{seed}")
     # One atomic snapshot keeps dashboard intervals synchronized with the paper's seed coverage.
     profiles = publish_profiles(data)
     write(

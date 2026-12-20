@@ -278,7 +278,7 @@ def publish_resources(data, directory):
         )
     body = f"""# Time and GPU energy
 
-Snapshot {data["utc"]}. The [ordered matrix](../README.md#ordered-run-matrix) retains every original job. The [scope amendment](amendments.md#evaluation-after-t24) postpones later training. Denominators, remaining time and energy here exclude postponed jobs. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
+Snapshot {data["utc"]}. The [ordered matrix](../README.md#ordered-run-matrix) includes the [continuation](amendments.md#completing-the-registered-matrix-after-seeing-test-scores) after the first held-out analysis. Forecasts include all unfinished jobs. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
 
 {breakdown}
 

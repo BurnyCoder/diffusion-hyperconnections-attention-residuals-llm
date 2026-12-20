@@ -4,6 +4,7 @@ import math
 
 from .context import RESULTS, STUDY, read
 from .reports import REPORTS, fmt, pct, save, table
+from .scope import manifest
 
 SPLITS = {"test": "TinyStories", "transfer": "FineWeb-Edu", "transfer_ascii": "FineWeb-Edu · ASCII"}
 RULES = {"left": "Left to right", "confidence1": "Confidence × 1", "confidence4": "Confidence × 4"}
@@ -49,8 +50,9 @@ def sections(evaluations, analysis):
     """Format every endpoint from frozen evidence, including zero scores and negative effects."""
     intro = [
         "# Held-out language modeling, reasoning and generation",
-        "The [amendment before evaluation](amendments.md#evaluation-after-t24) freezes the ordered set through T24. "
-        "Only seed 17 can supply the cross-objective contrast. The registered decision remains unresolved. "
+        "The [first freeze](../results/frozen-checkpoints.json) covers the ordered set through T24. "
+        "The [remaining runs](amendments.md#completing-the-registered-matrix-after-seeing-test-scores) "
+        "reuse the same panels after the first results became known. Only matched seeds enter each contrast. "
         "The [registered continuation metric](preregistration.md#primary-endpoint) averages the negative natural log probability of each reference token. "
         "Lower loss and perplexity are better. Higher accuracy and generated tokens per second are better. "
         "All 95% intervals condition on the trained checkpoints. Whole documents or complete question pairs are the resampling units.",
@@ -247,7 +249,7 @@ def publish_endpoints(data):
         if row["stage"] != "evaluated":
             continue
         run = row["id"]
-        frozen = read(RESULTS / "frozen-checkpoints.json")["checkpoints"][run]
+        frozen = read(RESULTS / manifest(run))["checkpoints"][run]
         if read(RESULTS / run / "train.json")["weights"]["sha256"] != frozen:
             raise ValueError(f"Checkpoint changed for {run}")
         result = read(RESULTS / run / "evaluation.json")

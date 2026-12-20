@@ -300,11 +300,7 @@ def highlights(data, effects, budget):
     )
     active_total = budget.get("active_total", budget["total"])
     if active_total:
-        progress += (
-            f" Saved {budget['updates']:,} of {active_total:,} active updates "
-            f"({100 * budget['updates'] / active_total:.2f}% active, "
-            f"{100 * budget['updates'] / budget['total']:.2f}% of the original {budget['total']:,})."
-        )
+        progress += f" Saved {budget['updates']:,} of {active_total:,} updates ({100 * budget['updates'] / active_total:.2f}%)."
     if postponed:
         progress += (
             f" {postponed} of the original {len(data['runs'])} runs are postponed. "
@@ -312,6 +308,8 @@ def highlights(data, effects, budget):
         )
     if total and data["evaluated"] == total:
         progress += " The active queue is complete. No further runs are scheduled."
+    if not postponed and data["evaluated"]:
+        progress += " The continuation reuses the first test panels after scores became public."
     rows = [[data["utc"][:16].replace("T", " ") + " UTC", progress]]
     evaluated = [r for r in complete if r["stage"] == "evaluated"]
     if evaluated:

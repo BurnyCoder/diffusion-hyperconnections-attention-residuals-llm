@@ -1,0 +1,65 @@
+{
+  "corpus": "e5d7e559bca4b935309eaeada3a76ea82e93ca6dd2b51eebfe09199010c10ef8",
+  "schedule": "9533688fe223ae7ff73853a8b1aeaba8ff6996111769083e53a89e242132711b",
+  "scope": "500c33828730a321956b110e89db62d1a16a0f7356b060d0734d2647c61f0732",
+  "windows": 1048576,
+  "context": 128,
+  "target": 32,
+  "offsets": 97,
+  "rows": [
+    {
+      "seed": "17",
+      "panel": "validation",
+      "documents": 256,
+      "affected": 0,
+      "whole": 0,
+      "occurrences": 0,
+      "coordinates": []
+    },
+    {
+      "seed": "17",
+      "panel": "test",
+      "documents": 2048,
+      "affected": 0,
+      "whole": 0,
+      "occurrences": 0,
+      "coordinates": []
+    },
+    {
+      "seed": "17",
+      "panel": "transfer",
+      "documents": 1024,
+      "affected": 0,
+      "whole": 0,
+      "occurrences": 0,
+      "coordinates": []
+    },
+    {
+      "seed": "29",
+      "panel": "validation",
+      "documents": 256,
+      "affected": 0,
+      "whole": 0,
+      "occurrences": 0,
+      "coordinates": []
+    },
+    {
+      "seed": "29",
+      "panel": "test",
+      "documents": 2048,
+      "affected": 0,
+      "whole": 0,
+      "occurrences": 0,
+      "coordinates": []
+    },
+    {
+      "seed": "29",
+      "panel": "transfer",
+      "documents": 1024,
+      "affected": 0,
+      "whole": 0,
+      "occurrences": 0,
+      "coordinates": []
+    }
+  ]
+}

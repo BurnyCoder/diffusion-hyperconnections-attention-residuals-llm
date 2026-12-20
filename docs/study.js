@@ -101,14 +101,14 @@ function showWorkload(){
     const jobs=data.runs.filter(r=>String(r.seed)===seed);
     const trained=jobs.filter(r=>["trained","evaluated"].includes(r.stage)).length;
     const card=node("div");
-    const later=jobs.filter(r=>r.stage==="postponed").length;
-    card.append(node("b","Seed "+seed),node("span",trained+" trained · "+later+" postponed"),
-      node("strong",later===jobs.length?"Postponed":num(hours,2)+" training h left"));
+    const tested=jobs.filter(r=>r.stage==="evaluated").length;
+    card.append(node("b","Seed "+seed),node("span",trained+" trained · "+tested+" tested"),
+      node("strong",num(hours,2)+" training h left"));
     return card;
   }));
   const published=Object.fromEntries(data.highlights||[]);
-  byId("estimates").textContent="Published snapshot · "+(published["Held-out timing"]||published["Time remaining"]||
-    (budget.evaluation?num(budget.evaluation,1)+" h evaluation allowance.":"Active evaluations complete. Postponed runs remain inactive."));
+  byId("estimates").textContent="Published snapshot · "+([published["Time remaining"],published["Held-out timing"]].filter(Boolean).join(" ")||
+    (budget.evaluation?num(budget.evaluation,1)+" h evaluation allowance.":"All evaluations complete."));
   byId("powerUse").textContent=(published["Time and cost"]||"")+
     " GPU measurements include other activity on this device and exclude the rest of the computer.";
   byId("compute").href=data.repo+"/blob/main/reports/compute.md";

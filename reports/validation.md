@@ -13,10 +13,10 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | 17<br>AR | T02<br>1.41181 | T06<br>1.39802 | T04<br>1.41362 | T08<br>1.39433 | T38<br>1.38830 | +0.01749 | +0.00603 |
 | 29<br>Masked | T15<br>2.05337 | T19<br>2.00800 | T17<br>2.02212 | T13<br>2.00614 | T39<br>2.04016 | +0.04724 | -0.03402 |
 | 29<br>Block | T22<br>1.83315 | T24<br>1.80014 | T23<br>1.82421 | T21<br>1.81678 | T44<br>1.81613 | +0.01637 | +0.00065 |
-| 29<br>AR | T14<br>On hold | T18<br>On hold | T16<br>On hold | T20<br>On hold | T40<br>On hold | — | — |
-| 43<br>Masked | T27<br>On hold | T31<br>On hold | T29<br>On hold | T25<br>On hold | T41<br>On hold | — | — |
-| 43<br>Block | T34<br>On hold | T36<br>On hold | T35<br>On hold | T33<br>On hold | T45<br>On hold | — | — |
-| 43<br>AR | T26<br>On hold | T30<br>On hold | T28<br>On hold | T32<br>On hold | T42<br>On hold | — | — |
+| 29<br>AR | T14<br>Planned | T18<br>Planned | T16<br>Planned | T20<br>Planned | T40<br>Planned | — | — |
+| 43<br>Masked | T27<br>Planned | T31<br>Planned | T29<br>Planned | T25<br>Planned | T41<br>Planned | — | — |
+| 43<br>Block | T34<br>Planned | T36<br>Planned | T35<br>Planned | T33<br>Planned | T45<br>Planned | — | — |
+| 43<br>AR | T26<br>Planned | T30<br>Planned | T28<br>Planned | T32<br>Planned | T42<br>Planned | — | — |
 
 ## Masked · seed 17
 

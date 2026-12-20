@@ -5,8 +5,8 @@ See reports/preregistration.md and https://docs.scipy.org/doc/scipy/reference/ge
 
 import numpy as np
 
-from .context import RESULTS, STUDY, read, write
-from .scope import ACTIVE
+from .context import RESULTS, RUNS, STUDY, read, write
+from .scope import manifest
 
 
 def interval(values):
@@ -91,11 +91,13 @@ def aggregate():
     all_results = {}
     for split in ("test", "transfer", "transfer_ascii"):
         cells = {}
-        for row in ACTIVE:
+        for row in RUNS:
             path = RESULTS / row["id"] / "evaluation.json"
             if not path.exists():
                 continue
             data = read(path)
+            if read(RESULTS / manifest(row["id"]))["checkpoints"][row["id"]] != data["checkpoint"]:
+                raise ValueError("Unfrozen checkpoint")
             panel = "transfer" if split == "transfer_ascii" else split
             observed = data[panel]
             meta = read(RESULTS / "data/manifest.json")["panels"][panel]

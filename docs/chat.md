@@ -8,7 +8,7 @@
 
 [Compare the greedy replies and browser checks for every checkpoint](../reports/browser-chat.md)
 
-1. Pick a checkpoint by objective, residual design and seed. The selector lists every trained checkpoint with a [verified Hub revision](inference/catalogue.json). It leaves out postponed jobs. T43 is a run ID from seed 17.
+1. Pick a checkpoint by objective, residual design and seed. The selector lists trained checkpoints after [Hub replay and browser verification](inference/catalogue.json). T43 is a run ID from seed 17.
 2. In **Dialogue**, type a message such as “Where is my red ball?” and press Enter. Shift+Enter inserts a line break. The prompt puts your message after “Lily said” and begins the next speaker’s line with “Tom replied”. The model may keep writing the story or start a new speaker. **Story continuation** uses your own opening directly on the first turn.
 3. **Continue** adds another segment to the last reply. **Regenerate** replaces the last reply. Switch checkpoints and use **Retry** to compare answers with the same preceding turns. **Stop** cancels the request and keeps earlier completed turns. **New chat** clears the conversation and the on-page log.
 4. Watch the numbered token positions fill. Hover over a tile for its position and vocabulary ID. Individual byte fragments can be unreadable by themselves. The final message decodes the complete output. **Save log** downloads the timestamped requests, inputs, token IDs, reveal orders and unedited replies, including regenerated variants.

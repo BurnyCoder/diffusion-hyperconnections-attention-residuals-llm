@@ -2,7 +2,7 @@
 
 ## Progress and key results
 
-**2026-12-20 21:25 UTC** · 25 of 25 active runs trained, 25 checked, 25 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast. The active queue is complete. No further runs are scheduled.
+**2026-12-20 21:51 UTC** · 25 of 45 active runs trained, 25 checked, 25 of 45 held-out evaluations complete. Saved 409,600 of 737,280 updates (55.56%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -32,13 +32,17 @@
 
 **Published weights** · Replayed 25 of 25 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 25 of 25 replays.
 
-**Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 203,423,744 eligible training positions (seeds 17, 29). Shorter phrases and paraphrases can still overlap.
+**Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
+
+**First unfinished training run** · T20 (autoregression, Direct hybrid, seed 29). Estimated training left for this run is 46.6 minutes. Next in order is T40 (autoregression, MSAR, seed 29).
 
 **Last completed training** · T24 (block diffusion, mHC, seed 29) reached 1.80014 validation loss and 55.93% token accuracy in 65.7 active minutes. Updates averaged 94.8% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM.
 
-**Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups.
+**Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Matched runs suggest about 0.683 kWh for remaining updates. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups.
 
-**Held-out timing** · Completed evaluations took 39.6 min excluding gaps.
+**Held-out timing** · Completed evaluations took 39.6 min excluding gaps. About 24.1 min of evaluation remain using matched times for 20 of 20 jobs and planned minutes for the rest. Including typical gaps gives 0.73 h from the next start.
+
+**Time remaining** · About 12.8 h of active training remain. Including the median 2.9 min between runs gives about 13.7 h to the last training export. Held-out evaluation has a separate 16.7 h allowance. Final review and publication take additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -89,8 +93,8 @@ Values are mean held-out loss differences in nats per token. Parentheses count m
 | Seed | Trained | Tested | Postponed | Saved updates | Train min left | Training h left |
 | --- | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
-| 29 | 10/10 | 10/10 | 5 | 163,840 | 0.0 | 0.00 |
-| 43 | — | — | 15 | 0 | 0.0 | 0.00 |
+| 29 | 10/15 | 10/15 | 0 | 163,840 | 151.9 | 2.53 |
+| 43 | 0/15 | 0/15 | 0 | 0 | 615.7 | 10.26 |
 
 ## Model sizes
 
@@ -140,10 +144,10 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | 17<br>AR | T02<br>1.41181 | T06<br>1.39802 | T04<br>1.41362 | T08<br>1.39433 | T38<br>1.38830 | +0.01749 | +0.00603 |
 | 29<br>Masked | T15<br>2.05337 | T19<br>2.00800 | T17<br>2.02212 | T13<br>2.00614 | T39<br>2.04016 | +0.04724 | -0.03402 |
 | 29<br>Block | T22<br>1.83315 | T24<br>1.80014 | T23<br>1.82421 | T21<br>1.81678 | T44<br>1.81613 | +0.01637 | +0.00065 |
-| 29<br>AR | T14<br>On hold | T18<br>On hold | T16<br>On hold | T20<br>On hold | T40<br>On hold | — | — |
-| 43<br>Masked | T27<br>On hold | T31<br>On hold | T29<br>On hold | T25<br>On hold | T41<br>On hold | — | — |
-| 43<br>Block | T34<br>On hold | T36<br>On hold | T35<br>On hold | T33<br>On hold | T45<br>On hold | — | — |
-| 43<br>AR | T26<br>On hold | T30<br>On hold | T28<br>On hold | T32<br>On hold | T42<br>On hold | — | — |
+| 29<br>AR | T14<br>Planned | T18<br>Planned | T16<br>Planned | T20<br>Planned | T40<br>Planned | — | — |
+| 43<br>Masked | T27<br>Planned | T31<br>Planned | T29<br>Planned | T25<br>Planned | T41<br>Planned | — | — |
+| 43<br>Block | T34<br>Planned | T36<br>Planned | T35<br>Planned | T33<br>Planned | T45<br>Planned | — | — |
+| 43<br>AR | T26<br>Planned | T30<br>Planned | T28<br>Planned | T32<br>Planned | T42<br>Planned | — | — |
 
 ### What did the hybrid gain and cost?
 

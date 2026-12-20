@@ -113,6 +113,19 @@ def test_archived_effects_from_log_probabilities():
         runs = list(csv.DictReader(stream))
     active = list(seal["checkpoints"])
     assert [r["id"] for r in runs] == active + [r["id"] for r in runs if r["id"] in seal["postponed"]]
+    locks = {name: seal for name in active}
+    if (OUT / "continuation-checkpoints.json").exists():
+        second = read(OUT / "continuation-checkpoints.json")
+        assert (
+            second["previous"] == hashlib.sha256((OUT / "frozen-checkpoints.json").read_bytes()).hexdigest()
+        )
+        assert (
+            second["scope"] == hashlib.sha256((ROOT / "config/continuation.json").read_bytes()).hexdigest()
+        )
+        assert second["plan"] == seal["plan"] and second["postponed"] == []
+        active.extend(second["checkpoints"])
+        assert active == [r["id"] for r in runs]
+        locks.update(dict.fromkeys(second["checkpoints"], second))
     scored = {p.parent.name for p in OUT.glob("T*/evaluation.json")}
     assert scored == set(active[: len(scored)])
     panels = {name: defaultdict(dict) for name in ("test", "transfer", "transfer_ascii")}
@@ -125,8 +138,9 @@ def test_archived_effects_from_log_probabilities():
             continue
         folder = OUT / name
         evaluation = read(folder / "evaluation.json")
-        assert evaluation["checkpoint"] == seal["checkpoints"][name]
+        assert evaluation["checkpoint"] == locks[name]["checkpoints"][name]
         receipt = read(folder / "score-check.json")["inputs"]
+        assert receipt["scope"] == locks[name]["scope"]
         assert receipt["checkpoint"] == evaluation["checkpoint"]
         for file, digest in receipt["archives"].items():
             assert hashlib.sha256((folder / file).read_bytes()).hexdigest() == digest

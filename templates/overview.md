@@ -158,7 +158,7 @@ The model size and training data are deliberately small. Matching source tokens 
 
 The [registered order](config/runs.csv) covers seeds 17, 29 and 43. Each seed starts with masked diffusion, then block diffusion, then AR. Each family tests the hybrid, MSAR, standard, AttnRes and mHC, in that order. Stable IDs identify models, even when their order differs.
 
-**Current scope.** The researcher requested [evaluation after T24](reports/amendments.md#evaluation-after-t24), after seeing validation and before any held-out scores. We retain all models through T24. The seed-29 autoregressive runs and all seed-43 runs are postponed. Only seed 17 can compare diffusion and autoregressive gains directly. The original three-seed decision remains unresolved.
+**Current scope.** The [first evaluation](reports/amendments.md#evaluation-after-t24) covered every model through T24. After seeing [those scores](results/first-wave/analysis.json), the researcher requested [all remaining runs](reports/amendments.md#completing-the-registered-matrix-after-seeing-test-scores). The [fixed continuation](config/continuation.json) finishes seed 29 autoregression and then seed 43. All additional models must finish training before any new held-out evaluation. Comparisons use only matched seeds. Reusing the same test stories limits independent confirmation.
 
 Only [TinyStories GPT-4 Clean](https://huggingface.co/datasets/karpathy/tinystories-gpt4-clean/tree/0397e27157956705a0260709da3095bb9c43d6a7) supplies training stories and the tokenizer fit. [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT) is a transfer set. Keep the two corpora separate. See [data terms and software notices](NOTICE.md).
 
@@ -172,5 +172,6 @@ Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a
 - [x] Build the data screen, models, scoring tools, restartable training and visual reporting.
 - [x] [Check](results/verification.json) losses, gradients, masks, direct and cached execution, recovery and resource estimates.
 - [x] Lock the tier, train through T24 and publish validation checkpoints. Freeze the [included models](results/frozen-checkpoints.json) before testing.
-- [{{EVALUATED}}] Score every included checkpoint and [check the results from saved predictions](reports/reviews/36-held-out-evidence.md).
-- [ ] Postponed by request — seed-29 autoregression and the third seed. Any later continuation needs a separate [protocol](reports/amendments.md#evaluation-after-t24) because the test results are now visible.
+- [x] Score the first set and [check the results from saved predictions](reports/reviews/36-held-out-evidence.md).
+- [{{TRAINED}}] Complete the [remaining training runs](config/continuation.json) using the original schedule.
+- [{{EVALUATED}}] Evaluate the second set and [reconstruct the matched comparisons](tests/test_heldout_reproduction.py).

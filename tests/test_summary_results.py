@@ -43,7 +43,8 @@ def test_control_figure_and_held_out_denominators():
         assert f"{record['location']:.1%}" in labels and f"{record['container']:.1%}" in labels
         if "speed" in record:
             assert f"{record['speed']:.2f}×" in labels
-    assert "T20" not in labels and "T30" not in labels
+    for row in data["runs"]:
+        assert (row["id"] in labels) == (row["stage"] == "evaluated")
     data["secondary"] = control + control[:1]
     with pytest.raises(ValueError):
         control_figure(data)

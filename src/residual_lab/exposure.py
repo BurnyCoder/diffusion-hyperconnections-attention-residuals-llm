@@ -115,7 +115,7 @@ def publish_exposure():
         REPORTS / "training-exposure.md",
         f"""# How much training text do the seeds share?
 
-The [locked schedule](../results/schedule.json) assigns **{n:,} distinct stories per seed** from {sum(counts):,} eligible stories. Each crop contains {width} tokens. The schedules together cover {sum(counts[1:]):,} distinct stories. These counts include the original schedule for the postponed third seed. [Progress](progress.md) records execution separately.
+The [locked schedule](../results/schedule.json) assigns **{n:,} distinct stories per seed** from {sum(counts):,} eligible stories. Each crop contains {width} tokens. The schedules together cover {sum(counts[1:]):,} distinct stories. These counts include every scheduled crop. [Progress](progress.md) records execution separately.
 
 All architectures within a seed read the same ordered [window coordinates](../src/residual_lab/train.py). Different seeds change the selected stories, their order, the starting positions, initialization and diffusion corruption. A seed difference therefore cannot be attributed to initialization alone.
 

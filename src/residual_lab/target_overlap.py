@@ -12,10 +12,10 @@ from collections import defaultdict
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 
-from .context import CORPUS, RESULTS, STUDY, digest, read, setup_log, write
+from .context import CORPUS, RESULTS, RUNS, STUDY, digest, read, setup_log, write
 from .corpus import text_windows
 from .numeric_checks import require
-from .scope import ACTIVE, SCOPE_HASH
+from .scope import CONTINUATION_HASH
 
 PANELS = ("validation", "test", "transfer")
 RECORD = RESULTS / "data/target-overlap.json"
@@ -51,7 +51,7 @@ def audit():
     manifest = RESULTS / "data/manifest.json"
     require(digest(manifest) == plan["corpus"], "Unrecognized training corpus")
     expected = read(manifest)["artifacts"]
-    seeds = list(dict.fromkeys(r["seed"] for r in ACTIVE))
+    seeds = list(dict.fromkeys(r["seed"] for r in RUNS))
     files = ["starts.npy", "train.bin", "lengths.npy", "ids.npy"]
     files += [f"{name}.npy" for name in PANELS] + [f"order-{s}.npy" for s in seeds]
     for name in files:
@@ -105,7 +105,7 @@ def audit():
     return dict(
         corpus=plan["corpus"],
         schedule=digest(RESULTS / "schedule.json"),
-        scope=SCOPE_HASH,
+        scope=CONTINUATION_HASH,
         windows=n,
         context=width,
         target=width - prefix,
@@ -119,11 +119,11 @@ def describe(record):
     from .reports import table
 
     schedule = RESULTS / "schedule.json"
-    require(record["schedule"] == digest(schedule) and record["scope"] == SCOPE_HASH, "Stale audit")
+    require(record["schedule"] == digest(schedule) and record["scope"] == CONTINUATION_HASH, "Stale audit")
     require(
         record["corpus"] == digest(RESULTS / "data/manifest.json") == read(schedule)["corpus"], "Corpus"
     )
-    seeds = list(dict.fromkeys(r["seed"] for r in ACTIVE))
+    seeds = list(dict.fromkeys(r["seed"] for r in RUNS))
     expected = [(s, panel) for s in seeds for panel in PANELS]
     require([(r["seed"], r["panel"]) for r in record["rows"]] == expected, "Missing panel")
     width = STUDY["context"] - STUDY["prefix"]
@@ -154,7 +154,7 @@ def describe(record):
         + sentence
         + "\n\n"
         + table(summary, ["Seed", "Panel", "Documents", "Affected", "Occurrences", "Whole windows"])
-        + "\n\nFor each active seed, every residual design read the same crops. We scan them once per seed. "
+        + "\n\nWithin a seed, each design is assigned the same crops. We scan them once per seed. "
         f"Each of the {record['windows']:,} training crops contributes {record['offsets']} candidate starts, "
         "including the first and last. A key derived from the first and last four tokens filters candidates. We verify "
         "every token of each candidate. Affected counts documents whose complete scored ending appeared "
@@ -162,6 +162,7 @@ def describe(record):
         "documents with matching prefix and target together. The check covers the scheduled training inputs "
         "and excludes unused raw stories and separate tokenizer training. No score was filtered.\n\n"
         "[Post hoc plan](amendments.md#exact-target-overlap-after-the-first-held-out-results) · "
+        "[First two seeds](../results/first-wave/target-overlap.json) · "
         "[Exact substring precedent](https://aclanthology.org/2022.acl-long.577/) · "
         "[Counts and coordinates](../results/data/target-overlap.json) · "
         "[Search](../src/residual_lab/target_overlap.py) · [Brute-force tests](../tests/test_target_overlap.py)\n\n"

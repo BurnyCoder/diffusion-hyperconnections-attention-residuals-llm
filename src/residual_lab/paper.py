@@ -118,9 +118,7 @@ def manuscript(data, validation=None, profiles=None):
     prefix = "Selected" if plan else "Proposed"
     deferred = sum(r["stage"] == "postponed" for r in data["runs"])
     size = len(data["runs"]) - deferred
-    stage = (
-        f"{data['trained']}/{size} trained, {data['evaluated']}/{size} evaluated and {deferred} postponed."
-    )
+    stage = f"{data['trained']}/{size} trained, {data['evaluated']}/{size} evaluated. The continuation reuses known panels."
     conclusion = escape(data["conclusion"])
     message = escape(matched_answer(data))
     external = read(RESULTS / "literature/pairings.json")
@@ -172,7 +170,7 @@ def manuscript(data, validation=None, profiles=None):
             f"""<h2>Progress and key results</h2><div class="edition">{"".join(status)}</div>
             <h3>Remaining training by seed</h3>
             {html_table(SEED_COLUMNS, seed_rows(data, data["budget"]))}
-            <p class="note">After observing validation and before testing, the researcher requested the {link("reports/amendments.md#evaluation-after-t24", "T24 cutoff")}. Counts exclude postponed jobs. The original three-seed decision remains unresolved. Appendix A reports hardware and energy.</p>
+            <p class="note">The {link("reports/amendments.md#evaluation-after-t24", "first freeze")} ended at T24. The {link("reports/amendments.md#completing-the-registered-matrix-after-seeing-test-scores", "remaining runs")} were requested after the first scores became public.</p>
             <p class="note">{link("reports/progress.md", "Run ledger")} ·
             {link("reports/compute.md", "Time and energy assumptions")} ·
             {link("reports/validation-effects.md", "Matched validation contrasts")} ·
@@ -218,8 +216,11 @@ def manuscript(data, validation=None, profiles=None):
                 <div class="edition">{"".join(costs)}</div>
                 <h3>Prediction quality and speed</h3>
                 <div class="hardware">{html_table(data["matched_costs"]["columns"], paired)}</div>
-                <p>{escape(data["matched_costs"]["note"])}</p>
-                <h3>Equal training text leaves unequal supervision</h3>
+                <p>{escape(data["matched_costs"]["note"])}</p>""",
+            )
+            page(
+                "Held-out results · training exposure",
+                f"""<h2>Equal training text leaves unequal supervision</h2>
                 {html_table(["Family", "Seed", "Source tokens", "Processed positions", "Prediction targets"], counts)}
                 <p>Each model trains on {plan["common_windows"]:,} distinct story crops.
                 Denoisers predict corrupted positions. Block diffusion processes clean and noisy copies.
@@ -230,12 +231,14 @@ def manuscript(data, validation=None, profiles=None):
                 {link("reports/endpoints.md", "Effects and timings")} ·
                 <a href="{PAGES}chat.html">Chat with the models</a></p>""",
             )
-        if secondary:
+        for index, seed in enumerate(
+            dict.fromkeys(r["seed"] for r in data["runs"] if r["stage"] == "evaluated")
+        ):
             page(
                 "Secondary tests · matched questions and generation",
-                f"""<h2>Fact changes and generation speed</h2>
-                <div class="edition">{"".join(secondary)}</div>
-                <div class="secondary">{fig("paired-controls", "Each row uses the same checkpoint for both question subsets. The speed and loss columns compare reveal policies within a model. Each group of four positions is selected before revealing any of them.")}</div>
+                f"""<h2>Fact changes and generation speed · seed {seed}</h2>
+                <div class="edition">{"".join(secondary) if not index else ""}</div>
+                <div class="secondary">{fig(f"paired-controls-{seed}", "Each row uses the same checkpoint for both question subsets. The speed and loss columns compare reveal policies within a model. Each group of four positions is selected before revealing any of them.")}</div>
                 <p class="note">{link("reports/endpoints.md", "Accuracy intervals, random controls and both batch sizes")} ·
                 {link("reports/reviews/06-reasoning-cues.md", "Lexical shortcut")} ·
                 {link("reports/compute.md", "Hardware use")}</p>""",
@@ -338,8 +341,8 @@ def manuscript(data, validation=None, profiles=None):
     <h3>What would distinguish the mechanisms?</h3>
     <p>Removing a read tests sensitivity to altered inputs. Separate training runs test the effect of omitting that pathway from the start. A nonpositive swapped-minus-matched gate effect fails the role-matching prediction.</p>
     <h2>6 &nbsp; Limitations and conclusion</h2>
-    <p>Routing adds parameters. Target counts and block processing costs differ. Fixed order can confound speed with thermal drift. Diffusion uses seeds 17 and 29. Only seed 17 includes autoregression. Synthetic fact pairs cannot establish general reasoning ability.</p>
-    <p>The original decision requires twelve checkpoints across three matched seeds. The amended study has only one matched seed for this question. Appendix C reports the available contrasts. {link("reports/endpoints.md", "Held-out scores and controls")} · {link("reports/reviews/36-held-out-evidence.md", "Archive checks and limitations")}</p>
+    <p>Routing adds parameters. Target counts and block processing costs differ. Fixed order can confound speed with thermal drift. Synthetic fact pairs cannot establish general reasoning ability.</p>
+    <p>The original decision requires three matched seeds. The continuation uses known test panels and cannot provide independent blind confirmation. Appendix C gives the available contrasts. {link("reports/endpoints.md", "Scores and controls")} · {link("reports/amendments.md", "Amendments and timing")}</p>
     <p class="note">One local GPU, zero cloud rental. Device sensors measure power. Electricity cost is unknown. {link("reports/runs.md", "Resource assumptions")}</p>""",
     )
     for seed in STUDY["seed_order"]:
@@ -365,7 +368,7 @@ def manuscript(data, validation=None, profiles=None):
             f"Appendix A · Seed {seed}",
             f"""
         <h2>Checkpoint coverage &nbsp;·&nbsp; seed {seed}</h2>
-        <p>The seed fixes initialization and document order. Seed 29 autoregression and seed 43 are postponed. A dash means unmeasured. An asterisk marks partial validation.</p>
+        <p>The seed fixes initialization and document order. A dash means unmeasured. An asterisk marks partial validation.</p>
         {html_table(["ID", "Family", "Path", "Parameters", "Val.", "Story", "Web", "Recall", "Deduce", "Hours"], rows)}
         <p class="note">Validation, held-out story and educational web losses are in nats per token, lower is better. The two accuracy columns give the fraction of complete counterfactual pairs answered correctly, higher is better. Hours count active training including validation and exclude interruptions. {link("reports/experiments/experiments.md", "Evidence by checkpoint")}</p>
         <h3>Controls and interpretation</h3>
