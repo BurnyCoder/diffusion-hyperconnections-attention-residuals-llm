@@ -14,6 +14,7 @@ D subtracts the autoregressive gain G from the masked diffusion gain. The three-
 
 | Contrast | 17 | 29 | 43 | Mean | Seed SD | 95% document interval |
 | --- | --- | --- | --- | --- | --- | --- |
+| masked.G | +0.03589 | — | — | +0.03589 | — | +0.02010 to +0.05194 |
 | masked.J-MSAR | +0.01036 | — | — | +0.01036 | — | −0.00592 to +0.02621 |
 
 [Absolute scores and samples](validation.md) · [Numeric record](../results/validation-effects.json) · [Contrast calculation](../src/residual_lab/analysis.py) · [Held-out results](endpoints.md)

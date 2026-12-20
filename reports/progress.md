@@ -1,16 +1,16 @@
 # Research progress
 
-Snapshot 2026-12-20T02:02:06.874+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T02:14:08.002+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
-**2 of 45 trained · 0 evaluated on held-out data.** 43 training runs remain. First unfinished run is T03. Saved updates cover 33,588 of 737,280 (4.56%). The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
+**3 of 45 trained · 0 evaluated on held-out data.** 42 training runs remain. First unfinished run is T05. Saved updates cover 49,152 of 737,280 (6.67%). The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
-The first unfinished training row is **T03**, Masked with Standard at seed 17. It has 820 durable updates. The local view can be ahead of this snapshot.
+The first unfinished training row is **T05**, Masked with AttnRes at seed 17. It has 0 durable updates. The local view can be ahead of this snapshot.
 
-Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **2964.1 minutes (49.40 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
+Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **2856.9 minutes (47.61 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
-The sum of planning allowances for unfinished training and evaluations is 5672.0 minutes (94.53 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
+The sum of planning allowances for unfinished training and evaluations is 5626.7 minutes (93.78 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
 
 One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. Device activity, memory, temperature and power include other processes. Allocation measures live tensors and reservation includes the PyTorch cache. Memory columns are measured peaks. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
 
@@ -22,6 +22,7 @@ Update time covers synchronized optimizer steps. Active time includes validation
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | T01 | 6547464 | 134217728 | 134217728 | 67577983 | 41.63 | 47.77 | 52.31 |
 | T37 | 6298675 | 134217728 | 134217728 | 67577983 | 36.05 | 40.16 | 40.35 |
+| T03 | 6099648 | 134217728 | 134217728 | 67577983 | 11.35 | 13.30 | 13.33 |
 
 ## Resources per run
 
@@ -29,7 +30,7 @@ Update time covers synchronized optimizer steps. Active time includes validation
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T01 | trained | 0.872 | 0.796 | 53732 | 92.2 | 1.23 | 1.41 | 4.96 | 0.78 | 1.88 | 75 | 57.8 | 33.4 | — |
 | T37 | trained | 0.673 | 0.669 | 62060 | 93.2 | 0.72 | 0.99 | 4.53 | 0.95 | 1.98 | 76 | 58.4 | 15.6 | — |
-| T03 | partial | — | 0.011 | — | — | — | — | — | — | — | — | — | — | — |
+| T03 | trained | 0.222 | 0.222 | 197146 | 85.1 | 0.40 | 0.60 | 4.22 | 0.94 | 0.84 | 75 | 56.9 | — | — |
 | T05 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T07 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T09 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
