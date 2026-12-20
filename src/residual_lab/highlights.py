@@ -189,7 +189,13 @@ def held_out_findings(analysis):
         rows.extend([f"Test · {label}", text] for label, text in stories)
     transfer = []
     for family, label in FAMILIES.items():
-        for term, name in (("G", "standard minus hybrid"), ("J-MSAR", "hybrid minus MSAR")):
+        matched = {}
+        for term, name in (
+            ("G", "standard − hybrid"),
+            ("M-J", "mHC − hybrid"),
+            ("A-J", "AttnRes − hybrid"),
+            ("J-MSAR", "hybrid − MSAR"),
+        ):
             key = f"{family}.{term}"
             if not (item := web.get(key)):
                 continue
@@ -199,7 +205,9 @@ def held_out_findings(analysis):
             detail = " (mean ranking reversed from stories)" if flip else ""
             if opposite_signs(item):
                 detail += " (ranking changed across seeds)"
-            transfer.append(f"{label} ({seed_label(item)}), {name} {signed(item['mean'])}{detail}.")
+            matched.setdefault(seed_label(item), []).append(f"{name} {signed(item['mean'])}{detail}")
+        for seeds, pieces in matched.items():
+            transfer.append(f"{label} ({seeds}), " + ", ".join(pieces) + ".")
     if transfer:
         rows.append(["Test · FineWeb-Edu", "Positive favors the second design. " + " ".join(transfer)])
     return rows

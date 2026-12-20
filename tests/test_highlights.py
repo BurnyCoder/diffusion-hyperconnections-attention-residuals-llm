@@ -168,10 +168,12 @@ def test_held_out_prose_retains_matched_seeds_and_web_reversals():
             "masked.G": effect(0.1, 0.02, 0.18, 17),
             "masked.J-MSAR": effect(0.02, -0.02, 0.06, 17, 29),
             "masked.S": effect(-0.02, -0.03, -0.01, 17),
+            "block.M-J": effect(0.01, 0.01, 0.02, 17),
         },
         "transfer": {
             "masked.G": effect(0.15, 0.12, 0.18, 17),
             "masked.J-MSAR": effect(-0.09, -0.11, -0.07, 17, 29),
+            "block.M-J": effect(-0.04, -0.06, -0.02, 17),
         },
     }
     rows = dict(held_out_findings(measured))
@@ -181,9 +183,10 @@ def test_held_out_prose_retains_matched_seeds_and_web_reversals():
     assert "validation" not in masked
     web = rows["Test · FineWeb-Edu"]
     assert "0.15000" in web and "0.09000" in web
-    assert "reversed" in web
+    assert "mHC − hybrid −0.04000" in web and web.count("reversed") == 2
     # Never report a ranking reversal that mixes seed sets.
     measured["transfer"]["masked.J-MSAR"] = effect(-0.09, -0.11, -0.07, 17)
+    measured["transfer"]["block.M-J"] = effect(-0.04, -0.05, -0.03, 29)
     assert "reversed" not in dict(held_out_findings(measured))["Test · FineWeb-Edu"]
     assert not held_out_findings({})
 
