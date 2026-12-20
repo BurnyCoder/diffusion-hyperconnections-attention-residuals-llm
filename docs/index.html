@@ -25,6 +25,10 @@
 <h2 id="resultsTitle">Progress and key results</h2></div>
 <div class="links"><a href="#monitor">Training record ↓</a><a href="#runs">All runs ↓</a></div></div>
 <dl id="edition"></dl>
+<h3>Remaining training by seed</h3>
+<div class="table"><table id="seedProgress" aria-label="Training and evaluation progress by seed"></table></div>
+<p class="note">Forecasts use observed rates where possible. Training progress counts scheduled optimizer updates. Testing, publication and review take additional time.</p>
+<div class="links"><a href="#hardware">Measured hardware and energy ↓</a></div>
 <div class="links"><a href="#effects">Compare paired scores ↓</a><a id="ledger" href="#">Check the measurements ↗</a></div>
 </section>
 <section class="band" id="combinations" aria-labelledby="combinationTitle">
@@ -105,6 +109,12 @@
 <section class="band"><div class="split"><div><div class="eyebrow">03 &nbsp; / &nbsp; Token access</div><h2>What can the model see?</h2></div>
 <label>Training objective <select id="family"><option value="masked">Masked diffusion</option><option value="block">Block diffusion</option><option value="ar">Autoregressive</option></select></label></div>
 <div class="view"><div><p id="access"></p><p class="note">Select a query along this illustrative sequence. A highlighted square is an allowed attention key. Each numbered group represents one block. The experiment uses 16 tokens per block.</p></div><div><div id="tokens"></div><div class="legend"><span>■ Allowed</span><span>□ Hidden</span><span>◆ Query</span></div></div></div></section>
+<section class="band" id="hardware">
+<div class="eyebrow">Training cost</div><h2>Hardware and energy</h2>
+<p id="hardwareNote" class="note"></p>
+<div class="table"><table id="hardwareRows" aria-label="Measured resources by training run"></table></div>
+<div class="links"><a id="computeReport" href="#">Check the calculations ↗</a><a href="#runs">Planned runs ↓</a></div>
+</section>
 <section class="band" id="runs"><div class="split"><div><div class="eyebrow">04 &nbsp; / &nbsp; Results</div><h2>Run matrix</h2></div>
 <div class="selectors"><label>Seed <select id="seed"><option value="">All</option><option>17</option><option>29</option><option>43</option></select></label>
 <label>Family <select id="filter"><option value="">All</option><option value="masked">Masked</option><option value="block">Block</option><option value="ar">AR</option></select></label></div></div>

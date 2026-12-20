@@ -6,6 +6,7 @@ from html import escape
 from .art import LABELS
 from .combinations import KEY, LEAD, LIMIT, TITLE, html_combinations
 from .comparisons import STYLES, grouped, matched_story
+from .compute import HARDWARE_COLUMNS, HARDWARE_NOTE, SEED_COLUMNS, hardware_rows, seed_rows
 from .context import RESULTS, ROOT, STUDY, read
 from .denoising_art import TRACE, transcript
 from .mechanisms import intervention_figure
@@ -140,18 +141,35 @@ def manuscript(data, validation=None, profiles=None):
     <div class="callout">The earlier results motivate a comparison. The four-stream diffusion precedent used a mixture of permutations. The depth-attention precedent tested memorization at different block sizes with the same grouping. Neither determines the outcome for this hybrid. {link("reports/literature-review.md", "Literature review")}</div>""",
     )
     if data.get("highlights"):
-        findings = "".join(
-            f"<p><b>{escape(label)}</b> · {escape(statement)}</p>"
-            for label, statement in data["highlights"]
-        )
+        # Keep the operational record and the longer scientific comparisons readable at full coverage.
+        status, comparisons = [], []
+        section = status
+        for label, statement in data["highlights"]:
+            if label == "How to read validation":
+                section = comparisons
+            section.append(f"<p><b>{escape(label)}</b> · {escape(statement)}</p>")
         page(
-            "Research progress · matched comparisons",
-            f"""<h2>Progress and key results</h2><div class="edition">{findings}</div>
+            "Research progress · training and evaluation",
+            f"""<h2>Progress and key results</h2><div class="edition">{"".join(status)}</div>
+            <h3>Remaining training by seed</h3>
+            {html_table(SEED_COLUMNS, seed_rows(data, data["budget"]))}
+            <p class="note">Forecasts use observed rates where possible. Training progress counts scheduled optimizer updates. Held-out tests, review and publication have separate clocks. Appendix A lists measured hardware and energy by model.</p>
             <p class="note">{link("reports/progress.md", "Run ledger")} ·
             {link("reports/compute.md", "Time and energy assumptions")} ·
             {link("reports/validation-effects.md", "Matched validation contrasts")} ·
             {link("reports/endpoints.md", "Held-out endpoints")}</p>""",
         )
+        if comparisons:
+            page(
+                "Validation · matched comparisons",
+                f"""<h2>What changed on the monitored stories?</h2>
+                <div class="edition">{"".join(comparisons)}</div>
+                <p class="note">A gain equals standard loss minus hybrid loss. The interaction subtracts
+                both individual gains from the joint gain. A difference of gains compares the objectives
+                within matched seeds. The block comparison is secondary.
+                {link("reports/validation-effects.md", "All estimates, intervals and signs")} ·
+                {link("reports/preregistration.md", "Held-out decision rule")}</p>""",
+            )
     page(
         "Residual architectures",
         f"""
@@ -272,6 +290,25 @@ def manuscript(data, validation=None, profiles=None):
         <p>A deterministic prediction on the identical removed-fact prompt cannot get both right. Independent random choices have expected individual accuracy 50% and pair accuracy 25%. A strict tie counts as a miss. Pair bootstraps resample both contexts together.</p>
         <p>Only the correct candidate location appears in recall and in the two-fact location-change cases. A lexical preference can suffice. The container-change cases mention both candidate locations. We preserve the pooled result and show both subsets separately. {link("reports/reviews/06-reasoning-cues.md", "Prompt audit")}</p>
         <p class="note">{link("config/runs.csv", "Order and control codes")} · {link("reports/reviews/01-design.md", "Design review")} · {link("reports/amendments.md", "Amendments")}</p>""",
+        )
+    for seed in STUDY["seed_order"]:
+        measured = list(hardware_rows(data, data["budget"], seed))
+        if not measured:
+            continue
+        page(
+            f"Appendix A · Hardware · Seed {seed}",
+            f"""<h2>Training cost and hardware &nbsp;·&nbsp; seed {seed}</h2>
+            <p>{HARDWARE_NOTE}</p>
+            <div class="hardware">{html_table(HARDWARE_COLUMNS, measured)}</div>
+            <p>Energy estimates multiply the duration-weighted mean GPU power in watts by time spent
+            in synchronized optimizer updates in hours. These estimates cover activity on the device.
+            No electricity tariff is assumed.</p>
+            <p class="note">The GPU and host also serve other applications. Differences in thermal state,
+            publication work and storage stalls can affect comparisons. The scheduled checkpoint is
+            the final one even when an earlier measurement was better.
+            {link("reports/compute.md", "Calculation and time budget")} ·
+            {link("reports/progress.md", "Wall time and additional telemetry")} ·
+            {link("reports/amendments.md", "Restart history")}</p>""",
         )
     if TRACE.exists():
         sample = read(TRACE)

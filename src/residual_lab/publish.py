@@ -15,6 +15,7 @@ from huggingface_hub import CommitOperationAdd, HfApi
 
 from .combinations import markdown
 from .comparisons import validation_table
+from .compute import hardware, pace
 from .context import HOME, RESULTS, ROOT, RUNS, STUDY, digest, now, read, write
 from .highlights import markdown_summary
 from .parameters import span, summary
@@ -143,6 +144,8 @@ Each model has **{span(data["sizes"])} parameters**. This study compares full ma
 
 {markdown_summary(data["highlights"], f"{REPO}/blob/{sha}/reports/")}
 
+{pace(data)}
+
 [Paper](reports/paper.pdf) · [Interactive results]({PAGES}) · [Preregistration]({REPO}/blob/{sha}/reports/preregistration.md) · [Code at this revision]({REPO}/tree/{sha}) · [Collection]({COLLECTION})
 
 ### Watch the masked hybrid fill the gaps
@@ -162,6 +165,10 @@ Purple shows the original ending, hidden from the model. Orange tiles are new ch
 {results_table(data)}
 
 Loss is conditional negative log probability in nats per target token. Accuracy on a fact pair requires two correct decisions. The two tasks are short synthetic probes. Validation numbers are monitoring measurements. A dash indicates missing evidence.
+
+{hardware(data)}
+
+[How we estimate energy and time]({REPO}/blob/{sha}/reports/compute.md) · [Study progress and planned runs]({REPO}/blob/{sha}/reports/progress.md)
 
 ## Frozen models
 

@@ -102,14 +102,44 @@ def findings(effects):
                     )
         if sentences:
             rows.append([label, " ".join(sentences)])
-    if item := effects.get("D"):
-        lo, hi = item["ci"]
+    single = []
+    for family, label in FAMILIES.items():
+        if item := effects.get(f"{family}.B-A"):
+            lo, hi = item["ci"]
+            single.append(
+                f"{label} ({seed_label(item)}) {signed(item['mean'])} ({signed(lo)} to {signed(hi)})"
+            )
+    if single:
         rows.append(
             [
-                "Gain by objective",
-                f"On {seed_label(item)}, the masked gain minus the autoregressive gain was "
+                "AttnRes alone",
+                "Standard loss minus AttnRes loss on validation. Positive favors AttnRes. "
+                + ". ".join(single)
+                + ".",
+            ]
+        )
+    for key, title, comparison in (
+        ("D", "Gain by objective", "masked gain minus the autoregressive gain"),
+        ("block_D", "Block comparison", "block gain minus the autoregressive gain"),
+        ("three_way", "Three-way interaction", "masked interaction minus the autoregressive interaction"),
+        ("block_three_way", "Block interaction", "block interaction minus the autoregressive interaction"),
+    ):
+        if not (item := effects.get(key)):
+            continue
+        lo, hi = item["ci"]
+        direction = (
+            "The direction is uncertain."
+            if lo <= 0 <= hi
+            else (
+                "The document interval is above zero." if lo > 0 else "The document interval is below zero."
+            )
+        )
+        rows.append(
+            [
+                title,
+                f"On {seed_label(item)}, the {comparison} was "
                 f"{signed(item['mean'])} ({signed(lo)} to {signed(hi)}) on validation. "
-                "Positive values favor masked diffusion.",
+                f"{direction}",
             ]
         )
     return rows
@@ -133,7 +163,9 @@ def highlights(data, effects, budget):
     if budget["total"]:
         progress += (
             f" Saved updates cover {budget['updates']:,} of {budget['total']:,} "
-            f"({100 * budget['updates'] / budget['total']:.2f}%)."
+            f"({100 * budget['updates'] / budget['total']:.2f}%). "
+            f"{budget['total'] - budget['updates']:,} training updates remain "
+            f"({100 * (1 - budget['updates'] / budget['total']):.2f}%)."
         )
     rows = [[data["utc"][:16].replace("T", " ") + " UTC", progress]]
     if plain := takeaway(data, effects):
@@ -144,6 +176,14 @@ def highlights(data, effects, budget):
         work = description(r)
         if r["step"] is not None:
             work += f" has {r['step']:,} saved updates"
+            if r["validation"]:
+                latest = r["validation"][-1]
+                work += (
+                    f". At update {latest['step']:,}, validation loss was {latest['nll']:.5f} "
+                    f"and token accuracy was {100 * latest['accuracy']:.2f}%"
+                )
+        if r["id"] in budget["hours_left"]:
+            work += f". Estimated training left for this run is {60 * budget['hours_left'][r['id']]:.1f} minutes"
         if len(pending) > 1:
             work += f". Next in order is {description(pending[1])}"
         rows.append(["First unfinished training run", work + "."])
@@ -165,7 +205,9 @@ def highlights(data, effects, budget):
         rows.append(["Last completed training", last])
     cost = f"{budget['active']:.2f} active hours across completed runs. Local GPU, $0 cloud rental."
     if budget["kwh"] is not None:
-        cost += f" Sampled GPU energy during recorded updates was about {budget['kwh']:.3f} kWh."
+        cost += f" GPU energy during completed runs’ updates was about {budget['kwh']:.3f} kWh."
+    if budget["partial_kwh"] is not None:
+        cost += f" Partial runs add about {budget['partial_kwh']:.3f} kWh through their saved steps."
     if pending or budget["evaluation"]:
         cost += (
             f" Estimated training left is {budget['remaining']:.1f} h using observed rates and "

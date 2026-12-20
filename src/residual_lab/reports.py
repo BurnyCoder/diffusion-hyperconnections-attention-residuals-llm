@@ -6,6 +6,7 @@ from statistics import mean
 
 from .art import LABELS, figures
 from .context import RESULTS, ROOT, RUNS, STUDY, now, read
+from .monitoring import matching_status
 from .parameters import counts, span, summary
 
 REPORTS = ROOT / "reports"
@@ -46,6 +47,7 @@ def inventory():
         folder = RESULTS / config["id"]
         training = optional(folder / "train.json")
         validation = optional(folder / "status.json")
+        observed = training or matching_status(validation, optional(folder / "monitoring.json"))
         diagnostics = optional(folder / "diagnostics.json")
         evaluation = optional(folder / "evaluation.json")
         stage = (
@@ -82,16 +84,17 @@ def inventory():
             web=evaluation.get("transfer", {}).get("nll"),
             recall=evaluation.get("reasoning", {}).get("recall.intact", {}).get("both"),
             deduction=evaluation.get("reasoning", {}).get("deduction.intact", {}).get("both"),
-            tps=training.get("source_tps"),
-            gpu=training.get("gpu_pct", {}).get("mean"),
-            cpu=training.get("cpu_cores", {}).get("mean"),
-            vram=training.get("allocated_gib", {}).get("peak"),
-            reserved=training.get("reserved_gib", {}).get("peak"),
-            device=training.get("device_gib", {}).get("peak"),
-            temperature=training.get("temp_c", {}).get("peak"),
-            power=training.get("power_w", {}).get("mean"),
-            ram=training.get("ram_gib", {}).get("peak"),
-            tps_seconds=training.get("seconds"),
+            tps=observed.get("source_tps"),
+            gpu=observed.get("gpu_pct", {}).get("mean"),
+            cpu=observed.get("cpu_cores", {}).get("mean"),
+            vram=observed.get("allocated_gib", {}).get("peak"),
+            reserved=observed.get("reserved_gib", {}).get("peak"),
+            device=observed.get("device_gib", {}).get("peak"),
+            temperature=observed.get("temp_c", {}).get("peak"),
+            power=observed.get("power_w", {}).get("mean"),
+            ram=observed.get("ram_gib", {}).get("peak"),
+            host_ram=observed.get("host_ram_gib", {}).get("peak"),
+            tps_seconds=observed.get("seconds"),
             targets=training.get("targets"),
             processed=training.get("processed"),
             micro=validation.get("microbatch", int(config["microbatch"])),
@@ -195,6 +198,7 @@ def matrix(data):
                 LABELS[r["residual"]],
                 f"{data['sizes'][r['residual']]:,}",
                 r["stage"],
+                fmt(data["budget"]["hours_left"].get(r["id"]), 2),
                 fmt(r["projected_min"], 1),
                 r["eval_minutes"],
                 f"{minutes:.1f} / {minutes / 60:.2f}",
@@ -214,6 +218,7 @@ def matrix(data):
             "Residuals",
             "Parameters",
             "Status",
+            "Train h left",
             "Train min est.",
             "Eval min est.",
             "Total min / h est.",
@@ -275,6 +280,7 @@ def results_table(data, all_rows=False):
 
 def records(data):
     """Write individual experiment notes only for actual runs."""
+    from .compute import hardware, pace
     from .highlights import markdown_summary
 
     base = REPORTS / "experiments"
@@ -361,6 +367,10 @@ The generated continuation is sampled without reference answers. Its tokens can 
         "# Experiment index\n\n"
         + markdown_summary(data["highlights"], "../")
         + "\n\n"
+        + pace(data)
+        + "\n\n"
+        + hardware(data)
+        + "\n\n"
         + common
         + "\n\n"
         + results_table(data)
@@ -379,14 +389,17 @@ def generate():
     """Regenerate the public site, auditable research records, README and paper from the same data."""
     from .combinations import markdown, publish_table
     from .comparisons import diagnostics, validation_report, validation_table
+    from .compute import hardware, pace
     from .denoising_art import draw
     from .endpoints import publish_endpoints
     from .exposure import publish_exposure
     from .highlights import markdown_summary
+    from .monitoring import capture
     from .parameters import publish as publish_parameters
     from .probe_check import publish_structure
     from .publication import render
 
+    capture()
     data = inventory()
     publish_parameters(data)
     publish_table(ROOT)
@@ -400,12 +413,12 @@ def generate():
     render(data)
     records(data)
     short = schedule_note(data)
-    update = markdown_summary(data["highlights"], "") + "\n\n" + summary(data, "")
+    update = "\n\n".join([markdown_summary(data["highlights"], ""), pace(data), summary(data, "")])
     # Keep the original allowances and ordered schedule intact below the changing summary.
     path = REPORTS / "runs.md"
     marker = "<!-- original matrix -->"
     _, original = path.read_text(encoding="utf-8").split(marker, 1)
-    save(path, f"# Single run matrix\n\n{update}\n\n{marker}{original}")
+    save(path, f"# Single run matrix\n\n{update}\n\n{hardware(data)}\n\n{marker}{original}")
     intro = (ROOT / "templates/overview.md").read_text(encoding="utf-8")
     top = f"""## Evidence and figures
 
@@ -438,15 +451,20 @@ def generate():
     if data["trained"]:
         top += "\n![Measured training throughput and peak tensor allocation](docs/figures/training-efficiency.svg)\n\n"
     time_note = (
+        "Train h left uses observed rates for unfinished runs. The other estimates retain the original "
+        "timing scenario. Completed runs have a dash in the remaining-time column. "
         "¹ Observed hours count active training including validation and checkpoint intervals. "
         "Setup and replayed work after interruption are excluded. "
         "Estimated training minutes use the shared timing scenario or locked tier. The evaluation and "
         "VRAM columns are original allowances. See [measurements](reports/progress.md) for GPU, CPU and RAM. "
         "A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks)."
     )
-    lead = "\n\n".join([markdown_summary(data["highlights"]), validation_table(data), summary(data)])
+    lead = "\n\n".join(
+        [markdown_summary(data["highlights"]), validation_table(data), pace(data), summary(data)]
+    )
     overview = (
         intro.replace("{{SIZES}}", span(data["sizes"]))
+        .replace("{{HARDWARE}}", hardware(data))
         .replace("{{STATUS}}", top)
         .replace("<!-- combinations -->", lead + "\n\n<!-- combinations -->")
     )
@@ -477,6 +495,8 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
                 fmt(r["device"], 2),
                 fmt(r["cpu"], 2),
                 fmt(r["ram"], 2),
+                fmt(r["host_ram"], 2),
+                fmt(data["budget"]["watt_hours"].get(r["id"]), 2),
                 fmt(r["temperature"], 0),
                 fmt(r["power"], 1),
                 fmt(r["intervention_seconds"], 1),
@@ -496,6 +516,8 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
             "Device GiB",
             "CPU cores",
             "Peak RSS GiB",
+            "System RAM GiB",
+            "GPU Wh",
             "Peak °C",
             "Mean W",
             "Controls s",
@@ -559,6 +581,8 @@ Update time covers synchronized optimizer steps. Active time includes validation
 
 ## Resources per run
 
+System RAM covers all processes. GPU Wh estimates whole-device energy during synchronized optimizer updates. [Time and energy calculations](compute.md) separate partial runs from completed ones.
+
 {resources}
 
 [Ordered training and evaluation matrix](../README.md#ordered-run-matrix) · [Original timing assumptions](runs.md) · [Study ledger](experiments/experiments.md)
@@ -574,6 +598,8 @@ Update time covers synchronized optimizer steps. Active time includes validation
         + markdown()
         + "\n\n"
         + validation_table(data)
+        + "\n\n"
+        + hardware(data)
         + "\n\n[Matched examples](validation.md) · [Validation control intervals](interventions.md) · [All held-out outcomes](endpoints.md)"
         + "\n\n## Current measurements\n\n"
         + results_table(data)

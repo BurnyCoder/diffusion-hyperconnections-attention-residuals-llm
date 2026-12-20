@@ -14,6 +14,8 @@ This is the first validation prompt and the unedited output of the masked hybrid
 
 [Pause or step through the animation](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) · [Read each round as text](reports/denoising.md) · [Recorded inputs and output](results/examples/T01-confidence4.json) · [How to reproduce it](docs/guide.md#trace-a-masked-continuation) · [Progress and results](#progress-and-key-results)
 
+[Remaining time by seed](#remaining-training-by-seed) · [Training hardware and energy](#measured-training-time-hardware-and-energy) · [All scheduled runs](#ordered-run-matrix)
+
 <!-- combinations -->
 ## Diffusion LLM + mHC + Attention Residuals
 
@@ -69,6 +71,8 @@ Against the [standard block baseline](reports/reviews/17-T10.md), both the hybri
 
 On the first seed, [AttnRes alone](reports/reviews/18-T11.md) reduced validation loss relative to standard residuals in both diffusion models. Its most likely token was correct slightly more often in block diffusion and less often in masked diffusion. Increasing the probability of the right answer does not always make it the model’s first choice.
 
+In [autoregression on that same seed](reports/reviews/23-T04.md), AttnRes alone took nearly twice as long as standard residuals. Its final loss was slightly higher and the paired interval included zero. Replacing the trained depth weights with equal weights was much more damaging. A trained model can depend on a mechanism even when a simpler model learns just as well.
+
 In the [first complete block comparison](reports/reviews/19-block-seed-17.md), the hybrid had the lowest average validation loss. Its lead over mHC alone was uncertain, and combining the methods gave less than the sum of their individual gains. Some [mHC mixing matrices](reports/interventions.md) still had columns that summed to far more or less than one after normalization. The constraint is approximate.
 
 The [first autoregressive hybrid](reports/reviews/20-T08.md) predicted the reference continuations better than either diffusion hybrid. It also learned from more target tokens and trained directly on next-token prediction. To measure how much the combined design helps, we compare each hybrid with its own standard baseline.
@@ -78,6 +82,8 @@ An architecture may need fewer stories and still take longer to train. We compar
 On the [first masked seed](reports/trajectories.md#time-to-the-standard-models-final-loss), every alternative reached that loss after seeing fewer tokens. All took longer on this GPU. The curves below show loss reduction relative to standard residuals. Above zero favors the alternative. The initial dip for MSAR and AttnRes reversed as training continued.
 
 ![Change in validation loss relative to standard residuals at equal training exposure](docs/figures/validation-gains.svg)
+
+{{HARDWARE}}
 
 ## Reproduce the corpus
 
