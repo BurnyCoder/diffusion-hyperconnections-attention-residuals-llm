@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T20:41:13.412+00:00",
+  "utc": "2026-12-20T20:43:57.784+00:00",
   "runs": [
     {
       "order": "1",
@@ -3718,7 +3718,7 @@
       "accumulation": "4",
       "vram_gib": "3.25",
       "extras": "C I",
-      "stage": "trained",
+      "stage": "evaluated",
       "step": 16384,
       "parameters": 6542664,
       "projected_min": 113.4368221860379,
@@ -4090,10 +4090,10 @@
           "elapsed": 3956.2289461000037
         }
       ],
-      "test": null,
-      "web": null,
-      "recall": null,
-      "deduction": null,
+      "test": 1.830310148011477,
+      "web": 6.106504070444734,
+      "recall": 0.7265625,
+      "deduction": 0.37109375,
       "tps": 36588.6181293732,
       "gpu": 94.3174438303849,
       "cpu": 0.813906211105303,
@@ -4113,7 +4113,8 @@
       },
       "swap": null,
       "intervention_seconds": 3.3940294999993057,
-      "eval_seconds": null,
+      "eval_seconds": 107.99129350000294,
+      "eval_started": "2026-12-20T20:42:04.213+00:00",
       "replay_exact": true
     },
     {
@@ -11164,7 +11165,7 @@
     "mhc": 6542664
   },
   "trained": 25,
-  "evaluated": 9,
+  "evaluated": 10,
   "updates": 16384,
   "repo": "https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm",
   "collection": "https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2",
@@ -11290,6 +11291,23 @@
         ],
         "documents": 2048
       },
+      "block.M-J": {
+        "mean": 0.0074023844445695805,
+        "ci": [
+          0.0025783267247903633,
+          0.012331817223540589
+        ],
+        "decision": "incomplete",
+        "by_seed": {
+          "17": 0.0074023844445695805
+        },
+        "sd": null,
+        "range": [
+          0.0074023844445695805,
+          0.0074023844445695805
+        ],
+        "documents": 2048
+      },
       "block.A-J": {
         "mean": 0.027147468052313273,
         "ci": [
@@ -11304,6 +11322,23 @@
         "range": [
           0.027147468052313273,
           0.027147468052313273
+        ],
+        "documents": 2048
+      },
+      "block.S": {
+        "mean": -0.013277520324264255,
+        "ci": [
+          -0.020640043906770857,
+          -0.006115796252044034
+        ],
+        "decision": "incomplete",
+        "by_seed": {
+          "17": -0.013277520324264255
+        },
+        "sd": null,
+        "range": [
+          -0.013277520324264255,
+          -0.013277520324264255
         ],
         "documents": 2048
       },
@@ -11462,6 +11497,23 @@
         ],
         "documents": 1024
       },
+      "block.M-J": {
+        "mean": -0.043855599255872235,
+        "ci": [
+          -0.05811823248268553,
+          -0.029631242261696274
+        ],
+        "decision": "incomplete",
+        "by_seed": {
+          "17": -0.043855599255872235
+        },
+        "sd": null,
+        "range": [
+          -0.043855599255872235,
+          -0.043855599255872235
+        ],
+        "documents": 1024
+      },
       "block.A-J": {
         "mean": 0.02263992986843988,
         "ci": [
@@ -11476,6 +11528,23 @@
         "range": [
           0.02263992986843988,
           0.02263992986843988
+        ],
+        "documents": 1024
+      },
+      "block.S": {
+        "mean": -0.03328567152381856,
+        "ci": [
+          -0.054732345623528376,
+          -0.012473491245506719
+        ],
+        "decision": "incomplete",
+        "by_seed": {
+          "17": -0.03328567152381856
+        },
+        "sd": null,
+        "range": [
+          -0.03328567152381856,
+          -0.03328567152381856
         ],
         "documents": 1024
       },
@@ -11634,6 +11703,23 @@
         ],
         "documents": 289
       },
+      "block.M-J": {
+        "mean": -0.05463388416495108,
+        "ci": [
+          -0.08056005890951251,
+          -0.02889170482946979
+        ],
+        "decision": "incomplete",
+        "by_seed": {
+          "17": -0.05463388416495108
+        },
+        "sd": null,
+        "range": [
+          -0.05463388416495108,
+          -0.05463388416495108
+        ],
+        "documents": 289
+      },
       "block.A-J": {
         "mean": 0.013791251538060953,
         "ci": [
@@ -11648,6 +11734,23 @@
         "range": [
           0.013791251538060953,
           0.013791251538060953
+        ],
+        "documents": 289
+      },
+      "block.S": {
+        "mean": -0.035187143809300235,
+        "ci": [
+          -0.07196102612238185,
+          0.0005713528450852171
+        ],
+        "decision": "incomplete",
+        "by_seed": {
+          "17": -0.035187143809300235
+        },
+        "sd": null,
+        "range": [
+          -0.035187143809300235,
+          -0.035187143809300235
         ],
         "documents": 289
       },
@@ -11687,7 +11790,7 @@
       }
     }
   },
-  "current": "T11",
+  "current": "T12",
   "pending": null,
   "plan": {
     "utc": "2026-12-20T00:16:08.038+00:00",
@@ -12273,7 +12376,7 @@
     "block_multiplier": 1.9268246415689558,
     "matched_designs": 5,
     "pilot_fallback": 0.0,
-    "evaluation": 16.583333333333332,
+    "evaluation": 15.0,
     "observed": 25,
     "watt_hours": {
       "T01": 40.12351918415948,
@@ -12334,8 +12437,8 @@
     "median_gap": 2.8728083333333334,
     "queue_hours": 0,
     "evaluation_timing": {
-      "measured_min": 16.78953846166672,
-      "pending": 16,
+      "measured_min": 18.589393353333435,
+      "pending": 15,
       "matched_min": {
         "T13": 2.9371768733333736,
         "T39": 2.2087681066666844,
@@ -12345,11 +12448,12 @@
         "T21": 2.111858031666634,
         "T44": 1.8715512316666718,
         "T22": 1.2150468683333504,
-        "T23": 1.4181612516666064
+        "T23": 1.4181612516666064,
+        "T24": 1.7998548916667156
       },
-      "fallback_min": 290.0,
-      "median_gap_min": 0.89314731250003,
-      "queue_min": 320.18674814916716
+      "fallback_min": 100.0,
+      "median_gap_min": 0.8953531316666494,
+      "queue_min": 131.12433719666652
     }
   },
   "coverage": {
@@ -12366,7 +12470,7 @@
       [
         "17",
         "15/15",
-        "9/15",
+        "10/15",
         "0",
         "245,760",
         "0.0",
@@ -12763,8 +12867,8 @@
   },
   "highlights": [
     [
-      "2026-12-20 20:41 UTC",
-      "25 of 25 active runs trained, 25 checked, 9 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
+      "2026-12-20 20:43 UTC",
+      "25 of 25 active runs trained, 25 checked, 10 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
     ],
     [
       "Held-out question",
@@ -12772,7 +12876,7 @@
     ],
     [
       "Latest held-out scores",
-      "T11 (block diffusion, AttnRes, seed 17) reached 1.85006 nats per token on TinyStories and 6.17300 on FineWeb-Edu. Both answers were correct for 54.3% of recall pairs and 35.5% of deduction pairs."
+      "T12 (block diffusion, mHC, seed 17) reached 1.83031 nats per token on TinyStories and 6.10650 on FineWeb-Edu. Both answers were correct for 72.7% of recall pairs and 37.1% of deduction pairs."
     ],
     [
       "What we see on validation",
@@ -12784,7 +12888,7 @@
     ],
     [
       "First pending evaluation",
-      "T12 (block diffusion, mHC, seed 17). 16 evaluations left."
+      "T08 (autoregression, Direct hybrid, seed 17). 15 evaluations left."
     ],
     [
       "Last completed training",
@@ -12796,11 +12900,11 @@
     ],
     [
       "Held-out timing",
-      "Completed evaluations took 16.8 min excluding gaps. About 306.8 min of evaluation remain using matched times for 9 of 16 jobs and planned minutes for the rest. Including typical gaps gives 5.34 h from the next start."
+      "Completed evaluations took 18.6 min excluding gaps. About 118.6 min of evaluation remain using matched times for 10 of 15 jobs and planned minutes for the rest. Including typical gaps gives 2.19 h from the next start."
     ],
     [
       "Time remaining",
-      "Held-out evaluation has a separate 16.6 h allowance. Final review and publication take additional time."
+      "Held-out evaluation has a separate 15.0 h allowance. Final review and publication take additional time."
     ],
     [
       "How to read validation",
@@ -12865,9 +12969,9 @@
         "TinyStories",
         "Block",
         "+0.04783 (1)",
-        "—",
+        "+0.00740 (1)",
         "+0.02715 (1)",
-        "—",
+        "−0.01328 (1)",
         "−0.01719 (1)",
         "+0.00996 (1)"
       ],
@@ -12885,9 +12989,9 @@
         "FineWeb-Edu",
         "Block",
         "+0.01207 (1)",
-        "—",
+        "−0.04386 (1)",
         "+0.02264 (1)",
-        "—",
+        "−0.03329 (1)",
         "−0.01639 (1)",
         "+0.00625 (1)"
       ],
@@ -12905,9 +13009,9 @@
         "FineWeb-Edu · ASCII",
         "Block",
         "−0.00566 (1)",
-        "—",
+        "−0.05463 (1)",
         "+0.01379 (1)",
-        "—",
+        "−0.03519 (1)",
         "+0.00842 (1)",
         "+0.02221 (1)"
       ]
