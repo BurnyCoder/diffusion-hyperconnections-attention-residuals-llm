@@ -2,7 +2,7 @@
 
 ## Progress and key results
 
-**2026-12-20 08:55 UTC** · 10 of 45 trained, 35 training runs left. Validation checks on frozen weights finished for 10 models. 0 of 45 held-out evaluations complete. Saved updates cover 163,840 of 737,280 (22.22%).
+**2026-12-20 08:57 UTC** · 10 of 45 trained, 35 training runs left. Validation checks on frozen weights finished for 10 models. 0 of 45 held-out evaluations complete. Saved updates cover 163,840 of 737,280 (22.22%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
@@ -20,22 +20,22 @@
 
 **Block diffusion** · For seed 17, hybrid loss was 0.04417 (+0.03026 to +0.05842) lower than standard residuals, 0.00315 (−0.00938 to +0.01551) lower than mHC alone, 0.01487 (+0.00063 to +0.02888) lower than AttnRes alone and 0.01940 (+0.00486 to +0.03402) lower than MSAR. The joint gain fell short of the sum of the separate gains by 0.02615 (+0.00663 to +0.04580).
 
-[Progress and hardware](../progress.md) · [Time assumptions](../compute.md) · [Paired validation scores](../validation-effects.md) · [All held-out results](../endpoints.md)
+[Progress and hardware](../progress.md) · [Model sizes](../parameters.md) · [Time assumptions](../compute.md) · [Paired validation scores](../validation-effects.md) · [All held-out results](../endpoints.md)
 
 Loss is the mean negative log probability of the hidden reference tokens. A pair counts as correct only when both answers follow the changed fact. A dash means unmeasured.
 
-| Model | Seed | Family | Residuals | Update | Val. NLL ↓ | Val. acc. ↑ | Test NLL ↓ | Web NLL ↓ | Recall pair ↑ | Deduction pair ↑ | Source tok/s | Peak GiB |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 17 | Masked | Direct hybrid | 16384 | 2.0030 | 52.5% | — | — | — | — | 53732 | 1.23 |
-| T37 | 17 | Masked | MSAR | 16384 | 1.9926 | 52.9% | — | — | — | — | 62060 | 0.72 |
-| T03 | 17 | Masked | Standard | 16384 | 2.0389 | 52.3% | — | — | — | — | 197146 | 0.40 |
-| T05 | 17 | Masked | AttnRes | 16384 | 2.0179 | 52.0% | — | — | — | — | 101975 | 0.72 |
-| T07 | 17 | Masked | mHC | 16384 | 2.0044 | 52.5% | — | — | — | — | 77878 | 0.87 |
-| T09 | 17 | Block | Direct hybrid | 16384 | 1.7903 | 56.4% | — | — | — | — | 24859 | 2.16 |
-| T43 | 17 | Block | MSAR | 16384 | 1.8097 | 56.1% | — | — | — | — | 32040 | 0.72 |
-| T10 | 17 | Block | Standard | 16384 | 1.8345 | 55.4% | — | — | — | — | 113654 | 0.60 |
-| T11 | 17 | Block | AttnRes | 16384 | 1.8052 | 55.5% | — | — | — | — | 50326 | 1.25 |
-| T12 | 17 | Block | mHC | 16384 | 1.7935 | 56.2% | — | — | — | — | 36589 | 1.50 |
+| Model | Seed | Family | Residuals | Parameters | Update | Val. NLL ↓ | Val. acc. ↑ | Test NLL ↓ | Web NLL ↓ | Recall pair ↑ | Deduction pair ↑ | Source tok/s | Peak GiB |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T01 | 17 | Masked | Direct hybrid | 6,547,464 | 16384 | 2.0030 | 52.5% | — | — | — | — | 53732 | 1.23 |
+| T37 | 17 | Masked | MSAR | 6,298,675 | 16384 | 1.9926 | 52.9% | — | — | — | — | 62060 | 0.72 |
+| T03 | 17 | Masked | Standard | 6,099,648 | 16384 | 2.0389 | 52.3% | — | — | — | — | 197146 | 0.40 |
+| T05 | 17 | Masked | AttnRes | 6,104,448 | 16384 | 2.0179 | 52.0% | — | — | — | — | 101975 | 0.72 |
+| T07 | 17 | Masked | mHC | 6,542,664 | 16384 | 2.0044 | 52.5% | — | — | — | — | 77878 | 0.87 |
+| T09 | 17 | Block | Direct hybrid | 6,547,464 | 16384 | 1.7903 | 56.4% | — | — | — | — | 24859 | 2.16 |
+| T43 | 17 | Block | MSAR | 6,298,675 | 16384 | 1.8097 | 56.1% | — | — | — | — | 32040 | 0.72 |
+| T10 | 17 | Block | Standard | 6,099,648 | 16384 | 1.8345 | 55.4% | — | — | — | — | 113654 | 0.60 |
+| T11 | 17 | Block | AttnRes | 6,104,448 | 16384 | 1.8052 | 55.5% | — | — | — | — | 50326 | 1.25 |
+| T12 | 17 | Block | mHC | 6,542,664 | 16384 | 1.7935 | 56.2% | — | — | — | — | 36589 | 1.50 |
 
 - [T01 · Masked · Direct hybrid · seed 17](T01/experiment.md) · [Observations](T01/learnings.md)
 - [T37 · Masked · MSAR · seed 17](T37/experiment.md) · [Observations](T37/learnings.md)

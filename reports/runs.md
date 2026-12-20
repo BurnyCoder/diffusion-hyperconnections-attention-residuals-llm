@@ -2,7 +2,7 @@
 
 ## Progress and key results
 
-**2026-12-20 08:55 UTC** · 10 of 45 trained, 35 training runs left. Validation checks on frozen weights finished for 10 models. 0 of 45 held-out evaluations complete. Saved updates cover 163,840 of 737,280 (22.22%).
+**2026-12-20 08:57 UTC** · 10 of 45 trained, 35 training runs left. Validation checks on frozen weights finished for 10 models. 0 of 45 held-out evaluations complete. Saved updates cover 163,840 of 737,280 (22.22%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
@@ -20,7 +20,21 @@
 
 **Block diffusion** · For seed 17, hybrid loss was 0.04417 (+0.03026 to +0.05842) lower than standard residuals, 0.00315 (−0.00938 to +0.01551) lower than mHC alone, 0.01487 (+0.00063 to +0.02888) lower than AttnRes alone and 0.01940 (+0.00486 to +0.03402) lower than MSAR. The joint gain fell short of the sum of the separate gains by 0.02615 (+0.00663 to +0.04580).
 
-[Progress and hardware](progress.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md)
+[Progress and hardware](progress.md) · [Model sizes](parameters.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md)
+
+## Model sizes
+
+A parameter is a number the model can learn. Each row gives the count for **one model**. The same design has the same size across masked diffusion, block diffusion, autoregression and all seeds. Each run trains its own weights.
+
+| Residual design | Parameters | Extra vs. standard | Increase |
+| --- | --- | --- | --- |
+| Standard | 6,099,648 | 0 | Baseline |
+| AttnRes | 6,104,448 | +4,800 | +0.08% |
+| MSAR | 6,298,675 | +199,027 | +3.26% |
+| mHC | 6,542,664 | +443,016 | +7.26% |
+| Direct hybrid | 6,547,464 | +447,816 | +7.34% |
+
+The hybrid has more parameters than the standard model, so a gain could reflect the extra capacity as well as how the model uses it. [How we counted tied weights](parameters.md) · [Run order](runs.md)
 
 <!-- original matrix -->
 The [compute report](compute.md) gives two estimates of training time remaining, the per-seed breakdown and GPU energy during recorded updates. The [live monitor](http://127.0.0.1:8765/#monitor) shows the current update and resource readings.

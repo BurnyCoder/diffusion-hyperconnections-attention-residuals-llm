@@ -69,6 +69,8 @@ Against the [standard block baseline](reports/reviews/17-T10.md), both the hybri
 
 On the first seed, [AttnRes alone](reports/reviews/18-T11.md) reduced validation loss relative to standard residuals in both diffusion models. Its most likely token was correct slightly more often in block diffusion and less often in masked diffusion. Increasing the probability of the right answer does not always make it the model’s first choice.
 
+In the [first complete block comparison](reports/reviews/19-block-seed-17.md), the hybrid had the lowest average validation loss. Its lead over mHC alone was uncertain, and combining the methods gave less than the sum of their individual gains. Some [mHC mixing matrices](reports/interventions.md) still had columns that summed to far more or less than one after normalization. The constraint is approximate.
+
 An architecture may need fewer stories and still take longer to train. We compare losses after the same number of source tokens, following [Wang’s BabyLM study](https://aclanthology.org/2026.babylm-main.68.pdf#page=5). The [timing table](reports/trajectories.md) also shows when each model first matched its baseline’s final validation loss. This exploratory comparison uses scheduled measurements and leaves the training duration unchanged.
 
 On the [first masked seed](reports/trajectories.md#time-to-the-standard-models-final-loss), every alternative reached that loss after seeing fewer tokens. All took longer on this GPU. The curves below show loss reduction relative to standard residuals. Above zero favors the alternative. The initial dip for MSAR and AttnRes reversed as training continued.

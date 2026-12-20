@@ -1,10 +1,10 @@
 # Research progress
 
-Snapshot 2026-12-20T08:55:44.140+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T08:57:11.725+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 ## Progress and key results
 
-**2026-12-20 08:55 UTC** · 10 of 45 trained, 35 training runs left. Validation checks on frozen weights finished for 10 models. 0 of 45 held-out evaluations complete. Saved updates cover 163,840 of 737,280 (22.22%).
+**2026-12-20 08:57 UTC** · 10 of 45 trained, 35 training runs left. Validation checks on frozen weights finished for 10 models. 0 of 45 held-out evaluations complete. Saved updates cover 163,840 of 737,280 (22.22%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
@@ -22,7 +22,21 @@ Snapshot 2026-12-20T08:55:44.140+00:00. [Local monitor](http://127.0.0.1:8765/) 
 
 **Block diffusion** · For seed 17, hybrid loss was 0.04417 (+0.03026 to +0.05842) lower than standard residuals, 0.00315 (−0.00938 to +0.01551) lower than mHC alone, 0.01487 (+0.00063 to +0.02888) lower than AttnRes alone and 0.01940 (+0.00486 to +0.03402) lower than MSAR. The joint gain fell short of the sum of the separate gains by 0.02615 (+0.00663 to +0.04580).
 
-[Progress and hardware](progress.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md)
+[Progress and hardware](progress.md) · [Model sizes](parameters.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md)
+
+## Model sizes
+
+A parameter is a number the model can learn. Each row gives the count for **one model**. The same design has the same size across masked diffusion, block diffusion, autoregression and all seeds. Each run trains its own weights.
+
+| Residual design | Parameters | Extra vs. standard | Increase |
+| --- | --- | --- | --- |
+| Standard | 6,099,648 | 0 | Baseline |
+| AttnRes | 6,104,448 | +4,800 | +0.08% |
+| MSAR | 6,298,675 | +199,027 | +3.26% |
+| mHC | 6,542,664 | +443,016 | +7.26% |
+| Direct hybrid | 6,547,464 | +447,816 | +7.34% |
+
+The hybrid has more parameters than the standard model, so a gain could reflect the extra capacity as well as how the model uses it. [How we counted tied weights](parameters.md) · [Run order](runs.md)
 
 ## Scheduling assumptions
 
@@ -40,16 +54,16 @@ Update time covers synchronized optimizer steps. Active time includes validation
 
 | Run | Parameters | Source tokens | Processed tokens | Prediction targets | Update min | Active min | Wall min |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 6547464 | 134217728 | 134217728 | 67577983 | 41.63 | 47.77 | 52.31 |
-| T37 | 6298675 | 134217728 | 134217728 | 67577983 | 36.05 | 40.16 | 40.35 |
-| T03 | 6099648 | 134217728 | 134217728 | 67577983 | 11.35 | 13.30 | 13.33 |
-| T05 | 6104448 | 134217728 | 134217728 | 67577983 | 21.94 | 24.95 | 25.01 |
-| T07 | 6542664 | 134217728 | 134217728 | 67577983 | 28.72 | 32.37 | 32.43 |
-| T09 | 6547464 | 134217728 | 268435456 | 71312329 | 89.99 | 96.04 | 96.13 |
-| T43 | 6298675 | 134217728 | 268435456 | 71312329 | 69.82 | 77.50 | 85.80 |
-| T10 | 6099648 | 134217728 | 268435456 | 71312329 | 19.68 | 22.10 | 22.12 |
-| T11 | 6104448 | 134217728 | 268435456 | 71312329 | 44.45 | 48.17 | 48.21 |
-| T12 | 6542664 | 134217728 | 268435456 | 71312329 | 61.14 | 65.94 | 66.03 |
+| T01 | 6,547,464 | 134217728 | 134217728 | 67577983 | 41.63 | 47.77 | 52.31 |
+| T37 | 6,298,675 | 134217728 | 134217728 | 67577983 | 36.05 | 40.16 | 40.35 |
+| T03 | 6,099,648 | 134217728 | 134217728 | 67577983 | 11.35 | 13.30 | 13.33 |
+| T05 | 6,104,448 | 134217728 | 134217728 | 67577983 | 21.94 | 24.95 | 25.01 |
+| T07 | 6,542,664 | 134217728 | 134217728 | 67577983 | 28.72 | 32.37 | 32.43 |
+| T09 | 6,547,464 | 134217728 | 268435456 | 71312329 | 89.99 | 96.04 | 96.13 |
+| T43 | 6,298,675 | 134217728 | 268435456 | 71312329 | 69.82 | 77.50 | 85.80 |
+| T10 | 6,099,648 | 134217728 | 268435456 | 71312329 | 19.68 | 22.10 | 22.12 |
+| T11 | 6,104,448 | 134217728 | 268435456 | 71312329 | 44.45 | 48.17 | 48.21 |
+| T12 | 6,542,664 | 134217728 | 268435456 | 71312329 | 61.14 | 65.94 | 66.03 |
 
 ## Resources per run
 
