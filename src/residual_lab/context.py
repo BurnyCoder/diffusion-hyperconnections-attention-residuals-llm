@@ -60,7 +60,19 @@ def write(path, value):
         encoding="utf-8",
         newline="\n",
     )
-    os.replace(temp, path)
+    # A Windows reader can briefly block replacement without FILE_SHARE_DELETE.
+    # https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew
+    for delay in (0, 0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 0.64):
+        if delay:
+            time.sleep(delay)
+        try:
+            os.replace(temp, path)
+            return
+        except PermissionError:
+            if delay == 0.64:
+                if path.name != "live.json":
+                    raise
+                logging.warning("Reader blocked live display update. Keeping prior snapshot.")
 
 
 def digest(path):
