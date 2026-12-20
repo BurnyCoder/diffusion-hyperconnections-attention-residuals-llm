@@ -74,6 +74,37 @@ def test_two_forecasts_and_energy():
     assert info["observed"] == 2
 
 
+def test_training_gaps_and_energy_use_only_matched_finished_runs():
+    """Include between-run time once. A partial checkpoint cannot supply its own energy rate."""
+    jobs = [
+        job("masked", 17, hours=1, step=100, stage="trained"),
+        job("block", 17, hours=2, step=100, stage="trained"),
+        job("masked", 29, hours=1, step=100, stage="trained"),
+        job("block", 29, hours=1, step=50, stage="partial"),
+        job("masked", 43),
+        job("block", 43),
+    ]
+    for r, start, end in zip(
+        jobs[:3], ("01:00", "02:05", "04:20"), ("02:00", "04:05", "05:20"), strict=True
+    ):
+        r.update(started=f"2026-12-20T{start}:00Z", exported=f"2026-12-20T{end}:00Z")
+    jobs[3]["power"] = 100
+    info = resources(dict(runs=jobs, updates=100))
+    assert info["gap_minutes"] == [5, 15]
+    assert info["median_gap"] == 10
+    assert info["queue_hours"] == pytest.approx(4 + 20 / 60)
+    assert info["forecast_kwh"] == pytest.approx((0.5 + 1 + 1) * 0.025)
+    # No power forecast until every pending design has at least one matched observation.
+    jobs.append(job("ar", 43))
+    assert resources(dict(runs=jobs, updates=100))["forecast_kwh"] is None
+    # The final model has no additional handoff before its export.
+    last = resources(dict(runs=jobs[:4], updates=100))
+    assert last["queue_hours"] == 1
+    done = resources(dict(runs=jobs[:3], updates=100))
+    assert done["queue_hours"] == 0
+    assert done["forecast_kwh"] == 0
+
+
 def test_cross_family_is_an_explicit_fallback():
     """A first block measurement can scale a different residual design, not replace actual data."""
     jobs = [

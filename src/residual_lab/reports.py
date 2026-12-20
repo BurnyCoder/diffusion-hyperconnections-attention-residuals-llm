@@ -79,6 +79,8 @@ def inventory():
             projected_min=expected,
             hours=None if seconds is None else seconds / 3600,
             wall_hours=None if wall is None else wall / 3600,
+            started=training.get("started"),
+            exported=training.get("utc"),
             validation=panels,
             test=evaluation.get("test", {}).get("nll"),
             web=evaluation.get("transfer", {}).get("nll"),

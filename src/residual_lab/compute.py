@@ -5,11 +5,44 @@ Unit conversion https://www.eia.gov/energyexplained/electricity/measuring-electr
 """
 
 from collections import defaultdict
-from statistics import mean
+from datetime import datetime
+from statistics import mean, median
 
 from .art import LABELS
 from .context import write
 from .reports import fmt, forecast, save, table
+
+
+def queue_estimate(rows, remaining):
+    """A serial queue with k outstanding jobs has k−1 gaps before its final weight export."""
+    gaps = []
+    for left, right in zip(rows, rows[1:], strict=False):
+        if left.get("exported") and right.get("started"):
+            delta = datetime.fromisoformat(right["started"]) - datetime.fromisoformat(left["exported"])
+            if delta.total_seconds() < 0:
+                raise ValueError("Overlapping runs in a serial training schedule")
+            gaps.append(delta.total_seconds() / 60)
+    typical = median(gaps) if gaps else None
+    hours = sum(remaining.values())
+    if len(remaining) > 1:
+        hours = hours + (len(remaining) - 1) * typical / 60 if gaps else None
+    return dict(gap_minutes=gaps, median_gap=typical, queue_hours=hours)
+
+
+def remaining_energy(rows, energy, remaining, updates):
+    """Scale completed watt-hours by the remaining fraction for the exact same configuration."""
+    means = defaultdict(list)
+    for r in rows:
+        if r["id"] in energy and r["id"] not in remaining:
+            means[r["family"], r["residual"]].append(energy[r["id"]])
+    total = 0.0
+    for r in rows:
+        if r["id"] in remaining:
+            matched = means.get((r["family"], r["residual"]))
+            if not updates or not matched:
+                return None
+            total += mean(matched) * (1 - (r["step"] or 0) / updates)
+    return total / 1000
 
 
 def resources(data):
@@ -68,6 +101,8 @@ def resources(data):
         watt_hours=energy,
         kwh=sum(measured) / 1000 if measured else None,
         partial_kwh=sum(interim) / 1000 if interim else None,
+        forecast_kwh=remaining_energy(rows, energy, remaining, n),
+        **queue_estimate(rows, remaining),
     )
 
 
@@ -168,6 +203,30 @@ def publish_resources(data, directory):
     write(directory / "results/compute.json", info)
     breakdown = pace(data)
     energy = f"{info['kwh']:.4f} kWh" if info["kwh"] is not None else "unavailable"
+    gaps = info["gap_minutes"]
+    elapsed = ""
+    if gaps:
+        elapsed = (
+            f"The median gap between a weight export and the next training start was **{median(gaps):.2f} minutes** "
+            f"over {len(gaps)} consecutive pairs of completed runs (range {min(gaps):.2f}–{max(gaps):.2f} min). "
+            "These intervals can include validation controls, publication, setup, review and other delays. "
+            "We subtract the two UTC timestamps in adjacent [training records](../results/) and use the "
+            "[median](https://docs.python.org/3/library/statistics.html#statistics.median) as a typical gap. "
+        )
+        if info["hours_left"]:
+            elapsed += (
+                f"Adding {len(info['hours_left']) - 1} such gaps to remaining active training gives "
+                f"**{info['queue_hours']:.2f} hours to the last export** assuming immediate work on the first "
+                "unfinished run. This scenario excludes new interruptions, final release and held-out work."
+            )
+    estimate = ""
+    if info["forecast_kwh"] is not None and info["hours_left"]:
+        estimate = (
+            f"The remaining optimizer updates project to **{info['forecast_kwh']:.3f} kWh** of GPU activity. "
+            "For each remaining run, multiply mean completed GPU energy for its objective and residual design "
+            "by the fraction of updates left. This projection assumes comparable load, cooling and clock speeds. "
+            "It is withheld until every pending design has at least one completed match."
+        )
     body = f"""# Time and GPU energy
 
 Snapshot {data["utc"]}. The [ordered matrix](../README.md#ordered-run-matrix) and [preregistered rules](preregistration.md) fix the work. Neither estimate changes the budget. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
@@ -180,7 +239,11 @@ Completed models used **{info["active"]:.2f} active training hours**. The first 
 * **{info["pilot_fallback"]:.2f} training hours remaining using the pilot for unmeasured designs.** The [progress ledger](progress.md) substitutes only fully measured runs of the same objective and residual design. Both projections scale partial training by the fraction left and assume comparable load. They are scenarios, not confidence bounds.
 * **{info["evaluation"]:.2f} hours of held-out evaluation allowance left.** This is the sum of the [planned evaluation times](../config/runs.csv) of models without completed evaluations. It includes a full allowance for any evaluation in progress. The test clock is separate from training.
 
+{elapsed}
+
 ## What does it cost?
+
+{estimate}
 
 Local GPU, no cloud rental. Estimated whole-device energy during synchronized optimizer updates is **{energy}**, covering {info["observed"]} of {data["trained"]} completed models. No electricity tariff is assumed. The estimate can include unrelated GPU activity. It excludes CPU and other system power, validation, idle time, discarded updates, checkpoint I/O and publication. It cannot determine a household electricity bill or the energy attributable solely to this project.
 

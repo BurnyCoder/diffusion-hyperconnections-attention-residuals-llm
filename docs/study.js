@@ -103,13 +103,11 @@ function showWorkload(){
       node("strong",num(hours,2)+" h left"));
     return card;
   }));
-  byId("estimates").textContent="Training left at the published snapshot · "+num(budget.remaining,1)+
-    " h using observed rates with assumptions for unseen models, or "+num(budget.pilot_fallback,1)+
-    " h using pilot times where there is no completed match. Allow another "+num(budget.evaluation,1)+
-    " h for held-out evaluations. These estimates exclude review and publication.";
-  byId("powerUse").textContent="Cloud rental $0. "+(budget.kwh==null?"GPU energy unavailable.":
-    "About "+num(budget.kwh,3)+" kWh for GPU activity during optimizer updates across "+budget.observed+
-    " completed runs. The estimate includes other activity on this GPU and excludes the rest of the computer.");
+  const published=Object.fromEntries(data.highlights||[]);
+  byId("estimates").textContent="Published snapshot · "+(published["Time remaining"]||
+    (budget.evaluation?num(budget.evaluation,1)+" h evaluation allowance.":"Training and evaluation complete."));
+  byId("powerUse").textContent=(published["Time and cost"]||"")+
+    " GPU measurements include other activity on this device and exclude the rest of the computer.";
   byId("compute").href=data.repo+"/blob/main/reports/compute.md";
 }
 function showActivity(local,current,step){

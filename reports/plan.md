@@ -1,5 +1,7 @@
 # Study plan • 20 December 2026
 
+> The text below preserves the design and resource scenarios from before training. The [live study record](progress.md) and [ordered matrix](runs.md) track actual progress. The [locked schedule](../results/schedule.json) fixes the selected tier. See [measurements and forecasts](compute.md), [paired validation results](validation-effects.md), [held-out analyses](endpoints.md) and the [paired token replay](token-replay.md).
+
 Does combining manifold-constrained hyper-connections (mHC) with Attention Residuals (AttnRes) improve prediction on unseen stories more for masked diffusion than for autoregressive models? This is the primary analysis. Also check block diffusion and transfer to educational web text.
 
 **Execution order for all 45 runs.** Complete all 15 configurations for seed 17 first, then all 15 for seed 29, then all 15 for seed 43. Within each seed, run masked diffusion, block diffusion and autoregression in that order. Each family starts with the mHC + AttnRes hybrid, then MSAR, standard residuals, AttnRes alone and mHC alone. Follow the Order column in the matrix and keep the original run IDs.
