@@ -44,23 +44,28 @@ def check_paths(files):
         p = ROOT / name
         if not p.is_file() or p.is_symlink() or not p.resolve().is_relative_to(ROOT.resolve()):
             raise ValueError(f"Unsafe publication path {name}")
-        if p.suffix.lower() not in {
-            ".json",
-            ".zst",
-            ".html",
-            ".css",
-            ".svg",
-            ".png",
-            ".pdf",
-            ".md",
-            ".js",
-            ".csv",
-            ".toml",
-            ".lock",
-            ".py",
-            ".txt",
-            ".example",
-        } and name not in ("docs/.nojekyll",):
+        if (
+            p.suffix.lower()
+            not in {
+                ".json",
+                ".zst",
+                ".html",
+                ".css",
+                ".svg",
+                ".png",
+                ".pdf",
+                ".md",
+                ".js",
+                ".csv",
+                ".toml",
+                ".lock",
+                ".py",
+                ".txt",
+                ".example",
+            }
+            and name != "docs/.nojekyll"
+            and not re.fullmatch(r"docs/inference/(standard|hybrid|msar|mhc|attnres)\.onnx", name)
+        ):
             raise ValueError(f"Unexpected study artifact {name}")
         if p.suffix not in (".pdf", ".png", ".zst"):
             if re.search(

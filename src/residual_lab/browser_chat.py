@@ -58,10 +58,8 @@ def layout(path):
     return fields
 
 
-def export():
+def export(build):
     """Verify every file sharing a graph and give the browser a digest for every download."""
-    from .browser_graph import build
-
     models = catalogue(RESULTS, ACTIVE)
     layouts = {}
     for model in models:
@@ -91,4 +89,8 @@ def export():
 
 
 if __name__ == "__main__":
-    export()
+    from .browser_graph import build
+    from .context import setup_log
+
+    setup_log("browser-export")
+    export(build)
