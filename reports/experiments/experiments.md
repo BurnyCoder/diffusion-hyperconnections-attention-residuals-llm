@@ -2,15 +2,15 @@
 
 ## Progress and key results
 
-**2026-12-20 06:54 UTC** · 8 of 45 trained, 37 training runs left. Validation checks on frozen weights finished for 8 models. 0 of 45 held-out evaluations complete. Saved updates cover 131,072 of 737,280 (17.78%).
+**2026-12-20 07:05 UTC** · 8 of 45 trained, 37 training runs left. Validation checks on frozen weights finished for 8 models. 0 of 45 held-out evaluations complete. Saved updates cover 134,349 of 737,280 (18.22%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T11 (block diffusion, AttnRes, seed 17). Next in order is T12 (block diffusion, mHC, seed 17).
+**First unfinished training run** · T11 (block diffusion, AttnRes, seed 17) has 3,277 saved updates. Next in order is T12 (block diffusion, mHC, seed 17).
 
 **Last completed training** · T10 (block diffusion, Standard, seed 17) reached 1.83447 validation loss and 55.41% token accuracy in 22.1 active minutes. Mean GPU use was 87.1% and mean CPU use was 0.94 cores. Peak tensor allocation was 0.60 GiB and peak process RAM was 0.96 GiB.
 
-**Time and cost** · 5.90 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.309 kWh. Estimated training left is 25.1 h using observed rates and 34.5 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+**Time and cost** · 5.90 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.309 kWh. Estimated training left is 24.9 h using observed rates and 34.1 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -34,6 +34,7 @@ Loss is the mean negative log probability of the hidden reference tokens. A pair
 | T09 | 17 | Block | Direct hybrid | 16384 | 1.7903 | 56.4% | — | — | — | — | 24859 | 2.16 |
 | T43 | 17 | Block | MSAR | 16384 | 1.8097 | 56.1% | — | — | — | — | 32040 | 0.72 |
 | T10 | 17 | Block | Standard | 16384 | 1.8345 | 55.4% | — | — | — | — | 113654 | 0.60 |
+| T11 | 17 | Block | AttnRes | 3277 | 2.4114 | 45.4% | — | — | — | — | — | — |
 
 - [T01 · Masked · Direct hybrid · seed 17](T01/experiment.md) · [Observations](T01/learnings.md)
 - [T37 · Masked · MSAR · seed 17](T37/experiment.md) · [Observations](T37/learnings.md)
@@ -43,5 +44,6 @@ Loss is the mean negative log probability of the hidden reference tokens. A pair
 - [T09 · Block · Direct hybrid · seed 17](T09/experiment.md) · [Observations](T09/learnings.md)
 - [T43 · Block · MSAR · seed 17](T43/experiment.md) · [Observations](T43/learnings.md)
 - [T10 · Block · Standard · seed 17](T10/experiment.md) · [Observations](T10/learnings.md)
+- [T11 · Block · AttnRes · seed 17](T11/experiment.md) · [Observations](T11/learnings.md)
 
 [Eight core combinations](../combinations.md) · [Schedule](../runs.md) · [Hyperparameters and objectives](../architecture.md) · [Data](../../results/data/manifest.json)
