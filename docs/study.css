@@ -25,6 +25,12 @@ label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
 .metric strong{display:block;font:normal 35px/1.25 Georgia;letter-spacing:-.035em;margin:3px 0}
 .metric p{font-size:13px;color:var(--muted);margin:0}.band{padding:43px 0;border-bottom:1px solid var(--line)}
 #phase{color:var(--teal);font-size:14px}#resources{display:flex;gap:16px;flex-wrap:wrap;font:13px var(--mono);margin:8px 0 16px}
+#coverage:not([hidden]){display:flex;gap:14px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+#schedule,#follow,#events{font:13px/1.6 var(--mono)}#follow{border:1px solid var(--teal);color:var(--teal);border-radius:8px;padding:5px 12px;cursor:pointer;background:white}
+#steps{accent-color:var(--teal);flex:1;min-width:120px;height:12px}
+#events{margin:22px 0;padding:14px 18px;background:#183338;color:#d9f9e9;border-radius:12px}
+#events summary{cursor:pointer}#events pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+#comparisons{display:flex;flex-wrap:wrap;gap:10px}#comparisons span{padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:white;font-size:14px}#comparisons b{font:600 16px var(--mono);margin-left:10px}
 #plot{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;min-height:122px}
 #plot svg{display:block;width:100%;font:13px var(--mono);color:var(--muted)}.note{color:var(--muted);max-width:830px}
 .empty{padding:18px;max-width:670px;color:var(--muted)}.view,#example:not(:empty){display:grid;grid-template-columns:1fr 1.3fr;gap:7%;margin:20px 0}

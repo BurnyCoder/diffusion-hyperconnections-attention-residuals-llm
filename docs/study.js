@@ -81,6 +81,32 @@ function openRun(id){
   button.onclick=()=>{manual=true;byId("choose").value=id;render();byId("monitor").scrollIntoView()};
   return button;
 }
+function showActivity(local,current,step){
+  const total=local?.total||data.updates;
+  byId("follow").hidden=!live||!manual;
+  byId("coverage").hidden=!total||step==null;
+  if(total&&step!=null){
+    byId("steps").max=total;byId("steps").value=step;
+    const remaining=local?.phase==="training"&&step>0?local.elapsed*(total-step)/step/60:null;
+    byId("schedule").textContent=num(100*step/total,1)+"% of training"+
+      (remaining!=null?" · about "+num(remaining,0)+" min left at the average pace":"");
+  }
+  const events=local?.events||local?.curve?.slice(-6).map(([k,loss,speed])=>
+    "Update "+k+"   training loss "+num(loss,5)+"   "+num(speed,0)+" source tokens/s")||[];
+  byId("events").hidden=!events.length;
+  byId("terminal").textContent=events.join("\n");
+  const controls=Object.entries(current.controls||{});
+  if(current.swap!=null)controls.push(["swap",current.swap]);
+  byId("controls").hidden=!controls.length;
+  byId("comparisons").replaceChildren();
+  const names={no_stream:"Remove stream read",no_depth:"Remove depth read",uniform:"Uniform depth weights",
+    identity:"Identity transport",copies:"Copy raw view",average:"Average views",swap:"Gate swap"};
+  for(const [op,value] of controls){
+    const entry=node("span",names[op]);
+    entry.append(node("b",(value>0?"+":"")+num(value,5)));
+    byId("comparisons").append(entry);
+  }
+}
 async function showCombinations(){
   const response=await fetch("combinations.json",{cache:"no-store"});
   if(!response.ok)throw Error("Comparison unavailable");
@@ -113,24 +139,27 @@ function render(){
     ["Held-out panels",data.evaluated+" / "+data.runs.length,"Completed evaluations"]]){
     const cell=node("div",null,"metric");cell.append(node("small",k),node("strong",v),node("p",hint));byId("metrics").append(cell);
   }
-  byId("phase").textContent=[current.id,label[current.family],label[current.residual],"seed "+current.seed,stage,
+  showActivity(local,current,step);
+  byId("phase").textContent=[current.id,label[current.family],label[current.residual],"seed "+current.seed,stage,local?.progress,
     step!=null?"update "+step+" / "+(local?.total||data.updates||"—"):""].filter(Boolean).join("  ·  ");
   byId("resources").replaceChildren();
   for(const [k,v,unit] of [["GPU",sensor?.gpu_pct??current.gpu," %"],["VRAM",sensor?.allocated_gib??current.vram," GiB peak"],
     ["CPU",sensor?.cpu_cores??current.cpu," cores"],["RAM",sensor?.ram_gib??current.ram," GiB"],["Rate",local?.latest?.source_tps??current.tps," tok/s"],
-    ["Loss",latest?.nll," nats"],["Accuracy",latest?.accuracy!=null?latest.accuracy*100:null," %"]]){
-    if(v!=null)byId("resources").append(node("span",k+" "+num(v,k==="Rate"?0:k==="Loss"?4:2)+unit));
+    ["Val. loss",latest?.nll," nats"],["Val. accuracy",latest?.accuracy!=null?latest.accuracy*100:null," %"]]){
+    if(v!=null)byId("resources").append(node("span",k+" "+num(v,k==="Rate"?0:k==="Val. loss"?4:2)+unit));
   }
+  for(const [k,v] of Object.entries(local?.scores||{}))
+    byId("resources").append(node("span",k.replaceAll("_"," ")+" "+num(v,5)));
   const recent=metric==="objective"||metric==="speed";
   chart(recent?(local?.curve||[]).map(p=>[p[0],p[metric==="speed"?2:1]]):panels.map(p=>[p.step,p[metric]]),metric);
   byId("axisnote").textContent=recent?"Recent optimizer updates. Native losses differ by objective.":"Optimizer update · fixed validation stories · 32 teacher-forced target tokens per story.";
   byId("clock").textContent=(local?"Local reading ":"Snapshot ")+(local?.utc||data.utc).slice(0,19).replace("T"," ")+" UTC";
-  const sample=latest?.example;
+  const sample=local?.sample||latest?.example;
   byId("example").replaceChildren();
   if(sample){
     const input=node("article"),output=node("article");
-    input.append(node("b","Validation prefix"),document.createTextNode(sample.prompt));
-    output.append(node("b","Generated continuation"),document.createTextNode(sample.output),node("br"),node("br"),node("b","Reference continuation"),document.createTextNode(sample.reference));
+    input.append(node("b",local?.sample?"Evaluation prompt":"Validation prefix"),document.createTextNode(sample.prompt));
+    output.append(node("b",local?.sample?.kind||"Generated continuation"),document.createTextNode(sample.output),node("br"),node("br"),node("b",sample.kind==="Forced choice"?"Answer":"Reference continuation"),document.createTextNode(sample.reference));
     byId("example").append(input,output);
   }
   byId("finding").textContent=data.conclusion;
@@ -156,6 +185,7 @@ async function load(){
   byId("choose").value=data.current||data.runs[0].id;
   for(const id of ["choose","seed","filter","metric"])byId(id).onchange=()=>{if(id==="choose")manual=true;render()};
   byId("style").onchange=design;byId("family").onchange=access;
+  byId("follow").onclick=()=>{manual=false;if(live)byId("choose").value=live.run;render()};
   design();access();render();
   showCombinations().catch(error=>{byId("prior").textContent=error.message});
   window.addEventListener("resize",render);

@@ -241,7 +241,7 @@ def manuscript(data):
         <h2>Checkpoint coverage &nbsp;·&nbsp; seed {seed}</h2>
         <p>Every row uses a common seed for shared weights and document order. The order follows the preregistered matrix. A dash means no result is available for that measure.</p>
         {html_table(["ID", "Family", "Path", "Val.", "Story", "Web", "Recall", "Deduce", "Hours"], rows)}
-        <p class="note">Validation, held-out story and educational web losses are in nats per token, lower is better. The two accuracy columns give the fraction of complete counterfactual pairs answered correctly, higher is better. Hours measure training wall time including validation. {link("reports/experiments/experiments.md", "Evidence by checkpoint")}</p>
+        <p class="note">Validation, held-out story and educational web losses are in nats per token, lower is better. The two accuracy columns give the fraction of complete counterfactual pairs answered correctly, higher is better. Hours count active training including validation and exclude interruptions. {link("reports/experiments/experiments.md", "Evidence by checkpoint")}</p>
         <h3>Controls and interpretation</h3>
         <p>Each changed fact yields a pair of opposed correct labels. A deterministic prediction on the identical removed-fact prompt cannot get both right. Independent random choices have expected individual accuracy 50% and pair accuracy 25%. A strict tie counts as a miss. Pair bootstraps resample both contexts together.</p>
         <p class="note">{link("config/runs.csv", "Order and control codes")} · {link("reports/reviews/01-design.md", "Design review")} · {link("reports/amendments.md", "Amendments")}</p>""",

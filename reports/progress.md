@@ -1,61 +1,73 @@
 # Research progress
 
-Snapshot 2026-12-20T00:43:03.802+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T00:47:28.707+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
-**0 of 45 trained · 0 evaluated on held-out data.** 45 training runs remain. First unfinished run is T01. The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours. 
+**0 of 45 trained · 0 evaluated on held-out data.** 45 training runs remain. First unfinished run is T01. Saved updates cover 9,012 of 737,280 (1.22%). The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
+The first unfinished training row is **T01**, Masked with Direct hybrid at seed 17. It has 9,012 durable updates. The local view can be ahead of this snapshot.
+
+Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **3037.8 minutes (50.63 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
+
 The sum of planning allowances for unfinished training and evaluations is 5762.8 minutes (96.05 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
 
-One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. GPU activity and device memory include other processes. Peak allocated memory measures tensors. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
+One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. Device activity, memory, temperature and power include other processes. Allocation measures live tensors and reservation includes the PyTorch cache. Memory columns are measured peaks. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
 
-| Run | Status | Wall h | Tok/s | GPU % | Peak allocated GiB | CPU cores | Peak RSS GiB | Controls s | Final eval s |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | partial | 0.354 | — | — | — | — | — | — | — |
-| T37 | planned | — | — | — | — | — | — | — | — |
-| T03 | planned | — | — | — | — | — | — | — | — |
-| T05 | planned | — | — | — | — | — | — | — | — |
-| T07 | planned | — | — | — | — | — | — | — | — |
-| T09 | planned | — | — | — | — | — | — | — | — |
-| T43 | planned | — | — | — | — | — | — | — | — |
-| T10 | planned | — | — | — | — | — | — | — | — |
-| T11 | planned | — | — | — | — | — | — | — | — |
-| T12 | planned | — | — | — | — | — | — | — | — |
-| T08 | planned | — | — | — | — | — | — | — | — |
-| T38 | planned | — | — | — | — | — | — | — | — |
-| T02 | planned | — | — | — | — | — | — | — | — |
-| T04 | planned | — | — | — | — | — | — | — | — |
-| T06 | planned | — | — | — | — | — | — | — | — |
-| T13 | planned | — | — | — | — | — | — | — | — |
-| T39 | planned | — | — | — | — | — | — | — | — |
-| T15 | planned | — | — | — | — | — | — | — | — |
-| T17 | planned | — | — | — | — | — | — | — | — |
-| T19 | planned | — | — | — | — | — | — | — | — |
-| T21 | planned | — | — | — | — | — | — | — | — |
-| T44 | planned | — | — | — | — | — | — | — | — |
-| T22 | planned | — | — | — | — | — | — | — | — |
-| T23 | planned | — | — | — | — | — | — | — | — |
-| T24 | planned | — | — | — | — | — | — | — | — |
-| T20 | planned | — | — | — | — | — | — | — | — |
-| T40 | planned | — | — | — | — | — | — | — | — |
-| T14 | planned | — | — | — | — | — | — | — | — |
-| T16 | planned | — | — | — | — | — | — | — | — |
-| T18 | planned | — | — | — | — | — | — | — | — |
-| T25 | planned | — | — | — | — | — | — | — | — |
-| T41 | planned | — | — | — | — | — | — | — | — |
-| T27 | planned | — | — | — | — | — | — | — | — |
-| T29 | planned | — | — | — | — | — | — | — | — |
-| T31 | planned | — | — | — | — | — | — | — | — |
-| T33 | planned | — | — | — | — | — | — | — | — |
-| T45 | planned | — | — | — | — | — | — | — | — |
-| T34 | planned | — | — | — | — | — | — | — | — |
-| T35 | planned | — | — | — | — | — | — | — | — |
-| T36 | planned | — | — | — | — | — | — | — | — |
-| T32 | planned | — | — | — | — | — | — | — | — |
-| T42 | planned | — | — | — | — | — | — | — | — |
-| T26 | planned | — | — | — | — | — | — | — | — |
-| T28 | planned | — | — | — | — | — | — | — | — |
-| T30 | planned | — | — | — | — | — | — | — | — |
+## Processed examples and elapsed time
+
+Update time covers synchronized optimizer steps. Active time includes validation and checkpoint intervals on the retained trajectory. Wall time runs from the initial training state to final weight export, including interruptions. It excludes initial construction, final archiving, diagnostics and publication. Block diffusion processes clean and noisy copies of the same source. Only corrupted positions supply diffusion targets. See [interruption records](amendments.md).
+
+No training run has reached its scheduled endpoint.
+
+## Resources per run
+
+| Run | Status | Wall h | Active h | Tok/s | GPU % | Peak allocated GiB | Reserved GiB | Device GiB | CPU cores | Peak RSS GiB | Peak °C | Mean W | Controls s | Final eval s |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T01 | partial | — | 0.432 | — | — | — | — | — | — | — | — | — | — | — |
+| T37 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T03 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T05 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T07 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T09 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T43 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T10 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T11 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T12 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T08 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T38 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T02 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T04 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T06 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T13 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T39 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T15 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T17 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T19 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T21 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T44 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T22 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T23 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T24 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T20 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T40 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T14 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T16 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T18 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T25 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T41 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T27 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T29 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T31 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T33 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T45 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T34 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T35 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T36 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T32 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T42 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T26 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T28 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T30 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 [Ordered training and evaluation matrix](../README.md#ordered-run-matrix) · [Original timing assumptions](runs.md) · [Study ledger](experiments/experiments.md)

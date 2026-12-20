@@ -1,6 +1,8 @@
 """Assemble the current record once and regenerate all public summaries from recorded evidence."""
 
 import html
+from datetime import datetime
+from statistics import mean
 
 from .art import LABELS, figures
 from .context import RESULTS, ROOT, RUNS, STUDY, now, read, write
@@ -54,6 +56,13 @@ def inventory():
         for point in panels[:-1]:
             point.pop("example", None)
         seconds = training.get("elapsed", validation.get("elapsed"))
+        wall = (
+            (
+                datetime.fromisoformat(training["utc"]) - datetime.fromisoformat(training["started"])
+            ).total_seconds()
+            if training
+            else None
+        )
         expected = (
             n * schedule["seconds"] * (2.5 if config["family"] == "block" else 1) / 60
             if n
@@ -66,6 +75,7 @@ def inventory():
             parameters=training.get("parameters"),
             projected_min=expected,
             hours=None if seconds is None else seconds / 3600,
+            wall_hours=None if wall is None else wall / 3600,
             validation=panels,
             test=evaluation.get("test", {}).get("nll"),
             web=evaluation.get("transfer", {}).get("nll"),
@@ -75,9 +85,14 @@ def inventory():
             gpu=training.get("gpu_pct", {}).get("mean"),
             cpu=training.get("cpu_cores", {}).get("mean"),
             vram=training.get("allocated_gib", {}).get("peak"),
+            reserved=training.get("reserved_gib", {}).get("peak"),
+            device=training.get("device_gib", {}).get("peak"),
+            temperature=training.get("temp_c", {}).get("peak"),
+            power=training.get("power_w", {}).get("mean"),
             ram=training.get("ram_gib", {}).get("peak"),
             tps_seconds=training.get("seconds"),
             targets=training.get("targets"),
+            processed=training.get("processed"),
             micro=validation.get("microbatch", int(config["microbatch"])),
             controls={k: x["delta"]["mean"] for k, x in diagnostics.get("controls", {}).items()},
             swap=diagnostics.get("routing", {}).get("swap_minus_match", {}).get("mean"),
@@ -120,6 +135,26 @@ def inventory():
     )
 
 
+def forecast(data):
+    """Apply observed active minutes only to matching objectives and residual paths."""
+    training = evaluation = 0.0
+    for r in data["runs"]:
+        if r["stage"] != "evaluated":
+            evaluation += float(r["eval_minutes"])
+        if r["stage"] in ("trained", "evaluated"):
+            continue
+        minutes = [
+            60 * t["hours"]
+            for t in data["runs"]
+            if t["stage"] in ("trained", "evaluated")
+            and t["family"] == r["family"]
+            and t["residual"] == r["residual"]
+        ]
+        fraction = (r["step"] or 0) / data["updates"] if data["updates"] else 0
+        training += (1 - fraction) * (mean(minutes) if minutes else r["projected_min"])
+    return training, evaluation
+
+
 def status(data):
     """Separate planning projections from observed wall time and fixed endpoints."""
     n = len(data["runs"])
@@ -131,7 +166,10 @@ def status(data):
         text += f"First unfinished run is {data['pending']}. "
     plan = data["plan"]
     if plan:
+        progress = sum(r["step"] or 0 for r in data["runs"])
+        total = n * plan["updates"]
         text += (
+            f"Saved updates cover {progress:,} of {total:,} ({100 * progress / total:.2f}%). "
             f"The [pilot](results/pilot/{plan['pilot']}/timing.json) measured {plan['seconds'] * 1000:.1f} ms "
             f"at the 90th percentile. The [locked schedule](results/schedule.json) uses "
             f"{plan['updates']:,} updates and {plan['common_tokens']:,} source tokens per run. "
@@ -139,7 +177,7 @@ def status(data):
         )
     else:
         text += "The common training tier awaits hardware calibration. "
-    return text + "\n\n" + data["conclusion"]
+    return text.rstrip() + "\n\n" + data["conclusion"]
 
 
 def table(rows, heading):
@@ -208,7 +246,7 @@ def results_table(data, all_rows=False):
                 r["seed"],
                 LABELS[r["family"]],
                 LABELS[r["residual"]],
-                r["step"] or "—",
+                "—" if r["step"] is None else r["step"],
                 fmt(p.get("nll"), 4),
                 pct(p.get("accuracy")),
                 fmt(r["test"], 4),
@@ -382,7 +420,8 @@ def generate():
         top += "![Validation learning curves](docs/figures/nll-tokens.svg)\n\n"
         top += "[Matched validation inputs, samples and references](reports/experiments/experiments.md)\n"
     time_note = (
-        "¹ Observed wall hours include initialization of validation panels and checkpoint intervals. "
+        "¹ Observed hours count active training including validation and checkpoint intervals. "
+        "Setup and replayed work after interruption are excluded. "
         "Estimated training minutes use the shared timing scenario or locked tier. The evaluation and "
         "VRAM columns are original allowances. See [measurements](reports/progress.md) for GPU, CPU and RAM. "
         "A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks)."
@@ -406,12 +445,17 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
             [
                 r["id"],
                 r["stage"],
+                fmt(r["wall_hours"], 3),
                 fmt(r["hours"], 3),
                 fmt(r["tps"], 0),
                 fmt(r["gpu"], 1),
                 fmt(r["vram"], 2),
+                fmt(r["reserved"], 2),
+                fmt(r["device"], 2),
                 fmt(r["cpu"], 2),
                 fmt(r["ram"], 2),
+                fmt(r["temperature"], 0),
+                fmt(r["power"], 1),
                 fmt(r["intervention_seconds"], 1),
                 fmt(r["eval_seconds"], 1),
             ]
@@ -421,26 +465,81 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
             "Run",
             "Status",
             "Wall h",
+            "Active h",
             "Tok/s",
             "GPU %",
             "Peak allocated GiB",
+            "Reserved GiB",
+            "Device GiB",
             "CPU cores",
             "Peak RSS GiB",
+            "Peak °C",
+            "Mean W",
             "Controls s",
             "Final eval s",
         ],
     )
     remaining = sum(r["projected_min"] for r in data["runs"] if r["stage"] not in ("trained", "evaluated"))
     remaining += sum(float(r["eval_minutes"]) for r in data["runs"] if r["stage"] != "evaluated")
+    train_min, eval_min = forecast(data)
+    finished = [r for r in data["runs"] if r["stage"] in ("trained", "evaluated")]
+    work = (
+        table(
+            [
+                [
+                    r["id"],
+                    r["parameters"],
+                    r["step"] * 8192,
+                    r["processed"],
+                    r["targets"],
+                    fmt(r["tps_seconds"] / 60, 2),
+                    fmt(60 * r["hours"], 2),
+                    fmt(60 * r["wall_hours"], 2),
+                ]
+                for r in finished
+            ],
+            [
+                "Run",
+                "Parameters",
+                "Source tokens",
+                "Processed tokens",
+                "Prediction targets",
+                "Update min",
+                "Active min",
+                "Wall min",
+            ],
+        )
+        if finished
+        else "No training run has reached its scheduled endpoint."
+    )
+    next_run = next((r for r in data["runs"] if r["id"] == data["pending"]), None)
+    upcoming = (
+        f"The first unfinished training row is **{next_run['id']}**, {LABELS[next_run['family']]} with {LABELS[next_run['residual']]} at seed {next_run['seed']}. "
+        f"It has {next_run['step'] or 0:,} durable updates. The local view can be ahead of this snapshot."
+        if next_run
+        else "All training rows have reached their endpoints."
+    )
     progress = f"""# Research progress
 
 Snapshot {data["utc"]}. [Local monitor](http://127.0.0.1:8765/) · [Published explorer]({PAGES})
 
 {short.replace("](results/", "](../results/")}
 
+{upcoming}
+
+Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **{train_min:.1f} minutes ({train_min / 60:.2f} h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of {eval_min:.1f} minutes ({eval_min / 60:.2f} h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
+
 The sum of planning allowances for unfinished training and evaluations is {remaining:.1f} minutes ({remaining / 60:.2f} hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
 
-One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. GPU activity and device memory include other processes. Peak allocated memory measures tensors. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
+One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. Device activity, memory, temperature and power include other processes. Allocation measures live tensors and reservation includes the PyTorch cache. Memory columns are measured peaks. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
+
+## Processed examples and elapsed time
+
+Update time covers synchronized optimizer steps. Active time includes validation and checkpoint intervals on the retained trajectory. Wall time runs from the initial training state to final weight export, including interruptions. It excludes initial construction, final archiving, diagnostics and publication. Block diffusion processes clean and noisy copies of the same source. Only corrupted positions supply diffusion targets. See [interruption records](amendments.md).
+
+{work}
+
+## Resources per run
 
 {resources}
 
