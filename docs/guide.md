@@ -17,6 +17,19 @@ Set `RESLAB_HOME` to a private project data directory and `RESLAB_DATA` to a sha
 
 The duplicate screen orders five-word hashes globally by approximate frequency and hash, then verifies candidate matches using the actual word sets. At a Jaccard threshold of 4/5, a qualifying pair has at most one fifth of each set unmatched. Its first common item is therefore in both prefixes of length ⌊n/5⌋ + 1. This is the [prefix filter](https://www.vldb.org/pvldb/vol6/p1-bouros.pdf#page=4). Finite hashes, normalization, corpus selection and undetected paraphrases limit this screen. Within training, a 128-bit hash excludes exact duplicates. Exact 50-word matches are verified on protected splits. The BPE training code uses [Tokenizers 0.22.1](https://github.com/huggingface/tokenizers/tree/v0.22.1), since [the 1.0 Python API lacks the same trainer](https://github.com/huggingface/tokenizers/issues/2526).
 
+## Replay a published checkpoint
+
+After cloning the project and running `uv sync --frozen`, a completed run can be checked without downloading either training or evaluation corpora. Pick an ID marked trained or evaluated. The following example becomes available with the first published T01 checkpoint.
+
+```powershell
+uv run python -m residual_lab.reproduce T01 --hub
+uv run python -m residual_lab.reproduce T01 --hub --prompt "Tim heard a bird singing in the old tree. He picked up his drum and"
+```
+
+The [replay command](../src/residual_lab/reproduce.py) resolves one [Hub revision](https://huggingface.co/docs/huggingface_hub/guides/download), checks the configuration, validation examples and SHA-256 weight digest against the checkout, and loads only [Safetensors](https://huggingface.co/docs/safetensors/api/torch). Omit `--hub` to use the local training export. Supply `--revision` with a full Hub commit ID for a pinned download.
+
+With no prompt, the command compares the first validation batch with the score archive and logs all continuations. A custom prompt receives a single 32-token sample with no retry. Use at most 96 study tokens, with a multiple of 16 for block diffusion. The command rejects overlong inputs instead of cropping them. Prompts are written to local logs. Avoid sensitive data. Use `--cpu` for the FP32 reference. Numerical differences or changed random streams can change the samples on other devices or software versions. See [PyTorch reproducibility](https://docs.pytorch.org/docs/stable/notes/randomness.html).
+
 ## Run locally
 
 ```powershell

@@ -157,7 +157,7 @@ Loss is conditional negative log probability in nats per target token. Accuracy 
 
 {checkpoints}
 
-Each completed checkpoint directory includes a config, a Safetensors file and validation continuations. Reconstruct the custom Transformer using [the guide]({REPO}/blob/{sha}/docs/guide.md) and [the exact code]({REPO}/blob/{sha}/src/residual_lab/model.py). Use the [training-only tokenizer](results/data/tokenizer.json). There is no need to run arbitrary remote code.
+Each completed checkpoint directory includes a config, a Safetensors file and validation continuations. After cloning [the code]({REPO}/tree/{sha}) and running `uv sync --frozen`, use `uv run python -m residual_lab.reproduce T01 --hub` for a completed T01. Substitute any other published checkpoint ID. The [replay guide]({REPO}/blob/{sha}/docs/guide.md#replay-a-published-checkpoint) covers custom prompts. The code checks the weights and [training-only tokenizer](results/data/tokenizer.json) against the local record before use.
 
 ## Limits
 
