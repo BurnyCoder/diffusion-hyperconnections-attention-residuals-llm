@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1048" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1292" role="img">
 <title>Matched validation loss changes throughout training</title>
 <style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
-<rect x="1" y="1" rx="14" width="1078" height="1046" fill="#fff" stroke="#cad7d4" stroke-width="1.5"/>
+<rect x="1" y="1" rx="14" width="1078" height="1290" fill="#fff" stroke="#cad7d4" stroke-width="1.5"/>
 <text x="24" y="37" text-anchor="start" fill="#172e35" font-size="20" font-weight="700">Standard minus alternative   ·   nats/token</text>
 <circle cx="515" cy="30" r="5" fill="#007b73"/>
 <text x="527" y="36" text-anchor="start" fill="#007b73" font-size="17" font-weight="650">mHC</text>
@@ -419,4 +419,62 @@
 <circle cx="954.02099609375" cy="873.476210107387" r="3.5" fill="#6751ae"/>
 <circle cx="997.010498046875" cy="875.0790759172281" r="3.5" fill="#6751ae"/>
 <circle cx="1040.0" cy="877.969137271645" r="3.5" fill="#6751ae"/>
+<text x="22" y="1105" text-anchor="start" fill="#172e35" font-size="18" font-weight="650">Block</text>
+<text x="22" y="1132" text-anchor="start" fill="#172e35" font-size="16" font-weight="500">Seed 29</text>
+<path d="M180 1051 H1040" stroke="#d7e1df" fill="none" stroke-width="1.5"/>
+<text x="166" y="1057" text-anchor="end" fill="#172e35" font-size="16" font-weight="500">+0.13</text>
+<path d="M180 1130 H1040" stroke="#78918f" fill="none" stroke-width="1.5"/>
+<text x="166" y="1136" text-anchor="end" fill="#172e35" font-size="16" font-weight="500">0</text>
+<path d="M180 1209 H1040" stroke="#d7e1df" fill="none" stroke-width="1.5"/>
+<text x="166" y="1215" text-anchor="end" fill="#172e35" font-size="16" font-weight="500">-0.13</text>
+<text x="180.0" y="1234" text-anchor="middle" fill="#172e35" font-size="16" font-weight="500">0.0</text>
+<text x="395.0" y="1234" text-anchor="middle" fill="#172e35" font-size="16" font-weight="500">33.6</text>
+<text x="610.0" y="1234" text-anchor="middle" fill="#172e35" font-size="16" font-weight="500">67.1</text>
+<text x="825.0" y="1234" text-anchor="middle" fill="#172e35" font-size="16" font-weight="500">100.7</text>
+<text x="1040.0" y="1234" text-anchor="middle" fill="#172e35" font-size="16" font-weight="500">134.2</text>
+<text x="610" y="1259" text-anchor="middle" fill="#172e35" font-size="16" font-weight="500">Million source tokens seen</text>
+<path d="M180.00 1130.05 L223.04 1109.29 L266.03 1085.78 L309.02 1078.18 L352.01 1084.04 L395.00 1090.80 L438.04 1089.81 L481.03 1101.29 L524.02 1100.47 L567.01 1104.20 L610.00 1107.05 L653.04 1104.30 L696.03 1107.68 L739.02 1114.75 L782.01 1116.93 L825.00 1114.94 L868.04 1114.07 L911.03 1119.42 L954.02 1117.88 L997.01 1117.69 L1040.00 1120.05" stroke="#b94d2c" fill="none" stroke-width="2.3"/>
+<circle cx="180.0" cy="1130.0486526481557" r="3.5" fill="#b94d2c"/>
+<circle cx="223.0419921875" cy="1109.2937715871258" r="3.5" fill="#b94d2c"/>
+<circle cx="266.031494140625" cy="1085.7841928068888" r="3.5" fill="#b94d2c"/>
+<circle cx="309.02099609375" cy="1078.180564692836" r="3.5" fill="#b94d2c"/>
+<circle cx="352.010498046875" cy="1084.0444297610027" r="3.5" fill="#b94d2c"/>
+<circle cx="395.0" cy="1090.7994965365938" r="3.5" fill="#b94d2c"/>
+<circle cx="438.0419921875" cy="1089.8106833788977" r="3.5" fill="#b94d2c"/>
+<circle cx="481.031494140625" cy="1101.287911856344" r="3.5" fill="#b94d2c"/>
+<circle cx="524.02099609375" cy="1100.470859378977" r="3.5" fill="#b94d2c"/>
+<circle cx="567.010498046875" cy="1104.1956823806192" r="3.5" fill="#b94d2c"/>
+<circle cx="610.0" cy="1107.0493183899498" r="3.5" fill="#b94d2c"/>
+<circle cx="653.0419921875" cy="1104.2975290432657" r="3.5" fill="#b94d2c"/>
+<circle cx="696.031494140625" cy="1107.6778752801968" r="3.5" fill="#b94d2c"/>
+<circle cx="739.02099609375" cy="1114.74681847037" r="3.5" fill="#b94d2c"/>
+<circle cx="782.010498046875" cy="1116.9287099557785" r="3.5" fill="#b94d2c"/>
+<circle cx="825.0" cy="1114.9406527482474" r="3.5" fill="#b94d2c"/>
+<circle cx="868.0419921875" cy="1114.0698302827782" r="3.5" fill="#b94d2c"/>
+<circle cx="911.031494140625" cy="1119.4174076642682" r="3.5" fill="#b94d2c"/>
+<circle cx="954.02099609375" cy="1117.879178532549" r="3.5" fill="#b94d2c"/>
+<circle cx="997.010498046875" cy="1117.6872318622534" r="3.5" fill="#b94d2c"/>
+<circle cx="1040.0" cy="1120.0496653480423" r="3.5" fill="#b94d2c"/>
+<path d="M180.00 1114.74 L223.04 1172.61 L266.03 1098.89 L309.02 1100.14 L352.01 1092.11 L395.00 1100.96 L438.04 1084.94 L481.03 1108.49 L524.02 1104.18 L567.01 1107.95 L610.00 1104.01 L653.04 1105.77 L696.03 1108.86 L739.02 1117.54 L782.01 1116.37 L825.00 1117.42 L868.04 1115.59 L911.03 1120.50 L954.02 1117.30 L997.01 1120.52 L1040.00 1119.66" stroke="#6751ae" fill="none" stroke-width="2.3"/>
+<circle cx="180.0" cy="1114.7375770489004" r="3.5" fill="#6751ae"/>
+<circle cx="223.0419921875" cy="1172.610582310554" r="3.5" fill="#6751ae"/>
+<circle cx="266.031494140625" cy="1098.893049835397" r="3.5" fill="#6751ae"/>
+<circle cx="309.02099609375" cy="1100.1433219744467" r="3.5" fill="#6751ae"/>
+<circle cx="352.010498046875" cy="1092.112205369069" r="3.5" fill="#6751ae"/>
+<circle cx="395.0" cy="1100.964557409091" r="3.5" fill="#6751ae"/>
+<circle cx="438.0419921875" cy="1084.9444912301628" r="3.5" fill="#6751ae"/>
+<circle cx="481.031494140625" cy="1108.4923390152971" r="3.5" fill="#6751ae"/>
+<circle cx="524.02099609375" cy="1104.1771202943223" r="3.5" fill="#6751ae"/>
+<circle cx="567.010498046875" cy="1107.953581352639" r="3.5" fill="#6751ae"/>
+<circle cx="610.0" cy="1104.0090703905717" r="3.5" fill="#6751ae"/>
+<circle cx="653.0419921875" cy="1105.771871156146" r="3.5" fill="#6751ae"/>
+<circle cx="696.031494140625" cy="1108.858718335062" r="3.5" fill="#6751ae"/>
+<circle cx="739.02099609375" cy="1117.5351887364013" r="3.5" fill="#6751ae"/>
+<circle cx="782.010498046875" cy="1116.373206859059" r="3.5" fill="#6751ae"/>
+<circle cx="825.0" cy="1117.4180450461622" r="3.5" fill="#6751ae"/>
+<circle cx="868.0419921875" cy="1115.589939909053" r="3.5" fill="#6751ae"/>
+<circle cx="911.031494140625" cy="1120.5008898878498" r="3.5" fill="#6751ae"/>
+<circle cx="954.02099609375" cy="1117.3032428277659" r="3.5" fill="#6751ae"/>
+<circle cx="997.010498046875" cy="1120.5198498645937" r="3.5" fill="#6751ae"/>
+<circle cx="1040.0" cy="1119.656262690647" r="3.5" fill="#6751ae"/>
 </svg>
