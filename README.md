@@ -37,7 +37,7 @@ To try a completed checkpoint without rebuilding the corpus, use `uv run python 
 
 ## Current evidence
 
-**0 of 45 trained · 0 evaluated on held-out data.** 45 training runs remain. First unfinished run is T01. Saved updates cover 10,650 of 737,280 (1.44%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
+**0 of 45 trained · 0 evaluated on held-out data.** 45 training runs remain. First unfinished run is T01. Saved updates cover 12,288 of 737,280 (1.67%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -49,7 +49,7 @@ The primary comparison is unresolved. It requires masked and autoregressive stan
 
 | Model | Seed | Family | Residuals | Update | Val. NLL ↓ | Val. acc. ↑ | Test NLL ↓ | Web NLL ↓ | Recall pair ↑ | Deduction pair ↑ | Source tok/s | Peak GiB |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 17 | Masked | Direct hybrid | 10650 | 2.1387 | 50.1% | — | — | — | — | — | — |
+| T01 | 17 | Masked | Direct hybrid | 12288 | 2.0754 | 51.3% | — | — | — | — | — | — |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -87,7 +87,7 @@ The direct combination is a published autoregressive ablation. [Alimaskina et al
 | The bag was in the hall. The box was in the shed. Jo left the key in the **bag**. | The key was in the … | hall |
 | The bag was in the hall. The box was in the shed. Jo left the key in the **box**. | The key was in the … | shed |
 
-This is an illustration. The scored items use balanced alternatives and equal token lengths. Both answers must change correctly within a pair to get credit for that pair. The evaluation also removes the decisive fact and compares with random choices. These probes cannot establish broad reasoning ability.
+This is an illustration. The scored items use balanced alternatives and equal token lengths. Both answers must change correctly within a pair to get credit for that pair. The evaluation also removes the decisive fact and compares with random choices. [A prompt audit](reports/reviews/06-reasoning-cues.md) found that some items can be answered by preferring the only candidate location in the story. We report the original combined score alongside the subset where both locations appear. These probes cannot establish broad reasoning ability.
 
 ### What would count as evidence?
 
@@ -122,7 +122,7 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
 
 | Order | Run | Seed | Family | Residuals | Status | Train min est. | Eval min est. | Total min / h est. | Batch | VRAM GiB est. | Extras | Train h observed¹ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | T01 | 17 | Masked | Direct hybrid | partial | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.51 |
+| 1 | T01 | 17 | Masked | Direct hybrid | partial | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.59 |
 | 2 | T37 | 17 | Masked | MSAR | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
 | 3 | T03 | 17 | Masked | Standard | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
 | 4 | T05 | 17 | Masked | AttnRes | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |

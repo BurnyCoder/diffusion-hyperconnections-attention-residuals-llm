@@ -28,7 +28,7 @@ def evaluation():
         policies={"left": dict(nll=2.0, ci=[1.0, 3.0], windows=2)},
         reasoning={
             f"{kind}.{control}": pair
-            for kind in ("recall", "deduction")
+            for kind in ("recall", "deduction", "deduction_location", "deduction_container")
             for control in ("intact", "removed", "coin")
         },
         generation=[

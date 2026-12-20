@@ -140,6 +140,12 @@ def reasoning(net, family, path, monitor):
                 row[condition] = accuracy
                 correct.append(accuracy)
             result[f"{task}.{condition}"] = pair_summary(np.array(correct))
+            if task == "deduction":
+                # Descriptive template breakdown added before evaluating any model. Preserve the
+                # exact original pair decisions, including the already drawn random choices.
+                for change in ("location", "container"):
+                    subset = [r[condition] for r in data if r["change"] == change]
+                    result[f"deduction_{change}.{condition}"] = pair_summary(np.asarray(subset))
     dump_records(path, questions)
     return result
 

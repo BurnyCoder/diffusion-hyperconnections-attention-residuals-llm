@@ -243,7 +243,8 @@ def manuscript(data):
         {html_table(["ID", "Family", "Path", "Val.", "Story", "Web", "Recall", "Deduce", "Hours"], rows)}
         <p class="note">Validation, held-out story and educational web losses are in nats per token, lower is better. The two accuracy columns give the fraction of complete counterfactual pairs answered correctly, higher is better. Hours count active training including validation and exclude interruptions. {link("reports/experiments/experiments.md", "Evidence by checkpoint")}</p>
         <h3>Controls and interpretation</h3>
-        <p>Each changed fact yields a pair of opposed correct labels. A deterministic prediction on the identical removed-fact prompt cannot get both right. Independent random choices have expected individual accuracy 50% and pair accuracy 25%. A strict tie counts as a miss. Pair bootstraps resample both contexts together.</p>
+        <p>A deterministic prediction on the identical removed-fact prompt cannot get both right. Independent random choices have expected individual accuracy 50% and pair accuracy 25%. A strict tie counts as a miss. Pair bootstraps resample both contexts together.</p>
+        <p>Only the correct candidate location appears in recall and in the two-fact location-change cases. A lexical preference can suffice. The container-change cases mention both candidate locations. We preserve the pooled result and show both subsets separately. {link("reports/reviews/06-reasoning-cues.md", "Prompt audit")}</p>
         <p class="note">{link("config/runs.csv", "Order and control codes")} · {link("reports/reviews/01-design.md", "Design review")} · {link("reports/amendments.md", "Amendments")}</p>""",
         )
     observed_seeds = sorted({x["seed"] for x in observed})

@@ -1,14 +1,14 @@
 # Research progress
 
-Snapshot 2026-12-20T00:52:51.590+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T00:56:45.187+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
-**0 of 45 trained · 0 evaluated on held-out data.** 45 training runs remain. First unfinished run is T01. Saved updates cover 10,650 of 737,280 (1.44%). The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
+**0 of 45 trained · 0 evaluated on held-out data.** 45 training runs remain. First unfinished run is T01. Saved updates cover 12,288 of 737,280 (1.67%). The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
-The first unfinished training row is **T01**, Masked with Direct hybrid at seed 17. It has 10,650 durable updates. The local view can be ahead of this snapshot.
+The first unfinished training row is **T01**, Masked with Direct hybrid at seed 17. It has 12,288 durable updates. The local view can be ahead of this snapshot.
 
-Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **3033.3 minutes (50.55 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
+Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **3028.8 minutes (50.48 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
 The sum of planning allowances for unfinished training and evaluations is 5762.8 minutes (96.05 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
 
@@ -24,7 +24,7 @@ No training run has reached its scheduled endpoint.
 
 | Run | Status | Wall h | Active h | Tok/s | GPU % | Peak allocated GiB | Reserved GiB | Device GiB | CPU cores | Peak RSS GiB | Peak °C | Mean W | Controls s | Final eval s |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | partial | — | 0.509 | — | — | — | — | — | — | — | — | — | — | — |
+| T01 | partial | — | 0.585 | — | — | — | — | — | — | — | — | — | — | — |
 | T37 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T03 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T05 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
