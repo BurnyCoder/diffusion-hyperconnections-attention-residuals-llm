@@ -20,7 +20,7 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 ## Progress and key results
 
-**2026-12-20 20:55 UTC** · 25 of 25 active runs trained, 25 checked, 15 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
+**2026-12-20 20:59 UTC** · 25 of 25 active runs trained, 25 checked, 16 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
 
 **Held-out question** · Masked minus autoregressive hybrid gain on held-out stories was +0.02849 nats per token (paired 95% document interval +0.02092 to +0.03618). With 1 of 3 matched seeds the primary decision is unresolved.
 
@@ -34,25 +34,25 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 **Test · FineWeb-Edu** · Positive favors the second design. Masked diffusion (seed 17), standard − hybrid +0.20701, mHC − hybrid +0.06737, AttnRes − hybrid +0.08349, hybrid − MSAR −0.11315 (mean ranking reversed from stories). Block diffusion (seed 17), standard − hybrid +0.01207, mHC − hybrid −0.04386 (mean ranking reversed from stories), AttnRes − hybrid +0.02264, hybrid − MSAR −0.01639. Autoregression (seed 17), standard − hybrid +0.06494, mHC − hybrid −0.01076 (mean ranking reversed from stories), AttnRes − hybrid +0.03447, hybrid − MSAR +0.07995.
 
-**Test · Fact changes** · Across 15 evaluated models, both answers were correct for 54.3% to 75.4% of recall pairs. On two-fact questions, models scored 57.8% to 84.4% when just one candidate location appeared and 1.6% to 5.5% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability.
+**Test · Fact changes** · Across 16 evaluated models, both answers were correct for 54.3% to 75.4% of recall pairs. On two-fact questions, models scored 57.8% to 84.4% when just one candidate location appeared and 1.6% to 7.8% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability.
 
-**Test · Faster generation** · At batch size one, revealing four high-confidence positions per pass produced 3.24× to 3.91× as many tokens per second as revealing one. Reference loss rose for 10 of 10 diffusion models (change +0.81168 to +0.92472 nats per token on the fixed timing subset). The main score always reveals one position at a time from left to right.
+**Test · Faster generation** · At batch size one, revealing four high-confidence positions per pass produced 3.24× to 3.94× as many tokens per second as revealing one. Reference loss rose for 11 of 11 diffusion models (change +0.81168 to +0.92472 nats per token on the fixed timing subset). The main score always reveals one position at a time from left to right.
 
-**Latest held-out scores** · T06 (autoregression, mHC, seed 17) reached 1.44093 nats per token on TinyStories and 5.76587 on FineWeb-Edu. Both answers were correct for 75.4% of recall pairs and 44.1% of deduction pairs.
+**Latest held-out scores** · T13 (masked diffusion, Direct hybrid, seed 29) reached 2.04674 nats per token on TinyStories and 6.24155 on FineWeb-Edu. Both answers were correct for 72.3% of recall pairs and 44.1% of deduction pairs.
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
 **Published weights** · Replayed 25 of 25 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 25 of 25 replays.
 
-**First pending evaluation** · T13 (masked diffusion, Direct hybrid, seed 29). 10 evaluations left.
+**First pending evaluation** · T39 (masked diffusion, MSAR, seed 29). 9 evaluations left.
 
 **Last completed training** · T24 (block diffusion, mHC, seed 29) reached 1.80014 validation loss and 55.93% token accuracy in 65.7 active minutes. Updates averaged 94.8% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM.
 
-**Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Timed generation took 11.47 min within the evaluations and used an estimated 6.66 GPU Wh. This excludes scoring and warmups.
+**Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Timed generation took 12.78 min within the evaluations and used an estimated 7.67 GPU Wh. This excludes scoring and warmups.
 
-**Held-out timing** · Completed evaluations took 21.4 min excluding gaps. About 18.6 min of evaluation remain using matched times for 10 of 10 jobs and planned minutes for the rest. Including typical gaps gives 0.45 h from the next start.
+**Held-out timing** · Completed evaluations took 24.3 min excluding gaps. About 15.7 min of evaluation remain using matched times for 9 of 9 jobs and planned minutes for the rest. Including typical gaps gives 0.39 h from the next start.
 
-**Time remaining** · Held-out evaluation has a separate 13.3 h allowance. Final review and publication take additional time.
+**Time remaining** · Held-out evaluation has a separate 12.2 h allowance. Final review and publication take additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -113,7 +113,7 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | Seed | Trained | Tested | Postponed | Saved updates | Train min left | Training h left |
 | --- | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
-| 29 | 10/10 | 0/10 | 5 | 163,840 | 0.0 | 0.00 |
+| 29 | 10/10 | 1/10 | 5 | 163,840 | 0.0 | 0.00 |
 | 43 | — | — | 15 | 0 | 0.0 | 0.00 |
 
 ## Model sizes
@@ -260,6 +260,7 @@ Eval min covers evaluation after loading weights. Gen s counts only synchronized
 | T02 | 0.38 | 14.59 | 62.5 | 0.036 | 0.197 | 2.73 | 0.94 | 1.82 | 22.72 | 0.1044 |
 | T04 | 0.46 | 16.48 | 71.3 | 0.036 | 0.201 | 2.72 | 0.93 | 1.41 | 22.22 | 0.1187 |
 | T06 | 0.59 | 20.68 | 83.5 | 0.037 | 0.188 | 2.71 | 0.90 | 1.65 | 22.50 | 0.1545 |
+| T13 | 2.89 | 78.41 | 88.7 | 0.036 | 0.113 | 2.67 | 0.93 | 1.76 | 22.90 | 1.0121 |
 
 ## Reproduce the corpus
 
@@ -298,7 +299,7 @@ The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percent
 | T02 | 17 | AR | Standard | 6,099,648 | 16384 | 1.4118 | 63.3% | 1.4570 | 5.8416 | 72.3% | 43.0% | 197831 | 0.40 |
 | T04 | 17 | AR | AttnRes | 6,104,448 | 16384 | 1.4136 | 62.6% | 1.4459 | 5.8111 | 66.8% | 39.1% | 99716 | 0.72 |
 | T06 | 17 | AR | mHC | 6,542,664 | 16384 | 1.3980 | 63.3% | 1.4409 | 5.7659 | 75.4% | 44.1% | 76929 | 0.87 |
-| T13 | 29 | Masked | Direct hybrid | 6,547,464 | 16384 | 2.0061 | 52.6% | — | — | — | — | 54691 | 1.18 |
+| T13 | 29 | Masked | Direct hybrid | 6,547,464 | 16384 | 2.0061 | 52.6% | 2.0467 | 6.2415 | 72.3% | 44.1% | 54691 | 1.18 |
 | T39 | 29 | Masked | MSAR | 6,298,675 | 16384 | 2.0402 | 51.4% | — | — | — | — | 63235 | 0.72 |
 | T15 | 29 | Masked | Standard | 6,099,648 | 16384 | 2.0534 | 51.4% | — | — | — | — | 202200 | 0.40 |
 | T17 | 29 | Masked | AttnRes | 6,104,448 | 16384 | 2.0221 | 52.4% | — | — | — | — | 104317 | 0.72 |
@@ -412,7 +413,7 @@ Train h left uses observed rates for unfinished runs. The other estimates retain
 | 13 | T02 | 17 | AR | Standard | 6,099,648 | evaluated | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | 0.21 |
 | 14 | T04 | 17 | AR | AttnRes | 6,104,448 | evaluated | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | 0.40 |
 | 15 | T06 | 17 | AR | mHC | 6,542,664 | evaluated | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | 0.52 |
-| 16 | T13 | 29 | Masked | Direct hybrid | 6,547,464 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.76 |
+| 16 | T13 | 29 | Masked | Direct hybrid | 6,547,464 | evaluated | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.76 |
 | 17 | T39 | 29 | Masked | MSAR | 6,298,675 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | 0.65 |
 | 18 | T15 | 29 | Masked | Standard | 6,099,648 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | 0.21 |
 | 19 | T17 | 29 | Masked | AttnRes | 6,104,448 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | 0.40 |
