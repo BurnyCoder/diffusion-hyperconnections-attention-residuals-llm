@@ -2,6 +2,12 @@
 
 Record date, stage, changed rule, reason, data already accessed and affected jobs. The initial register is [preregistration.md](preregistration.md). No amendments at registration.
 
+## 20 December 2026 · Post hoc finite-iteration audit
+
+The [first validation routing trace](../results/T01/diagnostics.json) showed larger column than row errors. This motivated a post hoc numerical check on T01 and the same check for every subsequent model with an mHC mixer. The original weights, iteration count and evaluation rules stay fixed. No held-out results were available. See [Yang and Gao, §4.3](https://arxiv.org/html/2601.05732v1#S4.SS3) for related per-token measurements.
+
+Replay the original instrumented batch. Require identical hidden states and identical per-layer maxima to the original trace. For each token, capture the actual scores and actual FP32 matrix. Compare with [log-domain FP64 normalization](../src/residual_lab/balance.py) for 20 column-then-row cycles. Report the largest entrywise difference. Require absolute and relative tolerances of 0.000005 and 0.00002 respectively, accounting for rounding across the cycles. Also report errors for 100 and 400 cycles on the same scores and for the original matrices multiplied in model order. Report the distribution and counts above 0.01 and 0.1. These thresholds describe the observed scale, with no significance interpretation. Do not feed any rebalanced matrix back into the model. This audit cannot alter checkpoint selection or a registered endpoint.
+
 ## 20 December 2026 · MSAR implementation before the first MSAR run
 
 The [operator measurements](../results/engineering/msar-operators.json) and [derivation](reviews/04-msar-operators.md) support evaluating the low-memory GPU implementation of the same four-view filters and depth read. The decision uses synthetic inputs and timing, with T01 training and validation available. Part of the timing work overlapped that first run on the same laptop. The study has no MSAR training or held-out scores at this decision. The first hybrid used unchanged operations. Retain its [original verification](../results/checks/before-msar.json) and source identity.
