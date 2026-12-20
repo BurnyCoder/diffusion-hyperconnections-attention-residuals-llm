@@ -1,14 +1,14 @@
 # Research progress
 
-Snapshot 2026-12-20T09:47:11.043+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T09:49:58.913+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 ## Progress and key results
 
-**2026-12-20 09:47 UTC** · 11 of 45 trained, 34 training runs left. Validation checks on frozen weights finished for 11 models. 0 of 45 held-out evaluations complete. Saved updates cover 180,224 of 737,280 (24.44%).
+**2026-12-20 09:49 UTC** · 11 of 45 trained, 34 training runs left. Validation checks on frozen weights finished for 11 models. 0 of 45 held-out evaluations complete. Saved updates cover 181,044 of 737,280 (24.56%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T38 (autoregression, MSAR, seed 17). Next in order is T02 (autoregression, Standard, seed 17).
+**First unfinished training run** · T38 (autoregression, MSAR, seed 17) has 820 saved updates. Next in order is T02 (autoregression, Standard, seed 17).
 
 **Last completed training** · T08 (autoregression, Direct hybrid, seed 17) reached 1.39433 validation loss and 63.48% token accuracy in 46.6 active minutes. Mean GPU use was 86.7% and mean CPU use was 0.78 cores. Peak tensor allocation was 1.18 GiB and peak process RAM was 2.03 GiB.
 
@@ -42,7 +42,7 @@ The hybrid has more parameters than the standard model, so a gain could reflect 
 
 The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. The initial projection including overhead was 108.05 hours.
 
-Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **1574.3 minutes (26.24 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
+Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **1572.1 minutes (26.20 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
 The sum of planning allowances for unfinished training and evaluations is 4923.4 minutes (82.06 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
 
@@ -81,7 +81,7 @@ Update time covers synchronized optimizer steps. Active time includes validation
 | T11 | trained | 0.803 | 0.803 | 50326 | 93.9 | 1.25 | 1.62 | 6.05 | 0.91 | 1.86 | 76 | 58.1 | 2.3 | — |
 | T12 | trained | 1.101 | 1.099 | 36589 | 94.3 | 1.50 | 1.88 | 5.95 | 0.81 | 2.03 | 76 | 58.4 | 3.4 | — |
 | T08 | trained | 0.778 | 0.777 | 51952 | 86.7 | 1.18 | 1.59 | 5.42 | 0.78 | 2.03 | 75 | 57.5 | 3.9 | — |
-| T38 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T38 | partial | — | 0.032 | — | — | — | — | — | — | — | — | — | — | — |
 | T02 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T04 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T06 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |

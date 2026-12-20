@@ -2,11 +2,11 @@
 
 ## Progress and key results
 
-**2026-12-20 09:47 UTC** · 11 of 45 trained, 34 training runs left. Validation checks on frozen weights finished for 11 models. 0 of 45 held-out evaluations complete. Saved updates cover 180,224 of 737,280 (24.44%).
+**2026-12-20 09:49 UTC** · 11 of 45 trained, 34 training runs left. Validation checks on frozen weights finished for 11 models. 0 of 45 held-out evaluations complete. Saved updates cover 181,044 of 737,280 (24.56%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T38 (autoregression, MSAR, seed 17). Next in order is T02 (autoregression, Standard, seed 17).
+**First unfinished training run** · T38 (autoregression, MSAR, seed 17) has 820 saved updates. Next in order is T02 (autoregression, Standard, seed 17).
 
 **Last completed training** · T08 (autoregression, Direct hybrid, seed 17) reached 1.39433 validation loss and 63.48% token accuracy in 46.6 active minutes. Mean GPU use was 86.7% and mean CPU use was 0.78 cores. Peak tensor allocation was 1.18 GiB and peak process RAM was 2.03 GiB.
 
@@ -37,6 +37,7 @@ Loss is the mean negative log probability of the hidden reference tokens. A pair
 | T11 | 17 | Block | AttnRes | 6,104,448 | 16384 | 1.8052 | 55.5% | — | — | — | — | 50326 | 1.25 |
 | T12 | 17 | Block | mHC | 6,542,664 | 16384 | 1.7935 | 56.2% | — | — | — | — | 36589 | 1.50 |
 | T08 | 17 | AR | Direct hybrid | 6,547,464 | 16384 | 1.3943 | 63.5% | — | — | — | — | 51952 | 1.18 |
+| T38 | 17 | AR | MSAR | 6,298,675 | 820 | 2.7245 | 44.1% | — | — | — | — | — | — |
 
 - [T01 · Masked · Direct hybrid · seed 17](T01/experiment.md) · [Observations](T01/learnings.md)
 - [T37 · Masked · MSAR · seed 17](T37/experiment.md) · [Observations](T37/learnings.md)
@@ -49,5 +50,6 @@ Loss is the mean negative log probability of the hidden reference tokens. A pair
 - [T11 · Block · AttnRes · seed 17](T11/experiment.md) · [Observations](T11/learnings.md)
 - [T12 · Block · mHC · seed 17](T12/experiment.md) · [Observations](T12/learnings.md)
 - [T08 · AR · Direct hybrid · seed 17](T08/experiment.md) · [Observations](T08/learnings.md)
+- [T38 · AR · MSAR · seed 17](T38/experiment.md) · [Observations](T38/learnings.md)
 
 [Eight core combinations](../combinations.md) · [Schedule](../runs.md) · [Hyperparameters and objectives](../architecture.md) · [Data](../../results/data/manifest.json)
