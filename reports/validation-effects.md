@@ -1,0 +1,17 @@
+# Paired validation differences
+
+This [post-registration display](amendments.md#20-december-2026--matched-validation-summaries) uses only completed models at the common training horizon. The same stories were repeatedly monitored. These differences cannot decide the [held-out hypotheses](preregistration.md#main-hypothesis-and-decision).
+
+Each entry is a loss difference in natural-log units per token. For a subtraction, positive values mean that the second model assigned more probability to the actual continuation. A negative value favors the first. The mean compares matched seeds only. The standard deviation describes the seed estimates. The 95% interval resamples matched validation documents after averaging their differences over the included seeds. It excludes variation from retraining. A dash means that the required pair or variance estimate is unavailable.
+
+## Within an objective
+
+B denotes standard residuals, M denotes mHC, A denotes Block AttnRes and J denotes the direct hybrid. G equals B − J. Positive M−J and A−J indicate an advantage over both individual components. S equals M + A − B − J. A positive S means the joint loss reduction exceeded the sum of individual reductions. J−MSAR and A−MSAR compare the separate multi-stream alternative with the two indicated designs.
+
+## Across objectives
+
+D subtracts the autoregressive gain G from the masked diffusion gain. The three-way contrast does the same for S. The MSAR difference does it for J−MSAR. The block prefix substitutes block diffusion for masked diffusion. An advantage relative to another objective can coexist with a loss increase within either one.
+
+All paired comparisons are pending until both models in at least one pair finish.
+
+[Absolute scores and samples](validation.md) · [Numeric record](../results/validation-effects.json) · [Contrast calculation](../src/residual_lab/analysis.py) · [Held-out results](endpoints.md)

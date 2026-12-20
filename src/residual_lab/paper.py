@@ -8,6 +8,7 @@ from .combinations import KEY, LEAD, LIMIT, TITLE, html_combinations
 from .context import RESULTS, ROOT, STUDY, read
 from .mechanisms import intervention_figure
 from .reports import REPO, REPORTS, fmt, pct, save
+from .validation_effects import display_rows
 
 
 def html_table(labels, rows):
@@ -19,7 +20,7 @@ def html_table(labels, rows):
     return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
 
 
-def manuscript(data):
+def manuscript(data, validation=None):
     """Generate an inspectable HTML source as well as a print version."""
     day = datetime.now().astimezone().strftime("%d %B %Y")
     papers = [
@@ -276,6 +277,16 @@ def manuscript(data):
         {fig(f"training-efficiency-{seed}", "Source throughput counts each crop once even when block diffusion makes a second clean copy. Peak PyTorch tensor allocation differs from reserved or whole-device memory.")}
         <p>Hardware activity, clock speeds, thermal limits, the training microbatch and implementation-specific kernels also affect these measurements. The experiment controls data exposure. It does not impose equal elapsed time or arithmetic cost.</p>
         <p class="note">{link("reports/progress.md", "Timing, targets and memory")} · {link("reports/endpoints.md", "Held-out outcomes and generation latency")}</p>""",
+        )
+    pairs = list(display_rows(validation or {}))
+    for first in range(0, len(pairs), 12):
+        page(
+            "Appendix A · Descriptive validation differences",
+            f"""<h2>Matched validation loss differences</h2>
+        <p>These are exploratory summaries of repeatedly monitored validation stories. Only final checkpoints contribute. The held-out test is separate. Values are nats per target token. A positive difference favors the model on the right of a subtraction.</p>
+        {html_table(["Contrast", "17", "29", "43", "Mean", "Seed SD", "95% interval"], pairs[first : first + 12])}
+        <p>B, M, A and J denote standard residuals, mHC, AttnRes and the hybrid. G = B − J. S = M + A − B − J measures improvement beyond addition. D compares G between masked diffusion and autoregression. The three-way contrast compares S. The MSAR difference compares J−MSAR. The block prefix substitutes block diffusion for full masking.</p>
+        <p>Each row includes only seeds with all required models. The interval resamples documents paired across models after averaging over included seeds. It excludes training variation. A dash marks an unavailable seed or dispersion estimate. {link("reports/validation-effects.md", "Pairing and signs")} · {link("reports/amendments.md", "Post-registration status")}</p>""",
         )
     for start in range(0, len(observed), 12):
         subset = observed[start : start + 12]

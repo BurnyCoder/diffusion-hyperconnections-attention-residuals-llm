@@ -2,6 +2,12 @@
 
 Record date, stage, changed rule, reason, data already accessed and affected jobs. The initial register is [preregistration.md](preregistration.md). No amendments at registration.
 
+## 20 December 2026 · Matched validation summaries
+
+The first masked hybrid and part of the first masked MSAR trajectory were visible when these extra displays were specified. No second final checkpoint or held-out model scores existed. This is a descriptive addition after registration. It does not change run order, training duration, checkpoint selection or any test decision.
+
+Apply the exact [registered loss contrasts](preregistration.md#main-hypothesis-and-decision) to final validation continuations. Include a seed in a contrast only when all its contributing models have completed the locked schedule. Display all paired differences, the available-seed mean and a paired validation-document interval following the same resampling procedure. Include each negative result. Do not assign primary verdicts to these estimates. The documents are monitored repeatedly. The interval describes document variation at fixed weights and excludes variation from retraining. The separate held-out panels remain sealed.
+
 ## 20 December 2026 · Post hoc finite-iteration audit
 
 The [first validation routing trace](../results/T01/diagnostics.json) showed larger column than row errors. This motivated a post hoc numerical check on T01 and the same check for every subsequent model with an mHC mixer. The original weights, iteration count and evaluation rules stay fixed. No held-out results were available. See [Yang and Gao, §4.3](https://arxiv.org/html/2601.05732v1#S4.SS3) for related per-token measurements.

@@ -7,7 +7,7 @@ https://huggingface.co/docs/tokenizers/api/tokenizer. Preserve whole strings for
 import numpy as np
 from tokenizers import Tokenizer
 
-from .context import RESULTS, read, write
+from .context import RESULTS, digest, read, write
 from .integrity import archived_arrays
 
 
@@ -41,26 +41,33 @@ def latest_batch(folder, row, updates):
     """Read precisely the final scheduled validation point from the same raw archives as the audit."""
     if row["validation"][-1]["step"] != updates:
         raise ValueError("Incomplete trajectory marked as final")
+    audit = read(folder / "integrity.json")
+    expected = read(RESULTS / "data" / "manifest.json")["artifacts"]["validation.npy"]
+    if not audit["final"] or audit["validation_sha256"] != expected or audit["run"] != row["id"]:
+        raise ValueError("Wrong validation panel or model")
+    for path in ("validation.jsonl.zst", "predictions.jsonl.zst"):
+        if digest(folder / path) != audit["archives"][path]:
+            raise ValueError(f"Changed validation archive in {folder.name}")
     examples = read(folder / "validation" / f"{updates}.json")
     if len(examples) != 16 or examples[0] != row["validation"][-1]["example"]:
         raise ValueError("Inconsistent validation samples")
     for step, logp, guesses in archived_arrays(folder):
         if step == updates:
-            return example_views(examples, logp, guesses)
+            return *example_views(examples, logp, guesses), -logp.mean(1)
     raise ValueError(f"No final validation scores in {folder.name}")
 
 
 def snapshot(data, target):
     """Store references just once. Any change in prompts or targets across runs invalidates pairing."""
     tokenizer = Tokenizer.from_file(str(RESULTS / "data/tokenizer.json"))
-    prompts, outputs, ranges = [], {}, {}
+    prompts, outputs, ranges, vectors = [], {}, {}, {}
     tokens = set()
     for row in data["runs"]:
         if row["stage"] not in ("trained", "evaluated"):
             continue
         run = row["id"]
         folder = RESULTS / run
-        originals, outputs[run] = latest_batch(folder, row, data["updates"])
+        originals, outputs[run], vectors[run] = latest_batch(folder, row, data["updates"])
         if prompts and prompts != originals:
             raise ValueError(f"Different validation windows in {run}")
         prompts = originals
@@ -78,3 +85,4 @@ def snapshot(data, target):
             decoded if "\ufffd" not in decoded else f"[byte BPE {tokenizer.id_to_token(code)}]"
         )
     write(target, dict(prompts=prompts, outputs=outputs, intervals=ranges, vocabulary=vocabulary))
+    return vectors

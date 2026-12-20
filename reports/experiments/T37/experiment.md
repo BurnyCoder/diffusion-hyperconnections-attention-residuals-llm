@@ -2,7 +2,7 @@
 
 Status **partial**. [Machine record](../../../results/T37/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
-Validation loss changed by -6.00138 nats per token from initialization to update 6,554. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+Validation loss changed by -6.09531 nats per token from initialization to update 8,192. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
 The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
@@ -17,6 +17,8 @@ The microbatch contains 16 windows, accumulated 4 times. A shared learning rate 
 | 4916 | 2.45957 | 11.700 | 44.0% | 12.01 |
 | 5735 | 2.37553 | 10.757 | 46.1% | 13.97 |
 | 6554 | 2.32517 | 10.228 | 46.7% | 16.00 |
+| 7373 | 2.28434 | 9.819 | 47.3% | 18.04 |
+| 8192 | 2.23124 | 9.311 | 48.5% | 20.08 |
 
 ## Validation example
 
@@ -26,7 +28,7 @@ The generated continuation is sampled without reference answers. Its tokens can 
 One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.
 In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
 
-**Sample**  drum again. He saw a kind bird and ran back down. The bird and the bird played together and laughed. They went to find something. They became very
+**Sample**  drum again. Tim&#x27;s friends and everyone came back to see it too. The bird told him that the drumman was not to hurt his. Tim wished he
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 

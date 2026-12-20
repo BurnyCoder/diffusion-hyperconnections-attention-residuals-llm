@@ -14,6 +14,7 @@ from .examples import snapshot
 from .paper import manuscript
 from .reports import REPORTS
 from .server import server
+from .validation_effects import publish_validation
 
 
 def poster(data, tall):
@@ -85,8 +86,9 @@ def browser_for(playwright):
 
 def render(data):
     """Reject overflowing pages, missing local images, browser errors and omitted disclosures."""
-    snapshot(data, FIGURES.parent / "examples.json")
-    manuscript(data)
+    vectors = snapshot(data, FIGURES.parent / "examples.json")
+    validation = publish_validation(data, vectors, REPORTS.parent)
+    manuscript(data, validation)
     with server(0) as site, sync_playwright() as pw:
         thread = threading.Thread(target=site.serve_forever, daemon=True)
         thread.start()
