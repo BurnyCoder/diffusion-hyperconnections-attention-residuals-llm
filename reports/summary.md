@@ -2,15 +2,15 @@
 
 ## Progress and key results
 
-**2026-12-20 10:27 UTC** · 12 of 45 trained, 33 training runs left. Validation checks on frozen weights finished for 12 models. 0 of 45 held-out evaluations complete. Saved updates cover 196,608 of 737,280 (26.67%).
+**2026-12-20 10:41 UTC** · 13 of 45 trained, 32 training runs left. Validation checks on frozen weights finished for 12 models. 0 of 45 held-out evaluations complete. Saved updates cover 212,992 of 737,280 (28.89%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T02 (autoregression, Standard, seed 17). Next in order is T04 (autoregression, AttnRes, seed 17).
+**First unfinished training run** · T04 (autoregression, AttnRes, seed 17). Next in order is T06 (autoregression, mHC, seed 17).
 
-**Last completed training** · T38 (autoregression, MSAR, seed 17) reached 1.38830 validation loss and 63.61% token accuracy in 37.5 active minutes. Mean GPU use was 91.9% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 2.54 GiB.
+**Last completed training** · T02 (autoregression, Standard, seed 17) reached 1.41181 validation loss and 63.28% token accuracy in 12.5 active minutes. Mean GPU use was 80.6% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.40 GiB and peak process RAM was 1.84 GiB.
 
-**Time and cost** · 9.21 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.487 kWh. Estimated training left is 21.9 h using observed rates and 25.2 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+**Time and cost** · 9.42 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.498 kWh. Estimated training left is 21.7 h using observed rates and 23.4 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -20,7 +20,9 @@
 
 **Block diffusion** · For seed 17, hybrid loss was 0.04417 (+0.03026 to +0.05842) lower than standard residuals, 0.00315 (−0.00938 to +0.01551) lower than mHC alone, 0.01487 (+0.00063 to +0.02888) lower than AttnRes alone and 0.01940 (+0.00486 to +0.03402) lower than MSAR. The joint gain fell short of the sum of the separate gains by 0.02615 (+0.00663 to +0.04580).
 
-**Autoregression** · For seed 17, hybrid loss was 0.00603 (−0.00847 to +0.02056) higher than MSAR.
+**Autoregression** · For seed 17, hybrid loss was 0.01749 (+0.00555 to +0.02953) lower than standard residuals and 0.00603 (−0.00847 to +0.02056) higher than MSAR.
+
+**Gain by objective** · On seed 17, the masked gain minus the autoregressive gain was +0.01840 (−0.00159 to +0.03883) on validation. Positive values favor masked diffusion.
 
 [Progress and hardware](progress.md) · [Model sizes](parameters.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md)
 
@@ -69,7 +71,7 @@ Each row compares the same validation stories, seed and number of training updat
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 17 | Masked | 2.03888 | 2.00439 | 2.01795 | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
 | 17 | Block | 1.83447 | 1.79345 | 1.80517 | 1.79030 | 1.80970 | +0.04417 | -0.01940 |
-| 17 | AR | — | — | — | 1.39433 | 1.38830 | — | +0.00603 |
+| 17 | AR | 1.41181 | — | — | 1.39433 | 1.38830 | +0.01749 | +0.00603 |
 
 [Matched examples](validation.md) · [Validation control intervals](interventions.md) · [All held-out outcomes](endpoints.md)
 
@@ -89,5 +91,6 @@ Each row compares the same validation stories, seed and number of training updat
 | T12 | 17 | Block | mHC | 6,542,664 | 16384 | 1.7935 | 56.2% | — | — | — | — | 36589 | 1.50 |
 | T08 | 17 | AR | Direct hybrid | 6,547,464 | 16384 | 1.3943 | 63.5% | — | — | — | — | 51952 | 1.18 |
 | T38 | 17 | AR | MSAR | 6,298,675 | 16384 | 1.3883 | 63.6% | — | — | — | — | 64038 | 0.72 |
+| T02 | 17 | AR | Standard | 6,099,648 | 16384 | 1.4118 | 63.3% | — | — | — | — | 197831 | 0.40 |
 
 [Paper](paper.pdf) · [Hypotheses and limits](preregistration.md) · [Evidence](../results/)
