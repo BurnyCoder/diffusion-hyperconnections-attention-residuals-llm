@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T11:04:13.335+00:00",
+  "utc": "2026-12-20T11:07:41.164+00:00",
   "runs": [
     {
       "order": "1",
@@ -5300,12 +5300,12 @@
       "accumulation": "4",
       "vram_gib": "2.50",
       "extras": "U",
-      "stage": "partial",
-      "step": 13927,
-      "parameters": null,
+      "stage": "trained",
+      "step": 16384,
+      "parameters": 6104448,
       "projected_min": 45.37472887441516,
-      "hours": 0.34213070341666835,
-      "wall_hours": null,
+      "hours": 0.40221581566666725,
+      "wall_hours": 0.40290583333333335,
       "validation": [
         {
           "step": 0,
@@ -5466,9 +5466,36 @@
           "nll": 1.4309824989809954,
           "ppl": 4.18280677713992,
           "accuracy": 0.626220703125,
+          "seconds": 0.1865349000072456,
+          "elapsed": 1231.6654668000047
+        },
+        {
+          "step": 14746,
+          "utc": "2026-12-20T11:05:12.608+00:00",
+          "nll": 1.4220298199184773,
+          "ppl": 4.1455265783131665,
+          "accuracy": 0.625732421875,
+          "seconds": 0.18850970000494272,
+          "elapsed": 1303.8392832000027
+        },
+        {
+          "step": 15565,
+          "utc": "2026-12-20T11:06:24.642+00:00",
+          "nll": 1.4142857757446552,
+          "ppl": 4.113547421185938,
+          "accuracy": 0.627197265625,
+          "seconds": 0.19238580000092043,
+          "elapsed": 1375.8738058000017
+        },
+        {
+          "step": 16384,
+          "utc": "2026-12-20T11:07:36.741+00:00",
+          "nll": 1.4136226960071372,
+          "ppl": 4.1108207153532295,
+          "accuracy": 0.6256103515625,
           "example": {
             "kind": "validation",
-            "utc": "2026-12-20T11:04:00.413+00:00",
+            "utc": "2026-12-20T11:07:36.724+00:00",
             "prompt": " the drum. He played it every day, and everyone liked to listen.\nOne day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.\nIn the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his",
             "prompt_ids": [
               261,
@@ -5568,40 +5595,40 @@
               473,
               340
             ],
-            "output": " drum even louder. The bird and Tim became good friends, and everyone in the town knew that the magic drum made them both happy. And they all lived happily",
+            "output": " drum again. From that day on, Tim and the bird played together, and they both had lots of fun. And they were always honest friends, knowing they",
             "output_ids": [
               2261,
-              866,
-              3240,
+              597,
               13,
-              284,
-              417,
-              266,
+              931,
+              381,
+              326,
+              353,
+              11,
               341,
-              687,
-              556,
-              411,
+              266,
+              261,
+              417,
+              473,
+              455,
               11,
               266,
-              1011,
-              313,
-              261,
-              990,
-              671,
-              381,
-              261,
-              923,
-              2261,
-              579,
-              488,
+              361,
               716,
-              375,
+              364,
+              850,
+              369,
+              442,
               13,
               713,
               361,
-              432,
-              627,
-              981
+              404,
+              696,
+              2350,
+              411,
+              11,
+              2852,
+              361
             ],
             "reference": " drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played",
             "reference_ids": [
@@ -5639,26 +5666,26 @@
               473
             ]
           },
-          "seconds": 0.1865349000072456,
-          "elapsed": 1231.6654668000047
+          "seconds": 0.16576550000172574,
+          "elapsed": 1447.9721721000024
         }
       ],
       "test": null,
       "web": null,
       "recall": null,
       "deduction": null,
-      "tps": null,
-      "gpu": null,
-      "cpu": null,
-      "vram": null,
-      "reserved": null,
-      "device": null,
-      "temperature": null,
-      "power": null,
-      "ram": null,
-      "tps_seconds": null,
-      "targets": null,
-      "processed": null,
+      "tps": 99716.47645158425,
+      "gpu": 85.88145107025947,
+      "cpu": 0.9664578927939703,
+      "vram": 0.7217307090759277,
+      "reserved": 1.125,
+      "device": 4.484279632568359,
+      "temperature": 75,
+      "power": 58.27462591868659,
+      "ram": 1.9202537536621094,
+      "tps_seconds": 1345.9934885000403,
+      "targets": 134217728,
+      "processed": 134217728,
       "micro": 16,
       "controls": {},
       "swap": null,
@@ -6944,7 +6971,7 @@
     "attnres": 6104448,
     "mhc": 6542664
   },
-  "trained": 13,
+  "trained": 14,
   "evaluated": 0,
   "updates": 16384,
   "repo": "https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm",
@@ -6952,7 +6979,7 @@
   "conclusion": "The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.",
   "analysis": {},
   "current": "T04",
-  "pending": "T04",
+  "pending": "T06",
   "plan": {
     "utc": "2026-12-20T00:16:08.038+00:00",
     "pilot": "P01",
@@ -7524,8 +7551,8 @@
   },
   "highlights": [
     [
-      "2026-12-20 11:04 UTC",
-      "13 of 45 trained, 32 training runs left. Validation checks on frozen weights finished for 13 models. 0 of 45 held-out evaluations complete. Saved updates cover 226,919 of 737,280 (30.78%)."
+      "2026-12-20 11:07 UTC",
+      "14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 13 models. 0 of 45 held-out evaluations complete. Saved updates cover 229,376 of 737,280 (31.11%)."
     ],
     [
       "What we see on validation",
@@ -7533,15 +7560,15 @@
     ],
     [
       "First unfinished training run",
-      "T04 (autoregression, AttnRes, seed 17) has 13,927 saved updates. Next in order is T06 (autoregression, mHC, seed 17)."
+      "T06 (autoregression, mHC, seed 17). Next in order is T13 (masked diffusion, Direct hybrid, seed 29)."
     ],
     [
       "Last completed training",
-      "T02 (autoregression, Standard, seed 17) reached 1.41181 validation loss and 63.28% token accuracy in 12.5 active minutes. Mean GPU use was 80.6% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.40 GiB and peak process RAM was 1.84 GiB."
+      "T04 (autoregression, AttnRes, seed 17) reached 1.41362 validation loss and 62.56% token accuracy in 24.1 active minutes. Mean GPU use was 85.9% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 1.92 GiB."
     ],
     [
       "Time and cost",
-      "9.42 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.498 kWh. Estimated training left is 21.3 h using observed rates and 22.7 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication."
+      "9.82 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.520 kWh. Estimated training left is 21.3 h using observed rates and 21.9 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication."
     ],
     [
       "Held-out question",
@@ -7561,7 +7588,7 @@
     ],
     [
       "Autoregression",
-      "For seed 17, hybrid loss was 0.01749 (+0.00555 to +0.02953) lower than standard residuals and 0.00603 (−0.00847 to +0.02056) higher than MSAR."
+      "For seed 17, hybrid loss was 0.01749 (+0.00555 to +0.02953) lower than standard residuals, 0.01930 (+0.00565 to +0.03318) lower than AttnRes alone and 0.00603 (−0.00847 to +0.02056) higher than MSAR."
     ],
     [
       "Gain by objective",
@@ -7681,6 +7708,22 @@
       ],
       "documents": 256
     },
+    "ar.A-J": {
+      "mean": 0.019296440786423508,
+      "ci": [
+        0.005651196629014936,
+        0.03318249401000218
+      ],
+      "by_seed": {
+        "17": 0.019296440786423508
+      },
+      "sd": null,
+      "range": [
+        0.019296440786423508,
+        0.019296440786423508
+      ],
+      "documents": 256
+    },
     "ar.J-MSAR": {
       "mean": 0.006027697281880129,
       "ci": [
@@ -7694,6 +7737,22 @@
       "range": [
         0.006027697281880129,
         0.006027697281880129
+      ],
+      "documents": 256
+    },
+    "ar.A-MSAR": {
+      "mean": 0.025324138068303637,
+      "ci": [
+        0.010995315253431183,
+        0.039565941074575166
+      ],
+      "by_seed": {
+        "17": 0.025324138068303637
+      },
+      "sd": null,
+      "range": [
+        0.025324138068303637,
+        0.025324138068303637
       ],
       "documents": 256
     },
@@ -7950,6 +8009,22 @@
       "range": [
         0.02477492614463539,
         0.02477492614463539
+      ],
+      "documents": 256
+    },
+    "ar.B-A": {
+      "mean": -0.0018092388309866037,
+      "ci": [
+        -0.016154091548335494,
+        0.012394900186796096
+      ],
+      "by_seed": {
+        "17": -0.0018092388309866037
+      },
+      "sd": null,
+      "range": [
+        -0.0018092388309866037,
+        -0.0018092388309866037
       ],
       "documents": 256
     },
@@ -8354,20 +8429,20 @@
     ]
   },
   "budget": {
-    "updates": 226919,
+    "updates": 229376,
     "total": 737280,
-    "active": 9.41550590013889,
-    "remaining": 21.314600765196097,
+    "active": 9.817721715805558,
+    "remaining": 21.253694992361112,
     "seed_hours": {
-      "17": 0.5997758526949928,
-      "29": 10.357412456250552,
-      "43": 10.357412456250552
+      "17": 0.5394171869166662,
+      "29": 10.357138902722223,
+      "43": 10.357138902722223
     },
     "block_multiplier": 1.9138615300299182,
     "matched_designs": 5,
-    "pilot_fallback": 22.72564833412842,
+    "pilot_fallback": 21.904179875331877,
     "evaluation": 45.0,
-    "observed": 13,
-    "kwh": 0.49805514481285074
+    "observed": 14,
+    "kwh": 0.5198432745437751
   }
 }
