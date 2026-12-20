@@ -1,6 +1,6 @@
 # Time and GPU energy
 
-Snapshot 2026-12-20T20:43:57.784+00:00. The [ordered matrix](../README.md#ordered-run-matrix) retains every original job. The [scope amendment](amendments.md#evaluation-after-t24) postpones later training. Denominators, remaining time and energy here exclude postponed jobs. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
+Snapshot 2026-12-20T20:44:57.962+00:00. The [ordered matrix](../README.md#ordered-run-matrix) retains every original job. The [scope amendment](amendments.md#evaluation-after-t24) postpones later training. Denominators, remaining time and energy here exclude postponed jobs. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
 
 ### Remaining training by seed
 
@@ -63,6 +63,90 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T22 | 29 | Block | Standard | 21.5 | 89.9 | 0.60 | 3.54 | 0.97 | 2.61 | 23.30 | 18.91 |
 | T23 | 29 | Block | AttnRes | 48.0 | 95.4 | 1.25 | 4.24 | 0.97 | 2.61 | 23.28 | 43.56 |
 | T24 | 29 | Block | mHC | 65.7 | 94.8 | 1.50 | 5.15 | 0.85 | 2.62 | 26.82 | 59.61 |
+
+### Measured held-out evaluation and generation
+
+Eval min covers evaluation after loading weights. Gen s counts only synchronized generation batches, excluding warmups. GPU use and CPU cores are batch-duration-weighted sensor readings. Memory is in GiB. VRAM and Reserved are PyTorch peaks since the start of warmups. Device, process RSS and system RAM are sampled maxima. GPU Wh estimates whole-device energy during timed generation only. The estimates exclude scoring and setup times. The sensors can also reflect other processes and activity immediately before each batch. Diffusion runs time three reveal rules and AR times only one. Compare speeds at the same rule and batch size.
+
+| Run | Eval min | Gen s | GPU % | VRAM | Reserved | Device | Cores | RSS | RAM | GPU Wh |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T01 | 2.94 | 79.20 | 87.9 | 0.036 | 0.113 | 2.64 | 0.92 | 1.62 | 22.46 | 1.0174 |
+| T37 | 2.21 | 57.39 | 82.2 | 0.035 | 0.137 | 2.66 | 0.91 | 1.71 | 22.59 | 0.6876 |
+| T03 | 1.12 | 33.61 | 74.0 | 0.034 | 0.109 | 2.64 | 0.89 | 1.77 | 22.60 | 0.3632 |
+| T05 | 1.68 | 45.47 | 80.3 | 0.034 | 0.111 | 2.64 | 0.90 | 1.39 | 22.21 | 0.5475 |
+| T07 | 2.23 | 65.46 | 84.8 | 0.036 | 0.111 | 2.63 | 0.91 | 1.63 | 22.41 | 0.7907 |
+| T09 | 2.11 | 78.23 | 80.9 | 0.042 | 0.234 | 2.77 | 0.86 | 1.78 | 22.97 | 0.6630 |
+| T43 | 1.87 | 67.08 | 75.1 | 0.043 | 0.262 | 2.79 | 0.91 | 1.88 | 22.98 | 0.5457 |
+| T10 | 1.22 | 46.72 | 63.8 | 0.041 | 0.232 | 2.77 | 0.93 | 1.89 | 23.63 | 0.3532 |
+| T11 | 1.42 | 52.29 | 73.1 | 0.041 | 0.240 | 2.77 | 0.92 | 1.89 | 23.03 | 0.4188 |
+| T12 | 1.80 | 67.02 | 80.3 | 0.042 | 0.227 | 2.76 | 0.89 | 1.89 | 22.69 | 0.5566 |
+
+### Generation by policy and batch size
+
+Readings counts distinct sensor timestamps within each job. Several batches can share a [sensor reading](../src/residual_lab/state.py). The [device power estimate](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html) averages over roughly one second on this hardware. Short jobs can inherit samples from warmup. Multiply power by the batch duration and divide by 3,600 to estimate watt-hours. Repeated samples are not independent observations. Dashes mark unavailable readings. [Calculation](../src/residual_lab/inference_resources.py) · [Numeric record](../results/inference-resources.json) · [Synchronized speed and quality](endpoints.md)
+
+| Run | Rule | Batch | Readings | Gen s | GPU % | VRAM | Reserved | Device | Cores | RSS | RAM | GPU Wh |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T01 | left | 1 | 26 | 23.79 | 94.7 | 0.028 | 0.113 | 2.64 | 0.91 | 1.40 | 22.24 | 0.2966 |
+| T01 | left | 8 | 9 | 8.35 | 97.9 | 0.033 | 0.111 | 2.64 | 0.95 | 1.41 | 22.25 | 0.1328 |
+| T01 | confidence1 | 1 | 30 | 28.65 | 82.2 | 0.029 | 0.113 | 2.64 | 0.91 | 1.62 | 22.46 | 0.3354 |
+| T01 | confidence1 | 8 | 10 | 8.81 | 91.6 | 0.036 | 0.111 | 2.63 | 0.94 | 1.62 | 22.40 | 0.1407 |
+| T01 | confidence4 | 1 | 9 | 7.37 | 73.3 | 0.029 | 0.113 | 2.64 | 0.89 | 1.62 | 22.42 | 0.0820 |
+| T01 | confidence4 | 8 | 4 | 2.23 | 84.5 | 0.036 | 0.113 | 2.64 | 0.99 | 1.62 | 22.41 | 0.0299 |
+| T37 | left | 1 | 19 | 17.14 | 89.7 | 0.027 | 0.113 | 2.63 | 0.90 | 1.53 | 22.38 | 0.1972 |
+| T37 | left | 8 | 6 | 5.47 | 96.2 | 0.031 | 0.133 | 2.65 | 0.92 | 1.53 | 22.37 | 0.0842 |
+| T37 | confidence1 | 1 | 24 | 21.66 | 76.4 | 0.028 | 0.113 | 2.64 | 0.91 | 1.71 | 22.56 | 0.2368 |
+| T37 | confidence1 | 8 | 7 | 6.02 | 89.2 | 0.035 | 0.133 | 2.66 | 0.94 | 1.71 | 22.59 | 0.0928 |
+| T37 | confidence4 | 1 | 7 | 5.55 | 61.3 | 0.028 | 0.113 | 2.64 | 0.91 | 1.71 | 22.54 | 0.0586 |
+| T37 | confidence4 | 8 | 3 | 1.56 | 79.7 | 0.035 | 0.137 | 2.66 | 0.95 | 1.71 | 22.53 | 0.0180 |
+| T03 | left | 1 | 11 | 9.67 | 82.4 | 0.026 | 0.107 | 2.63 | 0.87 | 1.77 | 22.54 | 0.1040 |
+| T03 | left | 8 | 4 | 2.57 | 89.3 | 0.031 | 0.102 | 2.63 | 0.91 | 1.77 | 22.60 | 0.0360 |
+| T03 | confidence1 | 1 | 16 | 13.89 | 70.6 | 0.027 | 0.109 | 2.64 | 0.90 | 1.77 | 22.56 | 0.1413 |
+| T03 | confidence1 | 8 | 5 | 3.07 | 77.7 | 0.034 | 0.102 | 2.63 | 0.87 | 1.77 | 22.54 | 0.0420 |
+| T03 | confidence4 | 1 | 6 | 3.63 | 51.6 | 0.027 | 0.109 | 2.63 | 0.92 | 1.77 | 22.54 | 0.0322 |
+| T03 | confidence4 | 8 | 2 | 0.79 | 67.5 | 0.034 | 0.104 | 2.63 | 0.88 | 1.77 | 22.52 | 0.0076 |
+| T05 | left | 1 | 15 | 13.16 | 87.1 | 0.026 | 0.109 | 2.64 | 0.88 | 1.17 | 21.99 | 0.1557 |
+| T05 | left | 8 | 6 | 4.49 | 93.7 | 0.031 | 0.107 | 2.63 | 0.92 | 1.18 | 21.97 | 0.0688 |
+| T05 | confidence1 | 1 | 19 | 17.06 | 75.1 | 0.027 | 0.111 | 2.64 | 0.91 | 1.39 | 22.21 | 0.1897 |
+| T05 | confidence1 | 8 | 6 | 4.92 | 87.6 | 0.034 | 0.107 | 2.64 | 0.91 | 1.39 | 22.15 | 0.0739 |
+| T05 | confidence4 | 1 | 6 | 4.56 | 60.1 | 0.027 | 0.111 | 2.63 | 0.92 | 1.39 | 22.15 | 0.0450 |
+| T05 | confidence4 | 8 | 3 | 1.29 | 77.3 | 0.034 | 0.109 | 2.63 | 0.94 | 1.39 | 22.16 | 0.0143 |
+| T07 | left | 1 | 22 | 19.84 | 91.0 | 0.028 | 0.111 | 2.63 | 0.92 | 1.63 | 22.41 | 0.2312 |
+| T07 | left | 8 | 7 | 6.26 | 97.2 | 0.033 | 0.105 | 2.62 | 0.96 | 1.63 | 22.40 | 0.0982 |
+| T07 | confidence1 | 1 | 26 | 24.49 | 80.1 | 0.029 | 0.111 | 2.63 | 0.90 | 1.63 | 22.40 | 0.2695 |
+| T07 | confidence1 | 8 | 8 | 6.82 | 89.4 | 0.036 | 0.105 | 2.63 | 0.93 | 1.63 | 22.37 | 0.1079 |
+| T07 | confidence4 | 1 | 8 | 6.33 | 65.7 | 0.029 | 0.111 | 2.63 | 0.89 | 1.63 | 22.37 | 0.0636 |
+| T07 | confidence4 | 8 | 3 | 1.72 | 85.1 | 0.036 | 0.107 | 2.63 | 0.95 | 1.63 | 22.35 | 0.0202 |
+| T09 | left | 1 | 30 | 27.58 | 85.1 | 0.029 | 0.178 | 2.74 | 0.84 | 1.78 | 22.57 | 0.2268 |
+| T09 | left | 8 | 5 | 4.20 | 88.5 | 0.040 | 0.232 | 2.77 | 0.81 | 1.78 | 22.56 | 0.0471 |
+| T09 | confidence1 | 1 | 33 | 30.99 | 79.7 | 0.029 | 0.178 | 2.71 | 0.87 | 1.78 | 22.97 | 0.2516 |
+| T09 | confidence1 | 8 | 6 | 4.50 | 77.1 | 0.041 | 0.232 | 2.76 | 0.81 | 1.78 | 22.52 | 0.0499 |
+| T09 | confidence4 | 1 | 11 | 9.49 | 75.5 | 0.029 | 0.178 | 2.71 | 0.89 | 1.78 | 22.54 | 0.0762 |
+| T09 | confidence4 | 8 | 2 | 1.48 | 51.0 | 0.042 | 0.234 | 2.76 | 0.94 | 1.78 | 22.54 | 0.0115 |
+| T43 | left | 1 | 26 | 23.36 | 82.7 | 0.028 | 0.178 | 2.71 | 0.91 | 1.88 | 22.66 | 0.1838 |
+| T43 | left | 8 | 5 | 3.52 | 83.0 | 0.040 | 0.258 | 2.78 | 0.89 | 1.88 | 22.69 | 0.0375 |
+| T43 | confidence1 | 1 | 29 | 27.10 | 73.1 | 0.028 | 0.178 | 2.72 | 0.91 | 1.88 | 22.98 | 0.2127 |
+| T43 | confidence1 | 8 | 5 | 3.78 | 57.2 | 0.042 | 0.258 | 2.79 | 0.86 | 1.88 | 22.61 | 0.0403 |
+| T43 | confidence4 | 1 | 10 | 8.01 | 70.4 | 0.029 | 0.178 | 2.71 | 0.90 | 1.88 | 22.70 | 0.0624 |
+| T43 | confidence4 | 8 | 2 | 1.31 | 41.9 | 0.043 | 0.262 | 2.79 | 0.95 | 1.88 | 22.91 | 0.0090 |
+| T10 | left | 1 | 18 | 15.92 | 68.4 | 0.027 | 0.174 | 2.71 | 0.93 | 1.89 | 22.74 | 0.1183 |
+| T10 | left | 8 | 4 | 2.25 | 61.8 | 0.038 | 0.230 | 2.76 | 0.91 | 1.89 | 23.05 | 0.0196 |
+| T10 | confidence1 | 1 | 21 | 19.12 | 62.9 | 0.028 | 0.176 | 2.71 | 0.94 | 1.89 | 23.57 | 0.1438 |
+| T10 | confidence1 | 8 | 4 | 2.69 | 54.6 | 0.039 | 0.230 | 2.77 | 0.90 | 1.89 | 23.63 | 0.0234 |
+| T10 | confidence4 | 1 | 7 | 5.76 | 58.3 | 0.028 | 0.176 | 2.70 | 0.94 | 1.89 | 23.04 | 0.0412 |
+| T10 | confidence4 | 8 | 2 | 0.99 | 70.3 | 0.041 | 0.232 | 2.77 | 0.91 | 1.89 | 23.02 | 0.0069 |
+| T11 | left | 1 | 20 | 18.19 | 77.3 | 0.027 | 0.176 | 2.71 | 0.92 | 1.89 | 22.68 | 0.1426 |
+| T11 | left | 8 | 4 | 2.71 | 72.6 | 0.038 | 0.238 | 2.77 | 0.85 | 1.89 | 22.64 | 0.0261 |
+| T11 | confidence1 | 1 | 23 | 20.78 | 71.8 | 0.028 | 0.178 | 2.72 | 0.92 | 1.89 | 22.68 | 0.1631 |
+| T11 | confidence1 | 8 | 4 | 3.08 | 79.1 | 0.039 | 0.238 | 2.77 | 0.92 | 1.89 | 22.71 | 0.0311 |
+| T11 | confidence4 | 1 | 8 | 6.41 | 62.2 | 0.028 | 0.178 | 2.72 | 0.90 | 1.89 | 22.96 | 0.0481 |
+| T11 | confidence4 | 8 | 3 | 1.11 | 73.6 | 0.041 | 0.240 | 2.77 | 0.96 | 1.89 | 23.03 | 0.0076 |
+| T12 | left | 1 | 25 | 23.37 | 86.6 | 0.029 | 0.176 | 2.72 | 0.87 | 1.89 | 22.69 | 0.1903 |
+| T12 | left | 8 | 5 | 3.65 | 78.5 | 0.040 | 0.225 | 2.75 | 0.84 | 1.89 | 22.66 | 0.0377 |
+| T12 | confidence1 | 1 | 29 | 26.67 | 77.8 | 0.029 | 0.176 | 2.71 | 0.90 | 1.89 | 22.68 | 0.2135 |
+| T12 | confidence1 | 8 | 5 | 3.90 | 77.5 | 0.041 | 0.225 | 2.76 | 0.92 | 1.89 | 22.67 | 0.0409 |
+| T12 | confidence4 | 1 | 10 | 8.11 | 72.9 | 0.029 | 0.176 | 2.71 | 0.92 | 1.89 | 22.67 | 0.0642 |
+| T12 | confidence4 | 8 | 3 | 1.32 | 76.7 | 0.042 | 0.227 | 2.75 | 0.95 | 1.89 | 22.61 | 0.0100 |
 
 The [sampler](../src/residual_lab/state.py) reads [process memory](https://psutil.io/faq/) for the running queue. Summing resident set sizes can count shared pages more than once. Between models, [cleanup](../src/residual_lab/engine.py) releases unused [CUDA cache](https://docs.pytorch.org/docs/stable/notes/cuda.html#memory-management). The Python process continues across runs unless restarted. Memory measurements describe the actual run order and machine state. To estimate each design’s standalone memory requirement, a separate measurement in a fresh process would be needed.
 
