@@ -4,6 +4,10 @@ Reduction idioms: https://triton-lang.org/main/getting-started/tutorials/02-fuse
 Custom autograd: https://docs.pytorch.org/docs/stable/notes/extending.html
 """
 
+import os
+
+os.environ.setdefault("TRITON_DEFAULT_FP_FUSION", "1")
+
 import torch
 import triton
 import triton.language as tl
