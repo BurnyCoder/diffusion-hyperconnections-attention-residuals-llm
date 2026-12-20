@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-20T00:16:08.038+00:00",
+  "pilot": "P01",
+  "size": "default",
+  "seconds": 0.16616721999907896,
+  "updates": 16384,
+  "common_windows": 1048576,
+  "common_tokens": 134217728,
+  "matrix": "90bf41056cc63b10c3f4c423d3210eee49e26702c10501e22bf1db3aeaabbec2",
+  "corpus": "e5d7e559bca4b935309eaeada3a76ea82e93ca6dd2b51eebfe09199010c10ef8",
+  "source": {
+    "engine": "e7f886e4a9179f9448586e3cfc1e2c78e492ddee219ee1b26dfb50f16f37179a",
+    "model": "f5a5c2d563739d9dcc9bf8aae3779bb18f29185a553cda820d12eb05c6553de1",
+    "objective": "b2f1b7187bffb415b3cea9e06392aba40de432ce5776f2deb7aab9097aef336a",
+    "residuals": "20e92caeaeb18ee21cca217ef4428822cbda49908d01b65f4dc89409ddbc3efc",
+    "kernels": "2a94f11ffdf0525ebe4d354badb010bfdcdca035668d32ae0d71ac9270421446",
+    "train": "aa45780b813356688d6294bc9083d4aa92cca8599ab694f740c0d85b72d2fc6a",
+    "score": "15987bb7de00e34129fefbb2b99deceeb78e71ed83eb7920b467d7f34611df5e",
+    "state": "20ccd15c5d772e3a7c19c6efc2616846fcc2db5e98d51f158aa68252974fa929",
+    "config/study.json": "46cbf16dbc8f8c6cee902f75523635de6eeab27eb6348685138eebaad2866fbc",
+    "config/runs.csv": "eb42d782a3416b671157845828c6a16955baea12cc0f565318816967643dd88b",
+    "uv.lock": "16cbceab3252533a7149b0c170d23db9e0c661ee0b1e4421fc0a445b22312592"
+  },
+  "overhead_hours": 57,
+  "projected_training_hours": 51.046569983717056,
+  "week_start": 1797725725.934708,
+  "deadline": 1798330525.934708
+}
