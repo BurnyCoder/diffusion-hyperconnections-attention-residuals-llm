@@ -12,7 +12,7 @@ The purple tiles show the original ending for comparison. The model sees only th
 
 This is the first validation prompt and the unedited output of the masked hybrid. The model starts with “drum” but soon loses the thread of the story. This illustration uses a different reveal order from the main scoring run.
 
-[Pause or step through the animation](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) · [Recorded inputs and output](results/examples/T01-confidence4.json) · [How to reproduce it](docs/guide.md#trace-a-masked-continuation) · [Progress and results](#progress-and-key-results)
+[Pause or step through the animation](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) · [Read each round as text](reports/denoising.md) · [Recorded inputs and output](results/examples/T01-confidence4.json) · [How to reproduce it](docs/guide.md#trace-a-masked-continuation) · [Progress and results](#progress-and-key-results)
 
 <!-- combinations -->
 ## Diffusion LLM + mHC + Attention Residuals
@@ -66,6 +66,8 @@ The [first block hybrid](reports/reviews/15-T09.md) had lower validation loss th
 The [first block MSAR comparison](reports/reviews/16-T43.md) shows a tradeoff. The hybrid predicted the reference continuations better, while MSAR trained faster and used less GPU memory. The ordering by loss reversed relative to the first masked comparison. Only the block comparison had a paired interval excluding zero. These observations concern the first seed. The [storage interruption and recovery](reports/amendments.md) also limit timing comparisons.
 
 Against the [standard block baseline](reports/reviews/17-T10.md), both the hybrid and MSAR reached lower validation loss at the end of training. Each first matched the baseline’s final loss after seeing fewer tokens, yet each took more than three times as many active minutes to do so. The [recorded checkpoints](reports/trajectories.md) show how the answer changes when we measure time instead of tokens.
+
+On the first seed, [AttnRes alone](reports/reviews/18-T11.md) reduced validation loss relative to standard residuals in both diffusion models. Its most likely token was correct slightly more often in block diffusion and less often in masked diffusion. Increasing the probability of the right answer does not always make it the model’s first choice.
 
 An architecture may need fewer stories and still take longer to train. We compare losses after the same number of source tokens, following [Wang’s BabyLM study](https://aclanthology.org/2026.babylm-main.68.pdf#page=5). The [timing table](reports/trajectories.md) also shows when each model first matched its baseline’s final validation loss. This exploratory comparison uses scheduled measurements and leaves the training duration unchanged.
 

@@ -142,6 +142,12 @@ This study compares full masked diffusion, block diffusion and causal next-token
 
 [Paper](reports/paper.pdf) · [Interactive results]({PAGES}) · [Preregistration]({REPO}/blob/{sha}/reports/preregistration.md) · [Code at this revision]({REPO}/tree/{sha}) · [Collection]({COLLECTION})
 
+### Watch the masked hybrid fill the gaps
+
+![A real T01 sample. The model fills four blank positions per round.](docs/figures/denoising.svg)
+
+Purple shows the original ending, hidden from the model. Orange tiles are new choices and green tiles stay fixed. The first validation sample uses a confidence-based reveal order for this illustration. It starts with a plausible word before losing coherence. [Step through it]({PAGES}#denoising) · [Read each round]({REPO}/blob/{sha}/reports/denoising.md)
+
 {markdown()}
 
 {validation_table(data)}
