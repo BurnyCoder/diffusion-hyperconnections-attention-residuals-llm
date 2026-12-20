@@ -431,7 +431,7 @@ def generate():
     validation_report(data)
     diagnostics(data)
     publish_endpoints(data)
-    publish_exposure()
+    data["target_overlap"] = publish_exposure()
     publish_structure()
     draw()
     draw_pair()

@@ -114,6 +114,63 @@ def audit():
     )
 
 
+def describe(record):
+    """Reconcile the reporting denominators to the immutable schedule without reopening any text."""
+    from .reports import table
+
+    schedule = RESULTS / "schedule.json"
+    require(record["schedule"] == digest(schedule) and record["scope"] == SCOPE_HASH, "Stale audit")
+    require(
+        record["corpus"] == digest(RESULTS / "data/manifest.json") == read(schedule)["corpus"], "Corpus"
+    )
+    seeds = list(dict.fromkeys(r["seed"] for r in ACTIVE))
+    expected = [(s, panel) for s in seeds for panel in PANELS]
+    require([(r["seed"], r["panel"]) for r in record["rows"]] == expected, "Missing panel")
+    width = STUDY["context"] - STUDY["prefix"]
+    require(record["target"] == width and record["context"] == STUDY["context"], "Target length")
+    require(record["windows"] == read(schedule)["common_windows"], "Number of training crops")
+    require(record["offsets"] == STUDY["prefix"] + 1, "Number of positions")
+    labels = {"validation": "Story validation", "test": "TinyStories test", "transfer": "FineWeb-Edu"}
+    summary = []
+    for r in record["rows"]:
+        matches = r["coordinates"]
+        require(r["documents"] == STUDY[r["panel"]], "Panel size")
+        require(r["occurrences"] == len(matches), "Match count")
+        require(r["affected"] == len({hit["document"] for hit in matches}), "Affected documents")
+        require(r["whole"] == len({hit["document"] for hit in matches if hit["whole"]}), "Whole matches")
+        summary.append(
+            [r["seed"], labels[r["panel"]], r["documents"], r["affected"], r["occurrences"], r["whole"]]
+        )
+    total = sum(STUDY[p] for p in PANELS)
+    positions = record["windows"] * record["offsets"] * len(seeds)
+    count = sum(r["occurrences"] for r in record["rows"])
+    sentence = (
+        f"A post hoc check found {count:,} exact matches for {total:,} complete {width}-token endings "
+        f"from validation, story test and web text across {positions:,} eligible training positions "
+        f"(seeds {', '.join(seeds)}). Shorter phrases and paraphrases can still overlap."
+    )
+    body = (
+        "## Exact continuation overlap\n\n"
+        + sentence
+        + "\n\n"
+        + table(summary, ["Seed", "Panel", "Documents", "Affected", "Occurrences", "Whole windows"])
+        + "\n\nFor each active seed, every residual design read the same crops. We scan them once per seed. "
+        f"Each of the {record['windows']:,} training crops contributes {record['offsets']} candidate starts, "
+        "including the first and last. A key derived from the first and last four tokens filters candidates. We verify "
+        "every token of each candidate. Affected counts documents whose complete scored ending appeared "
+        "anywhere inside a training crop. Occurrences counts all such hits. Whole windows counts affected "
+        "documents with matching prefix and target together. The check covers the scheduled training inputs "
+        "and excludes unused raw stories and separate tokenizer training. No score was filtered.\n\n"
+        "[Post hoc plan](amendments.md#exact-target-overlap-after-the-first-held-out-results) · "
+        "[Exact substring precedent](https://aclanthology.org/2022.acl-long.577/) · "
+        "[Counts and coordinates](../results/data/target-overlap.json) · "
+        "[Search](../src/residual_lab/target_overlap.py) · [Brute-force tests](../tests/test_target_overlap.py)\n\n"
+        "To repeat this check with the prepared data, run `uv run python -m residual_lab.target_overlap` "
+        "followed by `uv run reslab render`."
+    )
+    return sentence, body
+
+
 if __name__ == "__main__":
     setup_log("target-overlap")
     write(RECORD, audit())

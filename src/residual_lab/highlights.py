@@ -322,6 +322,8 @@ def highlights(data, effects, budget):
                 f"{sum(replays)} of {len(replays)} replays.",
             ]
         )
+    if note := data.get("target_overlap"):
+        rows.append(["Training overlap", note])
     pending = [r for r in active if r["stage"] not in ("trained", "evaluated")]
     if pending:
         r = pending[0]
@@ -418,6 +420,7 @@ def markdown_summary(rows, reports="reports/", analysis=None):
             ("Time assumptions", "compute"),
             ("Paired validation scores", "validation-effects"),
             ("All held-out results", "endpoints"),
+            ("Training overlap", "training-exposure"),
             ("Evaluation amendment", "amendments"),
         ]
     )

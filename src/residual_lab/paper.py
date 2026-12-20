@@ -152,6 +152,9 @@ def manuscript(data, validation=None, profiles=None):
         status, comparisons, tested, secondary = [], [], [], []
         section = status
         for label, statement in data["highlights"]:
+            if label == "Training overlap":
+                # This post hoc diagnostic belongs with the endpoint checks below.
+                continue
             if label == "How to read validation":
                 section = comparisons
             target = tested if label.startswith("Test · ") else section
@@ -256,7 +259,8 @@ def manuscript(data, validation=None, profiles=None):
     <p>A mean D at or below zero misses the direction predicted. An absolute masked benefit also requires positive masked G. The separate interaction S measures gain above addition. The difference in S across objectives is the three-way interaction. MSAR is a separate secondary comparator.</p>
     <p>Average matched document differences over seeds first. Bootstrap documents 10,000 times with seed 2026 and report percentile limits. Consistent positive evidence requires all three seed differences and the full conditional interval above zero. Apply the mirror rule for reversal. A 1% perplexity ratio advantage corresponds to ln(1.01). Report the three seeds separately. The interval is conditional on the trained checkpoints.</p>
     <h3>4.3 &nbsp; Reasoning and mechanisms</h3>
-    <p>Each task has 256 matched prompt pairs. A changed fact flips the correct single-token completion. Both strict wins are required for pair accuracy. Removed-fact and independent fair-coin controls expose shortcuts. Frozen interventions remove reads, force uniform attention, change mixing or replace gates by calibrated averages. {cite(4, 12, 13)} {link("reports/preregistration.md", "Analysis plan")}</p>""",
+    <p>Each task has 256 matched prompt pairs. A changed fact flips the correct single-token completion. Both strict wins are required for pair accuracy. Removed-fact and independent fair-coin controls expose shortcuts. Frozen interventions remove reads, force uniform attention, change mixing or replace gates by calibrated averages. {cite(4, 12, 13)} {link("reports/preregistration.md", "Analysis plan")}</p>
+    <p class="note">{escape(data.get("target_overlap") or "")} {link("reports/training-exposure.md", "Training exposure and overlap")}</p>""",
     )
     prior = (
         f"Hardware calibration selected {data['updates']:,} updates per run. Tier selection uses the "
