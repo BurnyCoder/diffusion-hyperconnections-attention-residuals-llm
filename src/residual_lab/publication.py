@@ -14,6 +14,7 @@ from .compute import publish_resources
 from .context import write
 from .examples import snapshot
 from .highlights import highlights
+from .outcomes import comparison
 from .paper import manuscript
 from .parameters import span
 from .profiles import publish as publish_profiles
@@ -28,6 +29,8 @@ def poster(data, tall):
     width, height = (1440, 2620) if tall else (1600, 900)
     stage = f"{data['trained']} / {len(data['runs'])} trained &nbsp; · &nbsp; {data['evaluated']} evaluated on held-out data"
     caption = escape(data["conclusion"])
+    # Allow three lines for the signed primary estimate, interval and qualification.
+    chart_height = 294 if tall else 216 if data["analysis"].get("test", {}).get("D") else 243
     row = next((r for r in reversed(data["runs"]) if r["validation"]), None)
     if row:
         p = row["validation"][-1]
@@ -55,7 +58,7 @@ def poster(data, tall):
     h1{{font:normal {"70" if tall else "66"}px/1.04 Georgia;letter-spacing:-2.1px;margin:27px 0 17px}}
     h2{{font:600 30px "Segoe UI";margin:19px 0 10px}}p{{margin:9px 0}}.columns{{margin:24px 0;align-items:stretch}}
     .columns>div{{width:50%}}article{{background:white;padding:18px 28px;border:1px solid #d5dfd9;border-radius:20px;width:50%}}
-    article h2{{margin:0;font-size:26px}}article img{{width:100%;height:{"294px" if tall else "243px"};display:block;margin:10px auto}}
+    article h2{{margin:0;font-size:26px}}article img{{width:100%;height:{chart_height}px;display:block;margin:10px auto}}
     article p{{font-size:21px}}.bar{{color:white;background:#16343a;border-radius:15px;padding:20px 29px;font-size:23px;margin-top:24px}}
     .bar strong{{display:block;color:#a7e7cf;font:600 19px Consolas,monospace;margin-bottom:8px}}
     .combos{{border-collapse:collapse;font:20px/1.28 "Segoe UI";width:100%;margin:16px 0}}
@@ -97,6 +100,7 @@ def render(data):
     publish_trajectories(data, REPORTS.parent)
     budget = publish_resources(data, REPORTS.parent)
     data["highlights"] = highlights(data, validation, budget)
+    data["heldOut"] = comparison(data["analysis"])
     # One atomic snapshot keeps dashboard intervals synchronized with the paper's seed coverage.
     profiles = publish_profiles(data)
     write(
@@ -120,7 +124,11 @@ def render(data):
             raise ValueError("The dashboard parameter counts differ from the weight inventory")
         if page.locator("#edition dd").all_text_contents() != [s for _, s in data["highlights"]]:
             raise ValueError("The dashboard highlights differ from the saved evidence")
-        for key, target in [("hardware", "hardwareRows"), ("coverage", "seedProgress")]:
+        for key, target in [
+            ("hardware", "hardwareRows"),
+            ("coverage", "seedProgress"),
+            ("heldOut", "heldRows"),
+        ]:
             expected = [str(x) for row in data[key]["rows"] for x in row]
             if page.locator(f"#{target} td").all_text_contents() != expected:
                 raise ValueError(f"{key} table differs from the saved evidence")

@@ -38,6 +38,8 @@ def pct(x):
 
 def inventory():
     """Never use a validation result as a test measurement or turn an absent run into zero."""
+    from .outcomes import primary
+
     schedule = optional(RESULTS / "schedule.json")
     analysis = optional(RESULTS / "analysis.json")
     test_stats = analysis.get("test", {})
@@ -111,16 +113,7 @@ def inventory():
     seen = [r["id"] for r in rows if r["validation"]]
     pending = next((r["id"] for r in rows if r["stage"] not in ("trained", "evaluated")), None)
     current = seen[-1] if seen else rows[0]["id"]
-    d = test_stats.get("D")
-    if not d or d["decision"] == "incomplete":
-        conclusion = "The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds."
-    else:
-        effect = test_stats["masked.G"]["mean"]
-        conclusion = (
-            f"Across the fixed checkpoints, the relative gain was {d['mean']:+.5f} nats per token "
-            f"(paired document 95% interval {d['ci'][0]:+.5f} to {d['ci'][1]:+.5f}, {d['decision']}). "
-            f"The masked gain alone was {effect:+.5f}. Training-seed uncertainty remains substantial."
-        )
+    conclusion = primary(test_stats)
     manifest = read(RESULTS / "data/manifest.json")
     return dict(
         utc=now(),
@@ -284,6 +277,7 @@ def records(data):
     """Write individual experiment notes only for actual runs."""
     from .compute import hardware, pace
     from .highlights import markdown_summary
+    from .outcomes import experiment
 
     base = REPORTS / "experiments"
     items = []
@@ -312,7 +306,12 @@ def records(data):
             observation += (
                 f" Swapped minus matched role-gate loss was {r['swap']:+.5f} nats per masked token."
             )
-        learnings.append(f"- [{run}]({run}/learnings.md) · {observation.splitlines()[0]}")
+        held = note = ""
+        if r["stage"] == "evaluated":
+            # The frozen weights, scores, prompt order and paired controls were checked before rendering.
+            note, held = experiment(read(RESULTS / run / "evaluation.json"))
+            observation += f"\n\n{note} [Paired controls and generation](experiment.md#held-out-evidence)"
+        learnings.append(f"- [{run}]({run}/learnings.md) · {observation.splitlines()[0]} {note}".rstrip())
         directory = base / run
         save(
             directory / "learnings.md",
@@ -362,12 +361,12 @@ The generated continuation is sampled without reference answers. Its tokens can 
 
 {artifact} · [Experiment index](../experiments.md).
 """
-        save(directory / "experiment.md", text)
+        save(directory / "experiment.md", text + ("\n" + held if held else ""))
     common = "Loss is the mean negative log probability of the hidden reference tokens. A pair counts as correct only when both answers follow the changed fact. A dash means unmeasured."
     save(
         base / "experiments.md",
         "# Experiment index\n\n"
-        + markdown_summary(data["highlights"], "../")
+        + markdown_summary(data["highlights"], "../", data["analysis"])
         + "\n\n"
         + pace(data)
         + "\n\n"
@@ -417,7 +416,9 @@ def generate():
     render(data)
     records(data)
     short = schedule_note(data)
-    update = "\n\n".join([markdown_summary(data["highlights"], ""), pace(data), summary(data, "")])
+    update = "\n\n".join(
+        [markdown_summary(data["highlights"], "", data["analysis"]), pace(data), summary(data, "")]
+    )
     # Keep the original allowances and ordered schedule intact below the changing summary.
     path = REPORTS / "runs.md"
     marker = "<!-- original matrix -->"
@@ -464,7 +465,12 @@ def generate():
         "A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks)."
     )
     lead = "\n\n".join(
-        [markdown_summary(data["highlights"]), validation_table(data), pace(data), summary(data)]
+        [
+            markdown_summary(data["highlights"], analysis=data["analysis"]),
+            validation_table(data),
+            pace(data),
+            summary(data),
+        ]
     )
     overview = (
         intro.replace("{{SIZES}}", span(data["sizes"]))

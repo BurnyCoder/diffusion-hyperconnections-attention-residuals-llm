@@ -49,7 +49,10 @@ def display_rows(effects):
     for name, effect in effects.items():
         yield [
             name,
-            *(signed(effect["by_seed"].get(seed)) for seed in STUDY["seed_order"]),
+            *(
+                signed(effect["by_seed"].get(seed, effect["by_seed"].get(str(seed))))
+                for seed in STUDY["seed_order"]
+            ),
             signed(effect["mean"]),
             fmt(effect["sd"], 5),
             " to ".join(signed(x) for x in effect["ci"]),

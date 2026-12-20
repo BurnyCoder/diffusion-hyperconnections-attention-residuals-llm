@@ -9,6 +9,7 @@ from .comparisons import STYLES, grouped, matched_story
 from .compute import HARDWARE_COLUMNS, HARDWARE_NOTE, SEED_COLUMNS, hardware_rows, seed_rows
 from .context import RESULTS, ROOT, STUDY, read
 from .denoising_art import TRACE, transcript
+from .endpoints import SPLITS
 from .mechanisms import intervention_figure
 from .paired_animation import decisions
 from .paired_animation import samples as paired_samples
@@ -123,12 +124,12 @@ def manuscript(data, validation=None, profiles=None):
         f"""
     <h1>Do residual streams and depth attention help text diffusion more than autoregression?</h1>
     <div class="authors"><b>Libor “Burny” Burian</b> &nbsp;·&nbsp; Hypercurious Lab<br>burian.lib@gmail.com &nbsp;·&nbsp; {day} &nbsp;·&nbsp; {link("reports/preregistration.md", "Preregistration")}</div>
-    <div class="abstract"><b>Abstract.</b> A denoising language model must preserve observed text while inferring missing words. We ask whether four persistent residual streams and learned attention over earlier layers improve its continuation likelihood more than they improve a causal model. We cross three objectives with five residual paths in Transformers with {span(sizes)} parameters, using matched training windows and three seeds. We score the same hidden continuation one token at a time. {stage} {conclusion}</div>
+    <div class="abstract"><b>Abstract.</b> Does combining four residual streams with attention over layers improve continuation likelihood more for masked diffusion than for a causal model? We cross three objectives and five residual paths in {span(sizes)}-parameter Transformers. We match training windows within each of three seeds and score the same continuation token by token. {stage} {conclusion}</div>
     <h2>1 &nbsp; Question and motivation</h2>
-    <p>Adding a sublayer output to a running state is inexpensive. It also forces later layers to recover the information they need from a single sum. Manifold-constrained hyper-connections (mHC) keep several states. Block Attention Residuals (AttnRes) retrieve earlier states by depth. A third design, Multi-Stream Attention Residuals (MSAR), computes several views of each source. {cite(1, 2, 3)}</p>
-    <p>The hybrid could help a denoiser route evidence differently at visible and masked positions. The mechanisms could also be redundant. We measure the gain from the combination, whether it exceeds the component gains added together, and whether the effect depends on the prediction objective. {cite(4)}</p>
-    {fig("pipeline", "Figure 1. Each run sees the same source crops for its seed. Training objectives and target counts differ. The evaluation pairs the same continuation across checkpoints.")}
-    <p class="note">Evidence and status are current to this edition. The <a href="{REPO}/tree/main/results">raw records</a> distinguish pilot timing, validation and held-out results.</p>""",
+    <p>A residual sum is cheap but compresses a layer's history into one state. Manifold-constrained hyper-connections (mHC) keep several states. Block Attention Residuals (AttnRes) retrieve earlier layers. Multi-Stream Attention Residuals (MSAR) construct several views of each source. {cite(1, 2, 3)}</p>
+    <p>A denoiser must retain visible text while predicting missing tokens. The two paths might route evidence differently at these positions or duplicate each other. We test the hybrid's gain, whether it exceeds the sum of the separate gains and how both depend on the objective. {cite(4)}</p>
+    {fig("pipeline", "Figure 1. Within each seed, input crops and evaluation continuations match. Objectives and prediction target counts differ.")}
+    <p class="note">The <a href="{REPO}/tree/main/results">raw records</a> separate pilot timing, validation and held-out evidence.</p>""",
     )
     page(
         "Comparison design · published evidence",
@@ -256,11 +257,11 @@ def manuscript(data, validation=None, profiles=None):
     <p>{tests} {prior} {link("reports/progress.md", "Resource ledger")}</p>
     {findings}
     <h3>What would distinguish the mechanisms?</h3>
-    <p>Removing a trained read can expose sensitivity to the information it supplies. A substitution changes the input distribution, so the resulting loss change cannot predict the outcome of retraining a simpler network. We test the latter separately. A swapped-minus-matched gate effect at or below zero fails the role-matching prediction.</p>
+    <p>Removing a read tests sensitivity to altered inputs. Separate training runs test the effect of omitting that pathway from the start. A nonpositive swapped-minus-matched gate effect fails the role-matching prediction.</p>
     <h2>6 &nbsp; Limitations and conclusion</h2>
-    <p>Matching the backbone leaves additional parameters in the routing models. Matching source tokens leaves different target counts and a second clean view for block diffusion. Fixed run order can confound speed with thermal drift. Three seeds offer limited evidence about training variability. The synthetic tasks measure sensitivity to local facts under constrained wording. They cannot establish general reasoning ability.</p>
-    <p>The central question concerns a relative change in continuation loss. It needs all twelve primary checkpoints. Monitoring curves describe optimization and do not resolve that question. The appendix reports checkpoint coverage, including missing cells and any negative changes.</p>
-    <p class="note">All runs use one local GPU. Cloud rental charges are zero. Power draw, when available, is a device sensor reading. We do not estimate electricity cost. {link("reports/runs.md", "Time and resource assumptions")}</p>""",
+    <p>Routing adds parameters. Matched source tokens leave different target counts and an extra clean view for block diffusion. Fixed order can confound speed with thermal drift. Three seeds give limited evidence about retraining variability. Synthetic fact pairs test sensitivity to controlled wording and cannot establish general reasoning ability.</p>
+    <p>The primary comparison needs held-out scores for all twelve contributing checkpoints. Validation curves only describe optimization. The appendix includes missing cells and unfavorable results.</p>
+    <p class="note">One local GPU, zero cloud rental. Device sensors measure power. Electricity cost is unknown. {link("reports/runs.md", "Resource assumptions")}</p>""",
     )
     for seed in STUDY["seed_order"]:
         subset = [r for r in data["runs"] if int(r["seed"]) == seed]
@@ -497,26 +498,39 @@ def manuscript(data, validation=None, profiles=None):
         <p>If the FP64 calculation reproduces the error at the original cycle count and additional iterations reduce it, finite normalization is a sufficient explanation for that discrepancy on these inputs. This check neither establishes instability nor shows that additional iterations would improve language modeling. No rebalanced matrix was used to generate a study score.</p>
         <p class="note">{link("reports/amendments.md", "Reason for the additional audit")} · {link("reports/interventions.md", "Full per-model results")} · {link("src/residual_lab/balance.py", "Independent calculation")}</p>""",
         )
-    d = data["analysis"].get("test", {})
-    if d:
-        for i in range(0, len(d), 16):
-            entries = list(d.items())[i : i + 16]
+    if data.get("heldOut", {}).get("rows"):
+        paired_summary = data["heldOut"]
+        page(
+            "Appendix C · Held-out results",
+            f"""<h2>Which gains transfer beyond the monitoring set?</h2>
+            <p class="callout">{conclusion}</p>
+            <div class="hardware">{html_table(paired_summary["columns"], paired_summary["rows"])}</div>
+            <p>{escape(paired_summary["note"])}</p>
+            <p>Each comparison uses only its own matched seeds. The following tables show the seed-specific
+            estimates and document intervals. Only the difference between masked and autoregressive gains
+            on the TinyStories test panel determines the primary result. Transfer, interaction, MSAR and block
+            comparisons are secondary. We do not select a winning model across these multiple comparisons.</p>
+            <p>{link("reports/endpoints.md", "All language, reasoning and generation outcomes")} ·
+            {link("reports/experiments/experiments.md", "Per-model observations and samples")}</p>""",
+        )
+    for split, title in SPLITS.items():
+        entries = list(display_rows(data["analysis"].get(split, {})))
+        for i in range(0, len(entries), 12):
             tab = html_table(
-                ["Contrast", "Seed 17", "Seed 29", "Seed 43", "Mean", "SD", "95% interval"],
-                [
-                    [
-                        key,
-                        *[fmt(item["by_seed"].get(str(s)), 4) for s in STUDY["seed_order"]],
-                        fmt(item["mean"], 4),
-                        fmt(item["sd"], 4),
-                        " to ".join(fmt(v, 4) for v in item["ci"]),
-                    ]
-                    for key, item in entries
-                ],
+                ["Contrast", "Seed 17", "Seed 29", "Seed 43", "Mean", "Seed SD", "95% interval"],
+                entries[i : i + 12],
             )
             page(
                 "Appendix C · Paired effects",
-                f"<h2>Story likelihood contrasts</h2>{tab}<p>All values are nats per token. Intervals describe paired document uncertainty for fixed checkpoints. Positive G means lower hybrid loss. D compares masked and AR gains. A positive J−MSAR favors MSAR. See {link('results/analysis.json', 'full analysis including web sensitivity')}.</p>",
+                f"""<h2>{title} · held-out likelihood contrasts</h2>{tab}
+                <p>All values are nats per token. The standard deviation describes training seeds. Intervals
+                describe paired document uncertainty for fixed checkpoints. Missing values are shown as dashes.</p>
+                <p>Positive G means lower hybrid loss than standard. S measures the joint gain beyond addition.
+                D compares G between masked and autoregressive models. The three-way contrast compares S.
+                Positive J−MSAR favors MSAR. The MSAR difference compares J−MSAR across the two objectives.
+                A block prefix substitutes block diffusion for masked diffusion.</p>
+                <p class="note">{link("results/analysis.json", "Full analysis including web sensitivity")} ·
+                {link("reports/endpoints.md", "Denominators, seed ranges, accuracy and speed")}</p>""",
             )
     refs = "".join(f'<li><a href="{url}">{escape(title)}</a></li>' for title, url in papers)
     page(

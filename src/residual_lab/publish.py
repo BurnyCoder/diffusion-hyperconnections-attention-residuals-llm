@@ -142,7 +142,7 @@ Each model has **{span(data["sizes"])} parameters**. This study compares full ma
 
 {summary(data, f"{REPO}/blob/{sha}/reports/")}
 
-{markdown_summary(data["highlights"], f"{REPO}/blob/{sha}/reports/")}
+{markdown_summary(data["highlights"], f"{REPO}/blob/{sha}/reports/", data["analysis"])}
 
 {pace(data)}
 
