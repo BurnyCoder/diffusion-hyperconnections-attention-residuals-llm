@@ -2,6 +2,12 @@
 
 Record date, stage, changed rule, reason, data already accessed and affected jobs. The initial register is [preregistration.md](preregistration.md). No amendments at registration.
 
+## 20 December 2026 · Paired token replay
+
+Before sampling, during T06 training, extend the earlier illustration to the first seed's two direct hybrids. Use the same first monitored story from [T01](../results/T01/validation/16384.json) and [T09](../results/T09/validation/16384.json). Use the existing [confidence1 policy](../src/residual_lab/score.py) to select one position per generation pass. Reset sampling seed 65537 for each model, batch size one, CPU FP32. Keep the first continuation even if incoherent. Replay it with recording disabled. Preserve the existing four-at-a-time T01 example separately. These displays do not affect the endpoint, the training schedule or the choice of checkpoint.
+
+Record each candidate position's maximum probability and each selected token's probability. An earlier draw stays fixed following the [masked diffusion carry-over rule](https://arxiv.org/html/2406.07524v1#S3). In [block generation, Algorithm 2](https://arxiv.org/html/2503.09573v3#S3), record the prompt and each completed block at the point it is cached. A future block is absent until its turn. The [recorder](../src/residual_lab/sampling_trace.py) must reject altered prompts or references, inconsistent choices, premature block access and any change to an already filled position. The example visualizes reverse generation, separate from [training corruption](../src/residual_lab/objective.py) and reference-based scoring.
+
 ## 20 December 2026 · Illustrative denoising example
 
 During T11 training, before capturing the animation, choose the first already published [T01 validation prefix](../results/T01/validation/16384.json) and the existing validation sampling seed. Show one batch of size one with the [confidence4 policy](../src/residual_lab/score.py). At each step select four hidden positions by maximum token probability, then sample a token at each selected position. Use the existing CPU full-precision path for this illustration so the animation does not share the GPU with the running experiment. Check the [instrumented pass](../src/residual_lab/sampling_trace.py) against the original sampler with the same seed. Keep the first draw regardless of quality.

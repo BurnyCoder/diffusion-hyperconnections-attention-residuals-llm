@@ -1,18 +1,18 @@
 # Research progress
 
-Snapshot 2026-12-20T11:18:06.210+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T11:23:43.260+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 ## Progress and key results
 
-**2026-12-20 11:18 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 229,376 of 737,280 (31.11%). 507,904 training updates remain (68.89%).
+**2026-12-20 11:23 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 231,015 of 737,280 (31.33%). 506,265 training updates remain (68.67%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T06 (autoregression, mHC, seed 17). Estimated training left for this run is 32.4 minutes. Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
+**First unfinished training run** · T06 (autoregression, mHC, seed 17) has 1,639 saved updates. At update 1,639, validation loss was 2.07588 and token accuracy was 52.21%. Estimated training left for this run is 29.1 minutes. Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
 
 **Last completed training** · T04 (autoregression, AttnRes, seed 17) reached 1.41362 validation loss and 62.56% token accuracy in 24.1 active minutes. Mean GPU use was 85.9% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 1.92 GiB.
 
-**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.520 kWh. Estimated training left is 21.3 h using observed rates and 21.9 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.520 kWh. Partial runs add about 0.003 kWh through their saved steps. Estimated training left is 21.2 h using observed rates and 21.8 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -36,7 +36,7 @@ Snapshot 2026-12-20T11:18:06.210+00:00. [Local monitor](http://127.0.0.1:8765/) 
 
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
-| 17 | 14/15 | 0/15 | 229,376 | 32.4 | 0.54 |
+| 17 | 14/15 | 0/15 | 231,015 | 29.1 | 0.49 |
 | 29 | 0/15 | 0/15 | 0 | 621.4 | 10.36 |
 | 43 | 0/15 | 0/15 | 0 | 621.4 | 10.36 |
 
@@ -58,7 +58,7 @@ The hybrid has more parameters than the standard model, so a gain could reflect 
 
 The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. The initial projection including overhead was 108.05 hours.
 
-Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **1314.3 minutes (21.90 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
+Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **1309.7 minutes (21.83 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
 The sum of planning allowances for unfinished training and evaluations is 4787.2 minutes (79.79 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
 
@@ -105,7 +105,7 @@ System RAM covers all processes. GPU Wh estimates whole-device energy during syn
 | T38 | trained | 0.626 | 0.625 | 64038 | 91.9 | 0.72 | 1.17 | 4.36 | 0.97 | 2.54 | 23.77 | 33.93 | 74 | 58.3 | 2.1 | — |
 | T02 | trained | 0.209 | 0.208 | 197831 | 80.6 | 0.40 | 0.75 | 4.06 | 0.97 | 1.84 | 23.65 | 10.86 | 74 | 57.6 | 0.3 | — |
 | T04 | trained | 0.403 | 0.402 | 99716 | 85.9 | 0.72 | 1.12 | 4.48 | 0.97 | 1.92 | 24.47 | 21.79 | 75 | 58.3 | 0.7 | — |
-| T06 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T06 | partial | — | 0.054 | 73535 | 83.8 | 0.87 | 1.28 | 4.38 | 0.93 | 2.01 | 24.07 | 2.94 | 70 | 58.0 | — | — |
 | T13 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T39 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T15 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
