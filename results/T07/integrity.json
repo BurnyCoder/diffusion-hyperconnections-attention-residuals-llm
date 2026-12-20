@@ -1,0 +1,168 @@
+{
+  "run": "T07",
+  "identity": "c8286455654239643d759d5e2d912cd4eb748dfdd4c44593d62fbe20b68d057a",
+  "final": true,
+  "ledger": {
+    "steps": 16384,
+    "tokens": 134217728,
+    "targets": 67577983,
+    "processed": 134217728,
+    "seconds": 1723.433867299911
+  },
+  "validation_sha256": "c9279406a106a2dc9d3f38c7df07516faca51a99e6b14c51e1864609d9a55ad0",
+  "panels": [
+    {
+      "step": 0,
+      "examples": 16,
+      "correct": 3,
+      "scored": 8192,
+      "nll": 8.33828421070939
+    },
+    {
+      "step": 820,
+      "examples": 16,
+      "correct": 2368,
+      "scored": 8192,
+      "nll": 3.7849604668721213
+    },
+    {
+      "step": 1639,
+      "examples": 16,
+      "correct": 2867,
+      "scored": 8192,
+      "nll": 3.164957748830801
+    },
+    {
+      "step": 2458,
+      "examples": 16,
+      "correct": 3202,
+      "scored": 8192,
+      "nll": 2.8636031148035315
+    },
+    {
+      "step": 3277,
+      "examples": 16,
+      "correct": 3371,
+      "scored": 8192,
+      "nll": 2.711927404621399
+    },
+    {
+      "step": 4096,
+      "examples": 16,
+      "correct": 3572,
+      "scored": 8192,
+      "nll": 2.5470497140742623
+    },
+    {
+      "step": 4916,
+      "examples": 16,
+      "correct": 3631,
+      "scored": 8192,
+      "nll": 2.462091992135278
+    },
+    {
+      "step": 5735,
+      "examples": 16,
+      "correct": 3716,
+      "scored": 8192,
+      "nll": 2.4013502831059306
+    },
+    {
+      "step": 6554,
+      "examples": 16,
+      "correct": 3862,
+      "scored": 8192,
+      "nll": 2.3361361368121063
+    },
+    {
+      "step": 7373,
+      "examples": 16,
+      "correct": 3902,
+      "scored": 8192,
+      "nll": 2.28304031251624
+    },
+    {
+      "step": 8192,
+      "examples": 16,
+      "correct": 3909,
+      "scored": 8192,
+      "nll": 2.2480140545413274
+    },
+    {
+      "step": 9012,
+      "examples": 16,
+      "correct": 3949,
+      "scored": 8192,
+      "nll": 2.2138388042358548
+    },
+    {
+      "step": 9831,
+      "examples": 16,
+      "correct": 4035,
+      "scored": 8192,
+      "nll": 2.1711857919339925
+    },
+    {
+      "step": 10650,
+      "examples": 16,
+      "correct": 4089,
+      "scored": 8192,
+      "nll": 2.1344303948791854
+    },
+    {
+      "step": 11469,
+      "examples": 16,
+      "correct": 4120,
+      "scored": 8192,
+      "nll": 2.1073752754429753
+    },
+    {
+      "step": 12288,
+      "examples": 16,
+      "correct": 4152,
+      "scored": 8192,
+      "nll": 2.0783518675424952
+    },
+    {
+      "step": 13108,
+      "examples": 16,
+      "correct": 4222,
+      "scored": 8192,
+      "nll": 2.0569719063296326
+    },
+    {
+      "step": 13927,
+      "examples": 16,
+      "correct": 4235,
+      "scored": 8192,
+      "nll": 2.0385699629177756
+    },
+    {
+      "step": 14746,
+      "examples": 16,
+      "correct": 4252,
+      "scored": 8192,
+      "nll": 2.0284944602041124
+    },
+    {
+      "step": 15565,
+      "examples": 16,
+      "correct": 4273,
+      "scored": 8192,
+      "nll": 2.008659279620992
+    },
+    {
+      "step": 16384,
+      "examples": 16,
+      "correct": 4302,
+      "scored": 8192,
+      "nll": 2.004386488514612
+    }
+  ],
+  "archives": {
+    "updates.jsonl.zst": "dfa8ccec958844e5aaa2a81157d45827b23ab36afd16eaf08a720c4f34e07cf1",
+    "validation.jsonl.zst": "4fe7f5c23fd1451eb747f603252df28afa62b01e782686f66bdbd4a9b321ee2b",
+    "predictions.jsonl.zst": "baf149c69ffda070e4cf2f17d0553195b44324132f8121635f64dee2ae2b94f3",
+    "train.json": "5ae09d0b0598b8f46b3a1371afbe5662777dc1a42e8518be3da458b1e5ec8f6e"
+  }
+}
