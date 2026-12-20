@@ -17,6 +17,7 @@ import zstandard
 from tokenizers import Tokenizer
 
 from .context import CORPUS, HOME, RESULTS, RUNS, STUDY, digest, read, setup_log, write
+from .numeric_checks import check_interval, require, same
 
 
 def records(path):
@@ -25,20 +26,6 @@ def records(path):
         with io.TextIOWrapper(data, encoding="utf-8") as text:
             for line in text:
                 yield json.loads(line)
-
-
-def require(value, message):
-    """Preserve integrity checks even if Python is run with assertions disabled."""
-    if not value:
-        raise ValueError(message)
-
-
-def same(measured, claimed, label):
-    """Catch nonfinite scalars and changes greater than a double-precision reduction tolerance."""
-    require(
-        math.isfinite(measured) and math.isclose(measured, claimed, abs_tol=1e-10, rel_tol=1e-10),
-        f"{label} mismatch, recomputed {measured} but report gives {claimed}",
-    )
 
 
 def check_panel(labels, predictions, logp, point):
@@ -69,11 +56,7 @@ def check_change(delta, reported):
     require(data.ndim == 1 and np.isfinite(data).all(), "Nonfinite control effect")
     require(np.array_equal(data, reported["per_document"]), "Unpaired control documents")
     same(math.fsum(data) / len(data), reported["mean"], "Control change")
-    rng = np.random.default_rng(STUDY["seeds_for_bootstrap"])
-    indices = rng.integers(len(data), size=(STUDY["draws"], len(data)), dtype=np.int32)
-    limits = np.quantile(np.take(data, indices).mean(1), [0.025, 0.975])
-    for boundary, value in zip(limits, reported["ci"], strict=True):
-        same(boundary, value, "Paired control interval")
+    check_interval(data, reported["ci"])
 
 
 def check_reconstruction(routing):
