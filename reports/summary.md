@@ -2,17 +2,17 @@
 
 ## Progress and key results
 
-**2026-12-20 16:21 UTC** · 21 of 45 trained, 24 training runs left. Validation checks on frozen weights finished for 21 models. 0 of 45 held-out evaluations complete. Saved updates cover 344,064 of 737,280 (46.67%). 393,216 training updates remain (53.33%).
+**2026-12-20 17:04 UTC** · 21 of 45 trained, 24 training runs left. Validation checks on frozen weights finished for 21 models. 0 of 45 held-out evaluations complete. Saved updates cover 353,076 of 737,280 (47.89%). 384,204 training updates remain (52.11%).
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T44 (block diffusion, MSAR, seed 29). Estimated training left for this run is 77.5 minutes. Next in order is T22 (block diffusion, Standard, seed 29).
+**First unfinished training run** · T44 (block diffusion, MSAR, seed 29) has 9,012 saved updates. At update 9,012, validation loss was 1.99293 and token accuracy was 53.03%. Estimated training left for this run is 34.9 minutes. Next in order is T22 (block diffusion, Standard, seed 29).
 
 **Last completed training** · T21 (block diffusion, Direct hybrid, seed 29) reached 1.81678 validation loss and 55.66% token accuracy in 94.1 active minutes. Mean GPU use was 97.0% and mean CPU use was 0.77 cores. Peak tensor allocation was 2.16 GiB and peak process RAM was 2.53 GiB.
 
-**Time and cost** · 14.47 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.767 kWh. Matched runs suggest about 0.871 kWh for remaining updates.
+**Time and cost** · 14.47 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.767 kWh. Partial runs add about 0.038 kWh through their saved steps. Matched runs suggest about 0.834 kWh for remaining updates.
 
-**Time remaining** · About 16.4 h of active training remain. Including the median 3.0 min between runs gives about 17.5 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
+**Time remaining** · About 15.7 h of active training remain. Including the median 3.0 min between runs gives about 16.8 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -41,7 +41,7 @@
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 0/15 | 245,760 | 0.0 | 0.00 |
-| 29 | 6/15 | 0/15 | 98,304 | 365.6 | 6.09 |
+| 29 | 6/15 | 0/15 | 107,316 | 323.0 | 5.38 |
 | 43 | 0/15 | 0/15 | 0 | 617.0 | 10.28 |
 
 ## Model sizes
@@ -120,6 +120,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T17 | 29 | Masked | AttnRes | 24.3 | 90.6 | 0.72 | 3.61 | 0.96 | 1.65 | 21.10 | 20.80 |
 | T19 | 29 | Masked | mHC | 32.1 | 91.4 | 0.87 | 3.73 | 0.95 | 1.90 | 21.54 | 27.71 |
 | T21 | 29 | Block | Direct hybrid | 94.1 | 97.0 | 2.16 | 5.21 | 0.77 | 2.53 | 23.33 | 85.94 |
+| T44* | 29 | Block | MSAR | 41.7 | 96.4 | 0.68 | 3.72 | 0.80 | 2.58 | 23.20 | 38.22 |
 
 [Matched examples](validation.md) · [Validation control intervals](interventions.md) · [All held-out outcomes](endpoints.md)
 
@@ -148,5 +149,6 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T17 | 29 | Masked | AttnRes | 6,104,448 | 16384 | 2.0221 | 52.4% | — | — | — | — | 104317 | 0.72 |
 | T19 | 29 | Masked | mHC | 6,542,664 | 16384 | 2.0080 | 52.3% | — | — | — | — | 78156 | 0.87 |
 | T21 | 29 | Block | Direct hybrid | 6,547,464 | 16384 | 1.8168 | 55.7% | — | — | — | — | 25461 | 2.16 |
+| T44 | 29 | Block | MSAR | 6,298,675 | 9012 | 1.9929 | 53.0% | — | — | — | — | 31471 | 0.68 |
 
 [Paper](paper.pdf) · [Hypotheses and limits](preregistration.md) · [Evidence](../results/)
