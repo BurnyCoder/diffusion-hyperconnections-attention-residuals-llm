@@ -2,15 +2,15 @@
 
 ## Progress and key results
 
-**2026-12-20 09:22 UTC** · 10 of 45 trained, 35 training runs left. Validation checks on frozen weights finished for 10 models. 0 of 45 held-out evaluations complete. Saved updates cover 172,032 of 737,280 (23.33%).
+**2026-12-20 09:45 UTC** · 11 of 45 trained, 34 training runs left. Validation checks on frozen weights finished for 10 models. 0 of 45 held-out evaluations complete. Saved updates cover 180,224 of 737,280 (24.44%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T08 (autoregression, Direct hybrid, seed 17) has 8,192 saved updates. Next in order is T38 (autoregression, MSAR, seed 17).
+**First unfinished training run** · T38 (autoregression, MSAR, seed 17). Next in order is T02 (autoregression, Standard, seed 17).
 
-**Last completed training** · T12 (block diffusion, mHC, seed 17) reached 1.79345 validation loss and 56.18% token accuracy in 65.9 active minutes. Mean GPU use was 94.3% and mean CPU use was 0.81 cores. Peak tensor allocation was 1.50 GiB and peak process RAM was 2.03 GiB.
+**Last completed training** · T08 (autoregression, Direct hybrid, seed 17) reached 1.39433 validation loss and 63.48% token accuracy in 46.6 active minutes. Mean GPU use was 86.7% and mean CPU use was 0.78 cores. Peak tensor allocation was 1.18 GiB and peak process RAM was 2.03 GiB.
 
-**Time and cost** · 7.81 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.412 kWh. Estimated training left is 23.1 h using observed rates and 26.6 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+**Time and cost** · 8.58 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.453 kWh. Estimated training left is 22.7 h using observed rates and 26.2 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -67,6 +67,7 @@ Each row compares the same validation stories, seed and number of training updat
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 17 | Masked | 2.03888 | 2.00439 | 2.01795 | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
 | 17 | Block | 1.83447 | 1.79345 | 1.80517 | 1.79030 | 1.80970 | +0.04417 | -0.01940 |
+| 17 | AR | — | — | — | 1.39433 | — | — | — |
 
 [Matched examples](validation.md) · [Validation control intervals](interventions.md) · [All held-out outcomes](endpoints.md)
 
@@ -84,6 +85,6 @@ Each row compares the same validation stories, seed and number of training updat
 | T10 | 17 | Block | Standard | 6,099,648 | 16384 | 1.8345 | 55.4% | — | — | — | — | 113654 | 0.60 |
 | T11 | 17 | Block | AttnRes | 6,104,448 | 16384 | 1.8052 | 55.5% | — | — | — | — | 50326 | 1.25 |
 | T12 | 17 | Block | mHC | 6,542,664 | 16384 | 1.7935 | 56.2% | — | — | — | — | 36589 | 1.50 |
-| T08 | 17 | AR | Direct hybrid | 6,547,464 | 8192 | 1.5489 | 60.1% | — | — | — | — | — | — |
+| T08 | 17 | AR | Direct hybrid | 6,547,464 | 16384 | 1.3943 | 63.5% | — | — | — | — | 51952 | 1.18 |
 
 [Paper](paper.pdf) · [Hypotheses and limits](preregistration.md) · [Evidence](../results/)

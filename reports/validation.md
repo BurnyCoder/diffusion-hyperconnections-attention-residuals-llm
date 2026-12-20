@@ -10,6 +10,7 @@ Each row compares the same validation stories, seed and number of training updat
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 17 | Masked | 2.03888 | 2.00439 | 2.01795 | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
 | 17 | Block | 1.83447 | 1.79345 | 1.80517 | 1.79030 | 1.80970 | +0.04417 | -0.01940 |
+| 17 | AR | — | — | — | 1.39433 | — | — | — |
 
 ## Masked · seed 17
 
@@ -46,5 +47,19 @@ Each row compares the same validation stories, seed and number of training updat
 [Loss by source tokens](../docs/figures/nll-tokens-17.svg) · [Loss by time](../docs/figures/nll-minutes-17.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-17.svg)
 
 [T09 samples](../results/T09/validation/16384.json) · [T43 samples](../results/T43/validation/16384.json) · [T10 samples](../results/T10/validation/16384.json) · [T11 samples](../results/T11/validation/16384.json) · [T12 samples](../results/T12/validation/16384.json)
+
+## AR · seed 17
+
+**Same prefix** <code> the drum. He played it every day, and everyone liked to listen.</code><br><code>One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.</code><br><code>In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his</code>
+
+**Reference** <code> drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played</code>
+
+| Model | Residuals | Parameters | Panel loss | Panel accuracy | Sampled continuation |
+| --- | --- | --- | --- | --- | --- |
+| T08 | Direct hybrid | 6,547,464 | 1.39433 | 63.5% | <code> drum again. From that day on, Tim and the bird played together, and they both had fun. The unknown land was now a happy day for the little</code> |
+
+[Loss by source tokens](../docs/figures/nll-tokens-17.svg) · [Loss by time](../docs/figures/nll-minutes-17.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-17.svg)
+
+[T08 samples](../results/T08/validation/16384.json)
 
 [Validation controls](interventions.md) · [Data and outcomes](preregistration.md) · [All training curves](../docs/figures/nll-tokens.svg)
