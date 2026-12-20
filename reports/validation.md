@@ -4,19 +4,15 @@ These are the first validation prompts in frozen order. Each model samples a con
 
 ### Matched final validation loss
 
-Each model cell shows a run ID and its final loss or training status. A percentage counts saved updates in an unfinished run. On hold means postponed. Only completed runs contribute to the two differences. Each row compares the same validation stories, seed and number of training updates. Lower loss in nats per target token is better. A positive difference favors the method on the right of the subtraction sign. A dash means the comparison is pending. These descriptive validation results cannot settle the held-out hypothesis.
+Each row compares the same validation stories, seed and number of training updates. Lower loss in nats per target token is better. A positive difference favors the method on the right of the subtraction sign. A dash means the comparison is pending. These descriptive validation results cannot settle the held-out hypothesis.
 
-| Seed<br>Objective | Standard | mHC | AttnRes | Direct hybrid | MSAR | Standard − hybrid | Hybrid − MSAR |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 17<br>Masked | T03<br>2.03888 | T07<br>2.00439 | T05<br>2.01795 | T01<br>2.00299 | T37<br>1.99263 | +0.03589 | +0.01036 |
-| 17<br>Block | T10<br>1.83447 | T12<br>1.79345 | T11<br>1.80517 | T09<br>1.79030 | T43<br>1.80970 | +0.04417 | -0.01940 |
-| 17<br>AR | T02<br>1.41181 | T06<br>1.39802 | T04<br>1.41362 | T08<br>1.39433 | T38<br>1.38830 | +0.01749 | +0.00603 |
-| 29<br>Masked | T15<br>2.05337 | T19<br>2.00800 | T17<br>2.02212 | T13<br>2.00614 | T39<br>2.04016 | +0.04724 | -0.03402 |
-| 29<br>Block | T22<br>1.83315 | T24<br>80% saved | T23<br>1.82421 | T21<br>1.81678 | T44<br>1.81613 | +0.01637 | +0.00065 |
-| 29<br>AR | T14<br>On hold | T18<br>On hold | T16<br>On hold | T20<br>On hold | T40<br>On hold | — | — |
-| 43<br>Masked | T27<br>On hold | T31<br>On hold | T29<br>On hold | T25<br>On hold | T41<br>On hold | — | — |
-| 43<br>Block | T34<br>On hold | T36<br>On hold | T35<br>On hold | T33<br>On hold | T45<br>On hold | — | — |
-| 43<br>AR | T26<br>On hold | T30<br>On hold | T28<br>On hold | T32<br>On hold | T42<br>On hold | — | — |
+| Seed | Objective | Standard | mHC | AttnRes | Direct hybrid | MSAR | Standard − hybrid | Hybrid − MSAR |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 17 | Masked | 2.03888 | 2.00439 | 2.01795 | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
+| 17 | Block | 1.83447 | 1.79345 | 1.80517 | 1.79030 | 1.80970 | +0.04417 | -0.01940 |
+| 17 | AR | 1.41181 | 1.39802 | 1.41362 | 1.39433 | 1.38830 | +0.01749 | +0.00603 |
+| 29 | Masked | 2.05337 | 2.00800 | 2.02212 | 2.00614 | 2.04016 | +0.04724 | -0.03402 |
+| 29 | Block | 1.83315 | 1.80014 | 1.82421 | 1.81678 | 1.81613 | +0.01637 | +0.00065 |
 
 ## Masked · seed 17
 
@@ -99,12 +95,13 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | Model | Residuals | Parameters | Panel loss | Panel accuracy | Sampled continuation |
 | --- | --- | --- | --- | --- | --- |
 | T22 | Standard | 6,099,648 | 1.83315 | 55.4% | <code> drum again. From that day on, Tim and the bird played together, and they both had fun. They were not scared, and they lived happily ever after</code> |
+| T24 | mHC | 6,542,664 | 1.80014 | 55.9% | <code> drum again. From that day on, Tim and the bird played together, and they both had fun. They were not not to tell each other&#x27;s name,</code> |
 | T23 | AttnRes | 6,104,448 | 1.82421 | 55.3% | <code> drum every day. They were the best of friends. And every day, Tim was always playing with the drum when he went to his music. And the moral</code> |
 | T21 | Direct hybrid | 6,547,464 | 1.81678 | 55.7% | <code> drum for a long time.</code><br><code>The next day, Tim played his drum and the bird ran back to. But when he woke up, the bear said,</code> |
 | T44 | MSAR | 6,298,675 | 1.81613 | 55.8% | <code> drum every day. He forgot the song and made it even more fun. The bird was happy that the drum gave Tim a friend to relax. They became good</code> |
 
 [Loss by source tokens](../docs/figures/nll-tokens-29.svg) · [Loss by time](../docs/figures/nll-minutes-29.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-29.svg)
 
-[T21 samples](../results/T21/validation/16384.json) · [T44 samples](../results/T44/validation/16384.json) · [T22 samples](../results/T22/validation/16384.json) · [T23 samples](../results/T23/validation/16384.json)
+[T21 samples](../results/T21/validation/16384.json) · [T44 samples](../results/T44/validation/16384.json) · [T22 samples](../results/T22/validation/16384.json) · [T23 samples](../results/T23/validation/16384.json) · [T24 samples](../results/T24/validation/16384.json)
 
 [Validation controls](interventions.md) · [Data and outcomes](preregistration.md) · [All training curves](../docs/figures/nll-tokens.svg)

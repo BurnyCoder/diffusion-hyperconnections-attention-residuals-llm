@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T19:48:20.622+00:00",
+  "utc": "2026-12-20T20:01:09.443+00:00",
   "runs": [
     {
       "order": "1",
@@ -411,8 +411,7 @@
       },
       "swap": 0.1762926308438182,
       "intervention_seconds": 33.35253039999952,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "2",
@@ -823,8 +822,7 @@
       },
       "swap": null,
       "intervention_seconds": 15.615765900000042,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "3",
@@ -1231,8 +1229,7 @@
       "controls": {},
       "swap": null,
       "intervention_seconds": 0.22471669999868027,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "4",
@@ -1641,8 +1638,7 @@
       },
       "swap": null,
       "intervention_seconds": 2.556064799999149,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "5",
@@ -2051,8 +2047,7 @@
       },
       "swap": 1.5085417362861335,
       "intervention_seconds": 7.777712999999494,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "6",
@@ -2464,8 +2459,7 @@
       },
       "swap": null,
       "intervention_seconds": 11.281666600003518,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "7",
@@ -2876,8 +2870,7 @@
       },
       "swap": null,
       "intervention_seconds": 6.765870899998845,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "8",
@@ -3284,8 +3277,7 @@
       "controls": {},
       "swap": null,
       "intervention_seconds": 0.2478700000065146,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "9",
@@ -3694,8 +3686,7 @@
       },
       "swap": null,
       "intervention_seconds": 2.3213407000002917,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "10",
@@ -4104,8 +4095,7 @@
       },
       "swap": null,
       "intervention_seconds": 3.3940294999993057,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "11",
@@ -4517,8 +4507,7 @@
       },
       "swap": null,
       "intervention_seconds": 3.853898300003493,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "12",
@@ -4929,8 +4918,7 @@
       },
       "swap": null,
       "intervention_seconds": 2.0800724000000628,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "13",
@@ -5337,8 +5325,7 @@
       "controls": {},
       "swap": null,
       "intervention_seconds": 0.2694924000024912,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "14",
@@ -5747,8 +5734,7 @@
       },
       "swap": null,
       "intervention_seconds": 0.6523820000002161,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "15",
@@ -6157,8 +6143,7 @@
       },
       "swap": null,
       "intervention_seconds": 1.3596935000023223,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "16",
@@ -6570,8 +6555,7 @@
       },
       "swap": 0.13043509097769856,
       "intervention_seconds": 27.071926700002223,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "17",
@@ -6982,8 +6966,7 @@
       },
       "swap": null,
       "intervention_seconds": 14.965924699994503,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "18",
@@ -7390,8 +7373,7 @@
       "controls": {},
       "swap": null,
       "intervention_seconds": 0.27743879999616183,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "19",
@@ -7800,8 +7782,7 @@
       },
       "swap": null,
       "intervention_seconds": 2.674632800000836,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "20",
@@ -8210,8 +8191,7 @@
       },
       "swap": 1.5927832904271781,
       "intervention_seconds": 7.421857299996191,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "21",
@@ -8623,8 +8603,7 @@
       },
       "swap": null,
       "intervention_seconds": 11.363807799993083,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "22",
@@ -9035,8 +9014,7 @@
       },
       "swap": null,
       "intervention_seconds": 7.276332200010074,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "23",
@@ -9443,8 +9421,7 @@
       "controls": {},
       "swap": null,
       "intervention_seconds": 0.2753711999976076,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "24",
@@ -9853,8 +9830,7 @@
       },
       "swap": null,
       "intervention_seconds": 2.0140665999933844,
-      "eval_seconds": null,
-      "replay_exact": true
+      "eval_seconds": null
     },
     {
       "order": "25",
@@ -9868,14 +9844,14 @@
       "accumulation": "4",
       "vram_gib": "3.25",
       "extras": "C I",
-      "stage": "partial",
-      "step": 13108,
-      "parameters": null,
+      "stage": "trained",
+      "step": 16384,
+      "parameters": 6542664,
       "projected_min": 113.4368221860379,
-      "hours": 0.8758044490833304,
-      "wall_hours": null,
-      "started": null,
-      "exported": null,
+      "hours": 1.0949812202499984,
+      "wall_hours": 1.0954469444444443,
+      "started": "2026-12-20T18:55:21.703+00:00",
+      "exported": "2026-12-20T20:01:05.312+00:00",
       "validation": [
         {
           "step": 0,
@@ -10027,9 +10003,45 @@
           "nll": 1.843050651167851,
           "ppl": 6.315776131923011,
           "accuracy": 0.556884765625,
+          "seconds": 1.5033815999922808,
+          "elapsed": 3152.8927291
+        },
+        {
+          "step": 13927,
+          "utc": "2026-12-20T19:51:14.767+00:00",
+          "nll": 1.8320074964019177,
+          "ppl": 6.246413733383469,
+          "accuracy": 0.55224609375,
+          "seconds": 1.498413299996173,
+          "elapsed": 3352.181334699999
+        },
+        {
+          "step": 14746,
+          "utc": "2026-12-20T19:54:32.195+00:00",
+          "nll": 1.822623599425044,
+          "ppl": 6.188072194048752,
+          "accuracy": 0.5562744140625,
+          "seconds": 1.5366880999936257,
+          "elapsed": 3549.609517699995
+        },
+        {
+          "step": 15565,
+          "utc": "2026-12-20T19:57:48.210+00:00",
+          "nll": 1.809672205800438,
+          "ppl": 6.108444791250577,
+          "accuracy": 0.559814453125,
+          "seconds": 1.5101254000037443,
+          "elapsed": 3745.6246159
+        },
+        {
+          "step": 16384,
+          "utc": "2026-12-20T20:01:04.513+00:00",
+          "nll": 1.800137029748913,
+          "ppl": 6.050476502886176,
+          "accuracy": 0.559326171875,
           "example": {
             "kind": "validation",
-            "utc": "2026-12-20T19:47:55.459+00:00",
+            "utc": "2026-12-20T20:01:04.497+00:00",
             "prompt": " the drum. He played it every day, and everyone liked to listen.\nOne day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.\nIn the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his",
             "prompt_ids": [
               261,
@@ -10129,7 +10141,7 @@
               473,
               340
             ],
-            "output": " drum again. From that day on, Tim was not scared anymore. He and the bird played together and became friends. The bird learned that even if it moved",
+            "output": " drum again. From that day on, Tim and the bird played together, and they both had fun. They were not not to tell each other's name,",
             "output_ids": [
               2261,
               597,
@@ -10140,29 +10152,29 @@
               353,
               11,
               341,
-              282,
-              363,
-              599,
-              834,
-              13,
-              316,
               266,
               261,
               417,
               473,
               455,
+              11,
               266,
-              687,
-              411,
+              361,
+              716,
+              364,
+              442,
               13,
-              284,
-              417,
-              682,
-              381,
-              866,
-              842,
-              309,
-              1772
+              311,
+              404,
+              363,
+              363,
+              265,
+              1258,
+              754,
+              551,
+              379,
+              1456,
+              11
             ],
             "reference": " drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played",
             "reference_ids": [
@@ -10200,27 +10212,27 @@
               473
             ]
           },
-          "seconds": 1.5033815999922808,
-          "elapsed": 3152.8927291
+          "seconds": 1.4676596999925096,
+          "elapsed": 3941.9278105999983
         }
       ],
       "test": null,
       "web": null,
       "recall": null,
       "deduction": null,
-      "tps": 36600.38544128745,
-      "gpu": 94.90061029343096,
-      "cpu": 0.849110148667665,
+      "tps": 36621.129272153456,
+      "gpu": 94.84966530194454,
+      "cpu": 0.8450130764876282,
       "vram": 1.5023040771484375,
       "reserved": 1.876953125,
       "device": 5.146690368652344,
       "temperature": 74,
-      "power": 58.58238356556286,
+      "power": 58.55376387994168,
       "ram": 2.6152801513671875,
       "host_ram": 26.818462371826172,
-      "tps_seconds": 2933.8689935999428,
-      "targets": null,
-      "processed": null,
+      "tps_seconds": 3665.0352041999577,
+      "targets": 71316186,
+      "processed": 268435456,
       "micro": 16,
       "controls": {},
       "swap": null,
@@ -10239,7 +10251,7 @@
       "accumulation": "4",
       "vram_gib": "3.00",
       "extras": "U I D",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10283,7 +10295,7 @@
       "accumulation": "4",
       "vram_gib": "4.50",
       "extras": "U X",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10327,7 +10339,7 @@
       "accumulation": "4",
       "vram_gib": "1.75",
       "extras": "",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10371,7 +10383,7 @@
       "accumulation": "4",
       "vram_gib": "2.50",
       "extras": "U",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10415,7 +10427,7 @@
       "accumulation": "4",
       "vram_gib": "2.25",
       "extras": "I",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10459,7 +10471,7 @@
       "accumulation": "4",
       "vram_gib": "3.00",
       "extras": "C U I D S",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10503,7 +10515,7 @@
       "accumulation": "4",
       "vram_gib": "4.50",
       "extras": "C U X",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10547,7 +10559,7 @@
       "accumulation": "4",
       "vram_gib": "1.75",
       "extras": "C",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10591,7 +10603,7 @@
       "accumulation": "4",
       "vram_gib": "2.50",
       "extras": "C U",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10635,7 +10647,7 @@
       "accumulation": "4",
       "vram_gib": "2.25",
       "extras": "C I S",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10679,7 +10691,7 @@
       "accumulation": "4",
       "vram_gib": "4.75",
       "extras": "C U I D",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 113.4368221860379,
@@ -10723,7 +10735,7 @@
       "accumulation": "8",
       "vram_gib": "4.50",
       "extras": "C U X",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 113.4368221860379,
@@ -10767,7 +10779,7 @@
       "accumulation": "4",
       "vram_gib": "2.25",
       "extras": "C",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 113.4368221860379,
@@ -10811,7 +10823,7 @@
       "accumulation": "4",
       "vram_gib": "3.50",
       "extras": "C U",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 113.4368221860379,
@@ -10855,7 +10867,7 @@
       "accumulation": "4",
       "vram_gib": "3.25",
       "extras": "C I",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 113.4368221860379,
@@ -10899,7 +10911,7 @@
       "accumulation": "4",
       "vram_gib": "3.00",
       "extras": "U I D",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10943,7 +10955,7 @@
       "accumulation": "4",
       "vram_gib": "4.50",
       "extras": "U X",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10987,7 +10999,7 @@
       "accumulation": "4",
       "vram_gib": "1.75",
       "extras": "",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -11031,7 +11043,7 @@
       "accumulation": "4",
       "vram_gib": "2.50",
       "extras": "U",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -11075,7 +11087,7 @@
       "accumulation": "4",
       "vram_gib": "2.25",
       "extras": "I",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -11115,7 +11127,7 @@
     "attnres": 6104448,
     "mhc": 6542664
   },
-  "trained": 24,
+  "trained": 25,
   "evaluated": 0,
   "updates": 16384,
   "repo": "https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm",
@@ -11123,7 +11135,7 @@
   "conclusion": "The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.",
   "analysis": {},
   "current": "T24",
-  "pending": "T24",
+  "pending": "T20",
   "plan": {
     "utc": "2026-12-20T00:16:08.038+00:00",
     "pilot": "P01",
@@ -11694,24 +11706,42 @@
     "skipped": 0
   },
   "budget": {
-    "updates": 406324,
+    "updates": 409600,
     "total": 737280,
-    "active_total": 409600,
-    "active": 16.89798931886111,
-    "remaining": 0.21973717582244898,
+    "active": 17.99297053911111,
+    "remaining": 12.794405359388886,
     "seed_hours": {
       "17": 0.0,
-      "29": 0.21973717582244898,
-      "43": 0.0
+      "29": 2.531946726555555,
+      "43": 10.262458632833331
     },
     "hours_left": {
-      "T24": 0.21973717582244898
+      "T20": 0.7768653409444435,
+      "T40": 0.6252987008333326,
+      "T14": 0.2082454578055553,
+      "T16": 0.40221581566666725,
+      "T18": 0.5193214113055566,
+      "T25": 0.7781086227500004,
+      "T41": 0.6618354365694439,
+      "T27": 0.2178947656944446,
+      "T29": 0.41030664997222277,
+      "T31": 0.5369184112916663,
+      "T33": 1.5846409363888885,
+      "T45": 1.2787160368749984,
+      "T34": 0.36372467433333344,
+      "T35": 0.8013986730416673,
+      "T36": 1.096967699361111,
+      "T32": 0.7768653409444435,
+      "T42": 0.6252987008333326,
+      "T26": 0.2082454578055553,
+      "T28": 0.40221581566666725,
+      "T30": 0.5193214113055566
     },
-    "block_multiplier": 1.9275645972379498,
+    "block_multiplier": 1.9268246415689558,
     "matched_designs": 5,
-    "pilot_fallback": 0.21973717582244898,
-    "evaluation": 28.333333333333332,
-    "observed": 24,
+    "pilot_fallback": 12.794405359388888,
+    "evaluation": 45.0,
+    "observed": 25,
     "watt_hours": {
       "T01": 40.12351918415948,
       "T37": 35.0555413705346,
@@ -11737,11 +11767,11 @@
       "T44": 69.43756870416065,
       "T22": 18.91376347226023,
       "T23": 43.5614442858582,
-      "T24": 47.742510753939925
+      "T24": 59.61155721066615
     },
-    "kwh": 0.8992444139276795,
-    "partial_kwh": 0.047742510753939926,
-    "forecast_kwh": 0.011899260169192771,
+    "kwh": 0.9588559711383456,
+    "partial_kwh": null,
+    "forecast_kwh": 0.6834948116747195,
     "gap_minutes": [
       9.133266666666666,
       1.9955333333333334,
@@ -11765,19 +11795,19 @@
       2.6811166666666666,
       2.3846833333333333,
       2.9442,
-      2.30865
+      2.30865,
+      2.4561833333333336
     ],
-    "median_gap": 2.924116666666667,
-    "queue_hours": 0.21973717582244898
+    "median_gap": 2.8728083333333334,
+    "queue_hours": 13.704127998277777
   },
   "coverage": {
     "columns": [
       "Seed",
       "Trained",
       "Tested",
-      "Postponed",
       "Saved updates",
-      "Train min left",
+      "Training min left",
       "Training h left"
     ],
     "rows": [
@@ -11785,28 +11815,25 @@
         "17",
         "15/15",
         "0/15",
-        "0",
         "245,760",
         "0.0",
         "0.00"
       ],
       [
         "29",
-        "9/10",
-        "0/10",
-        "5",
-        "160,564",
-        "13.2",
-        "0.22"
+        "10/15",
+        "0/15",
+        "163,840",
+        "151.9",
+        "2.53"
       ],
       [
         "43",
-        "—",
-        "—",
-        "15",
+        "0/15",
+        "0/15",
         "0",
-        "0.0",
-        "0.00"
+        "615.7",
+        "10.26"
       ]
     ]
   },
@@ -12163,50 +12190,46 @@
         "43.56"
       ],
       [
-        "T24*",
+        "T24",
         "29",
         "Block",
         "mHC",
-        "52.5",
-        "94.9",
+        "65.7",
+        "94.8",
         "1.50",
         "5.15",
         "0.85",
         "2.62",
         "26.82",
-        "47.74"
+        "59.61"
       ]
     ],
     "note": "Minutes include validation and checkpointing during active training. An asterisk marks a saved partial run. GPU use and CPU cores are time averages during updates. Memory columns are peaks in GiB. VRAM covers allocated tensors and Device covers the whole GPU. RSS sums resident memory for the training process and its children. The process can retain memory from earlier runs, so RSS cannot isolate the RAM required by a model. RAM covers the whole computer. GPU Wh estimates whole-device watt-hours during optimizer updates. It includes other GPU work and excludes CPU power, validation and idle time. A dash means no reading."
   },
   "highlights": [
     [
-      "2026-12-20 19:48 UTC",
-      "24 of 25 active runs trained, 24 checked, 0 of 25 held-out evaluations complete. Saved 406,324 of 409,600 active updates (99.20% active, 55.11% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
+      "2026-12-20 20:01 UTC",
+      "25 of 45 trained, 20 training runs left. Validation checks on frozen weights finished for 24 models. 0 of 45 held-out evaluations complete. Saved updates cover 409,600 of 737,280 (55.56%). 327,680 training updates remain (44.44%)."
     ],
     [
       "What we see on validation",
-      "On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains."
-    ],
-    [
-      "Published weights",
-      "Replayed 24 of 24 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 24 of 24 replays."
+      "On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear."
     ],
     [
       "First unfinished training run",
-      "T24 (block diffusion, mHC, seed 29) has 13,108 saved updates. At update 13,108, validation loss was 1.84305 and token accuracy was 55.69%. Estimated training left for this run is 13.2 minutes. Updates averaged 94.9% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM."
+      "T20 (autoregression, Direct hybrid, seed 29). Estimated training left for this run is 46.6 minutes. Next in order is T40 (autoregression, MSAR, seed 29)."
     ],
     [
       "Last completed training",
-      "T23 (block diffusion, AttnRes, seed 29) reached 1.82421 validation loss and 55.32% token accuracy in 48.0 active minutes. Updates averaged 95.4% GPU use and 0.97 CPU cores. Peaks in GiB were 1.25 for GPU tensors, 4.24 for the whole GPU, 2.61 for process RAM and 23.28 for system RAM."
+      "T24 (block diffusion, mHC, seed 29) reached 1.80014 validation loss and 55.93% token accuracy in 65.7 active minutes. Mean GPU use was 94.8% and mean CPU use was 0.85 cores. Peak tensor allocation was 1.50 GiB and peak process RAM was 2.62 GiB."
     ],
     [
       "Time and cost",
-      "16.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.899 kWh. Partial runs add about 0.048 kWh through their saved steps. Matched runs suggest about 0.012 kWh for remaining updates."
+      "17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Matched runs suggest about 0.683 kWh for remaining updates."
     ],
     [
       "Time remaining",
-      "About 0.2 h of active training remain. Held-out evaluation has a separate 28.3 h allowance. Final review and publication take additional time."
+      "About 12.8 h of active training remain. Including the median 2.9 min between runs gives about 13.7 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time."
     ],
     [
       "Held-out question",
@@ -12222,7 +12245,7 @@
     ],
     [
       "Block diffusion",
-      "For seeds 17, 29, mean hybrid loss was 0.03027 (+0.01922 to +0.04149) lower than standard residuals, 0.01115 (+0.00103 to +0.02110) lower than AttnRes alone and 0.00937 (−0.00138 to +0.01992) lower than MSAR (ranking changed across seeds). For seed 17, mean hybrid loss was 0.00315 (−0.00938 to +0.01551) lower than mHC alone. The joint gain fell short of the sum of the separate gains by 0.02615 (+0.00663 to +0.04580)."
+      "For seeds 17, 29, mean hybrid loss was 0.03027 (+0.01922 to +0.04149) lower than standard residuals, 0.00674 (−0.00253 to +0.01599) higher than mHC alone (ranking changed across seeds), 0.01115 (+0.00103 to +0.02110) lower than AttnRes alone and 0.00937 (−0.00138 to +0.01992) lower than MSAR (ranking changed across seeds). The joint gain fell short of the sum of the separate gains by 0.02587 (+0.01156 to +0.04054)."
     ],
     [
       "Autoregression",
@@ -12480,17 +12503,18 @@
       "documents": 256
     },
     "block.M-J": {
-      "mean": 0.003149599629431954,
+      "mean": -0.006744376402707086,
       "ci": [
-        -0.009377365865954413,
-        0.015508620513887492
+        -0.01598983136434434,
+        0.002533906064555377
       ],
       "by_seed": {
-        "17": 0.003149599629431954
+        "17": 0.003149599629431954,
+        "29": -0.016638352434846126
       },
-      "sd": null,
+      "sd": 0.013992195090445372,
       "range": [
-        0.003149599629431954,
+        -0.016638352434846126,
         0.003149599629431954
       ],
       "documents": 256
@@ -12513,18 +12537,19 @@
       "documents": 256
     },
     "block.S": {
-      "mean": -0.02615408127685359,
+      "mean": -0.025865767695501363,
       "ci": [
-        -0.0458008389565508,
-        -0.006626464964928662
+        -0.04054473361568824,
+        -0.011560615556623813
       ],
       "by_seed": {
-        "17": -0.02615408127685359
+        "17": -0.02615408127685359,
+        "29": -0.025577454114149134
       },
-      "sd": null,
+      "sd": 0.0004077369769646804,
       "range": [
         -0.02615408127685359,
-        -0.02615408127685359
+        -0.025577454114149134
       ],
       "documents": 256
     },
@@ -12710,17 +12735,18 @@
       "documents": 256
     },
     "block.B-M": {
-      "mean": 0.041021023320018446,
+      "mean": 0.0370166720847393,
       "ci": [
-        0.026777124475020862,
-        0.055094722221462555
+        0.026470502352400962,
+        0.047633542429206206
       ],
       "by_seed": {
-        "17": 0.041021023320018446
+        "17": 0.041021023320018446,
+        "29": 0.03301232084946015
       },
-      "sd": null,
+      "sd": 0.005663007825437226,
       "range": [
-        0.041021023320018446,
+        0.03301232084946015,
         0.041021023320018446
       ],
       "documents": 256
