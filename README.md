@@ -45,7 +45,7 @@ To try a completed checkpoint without rebuilding the corpus, use `uv run python 
 
 ## Current evidence
 
-**2 of 45 trained · 0 evaluated on held-out data.** 43 training runs remain. First unfinished run is T03. Saved updates cover 32,768 of 737,280 (4.44%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
+**2 of 45 trained · 0 evaluated on held-out data.** 43 training runs remain. First unfinished run is T03. Saved updates cover 33,588 of 737,280 (4.56%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -65,6 +65,7 @@ Each row compares the same validation stories, seed and number of training updat
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T01 | 17 | Masked | Direct hybrid | 16384 | 2.0030 | 52.5% | — | — | — | — | 53732 | 1.23 |
 | T37 | 17 | Masked | MSAR | 16384 | 1.9926 | 52.9% | — | — | — | — | 62060 | 0.72 |
+| T03 | 17 | Masked | Standard | 820 | 3.8056 | 28.7% | — | — | — | — | — | — |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -150,7 +151,7 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | T01 | 17 | Masked | Direct hybrid | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.80 |
 | 2 | T37 | 17 | Masked | MSAR | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | 0.67 |
-| 3 | T03 | 17 | Masked | Standard | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
+| 3 | T03 | 17 | Masked | Standard | partial | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | 0.01 |
 | 4 | T05 | 17 | Masked | AttnRes | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |
 | 5 | T07 | 17 | Masked | mHC | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — |
 | 6 | T09 | 17 | Block | Direct hybrid | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
