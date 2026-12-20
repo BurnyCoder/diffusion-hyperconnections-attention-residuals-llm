@@ -382,6 +382,7 @@ def generate():
     from .combinations import markdown, publish_table
     from .comparisons import diagnostics, validation_report, validation_table
     from .endpoints import publish_endpoints
+    from .exposure import publish_exposure
     from .probe_check import publish_structure
     from .publication import render
 
@@ -390,6 +391,7 @@ def generate():
     validation_report(data)
     diagnostics(data)
     publish_endpoints(data)
+    publish_exposure()
     publish_structure()
     figures(data)
     records(data)
