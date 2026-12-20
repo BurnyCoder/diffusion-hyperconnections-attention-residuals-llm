@@ -1,22 +1,20 @@
 # Research progress
 
-Snapshot 2026-12-20T19:48:20.622+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T20:01:09.443+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 ## Progress and key results
 
-**2026-12-20 19:48 UTC** · 24 of 25 active runs trained, 24 checked, 0 of 25 held-out evaluations complete. Saved 406,324 of 409,600 active updates (99.20% active, 55.11% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
+**2026-12-20 20:01 UTC** · 25 of 45 trained, 20 training runs left. Validation checks on frozen weights finished for 24 models. 0 of 45 held-out evaluations complete. Saved updates cover 409,600 of 737,280 (55.56%). 327,680 training updates remain (44.44%).
 
-**What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
+**What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**Published weights** · Replayed 24 of 24 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 24 of 24 replays.
+**First unfinished training run** · T20 (autoregression, Direct hybrid, seed 29). Estimated training left for this run is 46.6 minutes. Next in order is T40 (autoregression, MSAR, seed 29).
 
-**First unfinished training run** · T24 (block diffusion, mHC, seed 29) has 13,108 saved updates. At update 13,108, validation loss was 1.84305 and token accuracy was 55.69%. Estimated training left for this run is 13.2 minutes. Updates averaged 94.9% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM.
+**Last completed training** · T24 (block diffusion, mHC, seed 29) reached 1.80014 validation loss and 55.93% token accuracy in 65.7 active minutes. Mean GPU use was 94.8% and mean CPU use was 0.85 cores. Peak tensor allocation was 1.50 GiB and peak process RAM was 2.62 GiB.
 
-**Last completed training** · T23 (block diffusion, AttnRes, seed 29) reached 1.82421 validation loss and 55.32% token accuracy in 48.0 active minutes. Updates averaged 95.4% GPU use and 0.97 CPU cores. Peaks in GiB were 1.25 for GPU tensors, 4.24 for the whole GPU, 2.61 for process RAM and 23.28 for system RAM.
+**Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Matched runs suggest about 0.683 kWh for remaining updates.
 
-**Time and cost** · 16.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.899 kWh. Partial runs add about 0.048 kWh through their saved steps. Matched runs suggest about 0.012 kWh for remaining updates.
-
-**Time remaining** · About 0.2 h of active training remain. Held-out evaluation has a separate 28.3 h allowance. Final review and publication take additional time.
+**Time remaining** · About 12.8 h of active training remain. Including the median 2.9 min between runs gives about 13.7 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -24,7 +22,7 @@ Snapshot 2026-12-20T19:48:20.622+00:00. [Local monitor](http://127.0.0.1:8765/) 
 
 **Masked diffusion** · For seeds 17, 29, mean hybrid loss was 0.04156 (+0.02850 to +0.05457) lower than standard residuals, 0.00163 (−0.00926 to +0.01292) lower than mHC alone, 0.01547 (+0.00417 to +0.02700) lower than AttnRes alone and 0.01183 (−0.00020 to +0.02403) lower than MSAR (ranking changed across seeds). The joint gain fell short of the sum of the separate gains by 0.02446 (+0.00938 to +0.03923).
 
-**Block diffusion** · For seeds 17, 29, mean hybrid loss was 0.03027 (+0.01922 to +0.04149) lower than standard residuals, 0.01115 (+0.00103 to +0.02110) lower than AttnRes alone and 0.00937 (−0.00138 to +0.01992) lower than MSAR (ranking changed across seeds). For seed 17, mean hybrid loss was 0.00315 (−0.00938 to +0.01551) lower than mHC alone. The joint gain fell short of the sum of the separate gains by 0.02615 (+0.00663 to +0.04580).
+**Block diffusion** · For seeds 17, 29, mean hybrid loss was 0.03027 (+0.01922 to +0.04149) lower than standard residuals, 0.00674 (−0.00253 to +0.01599) higher than mHC alone (ranking changed across seeds), 0.01115 (+0.00103 to +0.02110) lower than AttnRes alone and 0.00937 (−0.00138 to +0.01992) lower than MSAR (ranking changed across seeds). The joint gain fell short of the sum of the separate gains by 0.02587 (+0.01156 to +0.04054).
 
 **Autoregression** · For seed 17, mean hybrid loss was 0.01749 (+0.00555 to +0.02953) lower than standard residuals, 0.00370 (−0.00973 to +0.01711) lower than mHC alone, 0.01930 (+0.00565 to +0.03318) lower than AttnRes alone and 0.00603 (−0.00847 to +0.02056) higher than MSAR. The joint gain exceeded the sum of the separate gains by 0.00551 (−0.01355 to +0.02445).
 
@@ -38,15 +36,15 @@ Snapshot 2026-12-20T19:48:20.622+00:00. [Local monitor](http://127.0.0.1:8765/) 
 
 **Block interaction** · On seed 17, the block interaction minus the autoregressive interaction was −0.03166 (−0.05974 to −0.00470) on validation. The document interval is below zero.
 
-[Progress and hardware](progress.md) · [Model sizes](parameters.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md) · [Evaluation amendment](amendments.md)
+[Progress and hardware](progress.md) · [Model sizes](parameters.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md)
 
 ### Remaining training by seed
 
-| Seed | Trained | Tested | Postponed | Saved updates | Train min left | Training h left |
-| --- | --- | --- | --- | --- | --- | --- |
-| 17 | 15/15 | 0/15 | 0 | 245,760 | 0.0 | 0.00 |
-| 29 | 9/10 | 0/10 | 5 | 160,564 | 13.2 | 0.22 |
-| 43 | — | — | 15 | 0 | 0.0 | 0.00 |
+| Seed | Trained | Tested | Saved updates | Training min left | Training h left |
+| --- | --- | --- | --- | --- | --- |
+| 17 | 15/15 | 0/15 | 245,760 | 0.0 | 0.00 |
+| 29 | 10/15 | 0/15 | 163,840 | 151.9 | 2.53 |
+| 43 | 0/15 | 0/15 | 0 | 615.7 | 10.26 |
 
 ## Model sizes
 
@@ -66,9 +64,9 @@ The hybrid has more parameters than the standard model, so a gain could reflect 
 
 The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. The initial projection including overhead was 108.05 hours.
 
-Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **13.2 minutes (0.22 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 1700.0 minutes (28.33 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
+Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **767.7 minutes (12.79 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
-The sum of planning allowances for unfinished training and evaluations is 1813.4 minutes (30.22 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
+The sum of planning allowances for unfinished training and evaluations is 3947.8 minutes (65.80 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
 
 One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. Device activity, memory, temperature and power include other processes. Allocation measures live tensors and reservation includes the PyTorch cache. Memory columns are measured peaks. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
 
@@ -102,6 +100,7 @@ Update time covers synchronized optimizer steps. Active time includes validation
 | T44 | 6,298,675 | 134217728 | 268435456 | 71316186 | 71.13 | 75.94 | 75.98 |
 | T22 | 6,099,648 | 134217728 | 268435456 | 71316186 | 19.60 | 21.54 | 21.56 |
 | T23 | 6,104,448 | 134217728 | 268435456 | 71316186 | 44.62 | 48.00 | 48.02 |
+| T24 | 6,542,664 | 134217728 | 268435456 | 71316186 | 61.08 | 65.70 | 65.73 |
 
 ## Resources per run
 
@@ -133,26 +132,26 @@ System RAM covers all processes. GPU Wh estimates whole-device energy during syn
 | T44 | trained | 1.266 | 1.266 | 31449 | 96.2 | 0.68 | 1.07 | 3.72 | 0.80 | 2.58 | 23.50 | 69.44 | 74 | 58.6 | 7.3 | — |
 | T22 | trained | 0.359 | 0.359 | 114137 | 89.9 | 0.60 | 0.90 | 3.54 | 0.97 | 2.61 | 23.30 | 18.91 | 74 | 57.9 | 0.3 | — |
 | T23 | trained | 0.800 | 0.800 | 50131 | 95.4 | 1.25 | 1.62 | 4.24 | 0.97 | 2.61 | 23.28 | 43.56 | 74 | 58.6 | 2.0 | — |
-| T24 | partial | — | 0.876 | 36600 | 94.9 | 1.50 | 1.88 | 5.15 | 0.85 | 2.62 | 26.82 | 47.74 | 74 | 58.6 | — | — |
-| T20 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T40 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T14 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T16 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T18 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T25 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T41 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T27 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T29 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T31 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T33 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T45 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T34 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T35 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T36 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T32 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T42 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T26 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T28 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T30 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T24 | trained | 1.095 | 1.095 | 36621 | 94.8 | 1.50 | 1.88 | 5.15 | 0.85 | 2.62 | 26.82 | 59.61 | 74 | 58.6 | — | — |
+| T20 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T40 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T14 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T16 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T18 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T25 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T41 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T27 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T29 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T31 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T33 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T45 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T34 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T35 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T36 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T32 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T42 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T26 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T28 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T30 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 [Ordered training and evaluation matrix](../README.md#ordered-run-matrix) · [Original timing assumptions](runs.md) · [Study ledger](experiments/experiments.md)
