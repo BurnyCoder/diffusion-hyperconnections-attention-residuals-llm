@@ -13,6 +13,7 @@ from .combinations import KEY, LIMIT, TITLE, html_combinations
 from .context import write
 from .examples import snapshot
 from .paper import manuscript
+from .profiles import publish as publish_profiles
 from .reports import REPORTS
 from .server import server
 from .validation_effects import publish_validation
@@ -90,8 +91,9 @@ def render(data):
     vectors = snapshot(data, FIGURES.parent / "examples.json")
     validation = publish_validation(data, vectors, REPORTS.parent)
     # One atomic snapshot keeps dashboard intervals synchronized with the paper's seed coverage.
-    write(FIGURES.parent / "study.json", dict(data, validation_effects=validation))
-    manuscript(data, validation)
+    profiles = publish_profiles(data)
+    write(FIGURES.parent / "study.json", dict(data, validation_effects=validation, readouts=profiles))
+    manuscript(data, validation, profiles)
     with server(0) as site, sync_playwright() as pw:
         thread = threading.Thread(target=site.serve_forever, daemon=True)
         thread.start()
@@ -107,6 +109,18 @@ def render(data):
         page.wait_for_function("() => Array.from(document.images).every(i=>i.complete && i.naturalWidth)")
         page.screenshot(path=FIGURES / "dashboard.png")
         page.locator("#combinations").screenshot(path=FIGURES / "combinations.png")
+        # An output-head lookup must use the chosen run's archived values, never the prior selection.
+        if profiles:
+            for name, trace in profiles.items():
+                page.select_option("#readRun", name)
+                page.locator("#readStep").press("End")
+                values = page.locator("#readSummary b").all_text_contents()
+                if values[0] != "Output head" or any(
+                    abs(float(shown) - measured) > 0.000051
+                    for shown, measured in zip(values[1:], trace[-1], strict=True)
+                ):
+                    raise ValueError(f"{name} profile differs from archived head")
+                page.locator("#readStep").press("Home")
         # A pending split must never reuse the previous graph. Verify each selectable group.
         page.locator("#effects").screenshot(path=FIGURES / "effects.png")
         for panel in ("test", "transfer", "transfer_ascii", "validation"):

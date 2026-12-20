@@ -195,7 +195,7 @@ async function load(){
   for(const id of ["choose","seed","filter","metric"])byId(id).onchange=()=>{if(id==="choose")manual=true;render()};
   byId("style").onchange=design;byId("family").onchange=access;
   for(const id of ["effectPanel","effectGroup"])byId(id).onchange=showEffects;
-  showEffects();
+  showEffects();showReads();
   byId("follow").onclick=()=>{manual=false;if(live)byId("choose").value=live.run;render()};
   design();access();render();
   showCombinations().catch(error=>{byId("prior").textContent=error.message});
@@ -210,7 +210,7 @@ async function load(){
           if(update?.run){live=update;if(!manual)byId("choose").value=live.run}
           const previous=data.utc;
           data=await (await fetch("study.json",{cache:"no-store"})).json();
-          if(previous!==data.utc)showEffects();
+          if(previous!==data.utc){showEffects();showReads()}
           if(previous!==data.utc||Object.keys(cases?.outputs||{}).length!==data.trained)await loadExamples();
           render();
         }

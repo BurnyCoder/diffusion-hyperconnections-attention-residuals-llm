@@ -65,3 +65,15 @@ tr.active{background:#e8f7f1}footer{padding:42px 0 55px;font-size:14px}.sr{posit
   #combinations :is(th,td):nth-child(5){min-width:0}#evidence button{padding:6px 12px 4px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Aligned with profiles.draw's shared sublayer axis, from x=150 to x=950 on a 1000-unit canvas. */
+#readPlot{position:relative;cursor:crosshair;margin-top:24px}
+#readImage{display:block;width:100%}
+#readPlot span{position:absolute;top:14%;bottom:12%;width:2px;background:#b94d2c99;pointer-events:none}
+#readPicker{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:15px 0}
+#readStep{min-width:120px;flex:1;accent-color:var(--rust);cursor:pointer;height:24px}
+#readSummary{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;border:1px solid var(--line);border-radius:12px;padding:20px;gap:14px;background:white}
+#readSummary span{display:block;font:13px/1.6 var(--mono);color:var(--muted)}
+#readSummary b{font-size:20px;font-variant-numeric:tabular-nums}
+#readSummary div:nth-child(2) b,#reads a{color:var(--teal)}
+#readSummary div:nth-child(3) b{color:var(--violet)}
+@media(max-width:760px){#readSummary{grid-template-columns:1fr 1fr;padding:14px}#readSummary b{font-size:16px}#readSummary span{font-size:12px}#reads .links{gap:12px}}
