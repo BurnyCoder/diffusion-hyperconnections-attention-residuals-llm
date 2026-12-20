@@ -8,6 +8,8 @@ The host reported a [volume warning](https://learn.microsoft.com/en-us/windows-h
 
 Keep the original data, split hashes, optimizer, RNG state, schedule, microbatch and run order. Resume the registered step from the verified copy on a different local volume. Compare the repeated updates with the retained segment and count them just once. Active time includes stalls on the retained trajectory. Wall time also includes replay and recovery. Storage conditions differ across jobs. This affects timing comparisons, particularly those involving block MSAR. No protected score was accessed. The [checkpoint implementation](../src/residual_lab/state.py) and [training code](../src/residual_lab/train.py) are unchanged.
 
+**Recovery check.** The [retained updates](../results/attempts/T43-retained.jsonl.zst) reproduced the [discarded training fields](../results/attempts/T43-discarded.jsonl.zst) exactly at stored precision. The [comparison](../results/attempts/T43-replay.json) includes the objective, both gradient norms, learning rate, targets, processed positions and microbatch. The [test](../tests/test_integrity.py) checks steps and timestamps separately and also compares against the final archive when available. Hardware readings and elapsed time differ. These checks do not compare every parameter or optimizer tensor after replay.
+
 ## 20 December 2026 · Validation trajectories at equal exposure
 
 The first masked group had finished and the first block hybrid was training. Masked validation curves, initial block results and wall times were already visible. The new comparison is post hoc. The protected panels remain sealed. No schedule, model, intervention, decision or data split changes.
