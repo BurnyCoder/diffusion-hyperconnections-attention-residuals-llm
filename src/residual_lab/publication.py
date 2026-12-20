@@ -128,6 +128,11 @@ def render(data):
         page.goto(f"http://127.0.0.1:{site.server_port}/?snapshot")
         page.wait_for_selector("#rows tr")
         assert page.locator("#rows tr").count() == len(data["runs"])
+        available = [r["id"] for r in data["runs"] if r.get("replay_exact")]
+        if page.locator("#rows a").evaluate_all("links => links.map(a => a.getAttribute('href'))") != [
+            f"chat.html?run={name}" for name in available
+        ]:
+            raise ValueError("Run matrix chat links differ from the verified checkpoints")
         if page.locator("#rows [data-size]").all_text_contents() != [
             f"{data['sizes'][row['residual']]:,}" for row in data["runs"]
         ]:

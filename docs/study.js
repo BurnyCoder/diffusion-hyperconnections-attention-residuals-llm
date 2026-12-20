@@ -223,7 +223,14 @@ function render(){
     if(byId("filter").value&&row.family!==byId("filter").value)continue;
     const r=node("tr",null,current.id===row.id?"active":"");
     const cell=node("td");
-    cell.append(openRun(row.id));r.append(node("td",row.order),cell);
+    cell.append(openRun(row.id));
+    if(row.replay_exact){
+      const link=node("a","Chat ↗");
+      link.href="chat.html?run="+row.id;
+      link.setAttribute("aria-label","Chat with "+row.id);
+      cell.append(link);
+    }
+    r.append(node("td",row.order),cell);
     const count=node("td",sizeOf(row.residual));count.dataset.size=row.residual;
     r.append(node("td",row.seed),node("td",label[row.family]),node("td",label[row.residual]),count);
     for(const field of [live?.run===row.id?live.phase:row.stage,

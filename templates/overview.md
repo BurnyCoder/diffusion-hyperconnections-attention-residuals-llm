@@ -4,7 +4,7 @@ When a model fills gaps in a story, it must keep the words it can see and use th
 
 We train models with [**{{SIZES}} parameters each**](#model-sizes) on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
 
-[Progress and results](#progress-and-key-results) · [Held-out comparisons](#held-out-gains-by-objective) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware](#measured-training-time-hardware-and-energy) · [Generation costs](#measured-held-out-evaluation-and-generation) · [All scheduled runs](#ordered-run-matrix)
+[Progress and results](#progress-and-key-results) · [Held-out comparisons](#held-out-gains-by-objective) · [Gain and cost](#what-did-the-hybrid-gain-and-cost) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware](#measured-training-time-hardware-and-energy) · [Generation costs](#measured-held-out-evaluation-and-generation) · [All scheduled runs](#ordered-run-matrix)
 
 **[Chat with the trained models](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html)** · Send a message or start a story, watch each token appear, then retry the same prompt with another checkpoint. These are story-completion models. Dialogue gives them two characters to write about. The [browser implementation](docs/chat.md) loads the selected weights from Hugging Face and processes your text locally.
 
@@ -103,13 +103,17 @@ The [training exposure audit](reports/training-exposure.md) counts how many stor
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), run `uv sync` from the repository root and copy `.env.example` to `.env` with local storage paths. Use `uv run python -m residual_lab.corpus` for the pinned files, screening, tokenizer and per-seed crop manifests. Raw text and arrays stay local. The [data protocol](reports/preregistration.md#data-boundaries) explains the protected splits. Run `uv run pytest tests/test_data.py` for offline fixtures.
 
-To try a completed checkpoint without rebuilding the corpus, use `uv run python -m residual_lab.reproduce T01 --hub` after T01 has been published. The [replay guide](docs/guide.md#replay-a-published-checkpoint) also covers custom story prompts and the CPU reference.
+To try a completed checkpoint without rebuilding the corpus, use `uv run python -m residual_lab.reproduce T01 --hub`. The [replay guide](docs/guide.md#replay-a-published-checkpoint) also covers custom story prompts and the CPU reference.
 
 {{STATUS}}
 
 [Paired validation differences and intervals](reports/validation-effects.md) · [First masked hybrid review](reports/reviews/07-T01.md) · [Public checkpoint replay](results/T01/hub-replay.json) · [Download T01](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T01)
 
 ### How does the story end?
+
+Try the same prompt with the [masked hybrid](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T01), [block hybrid](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T09) or [autoregressive hybrid](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T08). Switch checkpoints in the chat and press **Retry** to compare continuations. [Browser checks and example replies for every model](reports/browser-chat.md)
+
+[![A real reply from T01, showing the token order and inference log](docs/figures/chat.png)](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html)
 
 The [interactive reader](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#stories) shows the first 16 validation stories in their original order for every completed checkpoint. Select a model and a token to compare its prediction with the original. The free continuation shows what the model wrote on its own. The colored squares show a separate test where the model sees the real continuation one token at a time. [Raw examples and scores](reports/validation.md)
 
@@ -142,7 +146,7 @@ This is an illustration. The scored items use balanced alternatives and equal to
 
 On the [first matched validation seed](reports/reviews/22-first-objective-contrast.md), the hybrid helped both masked diffusion and autoregression. The improvement was larger for masked diffusion, but the paired interval for the difference included zero. Block diffusion showed a clearer advantage over the autoregressive gain on these stories. It is a secondary comparison. [See the estimates and intervals](reports/validation-effects.md).
 
-The [complete first seed](reports/reviews/25-seed-17.md) gives a different answer depending on the baseline. The hybrid improved on standard residuals and AttnRes alone in all three objectives. Its advantage over mHC alone was uncertain in every objective. In block diffusion, the gain from using both methods was smaller than the sum of their separate gains. The [timing records](reports/trajectories.md) show that the standard models reached their own final loss faster than the hybrids matched it.
+On [validation for the complete first seed](reports/reviews/25-seed-17.md), the answer depended on the baseline. The hybrid improved on standard residuals and AttnRes alone in all three objectives. Its advantage over mHC alone was uncertain in every objective. In block diffusion, the gain from using both methods was smaller than the sum of their separate gains. The [timing records](reports/trajectories.md) show that the standard models reached their own final loss faster than the hybrids matched it.
 
 For each seed we subtract hybrid loss from standard loss in each family. Then we subtract the AR improvement from the masked improvement. A positive difference supports the direction of the primary prediction. The masked improvement itself must be positive to claim a benefit there. We report all seed values and paired document intervals. With three seeds the smallest two-sided exact sign-test probability is 0.25. We also show individual-method comparisons, interactions, transfer and failures.
 
@@ -158,7 +162,7 @@ Only [TinyStories GPT-4 Clean](https://huggingface.co/datasets/karpathy/tinystor
 
 ## Reproducibility
 
-Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a CUDA-capable PyTorch installation. Store credentials outside the checkout. The [Hub study repository](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) contains publication snapshots and will hold checkpoint artifacts. Follow [protocol amendments](reports/amendments.md) and [reviews](reports/reviews/) alongside the results.
+Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a CUDA-capable PyTorch installation. Store credentials outside the checkout. The [Hub study repository](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) contains the publication snapshots, checkpoint weights, configurations and example outputs. Follow [protocol amendments](reports/amendments.md) and [reviews](reports/reviews/) alongside the results.
 
 ### Planned execution
 

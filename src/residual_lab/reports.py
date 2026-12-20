@@ -191,6 +191,10 @@ def table(rows, heading):
 
 def matrix(data):
     """Keep order and stable ID as separate columns, with planning uncertainty explicit."""
+
+    def measured(seconds):
+        return "—" if seconds is None else f"{seconds / 60:.2f} / {seconds / 3600:.3f}"
+
     body = []
     for r in data["runs"]:
         minutes = r["projected_min"] + float(r["eval_minutes"])
@@ -210,7 +214,8 @@ def matrix(data):
                 f"{r['micro']} × {64 // r['micro']}",
                 r["vram_gib"],
                 r["extras"] or "—",
-                fmt(r["hours"], 2),
+                measured(r["hours"] * 3600 if r["hours"] is not None else None),
+                measured(r["eval_seconds"]),
             ]
         )
     return table(
@@ -230,7 +235,8 @@ def matrix(data):
             "Batch",
             "VRAM GiB est.",
             "Extras",
-            "Train h observed¹",
+            "Train min / h¹",
+            "Eval min / h¹",
         ],
     )
 
@@ -481,10 +487,10 @@ def generate():
     time_note = (
         "Train h left uses observed rates for unfinished runs. The other estimates retain the original "
         "timing scenario. Completed runs have a dash in the remaining-time column. "
-        "¹ Observed hours count active training including validation and checkpoint intervals. "
-        "Setup and replayed work after interruption are excluded. "
-        "Estimated training minutes use the shared timing scenario or locked tier. The evaluation and "
-        "VRAM columns are original allowances. See [measurements](reports/progress.md) for GPU, CPU and RAM. "
+        "¹ The last two columns give measured minutes and hours. Training includes validation and "
+        "checkpointing. Evaluation includes scoring, controls and generation after model loading. "
+        "Both exclude publication gaps and discarded work. The estimates use the planned allowances "
+        "and locked training tier. See [measurements](reports/progress.md) for GPU, CPU and RAM. "
         "A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks)."
     )
     lead = "\n\n".join(
