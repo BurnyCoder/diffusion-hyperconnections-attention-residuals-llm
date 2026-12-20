@@ -2,23 +2,23 @@
 
 ## Progress and key results
 
-**2026-12-20 12:57 UTC** · 16 of 45 trained, 29 training runs left. Validation checks on frozen weights finished for 16 models. 0 of 45 held-out evaluations complete. Saved updates cover 267,879 of 737,280 (36.33%). 469,401 training updates remain (63.67%).
+**2026-12-20 13:23 UTC** · 17 of 45 trained, 28 training runs left. Validation checks on frozen weights finished for 16 models. 0 of 45 held-out evaluations complete. Saved updates cover 278,528 of 737,280 (37.78%). 458,752 training updates remain (62.22%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T39 (masked diffusion, MSAR, seed 29) has 5,735 saved updates. At update 5,735, validation loss was 2.42981 and token accuracy was 45.24%. Estimated training left for this run is 26.1 minutes. Next in order is T15 (masked diffusion, Standard, seed 29).
+**First unfinished training run** · T15 (masked diffusion, Standard, seed 29). Estimated training left for this run is 13.3 minutes. Next in order is T17 (masked diffusion, AttnRes, seed 29).
 
-**Last completed training** · T13 (masked diffusion, Direct hybrid, seed 29) reached 2.00614 validation loss and 52.56% token accuracy in 45.6 active minutes. Mean GPU use was 93.4% and mean CPU use was 0.82 cores. Peak tensor allocation was 1.18 GiB and peak process RAM was 1.83 GiB.
+**Last completed training** · T39 (masked diffusion, MSAR, seed 29) reached 2.04016 validation loss and 51.39% token accuracy in 39.3 active minutes. Mean GPU use was 93.2% and mean CPU use was 0.96 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 2.51 GiB.
 
-**Time and cost** · 11.10 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.588 kWh. Partial runs add about 0.012 kWh through their saved steps. Matched runs suggest about 1.043 kWh for remaining updates.
+**Time and cost** · 11.75 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.622 kWh. Matched runs suggest about 1.020 kWh for remaining updates.
 
-**Time remaining** · About 19.6 h of active training remain. Including the median 3.6 min between runs gives about 21.3 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
+**Time remaining** · About 19.2 h of active training remain. Including the median 3.3 min between runs gives about 20.7 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
-**Masked diffusion** · For seed 17, hybrid loss was 0.03589 (+0.02010 to +0.05194) lower than standard residuals, 0.00140 (−0.01235 to +0.01553) lower than mHC alone, 0.01495 (+0.00105 to +0.02910) lower than AttnRes alone and 0.01036 (−0.00592 to +0.02621) higher than MSAR. The joint gain fell short of the sum of the separate gains by 0.01954 (−0.00025 to +0.03903).
+**Masked diffusion** · For seed 17, hybrid loss was 0.03589 (+0.02010 to +0.05194) lower than standard residuals, 0.00140 (−0.01235 to +0.01553) lower than mHC alone and 0.01495 (+0.00105 to +0.02910) lower than AttnRes alone. The joint gain fell short of the sum of the separate gains by 0.01954 (−0.00025 to +0.03903). For seeds 17, 29, hybrid loss was 0.01183 (−0.00020 to +0.02403) lower than MSAR.
 
 **Block diffusion** · For seed 17, hybrid loss was 0.04417 (+0.03026 to +0.05842) lower than standard residuals, 0.00315 (−0.00938 to +0.01551) lower than mHC alone, 0.01487 (+0.00063 to +0.02888) lower than AttnRes alone and 0.01940 (+0.00486 to +0.03402) lower than MSAR. The joint gain fell short of the sum of the separate gains by 0.02615 (+0.00663 to +0.04580).
 
@@ -41,8 +41,8 @@
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 0/15 | 245,760 | 0.0 | 0.00 |
-| 29 | 1/15 | 0/15 | 22,119 | 558.4 | 9.31 |
-| 43 | 0/15 | 0/15 | 0 | 619.1 | 10.32 |
+| 29 | 2/15 | 0/15 | 32,768 | 532.3 | 8.87 |
+| 43 | 0/15 | 0/15 | 0 | 618.7 | 10.31 |
 
 ### Measured training time, hardware and energy
 
@@ -66,7 +66,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T04 | 17 | AR | AttnRes | 24.1 | 85.9 | 0.72 | 4.48 | 0.97 | 1.92 | 24.47 | 21.79 |
 | T06 | 17 | AR | mHC | 31.2 | 89.5 | 0.87 | 4.48 | 0.95 | 2.02 | 25.10 | 28.16 |
 | T13 | 29 | Masked | Direct hybrid | 45.6 | 93.4 | 1.18 | 4.05 | 0.82 | 1.83 | 21.62 | 39.80 |
-| T39* | 29 | Masked | MSAR | 13.8 | 93.6 | 0.72 | 3.64 | 0.96 | 2.51 | 21.51 | 12.05 |
+| T39 | 29 | Masked | MSAR | 39.3 | 93.2 | 0.72 | 3.64 | 0.96 | 2.51 | 22.19 | 34.47 |
 
 Loss is the mean negative log probability of the hidden reference tokens. A pair counts as correct only when both answers follow the changed fact. A dash means unmeasured.
 
@@ -88,7 +88,7 @@ Loss is the mean negative log probability of the hidden reference tokens. A pair
 | T04 | 17 | AR | AttnRes | 6,104,448 | 16384 | 1.4136 | 62.6% | — | — | — | — | 99716 | 0.72 |
 | T06 | 17 | AR | mHC | 6,542,664 | 16384 | 1.3980 | 63.3% | — | — | — | — | 76929 | 0.87 |
 | T13 | 29 | Masked | Direct hybrid | 6,547,464 | 16384 | 2.0061 | 52.6% | — | — | — | — | 54691 | 1.18 |
-| T39 | 29 | Masked | MSAR | 6,298,675 | 5735 | 2.4298 | 45.2% | — | — | — | — | 63308 | 0.72 |
+| T39 | 29 | Masked | MSAR | 6,298,675 | 16384 | 2.0402 | 51.4% | — | — | — | — | 63235 | 0.72 |
 
 - [T01 · Masked · Direct hybrid · seed 17](T01/experiment.md) · [Observations](T01/learnings.md)
 - [T37 · Masked · MSAR · seed 17](T37/experiment.md) · [Observations](T37/learnings.md)
