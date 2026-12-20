@@ -12,6 +12,8 @@ B denotes standard residuals, M denotes mHC, A denotes Block AttnRes and J denot
 
 D subtracts the autoregressive gain G from the masked diffusion gain. The three-way contrast does the same for S. The MSAR difference does it for J−MSAR. The block prefix substitutes block diffusion for masked diffusion. An advantage relative to another objective can coexist with a loss increase within either one.
 
-All paired comparisons are pending until both models in at least one pair finish.
+| Contrast | 17 | 29 | 43 | Mean | Seed SD | 95% document interval |
+| --- | --- | --- | --- | --- | --- | --- |
+| masked.J-MSAR | +0.01036 | — | — | +0.01036 | — | −0.00592 to +0.02621 |
 
 [Absolute scores and samples](validation.md) · [Numeric record](../results/validation-effects.json) · [Contrast calculation](../src/residual_lab/analysis.py) · [Held-out results](endpoints.md)

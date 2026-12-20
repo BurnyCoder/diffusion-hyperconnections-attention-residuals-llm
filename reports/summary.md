@@ -1,6 +1,6 @@
 # Study summary
 
-**1 of 45 trained · 0 evaluated on held-out data.** 44 training runs remain. First unfinished run is T37. Saved updates cover 24,576 of 737,280 (3.33%). The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
+**2 of 45 trained · 0 evaluated on held-out data.** 43 training runs remain. First unfinished run is T03. Saved updates cover 32,768 of 737,280 (4.44%). The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -31,7 +31,7 @@ Each row compares the same validation stories, seed and number of training updat
 
 | Seed | Objective | Standard | mHC | AttnRes | Direct hybrid | MSAR | Standard − hybrid | Hybrid − MSAR |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 17 | Masked | — | — | — | 2.00299 | — | — | — |
+| 17 | Masked | — | — | — | 2.00299 | 1.99263 | — | +0.01036 |
 
 [Matched examples](validation.md) · [Validation control intervals](interventions.md) · [All held-out outcomes](endpoints.md)
 
@@ -40,6 +40,6 @@ Each row compares the same validation stories, seed and number of training updat
 | Model | Seed | Family | Residuals | Update | Val. NLL ↓ | Val. acc. ↑ | Test NLL ↓ | Web NLL ↓ | Recall pair ↑ | Deduction pair ↑ | Source tok/s | Peak GiB |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T01 | 17 | Masked | Direct hybrid | 16384 | 2.0030 | 52.5% | — | — | — | — | 53732 | 1.23 |
-| T37 | 17 | Masked | MSAR | 8192 | 2.2312 | 48.5% | — | — | — | — | — | — |
+| T37 | 17 | Masked | MSAR | 16384 | 1.9926 | 52.9% | — | — | — | — | 62060 | 0.72 |
 
 [Paper](paper.pdf) · [Hypotheses and limits](preregistration.md) · [Evidence](../results/)
