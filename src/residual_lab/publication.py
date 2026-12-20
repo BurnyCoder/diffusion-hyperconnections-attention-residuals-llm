@@ -10,6 +10,7 @@ from pypdf import PdfReader
 
 from .art import FIGURES, LABELS
 from .combinations import KEY, LIMIT, TITLE, html_combinations
+from .examples import snapshot
 from .paper import manuscript
 from .reports import REPORTS
 from .server import server
@@ -84,6 +85,7 @@ def browser_for(playwright):
 
 def render(data):
     """Reject overflowing pages, missing local images, browser errors and omitted disclosures."""
+    snapshot(data, FIGURES.parent / "examples.json")
     manuscript(data)
     with server(0) as site, sync_playwright() as pw:
         thread = threading.Thread(target=site.serve_forever, daemon=True)
@@ -100,6 +102,13 @@ def render(data):
         page.wait_for_function("() => Array.from(document.images).every(i=>i.complete && i.naturalWidth)")
         page.screenshot(path=FIGURES / "dashboard.png")
         page.locator("#combinations").screenshot(path=FIGURES / "combinations.png")
+        if data["trained"]:
+            page.wait_for_selector("#reader:not([hidden])")
+            page.locator("#stories").screenshot(path=FIGURES / "stories.png")
+            page.select_option("#storyIndex", "15")
+            page.locator("#strips button").nth(31).click()
+            assert page.locator("#inspection b").inner_text().startswith("Position 32 ")
+            assert page.locator("#strips button").count() == 32 * min(2, data["trained"])
         page.locator("#combinations button", has_text="T13").click()
         assert page.locator("#choose").input_value() == "T13"
         page.select_option("#family", "block")

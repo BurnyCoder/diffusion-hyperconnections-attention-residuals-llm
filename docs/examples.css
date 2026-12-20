@@ -1,0 +1,44 @@
+/* Score annotations use one common metric, while the story samples and forced scores are separate. */
+.runEvidence{display:inline-grid;min-width:50px;text-align:center;gap:3px}
+.runEvidence small{font:12px var(--mono);color:var(--muted)}
+#comparisons small{font:12px/1.5 var(--mono);display:block;color:var(--muted)}
+#readerStatus{color:var(--muted)}
+#stories :is(.passage,.readings){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#stories .passage{grid-template-columns:1.75fr 1fr;background:#e8f2ed;border-radius:12px;padding:20px 24px}
+.passage b{color:#00625b;font-size:14px}
+.passage p,#stories .continuation{font:18px/1.48 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}
+#stories article{min-width:0;padding:18px 22px;background:white;border-radius:12px;border:1px solid var(--line)}
+#stories article label,#stories select{max-width:100%;min-width:0}
+#stories article label{font-weight:600;display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+#stories .continuation{margin:18px 0 12px}
+#stories article a{font-size:13px;font-weight:600;color:var(--teal)}
+#stories .split h3{margin:24px 0 0}
+#stories .keyed{display:flex;gap:9px;align-items:center;margin-top:22px}
+#stories .keyed span{font-size:12px;font-weight:600;padding:4px 8px;border-radius:4px}
+#stories .hit{color:#01554b;background:#c9eee4}
+#stories .miss{color:#813417;background:#fbe2d6}
+#inspection{display:flex;flex-wrap:wrap;align-items:center;gap:6px 21px;color:#e4fffa;background:#18363c;padding:14px 19px;border-radius:9px;font:14px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+#inspection b{color:#b4eddf}
+#strips{display:grid;gap:11px;margin:17px 3px}
+.positionRow{display:grid;align-items:center;gap:10px;grid-template-columns:1rem 1fr}
+.positionRow>strong{font:600 16px var(--mono)}
+.strip{display:grid;grid-template-columns:repeat(32, minmax(0,1fr));gap:4px}
+.strip button{cursor:pointer;min-width:0;border:none;border-radius:5px;height:33px;padding:0;font:600 16px var(--mono)}
+.strip button[aria-pressed="true"]{outline:2px solid #18363c;outline-offset:1px}
+.strip button:is(:hover,:focus-visible){outline:3px solid var(--violet);outline-offset:1px}
+#storyScore{white-space:pre-wrap}
+@media(max-width:1000px){.strip{grid-template-columns:repeat(16,minmax(0,1fr))}}
+@media(max-width:930px){
+  #evidence .runEvidence button{padding:3px 4px}
+  .runEvidence{min-width:59px}
+}
+@media(max-width:760px){
+  #stories :is(.passage,.readings){grid-template-columns:minmax(0,1fr)}
+  #stories .passage,#stories article{padding:15px}
+  #stories .keyed{margin:0}
+}
+@media(max-width:570px){
+  .strip{grid-template-columns:repeat(8,minmax(0,1fr))}
+  #stories :is(.continuation,.passage p){font-size:16px}
+  #inspection{font-size:12px;padding:12px}
+}

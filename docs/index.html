@@ -3,10 +3,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How layers remember · Hypercurious Lab</title>
 <meta name="description" content="Compare residual architectures in masked diffusion, block diffusion and autoregressive language models.">
-<link href="study.css" rel="stylesheet"><script src="study.js" defer></script></head>
+<link href="study.css" rel="stylesheet"><link href="examples.css" rel="stylesheet">
+<script src="examples.js" defer></script><script src="study.js" defer></script></head>
 <body>
 <header><nav><a class="brand" href="#top"><span class="mark" aria-hidden="true">⌁</span> Hypercurious Lab</a>
-<div class="links"><a href="#design">Design</a><a href="#combinations">All eight</a><a href="#monitor">Training</a><a href="#runs">Matrix</a>
+<div class="links"><a href="#design">Design</a><a href="#combinations">All eight</a><a href="#monitor">Training</a><a href="#stories">Stories</a><a href="#runs">Matrix</a>
 <a class="external" id="paper" href="https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm/blob/main/reports/paper.pdf">Paper ↗</a></div></nav></header>
 <main id="top">
 <div class="hero"><section><div class="eyebrow"><span class="dot"></span> Language modeling &nbsp; / &nbsp; Research log</div>
@@ -34,7 +35,23 @@
 <div class="split"><p class="note" id="axisnote"></p><span id="clock" class="note"></span></div>
 <div id="example"></div>
 <details id="events" hidden><summary>Recent local activity</summary><pre id="terminal"></pre></details>
-<div id="controls" hidden><h3>Frozen validation controls</h3><div id="comparisons"></div><p class="note">Each value shows changed loss minus intact loss in nats per hidden token. Positive changes indicate worse predictions. The gate swap compares swapped with matched role means on masked reconstruction.</p></div></section>
+<div id="controls" hidden><h3>Frozen validation controls</h3><div id="comparisons"></div><p class="note">Each value shows changed loss minus intact loss in nats per hidden token. Positive changes indicate worse predictions. The gate swap compares swapped with matched role means on masked reconstruction. The 95% intervals resample paired stories for this checkpoint. They exclude training variation.</p></div></section>
+<section class="band" id="stories" aria-labelledby="sampleTitle">
+<div class="split"><div><div class="eyebrow">Validation &nbsp; / &nbsp; Same prompt</div><h2 id="sampleTitle">How does the story end?</h2></div>
+<label>Story <select id="storyIndex" aria-label="Fixed validation story"></select></label></div>
+<p id="readerStatus" role="status">Loading the recorded validation examples…</p>
+<div id="reader" hidden>
+<div class="passage"><div><b>What both models see</b><p id="samePrefix"></p></div>
+<div><b>Original continuation</b><p id="trueEnding"></p></div></div>
+<p class="note">Each model writes freely for 32 tokens from the same prefix. Samples can be different from the original and still make sense. The fixed length can cut a sentence short.</p>
+<div class="readings"><article><label>Model A <select id="modelA"></select></label><div id="answerA"></div></article>
+<article><label>Model B <select id="modelB"></select></label><div id="answerB"></div></article></div>
+<div class="split"><h3>Which tokens did they predict?</h3>
+<div class="keyed"><span class="hit">✓ Correct</span><span class="miss">× Other choice</span></div></div>
+<p class="note">This separate test reveals each true token after scoring it. Select a position to see the model’s top choice and the probability it gave the original token. Spaces inside quotation marks matter.</p>
+<div id="inspection" aria-live="polite"></div><div id="strips"></div>
+<p class="note" id="storyScore"></p>
+</div></section>
 <section class="band"><div class="split"><div><div class="eyebrow">03 &nbsp; / &nbsp; Token access</div><h2>What can the model see?</h2></div>
 <label>Training objective <select id="family"><option value="masked">Masked diffusion</option><option value="block">Block diffusion</option><option value="ar">Autoregressive</option></select></label></div>
 <div class="view"><div><p id="access"></p><p class="note">Select a query along this illustrative sequence. A highlighted square is an allowed attention key. Each numbered group represents one block. The experiment uses 16 tokens per block.</p></div><div><div id="tokens"></div><div class="legend"><span>■ Allowed</span><span>□ Hidden</span><span>◆ Query</span></div></div></div></section>
