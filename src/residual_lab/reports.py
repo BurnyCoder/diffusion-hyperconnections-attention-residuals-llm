@@ -8,7 +8,7 @@ from .art import LABELS, figures
 from .context import RESULTS, ROOT, RUNS, STUDY, now, read
 from .monitoring import exact_replay, matching_status
 from .parameters import counts, span, summary
-from .scope import POSTPONED, included
+from .scope import included
 
 REPORTS = ROOT / "reports"
 REPO = "https://github.com/" + STUDY["github"]
@@ -58,10 +58,6 @@ def inventory():
         )
         if (folder / "halt.json").exists():
             stage = "halted"
-        if config["id"] in POSTPONED:
-            if stage != "planned":
-                raise ValueError(f"Unexpected evidence for postponed {config['id']}")
-            stage = "postponed"
         panels = training.get("validation", validation.get("panels", []))
         for point in panels[:-1]:
             point.pop("example", None)
@@ -122,7 +118,7 @@ def inventory():
     seen = [r["id"] for r in rows if r["validation"]]
     pending = next((r["id"] for r in included(rows) if r["stage"] not in ("trained", "evaluated")), None)
     tested = [r["id"] for r in rows if r["stage"] == "evaluated"]
-    current = (tested or seen or [rows[0]["id"]])[-1]
+    current = ((seen if trained > evaluated else tested) or seen or [rows[0]["id"]])[-1]
     conclusion = primary(test_stats)
     manifest = read(RESULTS / "data/manifest.json")
     return dict(
@@ -517,6 +513,7 @@ def generate():
     headline = answer(data)
     overview = (
         intro.replace("{{SIZES}}", span(data["sizes"]))
+        .replace("{{TRAINED}}", "x" if data["trained"] == len(included(data["runs"])) else " ")
         .replace("{{EVALUATED}}", "x" if data["evaluated"] == len(included(data["runs"])) else " ")
         .replace(
             "{{OVERVIEW}}",
@@ -620,6 +617,8 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
 
 Snapshot {data["utc"]}. [Local monitor](http://127.0.0.1:8765/) · [Published explorer]({PAGES})
 
+The [first analysis](../results/first-wave/analysis.json) was available before the researcher requested [all remaining runs](amendments.md#completing-the-registered-matrix-after-seeing-test-scores). The same panels are reused. The joint estimate is conditional on the trained checkpoints.
+
 {update}
 
 ## Scheduling assumptions
@@ -628,7 +627,7 @@ Snapshot {data["utc"]}. [Local monitor](http://127.0.0.1:8765/) · [Published ex
 
 Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **{train_min:.1f} minutes ({train_min / 60:.2f} h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of {eval_min:.1f} minutes ({eval_min / 60:.2f} h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
-The sum of planning allowances for unfinished training and evaluations is {remaining:.1f} minutes ({remaining / 60:.2f} hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. {"The runner proceeds after checkpoint and publication checks." if remaining else "The active queue is complete. There is no scheduled wait or further training. The postponed rows remain inactive."} The local dashboard refreshes every four seconds.
+The sum of planning allowances for unfinished training and evaluations is {remaining:.1f} minutes ({remaining / 60:.2f} hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. {"The runner proceeds after checkpoint and publication checks." if remaining else "All registered runs are complete. There is no scheduled wait or further training."} The local dashboard refreshes every four seconds.
 
 One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. Device activity, memory, temperature and power include other processes. Allocation measures live tensors and reservation includes the PyTorch cache. Memory columns are measured peaks. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
 

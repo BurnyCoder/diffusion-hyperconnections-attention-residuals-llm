@@ -40,6 +40,13 @@ def overview(data):
                 f" The gain was no larger for masked diffusion than for autoregression on seed {seed}."
             )
         statement += " Only that seed allows the comparison, so the main hypothesis remains unresolved."
+    elif d:
+        gains = d["by_seed"].values()
+        statement += (
+            f" The masked gain exceeded the autoregressive gain on {sum(x > 0 for x in gains)} "
+            f"of {len(gains)} matched seeds."
+        )
+    statement += " The remaining runs were requested after the first held-out results were known."
     return statement
 
 
@@ -129,7 +136,7 @@ def practical_size(effect):
     )
 
 
-def control_figure(data):
+def control_figure(data, seed=None):
     """Two-point plot for complete pairs and a separate table of generation trade-offs."""
     records = data.get("secondary", [])
     if not records:
@@ -137,6 +144,12 @@ def control_figure(data):
     tested = [r for r in data["runs"] if r["stage"] == "evaluated"]
     if [r["id"] for r in tested] != [q["id"] for q in records]:
         raise ValueError("Secondary summaries are missing or out of evaluation order")
+    if seed is not None:
+        tested = [r for r in tested if str(r["seed"]) == str(seed)]
+        selected = {r["id"] for r in tested}
+        records = [r for r in records if r["id"] in selected]
+        if not records:
+            return None
     groups = [
         (family, seed, list(group))
         for (family, seed), group in groupby(

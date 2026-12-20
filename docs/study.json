@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T21:25:38.111+00:00",
+  "utc": "2026-12-20T21:51:41.011+00:00",
   "runs": [
     {
       "order": "1",
@@ -10303,7 +10303,7 @@
       "accumulation": "4",
       "vram_gib": "3.00",
       "extras": "U I D",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10347,7 +10347,7 @@
       "accumulation": "4",
       "vram_gib": "4.50",
       "extras": "U X",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10391,7 +10391,7 @@
       "accumulation": "4",
       "vram_gib": "1.75",
       "extras": "",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10435,7 +10435,7 @@
       "accumulation": "4",
       "vram_gib": "2.50",
       "extras": "U",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10479,7 +10479,7 @@
       "accumulation": "4",
       "vram_gib": "2.25",
       "extras": "I",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10523,7 +10523,7 @@
       "accumulation": "4",
       "vram_gib": "3.00",
       "extras": "C U I D S",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10567,7 +10567,7 @@
       "accumulation": "4",
       "vram_gib": "4.50",
       "extras": "C U X",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10611,7 +10611,7 @@
       "accumulation": "4",
       "vram_gib": "1.75",
       "extras": "C",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10655,7 +10655,7 @@
       "accumulation": "4",
       "vram_gib": "2.50",
       "extras": "C U",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10699,7 +10699,7 @@
       "accumulation": "4",
       "vram_gib": "2.25",
       "extras": "C I S",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -10743,7 +10743,7 @@
       "accumulation": "4",
       "vram_gib": "4.75",
       "extras": "C U I D",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 113.4368221860379,
@@ -10787,7 +10787,7 @@
       "accumulation": "8",
       "vram_gib": "4.50",
       "extras": "C U X",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 113.4368221860379,
@@ -10831,7 +10831,7 @@
       "accumulation": "4",
       "vram_gib": "2.25",
       "extras": "C",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 113.4368221860379,
@@ -10875,7 +10875,7 @@
       "accumulation": "4",
       "vram_gib": "3.50",
       "extras": "C U",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 113.4368221860379,
@@ -10919,7 +10919,7 @@
       "accumulation": "4",
       "vram_gib": "3.25",
       "extras": "C I",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 113.4368221860379,
@@ -10963,7 +10963,7 @@
       "accumulation": "4",
       "vram_gib": "3.00",
       "extras": "U I D",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -11007,7 +11007,7 @@
       "accumulation": "4",
       "vram_gib": "4.50",
       "extras": "U X",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -11051,7 +11051,7 @@
       "accumulation": "4",
       "vram_gib": "1.75",
       "extras": "",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -11095,7 +11095,7 @@
       "accumulation": "4",
       "vram_gib": "2.50",
       "extras": "U",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -11139,7 +11139,7 @@
       "accumulation": "4",
       "vram_gib": "2.25",
       "extras": "I",
-      "stage": "postponed",
+      "stage": "planned",
       "step": null,
       "parameters": null,
       "projected_min": 45.37472887441516,
@@ -12454,7 +12454,7 @@
     }
   },
   "current": "T24",
-  "pending": null,
+  "pending": "T20",
   "plan": {
     "utc": "2026-12-20T00:16:08.038+00:00",
     "pilot": "P01",
@@ -13366,23 +13366,44 @@
       "penalty": 0.8995915246865964
     }
   ],
-  "target_overlap": "A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 203,423,744 eligible training positions (seeds 17, 29). Shorter phrases and paraphrases can still overlap.",
+  "target_overlap": "A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.",
   "budget": {
     "updates": 409600,
     "total": 737280,
-    "active_total": 409600,
+    "active_total": 737280,
     "active": 17.99297053911111,
-    "remaining": 0.0,
+    "remaining": 12.794405359388886,
     "seed_hours": {
       "17": 0.0,
-      "29": 0.0,
-      "43": 0.0
+      "29": 2.531946726555555,
+      "43": 10.262458632833331
     },
-    "hours_left": {},
+    "hours_left": {
+      "T20": 0.7768653409444435,
+      "T40": 0.6252987008333326,
+      "T14": 0.2082454578055553,
+      "T16": 0.40221581566666725,
+      "T18": 0.5193214113055566,
+      "T25": 0.7781086227500004,
+      "T41": 0.6618354365694439,
+      "T27": 0.2178947656944446,
+      "T29": 0.41030664997222277,
+      "T31": 0.5369184112916663,
+      "T33": 1.5846409363888885,
+      "T45": 1.2787160368749984,
+      "T34": 0.36372467433333344,
+      "T35": 0.8013986730416673,
+      "T36": 1.096967699361111,
+      "T32": 0.7768653409444435,
+      "T42": 0.6252987008333326,
+      "T26": 0.2082454578055553,
+      "T28": 0.40221581566666725,
+      "T30": 0.5193214113055566
+    },
     "block_multiplier": 1.9268246415689558,
     "matched_designs": 5,
-    "pilot_fallback": 0.0,
-    "evaluation": 0.0,
+    "pilot_fallback": 12.794405359388888,
+    "evaluation": 16.666666666666668,
     "observed": 25,
     "watt_hours": {
       "T01": 40.12351918415948,
@@ -13413,7 +13434,7 @@
     },
     "kwh": 0.9588559711383456,
     "partial_kwh": null,
-    "forecast_kwh": 0.0,
+    "forecast_kwh": 0.6834948116747195,
     "gap_minutes": [
       9.133266666666666,
       1.9955333333333334,
@@ -13441,14 +13462,35 @@
       2.4561833333333336
     ],
     "median_gap": 2.8728083333333334,
-    "queue_hours": 0,
+    "queue_hours": 13.704127998277777,
     "evaluation_timing": {
       "measured_min": 39.56211324833348,
-      "pending": 0,
-      "matched_min": {},
+      "pending": 20,
+      "matched_min": {
+        "T20": 0.7498442833333684,
+        "T40": 0.6858717450001374,
+        "T14": 0.3811159649999657,
+        "T16": 0.45647670500014403,
+        "T18": 0.5861670183335567,
+        "T25": 2.915217719166685,
+        "T41": 2.159599813333383,
+        "T27": 1.1056020633333294,
+        "T29": 1.6644056383332402,
+        "T31": 2.2128563550000155,
+        "T33": 2.0903648641666224,
+        "T45": 1.8026642958332864,
+        "T34": 1.204825083333344,
+        "T35": 1.3986414499999227,
+        "T36": 1.7971414833333257,
+        "T32": 0.7498442833333684,
+        "T42": 0.6858717450001374,
+        "T26": 0.3811159649999657,
+        "T28": 0.45647670500014403,
+        "T30": 0.5861670183335567
+      },
       "fallback_min": 0.0,
       "median_gap_min": 1.0248607349999999,
-      "queue_min": 0.0
+      "queue_min": 43.54262416416749
     }
   },
   "coverage": {
@@ -13473,21 +13515,21 @@
       ],
       [
         "29",
-        "10/10",
-        "10/10",
-        "5",
+        "10/15",
+        "10/15",
+        "0",
         "163,840",
-        "0.0",
-        "0.00"
+        "151.9",
+        "2.53"
       ],
       [
         "43",
-        "—",
-        "—",
-        "15",
+        "0/15",
+        "0/15",
         "0",
-        "0.0",
-        "0.00"
+        "0",
+        "615.7",
+        "10.26"
       ]
     ]
   },
@@ -14278,8 +14320,8 @@
   },
   "highlights": [
     [
-      "2026-12-20 21:25 UTC",
-      "25 of 25 active runs trained, 25 checked, 25 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast. The active queue is complete. No further runs are scheduled."
+      "2026-12-20 21:51 UTC",
+      "25 of 45 active runs trained, 25 checked, 25 of 45 held-out evaluations complete. Saved 409,600 of 737,280 updates (55.56%). The continuation reuses the first test panels after scores became public."
     ],
     [
       "Test · In plain language",
@@ -14339,7 +14381,11 @@
     ],
     [
       "Training overlap",
-      "A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 203,423,744 eligible training positions (seeds 17, 29). Shorter phrases and paraphrases can still overlap."
+      "A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap."
+    ],
+    [
+      "First unfinished training run",
+      "T20 (autoregression, Direct hybrid, seed 29). Estimated training left for this run is 46.6 minutes. Next in order is T40 (autoregression, MSAR, seed 29)."
     ],
     [
       "Last completed training",
@@ -14347,11 +14393,15 @@
     ],
     [
       "Time and cost",
-      "17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups."
+      "17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Matched runs suggest about 0.683 kWh for remaining updates. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups."
     ],
     [
       "Held-out timing",
-      "Completed evaluations took 39.6 min excluding gaps."
+      "Completed evaluations took 39.6 min excluding gaps. About 24.1 min of evaluation remain using matched times for 20 of 20 jobs and planned minutes for the rest. Including typical gaps gives 0.73 h from the next start."
+    ],
+    [
+      "Time remaining",
+      "About 12.8 h of active training remain. Including the median 2.9 min between runs gives about 13.7 h to the last training export. Held-out evaluation has a separate 16.7 h allowance. Final review and publication take additional time."
     ],
     [
       "How to read validation",

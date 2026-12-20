@@ -1,6 +1,6 @@
 # How much training text do the seeds share?
 
-The [locked schedule](../results/schedule.json) assigns **1,048,576 distinct stories per seed** from 2,581,043 eligible stories. Each crop contains 128 tokens. The schedules together cover 2,040,833 distinct stories. These counts include the original schedule for the postponed third seed. [Progress](progress.md) records execution separately.
+The [locked schedule](../results/schedule.json) assigns **1,048,576 distinct stories per seed** from 2,581,043 eligible stories. Each crop contains 128 tokens. The schedules together cover 2,040,833 distinct stories. These counts include every scheduled crop. [Progress](progress.md) records execution separately.
 
 All architectures within a seed read the same ordered [window coordinates](../src/residual_lab/train.py). Different seeds change the selected stories, their order, the starting positions, initialization and diffusion corruption. A seed difference therefore cannot be attributed to initialization alone.
 
@@ -30,7 +30,7 @@ Run `uv run python -m residual_lab.exposure` after rebuilding the training data.
 
 ## Exact continuation overlap
 
-A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 203,423,744 eligible training positions (seeds 17, 29). Shorter phrases and paraphrases can still overlap.
+A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
 
 | Seed | Panel | Documents | Affected | Occurrences | Whole windows |
 | --- | --- | --- | --- | --- | --- |
@@ -40,9 +40,12 @@ A post hoc check found 0 exact matches for 3,328 complete 32-token endings from 
 | 29 | Story validation | 256 | 0 | 0 | 0 |
 | 29 | TinyStories test | 2048 | 0 | 0 | 0 |
 | 29 | FineWeb-Edu | 1024 | 0 | 0 | 0 |
+| 43 | Story validation | 256 | 0 | 0 | 0 |
+| 43 | TinyStories test | 2048 | 0 | 0 | 0 |
+| 43 | FineWeb-Edu | 1024 | 0 | 0 | 0 |
 
-For each active seed, every residual design read the same crops. We scan them once per seed. Each of the 1,048,576 training crops contributes 97 candidate starts, including the first and last. A key derived from the first and last four tokens filters candidates. We verify every token of each candidate. Affected counts documents whose complete scored ending appeared anywhere inside a training crop. Occurrences counts all such hits. Whole windows counts affected documents with matching prefix and target together. The check covers the scheduled training inputs and excludes unused raw stories and separate tokenizer training. No score was filtered.
+Within a seed, each design is assigned the same crops. We scan them once per seed. Each of the 1,048,576 training crops contributes 97 candidate starts, including the first and last. A key derived from the first and last four tokens filters candidates. We verify every token of each candidate. Affected counts documents whose complete scored ending appeared anywhere inside a training crop. Occurrences counts all such hits. Whole windows counts affected documents with matching prefix and target together. The check covers the scheduled training inputs and excludes unused raw stories and separate tokenizer training. No score was filtered.
 
-[Post hoc plan](amendments.md#exact-target-overlap-after-the-first-held-out-results) · [Exact substring precedent](https://aclanthology.org/2022.acl-long.577/) · [Counts and coordinates](../results/data/target-overlap.json) · [Search](../src/residual_lab/target_overlap.py) · [Brute-force tests](../tests/test_target_overlap.py)
+[Post hoc plan](amendments.md#exact-target-overlap-after-the-first-held-out-results) · [First two seeds](../results/first-wave/target-overlap.json) · [Exact substring precedent](https://aclanthology.org/2022.acl-long.577/) · [Counts and coordinates](../results/data/target-overlap.json) · [Search](../src/residual_lab/target_overlap.py) · [Brute-force tests](../tests/test_target_overlap.py)
 
 To repeat this check with the prepared data, run `uv run python -m residual_lab.target_overlap` followed by `uv run reslab render`.

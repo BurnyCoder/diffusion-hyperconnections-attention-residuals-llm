@@ -2,7 +2,7 @@
 
 [Chat with a checkpoint](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html) · [Guide](../docs/chat.md) · [Raw outputs and token IDs](../results/browser-chat.json) · [Verifier](../src/residual_lab/browser_verify.py)
 
-At 2026-12-20T20:22:28.122+00:00, Chromium 159.0.4402.72 and CPU PyTorch 2.16.0+cu132 agreed on 80 of 80 top-token choices at the inspected positions. The maximum absolute difference between vocabulary scores before softmax was 1.62125e-05 against a tolerance of 0.002. Generated tokens and reveal order agreed on 25 of 25 greedy replies.
+Across checks recorded through 2026-12-20T20:22:28.122+00:00, Chromium 159.0.4402.72 and CPU PyTorch 2.16.0+cu132 agreed on 80 of 80 top-token choices at the inspected positions. The maximum absolute difference between vocabulary scores before softmax was 1.62125e-05 against a tolerance of 0.002. Generated tokens and reveal order agreed on 25 of 25 greedy replies.
 
 The comparison uses a short prompt and a full context for vocabulary scores. It also checks a complete greedy reply to the short prompt. The browser uses its own tokenizer, attention mask and ONNX runtime. The CPU reference uses the original PyTorch network. These checks cover one dialogue prompt and do not establish parity for arbitrary text or estimate model quality.
 

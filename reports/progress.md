@@ -1,10 +1,12 @@
 # Research progress
 
-Snapshot 2026-12-20T21:25:38.111+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T21:51:41.011+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+
+The [first analysis](../results/first-wave/analysis.json) was available before the researcher requested [all remaining runs](amendments.md#completing-the-registered-matrix-after-seeing-test-scores). The same panels are reused. The joint estimate is conditional on the trained checkpoints.
 
 ## Progress and key results
 
-**2026-12-20 21:25 UTC** · 25 of 25 active runs trained, 25 checked, 25 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast. The active queue is complete. No further runs are scheduled.
+**2026-12-20 21:51 UTC** · 25 of 45 active runs trained, 25 checked, 25 of 45 held-out evaluations complete. Saved 409,600 of 737,280 updates (55.56%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -34,13 +36,17 @@ Snapshot 2026-12-20T21:25:38.111+00:00. [Local monitor](http://127.0.0.1:8765/) 
 
 **Published weights** · Replayed 25 of 25 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 25 of 25 replays.
 
-**Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 203,423,744 eligible training positions (seeds 17, 29). Shorter phrases and paraphrases can still overlap.
+**Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
+
+**First unfinished training run** · T20 (autoregression, Direct hybrid, seed 29). Estimated training left for this run is 46.6 minutes. Next in order is T40 (autoregression, MSAR, seed 29).
 
 **Last completed training** · T24 (block diffusion, mHC, seed 29) reached 1.80014 validation loss and 55.93% token accuracy in 65.7 active minutes. Updates averaged 94.8% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM.
 
-**Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups.
+**Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Matched runs suggest about 0.683 kWh for remaining updates. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups.
 
-**Held-out timing** · Completed evaluations took 39.6 min excluding gaps.
+**Held-out timing** · Completed evaluations took 39.6 min excluding gaps. About 24.1 min of evaluation remain using matched times for 20 of 20 jobs and planned minutes for the rest. Including typical gaps gives 0.73 h from the next start.
+
+**Time remaining** · About 12.8 h of active training remain. Including the median 2.9 min between runs gives about 13.7 h to the last training export. Held-out evaluation has a separate 16.7 h allowance. Final review and publication take additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -91,8 +97,8 @@ Values are mean held-out loss differences in nats per token. Parentheses count m
 | Seed | Trained | Tested | Postponed | Saved updates | Train min left | Training h left |
 | --- | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
-| 29 | 10/10 | 10/10 | 5 | 163,840 | 0.0 | 0.00 |
-| 43 | — | — | 15 | 0 | 0.0 | 0.00 |
+| 29 | 10/15 | 10/15 | 0 | 163,840 | 151.9 | 2.53 |
+| 43 | 0/15 | 0/15 | 0 | 0 | 615.7 | 10.26 |
 
 ## Model sizes
 
@@ -112,9 +118,9 @@ The hybrid has more parameters than the standard model, so a gain could reflect 
 
 The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. The initial projection including overhead was 108.05 hours.
 
-Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **0.0 minutes (0.00 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 0.0 minutes (0.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
+Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **767.7 minutes (12.79 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 1000.0 minutes (16.67 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
-The sum of planning allowances for unfinished training and evaluations is 0.0 minutes (0.00 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The active queue is complete. There is no scheduled wait or further training. The postponed rows remain inactive. The local dashboard refreshes every four seconds.
+The sum of planning allowances for unfinished training and evaluations is 2247.8 minutes (37.46 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds after checkpoint and publication checks. The local dashboard refreshes every four seconds.
 
 One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. Device activity, memory, temperature and power include other processes. Allocation measures live tensors and reservation includes the PyTorch cache. Memory columns are measured peaks. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
 
@@ -193,26 +199,26 @@ System RAM covers all processes. GPU Wh estimates whole-device energy during syn
 | T22 | evaluated | 0.359 | 0.359 | 114137 | 89.9 | 0.60 | 0.90 | 3.54 | 0.97 | 2.61 | 23.30 | 18.91 | 74 | 57.9 | 0.3 | 71.7 |
 | T23 | evaluated | 0.800 | 0.800 | 50131 | 95.4 | 1.25 | 1.62 | 4.24 | 0.97 | 2.61 | 23.28 | 43.56 | 74 | 58.6 | 2.0 | 82.7 |
 | T24 | evaluated | 1.095 | 1.095 | 36621 | 94.8 | 1.50 | 1.88 | 5.15 | 0.85 | 2.62 | 26.82 | 59.61 | 74 | 58.6 | 3.4 | 107.7 |
-| T20 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T40 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T14 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T16 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T18 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T25 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T41 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T27 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T29 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T31 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T33 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T45 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T34 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T35 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T36 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T32 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T42 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T26 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T28 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| T30 | postponed | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T20 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T40 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T14 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T16 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T18 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T25 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T41 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T27 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T29 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T31 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T33 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T45 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T34 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T35 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T36 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T32 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T42 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T26 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T28 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| T30 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ### Measured held-out evaluation and generation
 
