@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1056" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1292" role="img">
 <title>Validation loss · nats/token</title>
 <style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
-<rect x="0" y="0" rx="10" width="1080" height="1056" fill="#fff" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" rx="10" width="1080" height="1292" fill="#fff" stroke="none" stroke-width="1.5"/>
 <text x="28" y="39" text-anchor="start" fill="#172e35" font-size="23" font-weight="650">Validation loss · nats/token</text>
 <circle cx="425" cy="33" r="6" fill="#b94d2c"/>
 <text x="437" y="39" text-anchor="start" fill="#b94d2c" font-size="15" font-weight="600">Direct hybrid</text>
@@ -525,4 +525,25 @@
 <circle cx="723.9971602694391" cy="918.5735267858929" r="3.8" fill="#007b73"/>
 <circle cx="754.26978477092" cy="918.7330074741814" r="3.8" fill="#007b73"/>
 <circle cx="784.531239335995" cy="918.9049709291563" r="3.8" fill="#007b73"/>
+<text x="28" y="1043" text-anchor="start" fill="#172e35" font-size="19" font-weight="650">Block</text>
+<text x="28" y="1067" text-anchor="start" fill="#172e35" font-size="16" font-weight="500">Seed 29</text>
+<path d="M177 1190 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1195" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">0.00</text>
+<text x="177" y="1213" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">0.0</text>
+<path d="M177 1151 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1156" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">2.23</text>
+<text x="393" y="1213" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">1.2</text>
+<path d="M177 1112 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1117" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">4.46</text>
+<text x="609" y="1213" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">2.4</text>
+<path d="M177 1073 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1078" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">6.69</text>
+<text x="825" y="1213" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">3.5</text>
+<path d="M177 1034 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1039" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">8.92</text>
+<text x="1041" y="1213" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">4.7</text>
+<text x="610" y="1240" text-anchor="middle" fill="#172e35" font-size="16" font-weight="500">Elapsed minutes</text>
+<path d="M184.63 1044.21 L1041.00 1128.62" stroke="#b94d2c" fill="none" stroke-width="2.5"/>
+<circle cx="184.63189553294058" cy="1044.2056074766356" r="3.8" fill="#b94d2c"/>
+<circle cx="1041.0" cy="1128.6222944776316" r="3.8" fill="#b94d2c"/>
 </svg>
