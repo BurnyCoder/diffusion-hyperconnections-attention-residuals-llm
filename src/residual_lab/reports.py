@@ -289,6 +289,11 @@ def records(data):
             ],
             ["Update", "Loss", "Perplexity", "Token accuracy", "Elapsed min"],
         )
+        artifact = (
+            f"[Full checkpoint artifacts]({HUB}/tree/main/checkpoints/{run})"
+            if r["stage"] in ("trained", "evaluated")
+            else "Final weights pending"
+        )
         text = f"""# {label}
 
 Status **{r["stage"]}**. [Machine record](../../../results/{run}/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
@@ -309,7 +314,7 @@ The generated continuation is sampled without reference answers. Its tokens can 
 
 **Reference** {html.escape(example["reference"])}
 
-[Full checkpoint artifacts]({HUB}/tree/main/checkpoints/{run}) · [Experiment index](../experiments.md).
+{artifact} · [Experiment index](../experiments.md).
 """
         save(directory / "experiment.md", text)
     common = "Loss is the mean negative log probability of the hidden reference tokens. A pair counts as correct only when both answers follow the changed fact. A dash means unmeasured."
@@ -360,7 +365,7 @@ def generate():
 [Validation loss by source tokens](docs/figures/nll-tokens.svg) · [Loss by elapsed minutes](docs/figures/nll-minutes.svg) · [Token accuracy](docs/figures/accuracy-tokens.svg)
 
 """
-    if data["trained"]:
+    if any(row["validation"] for row in data["runs"]):
         top += "![Validation learning curves](docs/figures/nll-tokens.svg)\n\n"
         top += "[Matched validation inputs, samples and references](reports/experiments/experiments.md)\n"
     time_note = (

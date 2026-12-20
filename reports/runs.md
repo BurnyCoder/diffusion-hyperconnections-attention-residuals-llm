@@ -1,5 +1,7 @@
 # Single run matrix
 
+The [current matrix with locked estimates and measured wall times](../README.md#ordered-run-matrix) and [per-run hardware ledger](progress.md) supersede the illustrative timing scenario for scheduling. The [pilot record](../results/pilot/P01/timing.json) and [schedule decision](../results/schedule.json) contain the raw timings and update count. The registration snapshot below is retained for comparison.
+
 The [machine-readable schedule](../config/runs.csv) fixes the order. The table below is the planning scenario. See [live progress](progress.md) for reached steps, measured resources, dates, cost and failures. Future rows remain pending until verified.
 
 **Registration snapshot, 0 of 45 runs completed.** One row per planned model. Each of the 15 architectures runs once with each seed, 17, 29 and 43. For every seed, run masked diffusion first (positions 1–5), block diffusion second (6–10) and autoregression third (11–15). Each family follows the same order of residual designs, starting with the hybrid and MSAR, followed by standard residuals, AttnRes alone and mHC alone. T37–T45 add Multi-Stream Attention Residuals (MSAR) to the original 36 runs. Follow the Order column. Finish all 15 runs for seed 17 (1–15), then seed 29 (16–30), then seed 43 (31–45). The run IDs stay fixed for checkpoint and evaluation references.
