@@ -259,6 +259,18 @@ def manuscript(data):
         <p>The shape of a curve describes optimization under the common training recipe. It cannot determine the primary hypothesis. That comparison requires paired test documents and three matched training seeds. The clean copy in block diffusion and different prediction counts make source tokens a measure of exposure, not computational cost.</p>
         <p class="note">{link("docs/figures/nll-minutes.svg", "Loss by elapsed time")} · {link("docs/figures/accuracy-tokens.svg", "Teacher-forced accuracy")} · {link("reports/validation.md", "Matched continuations")} · {link("reports/interventions.md", "Intervention intervals")}</p>""",
         )
+    for seed in observed_seeds:
+        if not any(r.get("reserved") is not None and r["seed"] == seed for r in observed):
+            continue
+        page(
+            f"Appendix A · Training efficiency · seed {seed}",
+            f"""
+        <h2>Training cost · seed {seed}</h2>
+        <p>Source tokens per second use synchronized update time. Validation and publication are excluded. Both axes begin at zero. Each panel uses its own observed maximum. Only completed runs are shown.</p>
+        {fig(f"training-efficiency-{seed}", "Source throughput counts each crop once even when block diffusion makes a second clean copy. Peak PyTorch tensor allocation differs from reserved or whole-device memory.")}
+        <p>Hardware activity, clock speeds, thermal limits, the training microbatch and implementation-specific kernels also affect these measurements. The experiment controls data exposure. It does not impose equal elapsed time or arithmetic cost.</p>
+        <p class="note">{link("reports/progress.md", "Timing, targets and memory")} · {link("reports/endpoints.md", "Held-out outcomes and generation latency")}</p>""",
+        )
     for start in range(0, len(observed), 12):
         subset = observed[start : start + 12]
         controls = []

@@ -210,12 +210,51 @@ def curves(data, metric="nll", axis="tokens", seed=None):
     doc.save(f"{metric}-{axis}" + (f"-{seed}" if seed else ""))
 
 
+def efficiency(data, seed=None):
+    """Zero-based axes for update throughput and maximum tensor allocation on completed runs."""
+    rows = [r for r in data["runs"] if r["tps"] is not None and (seed is None or r["seed"] == seed)]
+    if not rows:
+        return
+    height = 112 + len(rows) * 40
+    doc = SVG(1080, height, "Measured training throughput and peak tensor allocation")
+    doc.box(0, 0, 1080, height, "white")
+    doc.label(22, 34, "Model · seed · objective", 19, INK, 600, "start")
+    doc.label(330, 34, "Source tokens per second", 19, INK, 600, "start")
+    doc.label(740, 34, "Peak tensor memory · GiB", 19, INK, 600, "start")
+    scales = [("tps", 330, 292, 0), ("vram", 740, 244, 2)]
+    for metric, x, width, digits in scales:
+        high = max(r[metric] for r in rows)
+        doc.label(x, 61, "0", 13, INK, 500, "start")
+        doc.label(x + width, 61, f"{high:,.{digits}f}", 13, INK, 500, "end")
+    for i, r in enumerate(rows):
+        y = 86 + i * 40
+        shade = COLORS[r["residual"]]
+        doc.label(
+            22,
+            y + 5,
+            f"{r['id']}  ·  {r['seed']}  ·  {LABELS[r['family']]}  ·  {LABELS[r['residual']]}",
+            16,
+            shade,
+            600,
+            "start",
+        )
+        for metric, x, width, digits in scales:
+            maximum = max(row[metric] for row in rows)
+            doc.box(x, y - 8, width, 16, "#edf1ee", radius=3)
+            doc.box(x, y - 8, width * r[metric] / maximum, 16, shade, radius=3)
+            doc.label(x + width + 14, y + 5, f"{r[metric]:,.{digits}f}", 15, INK, 600, "start")
+    doc.save("training-efficiency" + (f"-{seed}" if seed else ""))
+
+
 def figures(data):
     """Everything is produced from the same structured record as the public tables."""
     FIGURES.mkdir(parents=True, exist_ok=True)
     for style in COLORS:
         diagram(style)
     pipeline(data)
+    efficiency(data)
+    for seed in sorted({r["seed"] for r in data["runs"] if r["tps"] is not None}):
+        efficiency(data, seed)
     for metric, axis in [("nll", "tokens"), ("nll", "minutes"), ("accuracy", "tokens")]:
         curves(data, metric, axis)
         for seed in sorted({r["seed"] for r in data["runs"] if r["validation"]}):

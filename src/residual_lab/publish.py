@@ -16,7 +16,7 @@ from huggingface_hub import CommitOperationAdd, HfApi
 from .combinations import markdown
 from .comparisons import validation_table
 from .context import HOME, RESULTS, ROOT, RUNS, STUDY, digest, now, read, write
-from .reports import COLLECTION, PAGES, REPO, generate, inventory, results_table
+from .reports import COLLECTION, HUB, PAGES, REPO, generate, inventory, results_table
 from .state import commit_id
 
 PUBLISH_ROOTS = ["README.md", "reports", "results", "docs"]
@@ -112,7 +112,7 @@ def github(title):
 def model_card(data, sha):
     """Use absolute provenance links on the Hub and never label a pending run as available."""
     links = [
-        f"- [{r['id']} · {r['family']} · {r['residual']} · seed {r['seed']}](checkpoints/{r['id']})"
+        f"- [{r['id']} · {r['family']} · {r['residual']} · seed {r['seed']}]({HUB}/tree/main/checkpoints/{r['id']})"
         for r in data["runs"]
         if r["stage"] in ("trained", "evaluated")
     ]
@@ -145,7 +145,7 @@ This study compares full masked diffusion, block diffusion and causal next-token
 
 {validation_table(data)}
 
-[Matched examples]({REPO}/blob/{sha}/reports/validation.md) · [Frozen control effects]({REPO}/blob/{sha}/reports/interventions.md)
+[Matched examples]({REPO}/blob/{sha}/reports/validation.md) · [Frozen control effects]({REPO}/blob/{sha}/reports/interventions.md) · [All held-out outcomes]({REPO}/blob/{sha}/reports/endpoints.md)
 
 ## Current measurements
 

@@ -381,12 +381,14 @@ def generate():
     """Regenerate the public site, auditable research records, README and paper from the same data."""
     from .combinations import markdown, publish_table
     from .comparisons import diagnostics, validation_report, validation_table
+    from .endpoints import publish_endpoints
     from .publication import render
 
     data = inventory()
     publish_table(ROOT)
     validation_report(data)
     diagnostics(data)
+    publish_endpoints(data)
     figures(data)
     write(ROOT / "docs/study.json", data)
     records(data)
@@ -401,7 +403,7 @@ def generate():
 
 {validation_table(data)}
 
-[Same prompt across checkpoints](reports/validation.md) · [Intervention effects and intervals](reports/interventions.md)
+[Same prompt across checkpoints](reports/validation.md) · [Intervention effects and intervals](reports/interventions.md) · [Held-out scores, paired effects, reasoning and generation](reports/endpoints.md)
 
 {results_table(data)}
 
@@ -419,6 +421,8 @@ def generate():
     if any(row["validation"] for row in data["runs"]):
         top += "![Validation learning curves](docs/figures/nll-tokens.svg)\n\n"
         top += "[Matched validation inputs, samples and references](reports/experiments/experiments.md)\n"
+    if data["trained"]:
+        top += "\n![Measured training throughput and peak tensor allocation](docs/figures/training-efficiency.svg)\n\n"
     time_note = (
         "¹ Observed hours count active training including validation and checkpoint intervals. "
         "Setup and replayed work after interruption are excluded. "
@@ -554,7 +558,7 @@ Update time covers synchronized optimizer steps. Active time includes validation
         + markdown()
         + "\n\n"
         + validation_table(data)
-        + "\n\n[Matched examples](validation.md) · [Validation control intervals](interventions.md)"
+        + "\n\n[Matched examples](validation.md) · [Validation control intervals](interventions.md) · [All held-out outcomes](endpoints.md)"
         + "\n\n## Current measurements\n\n"
         + results_table(data)
         + "\n\n[Paper](paper.pdf) · [Hypotheses and limits](preregistration.md) · [Evidence](../results/)",
