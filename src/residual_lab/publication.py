@@ -16,6 +16,7 @@ from .paper import manuscript
 from .profiles import publish as publish_profiles
 from .reports import REPORTS
 from .server import server
+from .trajectories import publish_trajectories
 from .validation_effects import publish_validation
 
 
@@ -90,6 +91,7 @@ def render(data):
     """Reject overflowing pages, missing local images, browser errors and omitted disclosures."""
     vectors = snapshot(data, FIGURES.parent / "examples.json")
     validation = publish_validation(data, vectors, REPORTS.parent)
+    publish_trajectories(data, REPORTS.parent)
     # One atomic snapshot keeps dashboard intervals synchronized with the paper's seed coverage.
     profiles = publish_profiles(data)
     write(FIGURES.parent / "study.json", dict(data, validation_effects=validation, readouts=profiles))

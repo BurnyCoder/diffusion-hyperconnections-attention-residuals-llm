@@ -285,7 +285,7 @@ def manuscript(data, validation=None, profiles=None):
         <p>Each point scores the same held-back validation continuations. The horizontal axis counts the original source tokens seen during training. It counts only one copy per source in block diffusion. The curves include initialization. Lower loss in nats per target token is better.</p>
         {fig(name, "Trajectories are shown through the latest saved validation checkpoint for each run. The legend lists all five planned residual paths. An absent path has no measurements yet. Axes can differ across panels.")}
         <h3>Reading these curves</h3>
-        <p>The shape of a curve describes optimization under the common training recipe. It cannot determine the primary hypothesis. That comparison requires paired test documents and three matched training seeds. The clean copy in block diffusion and different prediction counts make source tokens a measure of exposure, not computational cost.</p>
+        <p>Source tokens measure exposure. Updates differ in work and time. Following <a href="https://aclanthology.org/2026.babylm-main.68.pdf#page=5">Wang, Eq. 4</a>, we also subtract each alternative’s loss from standard loss at equal exposure. Our {link("reports/trajectories.md", "post hoc analysis")} records time to the first observed match of standard’s final loss. The primary comparison still requires paired test stories and three matched seeds.</p>
         <p class="note">{link("docs/figures/nll-minutes.svg", "Loss by elapsed time")} · {link("docs/figures/accuracy-tokens.svg", "Teacher-forced accuracy")} · {link("reports/validation.md", "Matched continuations")} · {link("reports/interventions.md", "Intervention intervals")}</p>""",
         )
     for seed in observed_seeds:

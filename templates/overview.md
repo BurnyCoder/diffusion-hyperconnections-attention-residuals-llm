@@ -47,6 +47,14 @@ The [interactive figure](https://burnycoder.github.io/hyperconnections-attention
 
 ![Stream and depth read lengths and cosine similarity at every sublayer and the language head of the first masked hybrid](docs/figures/readouts-T01.svg)
 
+### Can a better prediction save time?
+
+An architecture may need fewer stories and still take longer to train. We compare losses after the same number of source tokens, following [Wang’s BabyLM study](https://aclanthology.org/2026.babylm-main.68.pdf#page=5). The [timing table](reports/trajectories.md) also shows when each model first matched its baseline’s final validation loss. This exploratory comparison uses scheduled measurements and leaves the training duration unchanged.
+
+On the [first masked seed](reports/trajectories.md#time-to-the-standard-models-final-loss), every alternative reached that loss after seeing fewer tokens. All took longer on this GPU. The curves below show loss reduction relative to standard residuals. Above zero favors the alternative. The initial dip for MSAR and AttnRes reversed as training continued.
+
+![Change in validation loss relative to standard residuals at equal training exposure](docs/figures/validation-gains.svg)
+
 ## Reproduce the corpus
 
 The [training exposure audit](reports/training-exposure.md) counts how many stories, identical windows and individual token positions are shared across seeds. All models for one seed receive the same ordered story windows. Across seeds, the training text changes along with initialization and diffusion corruption.
