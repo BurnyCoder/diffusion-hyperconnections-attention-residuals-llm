@@ -2,7 +2,7 @@
 
 Status **partial**. [Machine record](../../../results/T01/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
-Validation loss changed by -6.16440 nats per token from initialization to update 9,831. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+Validation loss changed by -6.19958 nats per token from initialization to update 10,650. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
 The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
@@ -21,6 +21,7 @@ The microbatch contains 16 windows, accumulated 4 times. A shared learning rate 
 | 8192 | 2.24482 | 9.439 | 48.2% | 23.59 |
 | 9012 | 2.20761 | 9.094 | 48.7% | 25.91 |
 | 9831 | 2.17385 | 8.792 | 49.3% | 28.24 |
+| 10650 | 2.13867 | 8.488 | 50.1% | 30.56 |
 
 ## Validation example
 
@@ -30,7 +31,7 @@ The generated continuation is sampled without reference answers. Its tokens can 
 One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.
 In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
 
-**Sample**  drum every day. He forgot the language and played with his toys, and they both laughed and had fun. And not that day on, Tim became a
+**Sample**  drum again. He saw a bird was a bird. The bird liked the way, and he said the bird, &quot;Let&#x27;s tell you, bear, and
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 
