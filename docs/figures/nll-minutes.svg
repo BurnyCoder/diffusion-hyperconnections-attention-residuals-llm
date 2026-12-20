@@ -13,7 +13,26 @@
 <text x="821" y="39" text-anchor="start" fill="#007b73" font-size="15" font-weight="600">mHC</text>
 <circle cx="937" cy="33" r="6" fill="#286cb3"/>
 <text x="949" y="39" text-anchor="start" fill="#286cb3" font-size="15" font-weight="600">AttnRes</text>
-<rect x="28" y="78" rx="10" width="1024" height="180" fill="#f3f6f1" stroke="none" stroke-width="1.5"/>
-<text x="540" y="166" text-anchor="middle" fill="#172e35" font-size="24" font-weight="600">No validation measurements yet</text>
-<text x="540" y="202" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">The first curve appears with the initial checkpoint.</text>
+<text x="28" y="99" text-anchor="start" fill="#172e35" font-size="19" font-weight="650">Masked</text>
+<text x="28" y="123" text-anchor="start" fill="#172e35" font-size="16" font-weight="500">Seed 17</text>
+<path d="M177 246 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="251" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">0.00</text>
+<text x="177" y="269" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">0.0</text>
+<path d="M177 207 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="212" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">2.23</text>
+<text x="393" y="269" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">1.2</text>
+<path d="M177 168 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="173" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">4.46</text>
+<text x="609" y="269" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">2.4</text>
+<path d="M177 129 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="134" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">6.69</text>
+<text x="825" y="269" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">3.6</text>
+<path d="M177 90 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="95" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">8.92</text>
+<text x="1041" y="269" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">4.8</text>
+<text x="610" y="296" text-anchor="middle" fill="#172e35" font-size="16" font-weight="500">Elapsed minutes</text>
+<path d="M196.91 100.21 L617.61 180.03 L1041.00 190.80" stroke="#b94d2c" fill="none" stroke-width="2.5"/>
+<circle cx="196.91075523301336" cy="100.20560747663555" r="3.8" fill="#b94d2c"/>
+<circle cx="617.6101529391414" cy="180.0253055873207" r="3.8" fill="#b94d2c"/>
+<circle cx="1041.0" cy="190.8013650894877" r="3.8" fill="#b94d2c"/>
 </svg>

@@ -18,7 +18,9 @@ The primary comparison is unresolved. It requires masked and autoregressive stan
 
 [Interactive explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/) · [Paper](reports/paper.pdf) · [All experiments](reports/experiments/experiments.md) · [Data inventory](results/data/manifest.json)
 
-No validation or test scores have been measured. The run matrix lists every pending cell.
+| Model | Seed | Family | Residuals | Update | Val. NLL ↓ | Val. acc. ↑ | Test NLL ↓ | Web NLL ↓ | Recall pair ↑ | Deduction pair ↑ | Source tok/s | Peak GiB |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T01 | 17 | Masked | Direct hybrid | 1639 | 3.1569 | 34.7% | — | — | — | — | — | — |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -30,6 +32,9 @@ No validation or test scores have been measured. The run matrix lists every pend
 
 [Validation loss by source tokens](docs/figures/nll-tokens.svg) · [Loss by elapsed minutes](docs/figures/nll-minutes.svg) · [Token accuracy](docs/figures/accuracy-tokens.svg)
 
+![Validation learning curves](docs/figures/nll-tokens.svg)
+
+[Matched validation inputs, samples and references](reports/experiments/experiments.md)
 
 
 ## How the experiment works
@@ -89,7 +94,7 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
 
 | Order | Run | Seed | Family | Residuals | Status | Train min est. | Eval min est. | Total min / h est. | Batch | VRAM GiB est. | Extras | Train h observed¹ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | T01 | 17 | Masked | Direct hybrid | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — |
+| 1 | T01 | 17 | Masked | Direct hybrid | partial | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.08 |
 | 2 | T37 | 17 | Masked | MSAR | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
 | 3 | T03 | 17 | Masked | Standard | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
 | 4 | T05 | 17 | Masked | AttnRes | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |
