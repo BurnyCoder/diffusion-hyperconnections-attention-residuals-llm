@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 152" role="img">
+<title>Measured training throughput and peak tensor allocation</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
+<rect x="0" y="0" rx="10" width="1080" height="152" fill="white" stroke="none" stroke-width="1.5"/>
+<text x="22" y="34" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">Model · seed · objective</text>
+<text x="330" y="34" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">Source tokens per second</text>
+<text x="740" y="34" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">Peak tensor memory · GiB</text>
+<text x="330" y="61" text-anchor="start" fill="#172e35" font-size="13" font-weight="500">0</text>
+<text x="622" y="61" text-anchor="end" fill="#172e35" font-size="13" font-weight="500">53,732</text>
+<text x="740" y="61" text-anchor="start" fill="#172e35" font-size="13" font-weight="500">0</text>
+<text x="984" y="61" text-anchor="end" fill="#172e35" font-size="13" font-weight="500">1.23</text>
+<text x="22" y="91" text-anchor="start" fill="#b94d2c" font-size="16" font-weight="600">T01  ·  17  ·  Masked  ·  Direct hybrid</text>
+<rect x="330" y="78" rx="3" width="292" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
+<rect x="330" y="78" rx="3" width="292.0" height="16" fill="#b94d2c" stroke="none" stroke-width="1.5"/>
+<text x="636" y="91" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">53,732</text>
+<rect x="740" y="78" rx="3" width="244" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
+<rect x="740" y="78" rx="3" width="244.0" height="16" fill="#b94d2c" stroke="none" stroke-width="1.5"/>
+<text x="998" y="91" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">1.23</text>
+</svg>

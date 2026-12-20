@@ -2,6 +2,26 @@
 
 These are the first validation prompts in frozen order. Each model samples a continuation without the true suffix. Panel accuracy counts the most likely token when the true preceding tokens are provided. That score does not describe a single free sample. All prompts and outputs from each validation point are in the associated [raw records](../results/).
 
-No checkpoint has finished its complete schedule.
+### Matched final validation loss
+
+Each row compares the same validation stories, seed and number of training updates. Lower loss in nats per target token is better. A positive difference favors the method on the right of the subtraction sign. A dash means the comparison is pending. These descriptive validation results cannot settle the held-out hypothesis.
+
+| Seed | Objective | Standard | mHC | AttnRes | Direct hybrid | MSAR | Standard − hybrid | Hybrid − MSAR |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 17 | Masked | — | — | — | 2.00299 | — | — | — |
+
+## Masked · seed 17
+
+**Same prefix** <code> the drum. He played it every day, and everyone liked to listen.</code><br><code>One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.</code><br><code>In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his</code>
+
+**Reference** <code> drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played</code>
+
+| Model | Residuals | Panel loss | Panel accuracy | Sampled continuation |
+| --- | --- | --- | --- | --- |
+| T01 | Direct hybrid | 2.00299 | 52.5% | <code> drum again. From that day on, Tim and the bird played together, and they both laughed and had fun. And from that day on, Tim and the</code> |
+
+[Loss by source tokens](../docs/figures/nll-tokens-17.svg) · [Loss by time](../docs/figures/nll-minutes-17.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-17.svg)
+
+[T01 samples](../results/T01/validation/16384.json)
 
 [Validation controls](interventions.md) · [Data and outcomes](preregistration.md) · [All training curves](../docs/figures/nll-tokens.svg)

@@ -6,18 +6,54 @@ All comparisons use [prespecified inputs](preregistration.md#reasoning-and-effic
 
 Loss is in nats per token of a hidden continuation. Accuracy is teacher-forced top-one accuracy after the change. Disabled reads include the terminal read. Uniform depth attention, identity stream transport, raw view copies and equal fusion each change just one operation.
 
-No applicable frozen checkpoint has been measured yet.
+| Run | Change | Intact | Changed | Difference | 95% interval | Accuracy | Stories |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [T01](../results/T01/diagnostics.json) | Remove stream read | 2.00299 | 7.15700 | +5.15401 | +5.04229 to +5.26859 | 5.3% | 256 |
+| [T01](../results/T01/diagnostics.json) | Remove depth read | 2.00299 | 3.33246 | +1.32947 | +1.28740 to +1.37307 | 32.9% | 256 |
+| [T01](../results/T01/diagnostics.json) | Uniform depth weights | 2.00299 | 4.42910 | +2.42611 | +2.35948 to +2.49447 | 20.9% | 256 |
+| [T01](../results/T01/diagnostics.json) | Identity transport | 2.00299 | 2.06605 | +0.06306 | +0.05329 to +0.07307 | 51.4% | 256 |
 
 ## Visible and masked read gates
 
 This different task measures reconstruction in nats per masked token. Read gates use the average over the calibration sample, the matching role average or the swapped role average. The swap versus match row tests role assignment directly. A nonpositive change misses the prediction. This is separate from changing stream transport.
 
-No applicable frozen checkpoint has been measured yet.
+| Run | Reference | Changed | Reference loss | Changed loss | Difference | 95% interval | Stories |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [T01](../results/T01/diagnostics.json) | intact | global | 1.62243 | 1.74090 | +0.11846 | +0.10294 to +0.13431 | 128 |
+| [T01](../results/T01/diagnostics.json) | intact | match | 1.62243 | 1.65312 | +0.03068 | +0.02402 to +0.03768 | 128 |
+| [T01](../results/T01/diagnostics.json) | intact | swap | 1.62243 | 1.82941 | +0.20697 | +0.18383 to +0.23005 | 128 |
+| [T01](../results/T01/diagnostics.json) | match | swap | 1.65312 | 1.82941 | +0.17629 | +0.15631 to +0.19655 | 128 |
 
 ## Residual routing by sublayer
 
 The first fixed instrumented batch supplies the largest row and column deviations from unit sums, root mean square deviation from the stream mean, mean norms of the two reads and their average cosine similarity. Odd sublayers use attention and even sublayers use a feed-forward network. Head is the final read. A dash indicates a quantity with no corresponding operation.
 
-No applicable frozen checkpoint has been measured yet.
+| Run | Sublayer | Row error | Column error | Stream spread | Stream norm | Depth norm | Cosine |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [T01](../results/T01/diagnostics.json) | 1 | 1.19e-07 | 1.19e-07 | 0.00000 | 0.8251 | 0.9874 | 1.0000 |
+| [T01](../results/T01/diagnostics.json) | 2 | 1.19e-07 | 3.24e-02 | 0.04102 | 2.2731 | 1.1312 | 0.7459 |
+| [T01](../results/T01/diagnostics.json) | 3 | 1.19e-07 | 5.29e-02 | 0.04843 | 0.7376 | 0.9963 | 0.6884 |
+| [T01](../results/T01/diagnostics.json) | 4 | 1.19e-07 | 2.22e-02 | 0.08293 | 1.2107 | 2.5747 | 0.7121 |
+| [T01](../results/T01/diagnostics.json) | 5 | 1.19e-07 | 2.65e-02 | 0.07887 | 0.9704 | 1.0253 | 0.6429 |
+| [T01](../results/T01/diagnostics.json) | 6 | 1.79e-07 | 4.80e-02 | 0.07994 | 4.5256 | 2.4638 | 0.7191 |
+| [T01](../results/T01/diagnostics.json) | 7 | 1.79e-07 | 1.16e-01 | 0.08237 | 1.5022 | 1.7734 | 0.7412 |
+| [T01](../results/T01/diagnostics.json) | 8 | 1.79e-07 | 6.61e-02 | 0.09188 | 4.6177 | 2.7992 | 0.7543 |
+| [T01](../results/T01/diagnostics.json) | 9 | 1.79e-07 | 3.49e-02 | 0.10223 | 4.2260 | 2.8687 | 0.8919 |
+| [T01](../results/T01/diagnostics.json) | 10 | 1.19e-07 | 3.03e-02 | 0.08086 | 6.3639 | 2.7555 | 0.5981 |
+| [T01](../results/T01/diagnostics.json) | 11 | 1.19e-07 | 3.88e-02 | 0.09782 | 5.3050 | 4.0630 | 0.7525 |
+| [T01](../results/T01/diagnostics.json) | 12 | 1.19e-07 | 4.57e-02 | 0.09508 | 7.4009 | 5.1945 | 0.5849 |
+| [T01](../results/T01/diagnostics.json) | 13 | 1.19e-07 | 9.00e-02 | 0.10489 | 6.8937 | 5.3695 | 0.7733 |
+| [T01](../results/T01/diagnostics.json) | 14 | 1.19e-07 | 7.30e-03 | 0.10031 | 4.9223 | 2.8141 | 0.6258 |
+| [T01](../results/T01/diagnostics.json) | 15 | 1.19e-07 | 3.94e-02 | 0.12863 | 6.7203 | 3.5964 | 0.8779 |
+| [T01](../results/T01/diagnostics.json) | 16 | 1.79e-07 | 5.81e-02 | 0.11683 | 9.7490 | 4.7806 | 0.6773 |
+| [T01](../results/T01/diagnostics.json) | 17 | 1.19e-07 | 1.55e-01 | 0.15668 | 8.8325 | 4.4267 | 0.8837 |
+| [T01](../results/T01/diagnostics.json) | 18 | 1.19e-07 | 7.83e-02 | 0.14928 | 8.6517 | 3.0976 | 0.7620 |
+| [T01](../results/T01/diagnostics.json) | 19 | 1.19e-07 | 1.32e-02 | 0.16289 | 9.4659 | 3.5045 | 0.8987 |
+| [T01](../results/T01/diagnostics.json) | 20 | 1.19e-07 | 1.52e-01 | 0.13537 | 14.6562 | 4.1224 | 0.8788 |
+| [T01](../results/T01/diagnostics.json) | 21 | 1.19e-07 | 7.50e-02 | 0.15375 | 12.8483 | 5.2338 | 0.6906 |
+| [T01](../results/T01/diagnostics.json) | 22 | 1.19e-07 | 6.64e-02 | 0.13520 | 17.9886 | 5.3727 | 0.7120 |
+| [T01](../results/T01/diagnostics.json) | 23 | 1.19e-07 | 2.97e-02 | 0.11961 | 14.1227 | 6.1793 | 0.5268 |
+| [T01](../results/T01/diagnostics.json) | 24 | 1.19e-07 | 1.19e-07 | 0.15271 | 13.2251 | 5.6541 | 0.6136 |
+| [T01](../results/T01/diagnostics.json) | Head | — | — | — | 12.4140 | 5.5371 | 0.5939 |
 
 [All validation examples](validation.md) · [Results and controls by model](experiments/experiments.md)
