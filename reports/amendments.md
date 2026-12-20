@@ -2,6 +2,12 @@
 
 Record date, stage, changed rule, reason, data already accessed and affected jobs. The initial register is [preregistration.md](preregistration.md). No amendments at registration.
 
+## 20 December 2026 · MSAR implementation before the first MSAR run
+
+The [operator measurements](../results/engineering/msar-operators.json) and [derivation](reviews/04-msar-operators.md) support evaluating the low-memory GPU implementation of the same four-view filters and depth read. The decision uses synthetic inputs and timing, with T01 training and validation available. Part of the timing work overlapped that first run on the same laptop. The study has no MSAR training or held-out scores at this decision. The first hybrid used unchanged operations. Retain its [original verification](../results/checks/before-msar.json) and source identity.
+
+Permit the [optimized path](../src/residual_lab/msar_gpu.py) for MSAR only if the [full preflight](../results/verification.json) passes, including forward and backward parity at nonzero filters and queries, cache isolation, generation and training graph replay. Otherwise resolve numerical failures or keep the reference path before MSAR training. Record the added source digest for all later training runs. Preserve the locked schedule, seeds, token order, architectures, evaluation boundaries and analysis. Speed measurements describe the actual implementations. They do not isolate an algorithmic speed advantage.
+
 ## 20 December 2026 · T01 operational interruption
 
 The [attempt record](../results/attempts/T01-telemetry.json) preserves the extra updates after the verified checkpoint and before a Windows replacement failure on the live dashboard file. The file writer now retries transient sharing failures. If the live display remains blocked it retains its previous snapshot. All checkpoint, evidence and configuration writes still fail on persistent errors. See [Windows sharing modes](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew).

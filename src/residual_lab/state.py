@@ -24,7 +24,7 @@ GIB = 1024**3
 
 def source_identity():
     """Track training semantics separately from regenerated reports or documentation."""
-    files = ("engine", "model", "objective", "residuals", "kernels", "train", "score", "state")
+    files = ("engine", "model", "objective", "residuals", "kernels", "msar_gpu", "train", "score", "state")
     hashes = {k: digest(Path(__file__).with_name(k + ".py")) for k in files}
     for path in ["config/study.json", "config/runs.csv", "uv.lock"]:
         hashes[path] = digest(ROOT / path)

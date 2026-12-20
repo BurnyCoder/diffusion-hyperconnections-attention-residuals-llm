@@ -76,3 +76,56 @@ def test_inference_history():
     expected = layer(x, "ar", 16)[:, -1:]
     actual = temporal(x, layer.taps, False)[:, -1:]
     torch.testing.assert_close(actual, expected, rtol=2e-5, atol=2e-5)
+
+
+def initialized_model():
+    """Zero-initialized filters would be blind to a shifted token or incorrect source pointer."""
+    from residual_lab.model import Transformer
+
+    torch.manual_seed(617)
+    net = Transformer("msar", 17, layers=3, width=64, heads=1, ffn=128, vocab=83).cuda()
+    for writer in net.writers:
+        for weight in writer.taps:
+            torch.nn.init.normal_(weight, std=0.1)
+    for reader in net.readers:
+        torch.nn.init.normal_(reader.query, std=0.02)
+    return net
+
+
+@pytest.mark.parametrize("family,length", [("masked", 128), ("ar", 128), ("block", 256)])
+def test_msar_optimized_model(family, length):
+    """Cross a depth boundary and compare the gradient of every trained parameter."""
+    net = initialized_model()
+    ids = torch.randint(0, 83, (2, length), device="cuda")
+    with torch.backends.cudnn.flags(enabled=True, benchmark=False, deterministic=True, allow_tf32=False):
+        baseline = net(ids, family, select=slice(0, 128))
+        net.fast = True
+        accelerated = net(ids, family, select=slice(0, 128))
+        compare(accelerated, baseline, list(net.parameters()), atol=5e-5)
+
+
+@pytest.mark.parametrize("family", ["ar", "block"])
+@torch.no_grad()
+def test_msar_accelerated_cache(family):
+    """Compare committed and provisional reads against recomputing the full legal history."""
+    from residual_lab.model import Cache
+
+    net = initialized_model().eval()
+    mode = "prefix" if family == "block" else "ar"
+    ids = torch.randint(0, 83, (2, 128), device="cuda")
+    unit = 16 if family == "block" else 1
+    with torch.backends.cudnn.flags(enabled=True, benchmark=False, deterministic=True, allow_tf32=False):
+        cache = Cache(net, 2)
+        net.fast = True
+        net(ids[:, :96], mode, cache=cache, commit=True)
+        for pos in range(96, 128, unit):
+            if family == "block":
+                # Repeated noisy queries cannot write into the next clean block's history.
+                prior = cache.history.clone()
+                net(torch.full_like(ids[:, pos : pos + unit], 84), mode, cache=cache)
+                assert torch.equal(prior, cache.history)
+            actual = net(ids[:, pos : pos + unit], mode, cache=cache, commit=True)
+            net.fast = False
+            expected = net(ids[:, : pos + unit], mode)[:, -unit:]
+            net.fast = True
+            torch.testing.assert_close(actual, expected, rtol=2e-4, atol=4e-5)
