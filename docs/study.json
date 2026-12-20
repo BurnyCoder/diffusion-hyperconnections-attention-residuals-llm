@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T07:43:42.944+00:00",
+  "utc": "2026-12-20T07:45:12.088+00:00",
   "runs": [
     {
       "order": "1",
@@ -3654,9 +3654,11 @@
       "targets": 71312329,
       "processed": 268435456,
       "micro": 16,
-      "controls": {},
+      "controls": {
+        "uniform": 4.76424090554456
+      },
       "swap": null,
-      "intervention_seconds": null,
+      "intervention_seconds": 2.3213407000002917,
       "eval_seconds": null
     },
     {
@@ -5716,8 +5718,8 @@
   },
   "highlights": [
     [
-      "2026-12-20 07:43 UTC",
-      "9 of 45 trained, 36 training runs left. Validation checks on frozen weights finished for 8 models. 0 of 45 held-out evaluations complete. Saved updates cover 147,456 of 737,280 (20.00%)."
+      "2026-12-20 07:45 UTC",
+      "9 of 45 trained, 36 training runs left. Validation checks on frozen weights finished for 9 models. 0 of 45 held-out evaluations complete. Saved updates cover 147,456 of 737,280 (20.00%)."
     ],
     [
       "What we see on validation",
