@@ -25,10 +25,14 @@ Compare numbers only within a source and metric. The earlier losses come from di
 
 **What we test.** Does adding both residual methods lower continuation loss more in masked diffusion than in autoregression? We also test whether the joint gain exceeds the sum of the individual gains.
 
+
+
+[Matched examples](validation.md) · [Validation control intervals](interventions.md)
+
 ## Current measurements
 
 | Model | Seed | Family | Residuals | Update | Val. NLL ↓ | Val. acc. ↑ | Test NLL ↓ | Web NLL ↓ | Recall pair ↑ | Deduction pair ↑ | Source tok/s | Peak GiB |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 17 | Masked | Direct hybrid | 5735 | 2.4024 | 45.3% | — | — | — | — | — | — |
+| T01 | 17 | Masked | Direct hybrid | 7373 | 2.2951 | 47.5% | — | — | — | — | — | — |
 
 [Paper](paper.pdf) · [Hypotheses and limits](preregistration.md) · [Evidence](../results/)

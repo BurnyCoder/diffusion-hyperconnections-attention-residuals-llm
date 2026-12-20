@@ -162,10 +162,10 @@ def pipeline(data):
     doc.save("pipeline")
 
 
-def curves(data, metric="nll", axis="tokens"):
+def curves(data, metric="nll", axis="tokens", seed=None):
     """Facet by family and seed to prevent crossing unrelated learning curves."""
     yname = {"nll": "Validation loss · nats/token", "accuracy": "Token accuracy · %"}[metric]
-    rows = [r for r in data["runs"] if r["validation"]]
+    rows = [r for r in data["runs"] if r["validation"] and (seed is None or r["seed"] == seed)]
     groups = list(dict.fromkeys((r["family"], r["seed"]) for r in rows))
     groups = groups or [(None, None)]
     height = 112 + 236 * len(groups)
@@ -175,17 +175,17 @@ def curves(data, metric="nll", axis="tokens"):
     for i, (style, color) in enumerate(COLORS.items()):
         doc.dot(425 + i * 128, 33, 6, color)
         doc.label(437 + i * 128, 39, LABELS[style], 15, color, 600, "start")
-    for n, (family, seed) in enumerate(groups):
+    for n, (family, panel_seed) in enumerate(groups):
         top = 78 + 236 * n
         if not family:
             doc.box(28, top, 1024, 180, "#f3f6f1")
             doc.label(540, top + 88, "No validation measurements yet", 24, INK, 600)
             doc.label(540, top + 124, "The first curve appears with the initial checkpoint.", 18)
             continue
-        members = [r for r in rows if r["family"] == family and r["seed"] == seed]
+        members = [r for r in rows if r["family"] == family and r["seed"] == panel_seed]
         points = [p for r in members for p in r["validation"]]
         doc.label(28, top + 21, LABELS[family], 19, INK, 650, "start")
-        doc.label(28, top + 45, "Seed " + str(seed), 16, INK, 500, "start")
+        doc.label(28, top + 45, "Seed " + str(panel_seed), 16, INK, 500, "start")
 
         def xval(p):
             return p["step"] * 8192 / 1e6 if axis == "tokens" else p["elapsed"] / 60
@@ -199,7 +199,7 @@ def curves(data, metric="nll", axis="tokens"):
             y = top + 168 - 39 * k
             doc.line(f"M177 {y} H1044", "#e0e8e4", thick=1)
             doc.label(165, y + 5, f"{ceil * k / 4:.2f}", 14, INK, 500, "end")
-            doc.label(177 + k * 216, y * 0 + top + 191, f"{high * k / 4:.1f}", 14)
+            doc.label(177 + k * 216, top + 191, f"{high * k / 4:.1f}", 14)
         doc.label(610, top + 218, "Million source tokens" if axis == "tokens" else "Elapsed minutes", 16)
         for r in members:
             pts = [(177 + xval(p) * 864 / high, top + 168 - yval(p) * 156 / ceil) for p in r["validation"]]
@@ -207,7 +207,7 @@ def curves(data, metric="nll", axis="tokens"):
             doc.line("M" + " L".join(f"{x:.2f} {y:.2f}" for x, y in pts), color, thick=2.5)
             for x, y in pts:
                 doc.dot(x, y, 3.8, color)
-    doc.save(f"{metric}-{axis}")
+    doc.save(f"{metric}-{axis}" + (f"-{seed}" if seed else ""))
 
 
 def figures(data):
@@ -218,3 +218,5 @@ def figures(data):
     pipeline(data)
     for metric, axis in [("nll", "tokens"), ("nll", "minutes"), ("accuracy", "tokens")]:
         curves(data, metric, axis)
+        for seed in sorted({r["seed"] for r in data["runs"] if r["validation"]}):
+            curves(data, metric, axis, seed=seed)
