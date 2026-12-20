@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T06:02:55.577+00:00",
+  "utc": "2026-12-20T06:28:17.631+00:00",
   "runs": [
     {
       "order": "1",
@@ -2455,12 +2455,12 @@
       "accumulation": "8",
       "vram_gib": "4.50",
       "extras": "C U X",
-      "stage": "partial",
-      "step": 10650,
-      "parameters": null,
+      "stage": "trained",
+      "step": 16384,
+      "parameters": 6298675,
       "projected_min": 113.4368221860379,
-      "hours": 0.8678574176944444,
-      "wall_hours": null,
+      "hours": 1.291689317638889,
+      "wall_hours": 1.4300802777777777,
       "validation": [
         {
           "step": 0,
@@ -2585,9 +2585,72 @@
           "nll": 1.9287550548247396,
           "ppl": 6.880938515817547,
           "accuracy": 0.5389404296875,
+          "seconds": 1.4306063000003633,
+          "elapsed": 3124.283929099998
+        },
+        {
+          "step": 11469,
+          "utc": "2026-12-20T06:06:17.669+00:00",
+          "nll": 1.8955804882793839,
+          "ppl": 6.656411252070155,
+          "accuracy": 0.5418701171875,
+          "seconds": 1.4093614000012167,
+          "elapsed": 3342.3218613999998
+        },
+        {
+          "step": 12288,
+          "utc": "2026-12-20T06:09:57.180+00:00",
+          "nll": 1.8740373631927394,
+          "ppl": 6.5145449601846455,
+          "accuracy": 0.5460205078125,
+          "seconds": 1.457964000001084,
+          "elapsed": 3561.8326866999996
+        },
+        {
+          "step": 13108,
+          "utc": "2026-12-20T06:13:42.079+00:00",
+          "nll": 1.8531014925806137,
+          "ppl": 6.379575075679731,
+          "accuracy": 0.5484619140625,
+          "seconds": 1.4385110000002896,
+          "elapsed": 3786.732043799999
+        },
+        {
+          "step": 13927,
+          "utc": "2026-12-20T06:17:25.639+00:00",
+          "nll": 1.8371315636011945,
+          "ppl": 6.278502920472033,
+          "accuracy": 0.55224609375,
+          "seconds": 1.504831700000068,
+          "elapsed": 4010.2916423999995
+        },
+        {
+          "step": 14746,
+          "utc": "2026-12-20T06:20:59.236+00:00",
+          "nll": 1.8161071768509665,
+          "ppl": 6.147879200208337,
+          "accuracy": 0.554931640625,
+          "seconds": 1.3450733999998192,
+          "elapsed": 4223.888809500004
+        },
+        {
+          "step": 15565,
+          "utc": "2026-12-20T06:24:32.938+00:00",
+          "nll": 1.810318000778441,
+          "ppl": 6.112390868261389,
+          "accuracy": 0.5579833984375,
+          "seconds": 1.3453074999997625,
+          "elapsed": 4437.5903688
+        },
+        {
+          "step": 16384,
+          "utc": "2026-12-20T06:28:11.976+00:00",
+          "nll": 1.8096985840425859,
+          "ppl": 6.108605923411609,
+          "accuracy": 0.56103515625,
           "example": {
             "kind": "validation",
-            "utc": "2026-12-20T06:02:39.614+00:00",
+            "utc": "2026-12-20T06:28:11.956+00:00",
             "prompt": " the drum. He played it every day, and everyone liked to listen.\nOne day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.\nIn the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his",
             "prompt_ids": [
               261,
@@ -2687,40 +2750,40 @@
               473,
               340
             ],
-            "output": " drum every day. He forgot the language and listen to the bird about and about the fun drum.\nSome music, Tim went home and told his",
+            "output": " drum again. From that day on, Tim and the bird played together, and they always played and had fun. And from that day on, Tim always remembered",
             "output_ids": [
               2261,
-              584,
+              597,
+              13,
+              931,
+              381,
               326,
-              13,
-              316,
-              1603,
-              261,
-              3883,
-              915,
-              266,
-              982,
-              265,
-              261,
-              417,
-              663,
-              266,
-              663,
-              261,
-              442,
-              2261,
-              13,
-              198,
-              50,
-              422,
-              1613,
+              353,
               11,
               341,
-              425,
-              575,
               266,
-              737,
-              340
+              261,
+              417,
+              473,
+              455,
+              11,
+              266,
+              361,
+              696,
+              473,
+              266,
+              364,
+              442,
+              13,
+              713,
+              573,
+              381,
+              326,
+              353,
+              11,
+              341,
+              696,
+              1533
             ],
             "reference": " drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played",
             "reference_ids": [
@@ -2758,26 +2821,26 @@
               473
             ]
           },
-          "seconds": 1.4306063000003633,
-          "elapsed": 3124.283929099998
+          "seconds": 1.3581956000016362,
+          "elapsed": 4650.074325600002
         }
       ],
       "test": null,
       "web": null,
       "recall": null,
       "deduction": null,
-      "tps": null,
-      "gpu": null,
-      "cpu": null,
-      "vram": null,
-      "reserved": null,
-      "device": null,
-      "temperature": null,
-      "power": null,
-      "ram": null,
-      "tps_seconds": null,
-      "targets": null,
-      "processed": null,
+      "tps": 32039.831301565846,
+      "gpu": 95.2746757226894,
+      "cpu": 0.7717157160473415,
+      "vram": 0.7242507934570312,
+      "reserved": 1.072265625,
+      "device": 4.897499084472656,
+      "temperature": 75,
+      "power": 58.27996635478067,
+      "ram": 2.2265777587890625,
+      "tps_seconds": 4189.089721999895,
+      "targets": 71312329,
+      "processed": 268435456,
       "micro": 8,
       "controls": {},
       "swap": null,
@@ -4343,7 +4406,7 @@
       "eval_seconds": null
     }
   ],
-  "trained": 6,
+  "trained": 7,
   "evaluated": 0,
   "updates": 16384,
   "repo": "https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm",
@@ -4351,7 +4414,7 @@
   "conclusion": "The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.",
   "analysis": {},
   "current": "T43",
-  "pending": "T43",
+  "pending": "T10",
   "plan": {
     "utc": "2026-12-20T00:16:08.038+00:00",
     "pilot": "P01",
@@ -5018,6 +5081,22 @@
       ],
       "documents": 256
     },
+    "block.J-MSAR": {
+      "mean": -0.01939569680481501,
+      "ci": [
+        -0.03402438849729787,
+        -0.0048642433609458885
+      ],
+      "by_seed": {
+        "17": -0.01939569680481501
+      },
+      "sd": null,
+      "range": [
+        -0.01939569680481501,
+        -0.01939569680481501
+      ],
+      "documents": 256
+    },
     "masked.B-M": {
       "mean": 0.034492758069500695,
       "ci": [
@@ -5324,20 +5403,20 @@
     ]
   },
   "budget": {
-    "updates": 108954,
+    "updates": 114688,
     "total": 737280,
-    "active": 4.243281039472223,
-    "remaining": 26.622844128053423,
+    "active": 5.534970357111112,
+    "remaining": 25.95419337631533,
     "seed_hours": {
-      "17": 5.466855737906699,
-      "29": 10.577994195073362,
-      "43": 10.577994195073362
+      "17": 4.961417554031038,
+      "29": 10.496387911142147,
+      "43": 10.496387911142147
     },
-    "block_multiplier": 2.002524833351928,
+    "block_multiplier": 1.9700866584203434,
     "matched_designs": 2,
-    "pilot_fallback": 41.28866367017931,
+    "pilot_fallback": 39.42914626073172,
     "evaluation": 45.0,
-    "observed": 6,
-    "kwh": 0.2229900008310748
+    "observed": 7,
+    "kwh": 0.290806669735328
   }
 }
