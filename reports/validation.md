@@ -8,7 +8,7 @@ Each row compares the same validation stories, seed and number of training updat
 
 | Seed | Objective | Standard | mHC | AttnRes | Direct hybrid | MSAR | Standard − hybrid | Hybrid − MSAR |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 17 | Masked | — | — | — | 2.00299 | — | — | — |
+| 17 | Masked | — | — | — | 2.00299 | 1.99263 | — | +0.01036 |
 
 ## Masked · seed 17
 
@@ -19,9 +19,10 @@ Each row compares the same validation stories, seed and number of training updat
 | Model | Residuals | Panel loss | Panel accuracy | Sampled continuation |
 | --- | --- | --- | --- | --- |
 | T01 | Direct hybrid | 2.00299 | 52.5% | <code> drum again. From that day on, Tim and the bird played together, and they both laughed and had fun. And from that day on, Tim and the</code> |
+| T37 | MSAR | 1.99263 | 52.9% | <code> drum again. He saw a bird flying around and laughing. Tim liked the bird&#x27;s music and how the bird gave him a big hug.</code><br><code>From the bird</code> |
 
 [Loss by source tokens](../docs/figures/nll-tokens-17.svg) · [Loss by time](../docs/figures/nll-minutes-17.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-17.svg)
 
-[T01 samples](../results/T01/validation/16384.json)
+[T01 samples](../results/T01/validation/16384.json) · [T37 samples](../results/T37/validation/16384.json)
 
 [Validation controls](interventions.md) · [Data and outcomes](preregistration.md) · [All training curves](../docs/figures/nll-tokens.svg)

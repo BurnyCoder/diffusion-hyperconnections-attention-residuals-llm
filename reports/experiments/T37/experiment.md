@@ -1,8 +1,8 @@
 # T37 · Masked · MSAR · seed 17
 
-Status **partial**. [Machine record](../../../results/T37/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
+Status **trained**. [Machine record](../../../results/T37/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
-Validation loss changed by -6.09531 nats per token from initialization to update 8,192. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+Validation loss changed by -6.33393 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
 The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
@@ -19,6 +19,16 @@ The microbatch contains 16 windows, accumulated 4 times. A shared learning rate 
 | 6554 | 2.32517 | 10.228 | 46.7% | 16.00 |
 | 7373 | 2.28434 | 9.819 | 47.3% | 18.04 |
 | 8192 | 2.23124 | 9.311 | 48.5% | 20.08 |
+| 9012 | 2.18996 | 8.935 | 48.7% | 22.07 |
+| 9831 | 2.15515 | 8.629 | 49.5% | 24.04 |
+| 10650 | 2.12402 | 8.365 | 50.1% | 26.02 |
+| 11469 | 2.10255 | 8.187 | 50.6% | 28.05 |
+| 12288 | 2.06910 | 7.918 | 51.4% | 30.08 |
+| 13108 | 2.05072 | 7.773 | 51.5% | 32.08 |
+| 13927 | 2.02855 | 7.603 | 52.1% | 34.07 |
+| 14746 | 2.01168 | 7.476 | 52.1% | 36.07 |
+| 15565 | 1.99912 | 7.383 | 52.8% | 38.13 |
+| 16384 | 1.99263 | 7.335 | 52.9% | 40.16 |
 
 ## Validation example
 
@@ -28,8 +38,9 @@ The generated continuation is sampled without reference answers. Its tokens can 
 One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.
 In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
 
-**Sample**  drum again. Tim&#x27;s friends and everyone came back to see it too. The bird told him that the drumman was not to hurt his. Tim wished he
+**Sample**  drum again. He saw a bird flying around and laughing. Tim liked the bird&#x27;s music and how the bird gave him a big hug.
+From the bird
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 
-Final weights pending · [Experiment index](../experiments.md).
+[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T37) · [Recomputed validation and update counts](../../../results/T37/integrity.json) · [Experiment index](../experiments.md).
