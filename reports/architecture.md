@@ -1,5 +1,7 @@
 # Dense Transformer and residual paths
 
+The [eight core architectures](combinations.md) switch the prediction objective, manifold-constrained hyper-connections and depth attention independently. Block diffusion and MSAR extend that comparison.
+
 Use one dense Transformer shell across 45 from-scratch models. Implementation notes identify design choices that extend published methods. Source comparisons are in [the methods review](standardized-methods-review.md).
 
 ## Shared Transformer

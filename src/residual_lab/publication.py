@@ -9,6 +9,7 @@ from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
 
 from .art import FIGURES
+from .combinations import KEY, LIMIT, TITLE, html_combinations
 from .paper import manuscript
 from .reports import REPORTS
 from .server import server
@@ -16,12 +17,13 @@ from .server import server
 
 def poster(data, tall):
     """Use one measured coverage statement on both the social graphic and the large poster."""
-    width, height = (1440, 1900) if tall else (1600, 900)
+    width, height = (1440, 2620) if tall else (1600, 900)
     stage = f"{data['trained']} / {len(data['runs'])} trained &nbsp; · &nbsp; {data['evaluated']} evaluated on held-out data"
     caption = escape(data["conclusion"])
     updates = f"{data['updates']:,} updates per run" if data["updates"] else "Training tier pending"
     extra = (
-        """<h2>One experiment, three ways to predict text</h2><img class="pipeline" src="figures/pipeline.svg">
+        f"""<h2>{TITLE}</h2><p class="key">{KEY}</p>{html_combinations()}<p class="key">{LIMIT}</p>
+    <h2>One experiment, three ways to predict text</h2><img class="pipeline" src="figures/pipeline.svg">
     <div class="columns"><div><h2>What would count as a gain?</h2>
     <p>For each seed, subtract hybrid loss from standard loss. Then subtract the AR gain from the masked diffusion gain. A positive difference favors the hypothesis. An absolute masked benefit requires a positive masked gain, too.</p></div>
     <div><h2>How do we check it?</h2>
@@ -40,6 +42,12 @@ def poster(data, tall):
     article h2{{margin:0;font-size:26px}}article img{{width:100%;height:{"294px" if tall else "243px"};display:block;margin:10px auto}}
     article p{{font-size:21px}}.bar{{color:white;background:#16343a;border-radius:15px;padding:20px 29px;font-size:23px;margin-top:24px}}
     .bar strong{{display:block;color:#a7e7cf;font:600 19px Consolas,monospace;margin-bottom:8px}}
+    .combos{{border-collapse:collapse;font:20px/1.28 "Segoe UI";width:100%;margin:16px 0}}
+    .combos th,.combos td{{padding:10px 12px;border-bottom:1px solid #cddcd8;text-align:left}}
+    .combos th{{background:#16343a;color:white;font-size:18px}}
+    .combos :is(td,th):nth-child(-n+3){{text-align:center}}.combos td:nth-child(4){{width:19%;font-weight:600}}
+    .combos td:last-child{{font:18px Consolas;width:15%}}.combos tbody tr:last-child{{background:#c9eee4}}
+    .combos a{{color:#006e66}}.key{{color:#40575e;font-size:20px}}
     .pipeline{{width:100%}}footer{{position:absolute;bottom:30px;left:64px;right:64px;border-top:1px solid #aebeba;padding-top:12px;font-size:17px}}
     </style><main><header><span>HYPERCURIOUS LAB &nbsp; / &nbsp; LANGUAGE MODELING</span><span>{updates}</span></header>
     <h1>Can earlier layers help fill missing words?</h1>
@@ -79,8 +87,13 @@ def render(data):
         page.goto(f"http://127.0.0.1:{site.server_port}/?snapshot")
         page.wait_for_selector("#rows tr")
         assert page.locator("#rows tr").count() == len(data["runs"])
+        page.wait_for_selector("#combinations tbody tr")
+        assert page.locator("#combinations tbody tr").count() == 8
         page.wait_for_function("() => Array.from(document.images).every(i=>i.complete && i.naturalWidth)")
         page.screenshot(path=FIGURES / "dashboard.png")
+        page.locator("#combinations").screenshot(path=FIGURES / "combinations.png")
+        page.locator("#combinations button", has_text="T13").click()
+        assert page.locator("#choose").input_value() == "T13"
         page.select_option("#family", "block")
         page.locator("#tokens button").nth(9).click()
         assert page.locator("#tokens button").count() == 32

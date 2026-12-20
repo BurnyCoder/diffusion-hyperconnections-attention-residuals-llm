@@ -6,6 +6,8 @@ Review completed on 20 December 2026 before any study result. The experiment is 
 
 ## What each pairing establishes
 
+The [eight-combination table](combinations.md) links each comparison to its external evidence and all three registered seeds. The table was added during training. It uses external evidence only.
+
 **mHC and Block AttnRes.** [Qin et al., §4.4 and Table 2, row 4](https://arxiv.org/html/2610.13630v1#S4.SS4) maintained both histories and added their readouts at the layer input, with four streams and four residual sublayers per block. The experiment used a 15-layer, 10B mixture-of-experts model. The direct sum beat the stronger individual method by 0.006 Pile loss, with no uncertainty estimate in the table.
 
 **Possible redundancy.** Relative to standard residuals, the published gains were 0.027 for mHC and 0.031 for AttnRes. The joint gain was 0.037, or 0.021 below their sum. That is why the plan asks separately whether the hybrid wins, whether the gain is larger in diffusion and whether the two methods reinforce each other beyond addition.

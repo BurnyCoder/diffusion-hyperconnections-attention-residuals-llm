@@ -326,7 +326,7 @@ The generated continuation is sampled without reference answers. Its tokens can 
         + results_table(data)
         + "\n\n"
         + ("\n".join(items) or "No study weights have been trained.")
-        + "\n\n[Schedule](../runs.md) · [Hyperparameters and objectives](../architecture.md) · [Data](../../results/data/manifest.json)",
+        + "\n\n[Eight core combinations](../combinations.md) · [Schedule](../runs.md) · [Hyperparameters and objectives](../architecture.md) · [Data](../../results/data/manifest.json)",
     )
     save(
         base / "learnings.md",
@@ -337,9 +337,11 @@ The generated continuation is sampled without reference answers. Its tokens can 
 
 def generate():
     """Regenerate the public site, auditable research records, README and paper from the same data."""
+    from .combinations import markdown, publish_table
     from .publication import render
 
     data = inventory()
+    publish_table(ROOT)
     figures(data)
     write(ROOT / "docs/study.json", data)
     records(data)
@@ -439,6 +441,8 @@ One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured.
         "# Study summary\n\n"
         + short.replace("](results/", "](../results/")
         + "\n\n"
+        + markdown()
+        + "\n\n## Current measurements\n\n"
         + results_table(data)
         + "\n\n[Paper](paper.pdf) · [Hypotheses and limits](preregistration.md) · [Evidence](../results/)",
     )

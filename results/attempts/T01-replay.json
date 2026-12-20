@@ -1,0 +1,11 @@
+{
+  "run": "T01",
+  "from_step": 1640,
+  "to_step": 2170,
+  "steps": 531,
+  "exact_logged_match": 531,
+  "max_abs_loss_difference": 0.0,
+  "max_abs_norm_difference": 0.0,
+  "max_abs_lr_difference": 0.0,
+  "precision": "Loss 6 decimals, gradient norm 5 decimals, learning rate 8 significant digits"
+}
