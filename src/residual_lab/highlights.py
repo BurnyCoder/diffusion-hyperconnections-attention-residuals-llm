@@ -168,6 +168,18 @@ def highlights(data, effects, budget):
             f"({100 * (1 - budget['updates'] / budget['total']):.2f}%)."
         )
     rows = [[data["utc"][:16].replace("T", " ") + " UTC", progress]]
+    evaluated = [r for r in complete if r["stage"] == "evaluated"]
+    if evaluated:
+        recent = evaluated[-1]
+        rows.append(["Held-out question", data["conclusion"]])
+        rows.append(
+            [
+                "Latest held-out scores",
+                f"{description(recent)} reached {recent['test']:.5f} nats per token on TinyStories "
+                f"and {recent['web']:.5f} on FineWeb-Edu. Both answers were correct for "
+                f"{100 * recent['recall']:.1f}% of recall pairs and {100 * recent['deduction']:.1f}% of deduction pairs.",
+            ]
+        )
     if plain := takeaway(data, effects):
         rows.append(["What we see on validation", plain])
     pending = [r for r in data["runs"] if r["stage"] not in ("trained", "evaluated")]
@@ -229,7 +241,8 @@ def highlights(data, effects, budget):
         )
     if timing:
         rows.append(["Time remaining", " ".join(timing)])
-    rows.append(["Held-out question", data["conclusion"]])
+    if not evaluated:
+        rows.append(["Held-out question", data["conclusion"]])
     matched = findings(effects)
     if matched:
         rows.append(
@@ -244,8 +257,10 @@ def highlights(data, effects, budget):
     return rows
 
 
-def markdown_summary(rows, reports="reports/"):
+def markdown_summary(rows, reports="reports/", analysis=None):
     """Keep the text synchronized and route evidence links relative to each publication."""
+    from .outcomes import panel_markdown
+
     text = "\n\n".join(f"**{label}** · {statement}" for label, statement in rows)
     refs = " · ".join(
         f"[{label}]({reports}{filename}.md)"
@@ -257,4 +272,4 @@ def markdown_summary(rows, reports="reports/"):
             ("All held-out results", "endpoints"),
         ]
     )
-    return f"## Progress and key results\n\n{text}\n\n{refs}"
+    return f"## Progress and key results\n\n{text}\n\n{refs}" + panel_markdown(analysis or {}, reports)

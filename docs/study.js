@@ -230,6 +230,9 @@ function showTable(id, table){
 }
 // The published comparisons include only finished runs. Live partial updates stay in the monitor.
 function showHighlights(){
+  byId("heldGains").hidden=!data.heldOut?.rows?.length;
+  showTable("heldRows",data.heldOut);
+  byId("heldNote").textContent=data.heldOut?.note||"";
   showTable("seedProgress",data.coverage);
   showTable("hardwareRows",data.hardware);
   byId("hardwareNote").textContent=data.hardware?.note||"";

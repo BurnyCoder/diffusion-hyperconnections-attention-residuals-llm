@@ -2,6 +2,12 @@
 
 Record date, stage, changed rule, reason, data already accessed and affected jobs. The initial register is [preregistration.md](preregistration.md). No amendments at registration.
 
+## 20 December 2026 · Reporting partial held-out coverage
+
+During T13 training, before any held-out evaluation, specify how the results will appear while the queue is incomplete. Keep all [registered contrasts](preregistration.md#main-hypothesis-and-decision). Show the number of matched seeds separately for each loss difference. Mark unavailable cells with dashes. A partial estimate for the TinyStories difference in gains leaves the primary decision unresolved. The [paired bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) resamples documents conditional on the observed checkpoints. Report the seed standard deviation separately, following the [NeurIPS guidance on variation](https://neurips.cc/public/guides/PaperChecklist).
+
+Use the first prompt of the first timed repeat at batch size one for the [per-experiment generation examples](../src/residual_lab/outcomes.py). Show all measured policies for that model. Keep zero scores, removed-context and coin controls, and report the ASCII subset separately from the whole web panel. This is a presentation change. No data split, outcome, training choice, generation rule or decision threshold changes.
+
 ## 20 December 2026 · Paired token replay
 
 Before sampling, during T06 training, extend the earlier illustration to the first seed's two direct hybrids. Use the same first monitored story from [T01](../results/T01/validation/16384.json) and [T09](../results/T09/validation/16384.json). Use the existing [confidence1 policy](../src/residual_lab/score.py) to select one position per generation pass. Reset sampling seed 65537 for each model, batch size one, CPU FP32. Keep the first continuation even if incoherent. Replay it with recording disabled. Preserve the existing four-at-a-time T01 example separately. These displays do not affect the endpoint, the training schedule or the choice of checkpoint.

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 348" role="img">
+<title>Token accuracy · %</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
+<rect x="0" y="0" rx="10" width="1080" height="348" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="39" text-anchor="start" fill="#172e35" font-size="23" font-weight="650">Token accuracy · %</text>
+<circle cx="425" cy="33" r="6" fill="#b94d2c"/>
+<text x="437" y="39" text-anchor="start" fill="#b94d2c" font-size="15" font-weight="600">Direct hybrid</text>
+<circle cx="553" cy="33" r="6" fill="#6751ae"/>
+<text x="565" y="39" text-anchor="start" fill="#6751ae" font-size="15" font-weight="600">MSAR</text>
+<circle cx="681" cy="33" r="6" fill="#172e35"/>
+<text x="693" y="39" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">Standard</text>
+<circle cx="809" cy="33" r="6" fill="#007b73"/>
+<text x="821" y="39" text-anchor="start" fill="#007b73" font-size="15" font-weight="600">mHC</text>
+<circle cx="937" cy="33" r="6" fill="#286cb3"/>
+<text x="949" y="39" text-anchor="start" fill="#286cb3" font-size="15" font-weight="600">AttnRes</text>
+<text x="28" y="99" text-anchor="start" fill="#172e35" font-size="19" font-weight="650">Masked</text>
+<text x="28" y="123" text-anchor="start" fill="#172e35" font-size="16" font-weight="500">Seed 29</text>
+<path d="M177 246 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="251" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">0.00</text>
+<text x="177" y="269" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">0.0</text>
+<path d="M177 207 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="212" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">12.12</text>
+<text x="393" y="269" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">11.7</text>
+<path d="M177 168 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="173" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">24.24</text>
+<text x="609" y="269" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">23.5</text>
+<path d="M177 129 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="134" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">36.35</text>
+<text x="825" y="269" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">35.2</text>
+<path d="M177 90 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="95" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">48.47</text>
+<text x="1041" y="269" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">47.0</text>
+<text x="610" y="296" text-anchor="middle" fill="#172e35" font-size="16" font-weight="500">Million source tokens</text>
+<path d="M177.00 245.96 L300.54 153.95 L423.92 132.42 L547.31 120.56 L670.69 113.88 L794.08 107.71 L917.61 104.29 L1041.00 100.21" stroke="#b94d2c" fill="none" stroke-width="2.5"/>
+<circle cx="177.0" cy="245.96071290958682" r="3.8" fill="#b94d2c"/>
+<circle cx="300.536181342633" cy="153.95034716188547" r="3.8" fill="#b94d2c"/>
+<circle cx="423.9217088055798" cy="132.42102161545495" r="3.8" fill="#b94d2c"/>
+<circle cx="547.3072362685266" cy="120.55632031067022" r="3.8" fill="#b94d2c"/>
+<circle cx="670.6927637314734" cy="113.87751494042718" r="3.8" fill="#b94d2c"/>
+<circle cx="794.0782911944202" cy="107.70944174555564" r="3.8" fill="#b94d2c"/>
+<circle cx="917.6144725370533" cy="104.29146487960773" r="3.8" fill="#b94d2c"/>
+<circle cx="1041.0" cy="100.20560747663552" r="3.8" fill="#b94d2c"/>
+</svg>

@@ -5,6 +5,8 @@ from copy import deepcopy
 import pytest
 
 from residual_lab.endpoints import sections, validate_evaluation
+from residual_lab.outcomes import comparison, experiment, panel_markdown, primary
+from residual_lab.validation_effects import display_rows
 
 
 def evaluation():
@@ -69,3 +71,58 @@ def test_report_preserves_null_controls_and_paired_uncertainty():
     assert "T02" in text and "ASCII" in text and "removed" in text and "coin" in text
     assert "512" in text and "0.0%" in text and "50.0%" in text
     assert "pending" in sections([], {})
+
+
+def effect(by_seed, ci, decision="incomplete"):
+    """Supply synthetic contrasts without accessing reserved test or web documents."""
+    return dict(by_seed=by_seed, mean=sum(by_seed.values()) / len(by_seed), ci=ci, decision=decision)
+
+
+def test_held_out_status_distinguishes_partial_and_complete():
+    assert "unresolved" in primary({})
+    partial = effect({"17": 0.02}, [0.01, 0.03])
+    summary = primary({"D": partial})
+    assert "1 of 3" in summary and "+0.02000" in summary and "unresolved" in summary
+    result = effect({"17": -0.02, "29": 0.01, "43": -0.02}, [-0.03, 0.02], "mixed or uncertain")
+    text = primary({"D": result, "masked.G": partial})
+    assert "mixed or uncertain" in text and "−0.01000" in text and "+0.02000" in text
+    assert "masked" in text.lower() and "autoregressive" in text
+
+
+def test_each_panel_and_comparison_has_its_own_denominator():
+    assert comparison({})["rows"] == []
+    small = effect({"17": -0.005}, [-0.006, -0.004])
+    larger = effect({"17": 0.02, "29": 0.0}, [-0.01, 0.03])
+    source = {
+        "test": {"masked.G": larger, "ar.G": small, "masked.J-MSAR": small},
+        "transfer": {"masked.G": small},
+        "transfer_ascii": {},
+    }
+    shown = comparison(source)
+    assert len(shown["rows"]) == 3
+    stories, web = shown["rows"][0], shown["rows"][2]
+    assert stories[:3] == ["TinyStories", "Masked", "+0.01000 (2)"]
+    assert stories[3] == "—" and "−0.00500 (1)" in stories
+    assert web[:3] == ["FineWeb-Edu", "Masked", "−0.00500 (1)"]
+    assert all(c == "—" for c in web[3:])
+    markdown = panel_markdown(source, "../")
+    assert "../endpoints.md" in markdown and "+0.01000 (2)" in markdown
+    assert "FineWeb-Edu · ASCII" not in markdown
+    # JSON serializes seed keys as strings. Compare parsed results with fresh in-memory estimates.
+    numeric = dict(larger, by_seed={int(k): x for k, x in larger["by_seed"].items()}, sd=0.01)
+    parsed = dict(larger, sd=0.01)
+    assert list(display_rows({"D": numeric})) == list(display_rows({"D": parsed}))
+    assert list(display_rows({"D": parsed}))[0][1:4] == ["+0.02000", "+0.00000", "—"]
+
+
+def test_experiment_observation_and_timing_preserve_raw_output():
+    record = evaluation()
+    record["seconds"] = 120
+    for r in record["generation"]:
+        r["example"] = dict(prompt="One day", output=" a <little> bird.")
+    note, detail = experiment(record)
+    assert "2.00000" in note and "2.0 min" in note
+    assert "0.0%" in detail and "50.0%" in detail and "1.00000" in detail
+    assert " a &lt;little&gt; bird." in detail and "One day" in detail
+    assert "512.0" in detail and "64.0" in detail
+    assert "removed" in detail and "coin" in detail
