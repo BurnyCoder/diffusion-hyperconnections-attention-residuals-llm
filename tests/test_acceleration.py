@@ -46,11 +46,18 @@ def test_hybrid_accelerated_forward_backward():
 
 
 @pytest.mark.parametrize("family", ["ar", "masked", "block"])
+@pytest.mark.parametrize("style", ["hybrid", "msar"])
 @torch.no_grad()
-def test_scoring_replay(family):
+def test_scoring_replay(family, style):
     """Verify BF16 graph replay for repeated documents and overwritten KV history."""
     torch.manual_seed(110)
-    net = Transformer("hybrid", 17, layers=2, width=64, heads=1, ffn=128).cuda().eval()
+    net = Transformer(style, 17, layers=2, width=64, heads=1, ffn=128).cuda().eval()
+    if style == "msar":
+        for writer in net.writers:
+            for weight in writer.taps:
+                torch.nn.init.normal_(weight, std=0.1)
+        for reader in net.readers:
+            torch.nn.init.normal_(reader.query, std=0.02)
     net.fast = net.amp = True
     direct = Policy(net, family, 2, graph=False)
     captured = Policy(net, family, 2)

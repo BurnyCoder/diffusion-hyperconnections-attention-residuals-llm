@@ -52,10 +52,11 @@ def test_resume_and_integrity(tmp_path):
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA graph gate")
-def test_graph_replay():
+@pytest.mark.parametrize("style", ["hybrid", "msar"])
+def test_graph_replay(style):
     """Replay with changing inputs, AdamW parameters and preallocated additive gradients."""
     torch.manual_seed(31)
-    left, right = [Transformer("hybrid", 17, layers=1, width=64, heads=1, ffn=96).cuda() for _ in range(2)]
+    left, right = [Transformer(style, 17, layers=1, width=64, heads=1, ffn=96).cuda() for _ in range(2)]
     for net in (left, right):
         net.amp = net.fast = True
     run_steps(left, optimizer(left), 16, 1, 4, graph=True)

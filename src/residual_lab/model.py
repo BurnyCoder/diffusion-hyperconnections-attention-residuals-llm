@@ -196,7 +196,7 @@ class Transformer(nn.Module):
         def augment(step, source):
             """Reuse only that writer's committed history in the current document."""
             history = None if cache is None else cache.history[step]
-            return self.writers[step](source, mode, self.block, history, commit, control)
+            return self.writers[step](source, mode, self.block, history, commit, control, fast=self.fast)
 
         completed = [augment(0, h) if multi else h]
         for step in range(2 * self.layers):
@@ -205,7 +205,7 @@ class Transformer(nn.Module):
             if trace is not None and (depth or (multi and step)):
                 trace.setdefault("sources", []).append(len(sources))
             if multi and step:
-                h = self.readers[step - 1](sources, control)
+                h = self.readers[step - 1](sources, control, fast=self.fast)
             elif not multi and self.style != "standard":
                 a = b = None
                 if streams is not None:

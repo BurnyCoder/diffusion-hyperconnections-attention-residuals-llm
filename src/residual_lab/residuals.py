@@ -80,11 +80,21 @@ class Augment(nn.Module):
         super().__init__()
         self.taps = nn.ParameterList([nn.Parameter(torch.zeros(width, 1, k)) for k in (4, 8, 12)])
 
-    def forward(self, raw, mode, block, history=None, commit=False, control="intact"):
+    def forward(self, raw, mode, block, history=None, commit=False, control="intact", fast=False):
         """Left context comes from earlier clean blocks, never a current clean target."""
         batch, time, dim = raw.shape
         if control == "copies":
             return raw.unsqueeze(-2).expand(-1, -1, 4, -1)
+        if fast and raw.is_cuda and block == 16:
+            from .msar_gpu import temporal
+
+            if history is None:
+                return temporal(raw, self.taps, mode == "block")
+            # Only prefix and AR calls carry history. Provisional noisy queries must leave it untouched.
+            padded = torch.cat([history, raw], 1)
+            if commit:
+                history.copy_(padded[:, -11:])
+            return temporal(padded, self.taps, False)[:, -time:].contiguous()
         if mode == "block":
             length = time // 2
             noisy, clean = raw.chunk(2, 1)
@@ -119,9 +129,14 @@ class DepthFusion(nn.Module):
         self.alpha_pre = nn.Parameter(torch.full((1,), 0.01))
         self.bias_pre = nn.Parameter(torch.zeros(4))
 
-    def forward(self, sources, control):
+    def forward(self, sources, control, fast=False):
         """Handle zero fusion norm before rsqrt to avoid infinite derivatives at zero."""
-        values = depth_read(sources, self.query, control == "uniform", eps=1e-6)
+        if fast and self.query.is_cuda and control != "uniform":
+            from .msar_gpu import read_views
+
+            values = read_views(sources, self.query)
+        else:
+            values = depth_read(sources, self.query, control == "uniform", eps=1e-6)
         if control == "average":
             return values.mean(-2)
         flat = values.flatten(-2)
