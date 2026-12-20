@@ -1,12 +1,13 @@
 {
-  "utc": "2026-12-20T20:22:28.122+00:00",
+  "utc": "2026-12-20T22:44:58.745+00:00",
   "browser": "159.0.4402.72",
   "torch": "2.16.0+cu132",
   "prompt": "Lily said, \"Where is my red ball?\"\nTom replied, \"",
   "tolerance": 0.002,
-  "catalogue": "0879676d64d44675cb18fc72614523c4f0c3198a7c8d5f4cc4a05e8f3f5ae33c",
+  "catalogue": "4dd29b266b38adc62928833a68416a06e323edd80079dc4ee61668d8ebf35c82",
   "rows": [
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T01",
       "sha256": "7bfdc56e38f508932fd7e370f3e55ea0a7dbe2f619ee19a940a7def2005340dc",
       "shapes": [
@@ -92,6 +93,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T37",
       "sha256": "0d05f6b842183a212b599d2fdcd5f9e497b7a4a7fc2d7bda38a3dee7b87d35c5",
       "shapes": [
@@ -177,6 +179,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T03",
       "sha256": "69dd344b615e80e6f6f7fb244e9a7f2aac8d32e9c413c88672bde183ee6cc999",
       "shapes": [
@@ -262,6 +265,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T05",
       "sha256": "86fc1874b72846c84ac035b8510120cabb4d6c2db05ba83e5f52446cd3285fc5",
       "shapes": [
@@ -347,6 +351,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T07",
       "sha256": "b3fea78da7fbed528d7d3d1b752a818089316b1ad8912bb0a1759ec58f11c8c0",
       "shapes": [
@@ -432,6 +437,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T09",
       "sha256": "ce1619380590b7cabc61656ffede2eda6d37cf47dce21f157707783ed74050d9",
       "shapes": [
@@ -517,6 +523,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T43",
       "sha256": "32c858fad9519c75d0bbfa378c8c1e1939d0d4b3e43d820142933345c158b28e",
       "shapes": [
@@ -602,6 +609,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T10",
       "sha256": "060be47cf82a14c927975644a54d04705bb089425348997bb16bc44b93574917",
       "shapes": [
@@ -687,6 +695,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T11",
       "sha256": "4bcd987434ca6cca7d79eda47bce62c3adb6ba31b04d7dec8996eff1181984b7",
       "shapes": [
@@ -772,6 +781,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T12",
       "sha256": "e8fe3803c19a3df4f804430fdf9e964236ec44f06dd7692862addd8ffd5f8ebb",
       "shapes": [
@@ -857,6 +867,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T08",
       "sha256": "f28dc6ccbbb020fcaec48777ef050454d00ae61ab981b1d27387119e4d3278fc",
       "shapes": [
@@ -942,6 +953,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T38",
       "sha256": "053f9b38bdc6ef9eb42b70c02eb335d45fa7acc2fe8fd8690570cf288609c0ae",
       "shapes": [
@@ -1027,6 +1039,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T02",
       "sha256": "f3f7981dacb04e4bc914161c42911a131769a29d573d14daad8c29db046d67ab",
       "shapes": [
@@ -1112,6 +1125,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T04",
       "sha256": "5a9186da38a259c9b9cc345a9b22e7ae12e1f863dd9cb64c088f5a0e5b5fb0e9",
       "shapes": [
@@ -1197,6 +1211,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T06",
       "sha256": "0615ba64cd3c8bc321a1cd6673904a29b393d03a02fd2976b0c2ce873976306a",
       "shapes": [
@@ -1282,6 +1297,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T13",
       "sha256": "32a199d9c85c0eecdf16a65aee6c12ee3d9471b419bc04de5f5dd7cfa2ea0c1b",
       "shapes": [
@@ -1367,6 +1383,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T39",
       "sha256": "13b030fdd6fdb9334d737a02fa9dbc5214eebf641dc740fb2e53c8402f143c52",
       "shapes": [
@@ -1452,6 +1469,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T15",
       "sha256": "1cb980861ace0e9b53dc0718235a3e92eb559df88b57ab5a47fc4a1562f9d078",
       "shapes": [
@@ -1537,6 +1555,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T17",
       "sha256": "76fd0dc736fa62fb20efe9eb5e33cebd557899909640970742cbd60617f9384d",
       "shapes": [
@@ -1622,6 +1641,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T19",
       "sha256": "76f19ae7a984f26fbfd454b10c3fff64f8908a77025ded23d983d187954c6c95",
       "shapes": [
@@ -1707,6 +1727,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T21",
       "sha256": "274dbf369e8e5a03e10e63c2a7a88c1b9b34859ae7c0a3f7143b41a2fe6cdb38",
       "shapes": [
@@ -1792,6 +1813,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T44",
       "sha256": "fcad6a331748a7a9148f12e61ff616a2431c87bd881688e16c4a480d3d522705",
       "shapes": [
@@ -1877,6 +1899,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T22",
       "sha256": "dcb93dbc85ddce9e40dddd4fd03119a23d3ec6c37550ad542c07d64e600a7089",
       "shapes": [
@@ -1962,6 +1985,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T23",
       "sha256": "4338d40b1149c364992ebba4f55e2991b3b7dd02e4162abc028f230620b81c7c",
       "shapes": [
@@ -2047,6 +2071,7 @@
       "exact_reply": true
     },
     {
+      "utc": "2026-12-20T20:22:28.122+00:00",
       "id": "T24",
       "sha256": "51d9fa8fefef4d9ad4947210b3a73681c38ca7ec6ae41cc30c48730b1a5c708d",
       "shapes": [
@@ -2128,6 +2153,92 @@
         15,
         5,
         12
+      ],
+      "exact_reply": true
+    },
+    {
+      "utc": "2026-12-20T22:44:49.623+00:00",
+      "id": "T20",
+      "sha256": "7e416cb9580d8530d23de09505dbd0944f2a8fe9e2a6d20e4cea9fd3dbd708b0",
+      "shapes": [
+        16,
+        128
+      ],
+      "rows": 2,
+      "top_matches": 2,
+      "max_abs": 7.62939453125e-06,
+      "ids": [
+        40,
+        857,
+        478,
+        652,
+        11,
+        410,
+        337,
+        614,
+        431,
+        348,
+        570,
+        309,
+        392,
+        311,
+        501,
+        266
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "output": "I don't know, but I will help you find it.\" They looked and",
+      "reference_ids": [
+        40,
+        857,
+        478,
+        652,
+        11,
+        410,
+        337,
+        614,
+        431,
+        348,
+        570,
+        309,
+        392,
+        311,
+        501,
+        266
+      ],
+      "reference_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
       ],
       "exact_reply": true
     }

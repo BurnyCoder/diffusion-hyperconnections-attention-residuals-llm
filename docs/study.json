@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T22:43:07.034+00:00",
+  "utc": "2026-12-20T22:45:01.370+00:00",
   "runs": [
     {
       "order": "1",
@@ -10701,7 +10701,8 @@
       },
       "swap": null,
       "intervention_seconds": 3.8319858000031672,
-      "eval_seconds": null
+      "eval_seconds": null,
+      "replay_exact": true
     },
     {
       "order": "27",
@@ -14703,7 +14704,7 @@
   },
   "highlights": [
     [
-      "2026-12-20 22:43 UTC",
+      "2026-12-20 22:45 UTC",
       "26 of 45 active runs trained, 26 checked, 25 of 45 held-out evaluations complete. Saved 425,984 of 737,280 updates (57.78%). The continuation reuses the first test panels after scores became public."
     ],
     [
@@ -14760,7 +14761,7 @@
     ],
     [
       "Published weights",
-      "Replayed 25 of 26 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 25 of 25 replays."
+      "Replayed 26 of 26 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 26 of 26 replays."
     ],
     [
       "Training overlap",

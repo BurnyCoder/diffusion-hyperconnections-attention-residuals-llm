@@ -274,6 +274,17 @@
       "sha256": "51d9fa8fefef4d9ad4947210b3a73681c38ca7ec6ae41cc30c48730b1a5c708d",
       "bytes": 26183432,
       "parameters": 6542664
+    },
+    {
+      "id": "T20",
+      "family": "ar",
+      "residual": "hybrid",
+      "seed": "29",
+      "steps": 16384,
+      "revision": "40b7644b648e574d0720b9a767d5a1310764ec9c",
+      "sha256": "7e416cb9580d8530d23de09505dbd0944f2a8fe9e2a6d20e4cea9fd3dbd708b0",
+      "bytes": 26202712,
+      "parameters": 6547464
     }
   ],
   "graphs": {

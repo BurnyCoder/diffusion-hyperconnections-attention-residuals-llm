@@ -2,7 +2,7 @@
 
 [Chat with a checkpoint](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html) · [Guide](../docs/chat.md) · [Raw outputs and token IDs](../results/browser-chat.json) · [Verifier](../src/residual_lab/browser_verify.py)
 
-Across checks recorded through 2026-12-20T20:22:28.122+00:00, Chromium 159.0.4402.72 and CPU PyTorch 2.16.0+cu132 agreed on 80 of 80 top-token choices at the inspected positions. The maximum absolute difference between vocabulary scores before softmax was 1.62125e-05 against a tolerance of 0.002. Generated tokens and reveal order agreed on 25 of 25 greedy replies.
+Across checks recorded through 2026-12-20T22:44:58.745+00:00, Chromium 159.0.4402.72 and CPU PyTorch 2.16.0+cu132 agreed on 82 of 82 top-token choices at the inspected positions. The maximum absolute difference between vocabulary scores before softmax was 1.62125e-05 against a tolerance of 0.002. Generated tokens and reveal order agreed on 26 of 26 greedy replies.
 
 The comparison uses a short prompt and a full context for vocabulary scores. It also checks a complete greedy reply to the short prompt. The browser uses its own tokenizer, attention mask and ONNX runtime. The CPU reference uses the original PyTorch network. These checks cover one dialogue prompt and do not establish parity for arbitrary text or estimate model quality.
 
@@ -42,3 +42,4 @@ The output column keeps the model's continuation, including stray punctuation an
 | [T22](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T22) | Block | Standard | 29 | 3/3 | 9.54e-06 | Yes | I don&#x27;t know, Lily. Let&#x27;s look for it.&quot; They looked everywhere |
 | [T23](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T23) | Block | AttnRes | 29 | 3/3 | 9.54e-06 | Yes | I don&#x27;t know, but I can&#x27;t find it.&quot; Lily thought for a |
 | [T24](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T24) | Block | mHC | 29 | 3/3 | 1.14e-05 | Yes | I found it in the park. I found it in the park.&quot; Lily was |
+| [T20](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T20) | AR | Direct hybrid | 29 | 2/2 | 7.63e-06 | Yes | I don&#x27;t know, but I will help you find it.&quot; They looked and |
