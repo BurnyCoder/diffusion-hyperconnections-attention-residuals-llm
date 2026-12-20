@@ -1,6 +1,6 @@
 # Research progress
 
-Snapshot 2026-12-20T01:58:49.542+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T02:00:10.260+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 **2 of 45 trained · 0 evaluated on held-out data.** 43 training runs remain. First unfinished run is T03. Saved updates cover 32,768 of 737,280 (4.44%). The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
@@ -28,7 +28,7 @@ Update time covers synchronized optimizer steps. Active time includes validation
 | Run | Status | Wall h | Active h | Tok/s | GPU % | Peak allocated GiB | Reserved GiB | Device GiB | CPU cores | Peak RSS GiB | Peak °C | Mean W | Controls s | Final eval s |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T01 | trained | 0.872 | 0.796 | 53732 | 92.2 | 1.23 | 1.41 | 4.96 | 0.78 | 1.88 | 75 | 57.8 | 33.4 | — |
-| T37 | trained | 0.673 | 0.669 | 62060 | 93.2 | 0.72 | 0.99 | 4.53 | 0.95 | 1.98 | 76 | 58.4 | — | — |
+| T37 | trained | 0.673 | 0.669 | 62060 | 93.2 | 0.72 | 0.99 | 4.53 | 0.95 | 1.98 | 76 | 58.4 | 15.6 | — |
 | T03 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T05 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T07 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
