@@ -2,15 +2,15 @@
 
 ## Progress and key results
 
-**2026-12-20 10:42 UTC** · 13 of 45 trained, 32 training runs left. Validation checks on frozen weights finished for 13 models. 0 of 45 held-out evaluations complete. Saved updates cover 212,992 of 737,280 (28.89%).
+**2026-12-20 10:44 UTC** · 13 of 45 trained, 32 training runs left. Validation checks on frozen weights finished for 13 models. 0 of 45 held-out evaluations complete. Saved updates cover 213,812 of 737,280 (29.00%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T04 (autoregression, AttnRes, seed 17). Next in order is T06 (autoregression, mHC, seed 17).
+**First unfinished training run** · T04 (autoregression, AttnRes, seed 17) has 820 saved updates. Next in order is T06 (autoregression, mHC, seed 17).
 
 **Last completed training** · T02 (autoregression, Standard, seed 17) reached 1.41181 validation loss and 63.28% token accuracy in 12.5 active minutes. Mean GPU use was 80.6% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.40 GiB and peak process RAM was 1.84 GiB.
 
-**Time and cost** · 9.42 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.498 kWh. Estimated training left is 21.7 h using observed rates and 23.4 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+**Time and cost** · 9.42 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.498 kWh. Estimated training left is 21.7 h using observed rates and 23.3 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
