@@ -141,7 +141,9 @@ def replay(row, evidence, force=False):
     files.extend(f"generation-{e['rule']}-{e['batch']}" for e in evidence["generation"])
     archives = {base: root / (base + ".jsonl.zst") for base in files}
     hashes = {p.name: digest(p) for p in [root / "evaluation.json", *archives.values()]}
-    stamp = dict(corpus=plan["corpus"], scope=SCOPE_HASH, checkpoint=evidence["checkpoint"], archives=hashes)
+    stamp = dict(
+        corpus=plan["corpus"], scope=SCOPE_HASH, checkpoint=evidence["checkpoint"], archives=hashes
+    )
     record = root / "score-check.json"
     if record.exists():
         require(read(record)["inputs"] == stamp, "Changed evaluation archive")

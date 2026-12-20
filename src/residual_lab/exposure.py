@@ -125,7 +125,7 @@ A shared story has the same source row. A matching crop has the same row and sta
 
 {visits}
 
-The checks require retained source IDs in the [training split](https://huggingface.co/datasets/karpathy/tinystories-gpt4-clean/blob/0397e27157956705a0260709da3095bb9c43d6a7/README.md), consistent offsets and in-bounds windows without repetition within a seed. They compare [frozen artifact hashes](../results/data/manifest.json) before loading training coordinates. No held-out tokens enter this audit. The [cross-split screening](../src/residual_lab/overlap.py) addresses a different question.
+The checks require retained source IDs in the [training split](https://huggingface.co/datasets/karpathy/tinystories-gpt4-clean/blob/0397e27157956705a0260709da3095bb9c43d6a7/README.md), consistent offsets and in-bounds windows without repetition within a seed. They compare [frozen artifact hashes](../results/data/manifest.json) before loading training coordinates. The schedule comparison uses only training coordinates. The separate target check below examines held-out endings. The [cross-split screening](../src/residual_lab/overlap.py) compares documents before training.
 
 This descriptive audit was added during training. [Bouthillier et al., Appendix C](https://arxiv.org/pdf/2103.03098#page=15) discuss matching sources of variation across methods. Our [document intervals](preregistration.md#main-hypothesis-and-decision) condition on the trained checkpoints. Their width cannot measure uncertainty across retraining or across new corpus splits.
 

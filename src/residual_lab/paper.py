@@ -323,7 +323,7 @@ def manuscript(data, validation=None, profiles=None):
         findings = "<p>No model outputs are available yet. Training loss, paired story loss, reasoning accuracy, latency and control effects remain unmeasured.</p>"
     check = data["tests"]
     tests = (
-        f"{check['passed']} checks passed, {check['failed']} failed and {check['skipped']} skipped. "
+        f"Training preflight had {check['passed']} checks passed, {check['failed']} failed and {check['skipped']} skipped. "
         f"{link('results/verification.json', 'Test record')}"
         if check
         else "Model verification is pending."
