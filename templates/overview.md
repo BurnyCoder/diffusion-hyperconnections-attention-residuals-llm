@@ -39,6 +39,12 @@ To try a completed checkpoint without rebuilding the corpus, use `uv run python 
 
 [First masked hybrid review](reports/reviews/07-T01.md) · [Public checkpoint replay](results/T01/hub-replay.json) · [Download T01](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T01)
 
+### How does the story end?
+
+The [interactive reader](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#stories) shows the first 16 validation stories in their original order for every completed checkpoint. Select a model and a token to compare its prediction with the original. The free continuation shows what the model wrote on its own. The colored squares show a separate test where the model sees the real continuation one token at a time. [Raw examples and scores](reports/validation.md)
+
+![Sampled continuations and teacher-forced predictions on the first shared story](docs/figures/stories.png)
+
 ## How the experiment works
 
 [MDLM](https://arxiv.org/abs/2406.07524) denoises missing tokens with a bidirectional Transformer. [Block diffusion](https://arxiv.org/abs/2503.09573) works through neighboring groups of 16 tokens, conditioning each group on earlier clean groups. The autoregressive (AR) control predicts the next token from a causal prefix. We train all three from scratch. [The discrete mask objective](https://arxiv.org/pdf/2409.02908v6#page=4) averages within each positive mask count. [DUEL](https://arxiv.org/abs/2603.01367) justifies the common likelihood under the stated left-to-right reveal rule. Parallel decoding gets a separate score.

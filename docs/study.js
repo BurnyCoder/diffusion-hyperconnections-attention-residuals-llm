@@ -104,6 +104,8 @@ function showActivity(local,current,step){
   for(const [op,value] of controls){
     const entry=node("span",names[op]);
     entry.append(node("b",(value>0?"+":"")+num(value,5)));
+    const interval=cases?.intervals?.[current.id]?.[op];
+    if(interval)entry.append(node("small","95% interval "+interval.ci.map(x=>num(x,5)).join(" to ")+" · "+interval.n+" stories"));
     byId("comparisons").append(entry);
   }
 }
@@ -114,21 +116,28 @@ async function showCombinations(){
   byId("combinationTitle").textContent=matrix.title;
   byId("prior").textContent=matrix.lead;
   byId("key").textContent=matrix.key;
-  byId("limits").textContent=matrix.limit+" Select a run to inspect its training record.";
+  byId("limits").textContent=matrix.limit+" Under each run, the final validation loss is in nats per token. A dash means pending. Select a run to inspect its training record.";
   byId("notes").href=data.repo+"/blob/main/reports/combinations.md";
   for(const row of matrix.rows){
     const r=node("tr",null,row.flags.every(Boolean)?"active":"");
     for(const present of row.flags)r.append(node("td",present?"Yes":"No",present?"yes":"no"));
     const ref=node("a",row.credit+" ↗"),claim=node("td",row.claim+" "),runs=node("td");
     ref.href=row.url;claim.append(ref);
-    for(const id of row.ids)runs.append(openRun(id));
+    for(const id of row.ids){
+      const box=node("span",null,"runEvidence"),score=node("small");
+      score.dataset.score=id;
+      box.append(openRun(id),score);
+      runs.append(box);
+    }
     r.append(node("td",row.name),claim,runs);
     byId("evidence").append(r);
   }
+  updateEvidence();
 }
 function render(){
   const current=data.runs.find(r=>r.id===byId("choose").value)||data.runs[0];
   const local=live?.run===current.id?live:null;
+  updateEvidence();
   const panels=local?.panels||current.validation,latest=panels.at(-1),metric=byId("metric").value;
   const step=local?.step??current.step,stage=local?.phase||current.stage;
   const sensor=local?.latest?.sensors;
@@ -188,6 +197,7 @@ async function load(){
   byId("follow").onclick=()=>{manual=false;if(live)byId("choose").value=live.run;render()};
   design();access();render();
   showCombinations().catch(error=>{byId("prior").textContent=error.message});
+  await loadExamples();
   window.addEventListener("resize",render);
   if(["localhost","127.0.0.1"].includes(location.hostname)&&location.search!=="?snapshot"){
     async function poll(){
@@ -196,7 +206,10 @@ async function load(){
         if(resp.ok){
           const update=await resp.json();
           if(update?.run){live=update;if(!manual)byId("choose").value=live.run}
-          data=await (await fetch("study.json",{cache:"no-store"})).json();render();
+          const previous=data.utc;
+          data=await (await fetch("study.json",{cache:"no-store"})).json();
+          if(previous!==data.utc||Object.keys(cases?.outputs||{}).length!==data.trained)await loadExamples();
+          render();
         }
       }catch{byId("clock").textContent="Connection interrupted · showing last reading"}
     }
