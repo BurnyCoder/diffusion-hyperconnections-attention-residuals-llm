@@ -1,6 +1,6 @@
 # Time and GPU energy
 
-Snapshot 2026-12-20T20:04:00.601+00:00. The [ordered matrix](../README.md#ordered-run-matrix) retains every original job. The [scope amendment](amendments.md#evaluation-after-t24) postpones later training. Denominators, remaining time and energy here exclude postponed jobs. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
+Snapshot 2026-12-20T20:05:18.220+00:00. The [ordered matrix](../README.md#ordered-run-matrix) retains every original job. The [scope amendment](amendments.md#evaluation-after-t24) postpones later training. Denominators, remaining time and energy here exclude postponed jobs. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
 
 ### Remaining training by seed
 
