@@ -2,7 +2,7 @@
 
 Status **partial**. [Machine record](../../../results/T01/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
-Validation loss changed by -6.13064 nats per token from initialization to update 9,012. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+Validation loss changed by -6.16440 nats per token from initialization to update 9,831. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
 The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
@@ -20,6 +20,7 @@ The microbatch contains 16 windows, accumulated 4 times. A shared learning rate 
 | 7373 | 2.29515 | 9.926 | 47.5% | 21.26 |
 | 8192 | 2.24482 | 9.439 | 48.2% | 23.59 |
 | 9012 | 2.20761 | 9.094 | 48.7% | 25.91 |
+| 9831 | 2.17385 | 8.792 | 49.3% | 28.24 |
 
 ## Validation example
 
@@ -29,7 +30,7 @@ The generated continuation is sampled without reference answers. Its tokens can 
 One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.
 In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
 
-**Sample**  drum again. From that day on, Tim and the bird played together, and they both laughed and had fun. And they played together for the band, laughing
+**Sample**  drum every day. He forgot the language and played with his toys, and they both laughed and had fun. And not that day on, Tim became a
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 

@@ -33,9 +33,11 @@ Compare numbers only within a source and metric. The earlier losses come from di
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), run `uv sync` from the repository root and copy `.env.example` to `.env` with local storage paths. Use `uv run python -m residual_lab.corpus` for the pinned files, screening, tokenizer and per-seed crop manifests. Raw text and arrays stay local. The [data protocol](reports/preregistration.md#data-boundaries) explains the protected splits. Run `uv run pytest tests/test_data.py` for offline fixtures.
 
+To try a completed checkpoint without rebuilding the corpus, use `uv run python -m residual_lab.reproduce T01 --hub` after T01 has been published. The [replay guide](docs/guide.md#replay-a-published-checkpoint) also covers custom story prompts and the CPU reference.
+
 ## Current evidence
 
-**0 of 45 trained · 0 evaluated on held-out data.** 45 training runs remain. First unfinished run is T01. Saved updates cover 9,012 of 737,280 (1.22%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
+**0 of 45 trained · 0 evaluated on held-out data.** 45 training runs remain. First unfinished run is T01. Saved updates cover 9,831 of 737,280 (1.33%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -47,7 +49,7 @@ The primary comparison is unresolved. It requires masked and autoregressive stan
 
 | Model | Seed | Family | Residuals | Update | Val. NLL ↓ | Val. acc. ↑ | Test NLL ↓ | Web NLL ↓ | Recall pair ↑ | Deduction pair ↑ | Source tok/s | Peak GiB |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 17 | Masked | Direct hybrid | 9012 | 2.2076 | 48.7% | — | — | — | — | — | — |
+| T01 | 17 | Masked | Direct hybrid | 9831 | 2.1739 | 49.3% | — | — | — | — | — | — |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -120,7 +122,7 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
 
 | Order | Run | Seed | Family | Residuals | Status | Train min est. | Eval min est. | Total min / h est. | Batch | VRAM GiB est. | Extras | Train h observed¹ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | T01 | 17 | Masked | Direct hybrid | partial | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.43 |
+| 1 | T01 | 17 | Masked | Direct hybrid | partial | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.47 |
 | 2 | T37 | 17 | Masked | MSAR | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
 | 3 | T03 | 17 | Masked | Standard | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
 | 4 | T05 | 17 | Masked | AttnRes | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |

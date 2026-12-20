@@ -2,4 +2,4 @@
 
 [Earlier work](../literature-review.md) establishes the residual mechanisms individually. The [design review](../reviews/01-design.md) identifies hidden-state leakage and conditional uncertainty. The local trainer needs the [pre-1.0 Tokenizers API](https://github.com/huggingface/tokenizers/issues/2526) and explicit UTF-8 bytes for comparison hashes. The tokenizer uses the referenced release in the lock file.
 
-- [T01](T01/learnings.md) · Validation loss changed by -6.13064 nats per token from initialization to update 9,012. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+- [T01](T01/learnings.md) · Validation loss changed by -6.16440 nats per token from initialization to update 9,831. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
