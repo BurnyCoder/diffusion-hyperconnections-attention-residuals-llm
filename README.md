@@ -33,7 +33,9 @@ Compare numbers only within a source and metric. The earlier losses come from di
 
 The [first masked hybrid](reports/reviews/07-T01.md) learned to continue stories. With its weights frozen, removing either the stream read or the depth read made the original continuations less likely. Replacing the learned depth weights with an equal average hurt more than removing the depth read. In a separate task, matching the average read weights to visible and masked tokens gave lower reconstruction loss than swapping them.
 
-These are interventions on one trained network. We need the separately trained models to tell whether adding these paths helps. The [numerical audit](reports/reviews/09-finite-normalization.md) also found that the registered mixing procedure leaves measurable column-sum errors.
+These are interventions on one trained network. The [numerical audit](reports/reviews/09-finite-normalization.md) also found that the registered mixing procedure leaves measurable column-sum errors.
+
+In the [first matched training comparison](reports/reviews/11-T03.md), the hybrid assigned more probability to the actual story continuations than the standard masked model. Standard residuals trained faster and used less GPU memory. The [first MSAR checkpoint](reports/reviews/10-T37.md) had slightly lower loss than the hybrid, with a paired interval that includes zero. These observations concern validation on the first seed. Neither comparison establishes that the hybrid needs both paths or that diffusion benefits more than autoregression.
 
 ![T01 continuation and reconstruction loss changes with paired 95% document intervals](docs/figures/interventions-T01.svg)
 
@@ -58,6 +60,10 @@ Each row compares the same validation stories, seed and number of training updat
 | Seed | Objective | Standard | mHC | AttnRes | Direct hybrid | MSAR | Standard − hybrid | Hybrid − MSAR |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 17 | Masked | 2.03888 | — | — | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
+
+[Plot the paired differences](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#effects) · [Seed estimates and 95% document intervals](reports/validation-effects.md) · [First matched review](reports/reviews/10-T37.md)
+
+![Masked diffusion validation comparisons with matched seeds and paired document intervals](docs/figures/effects.png)
 
 [Same prompt across checkpoints](reports/validation.md) · [Intervention effects and intervals](reports/interventions.md) · [Held-out scores, paired effects, reasoning and generation](reports/endpoints.md)
 

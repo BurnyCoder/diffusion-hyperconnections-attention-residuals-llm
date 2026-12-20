@@ -1,0 +1,33 @@
+/* Match the page's zero reference and exact values at all sizes. The row text is the plot alternative. */
+#effects a{color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#effectRows{border:1px solid var(--line);border-radius:13px;background:#fff;overflow:hidden}
+#effectRows>p{padding:0 20px;color:var(--muted)}
+#effectGuide{max-width:890px}
+.pairedRow{display:grid;grid-template-columns: minmax(210px,1fr) minmax(200px,1.3fr) minmax(260px,1fr);align-items:center;gap:3%;padding:16px 21px}
+.pairedRow+.pairedRow{border-top:1px solid var(--line)}
+.pairedRow p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.pairedAxis{color:#375657;background:#e8f2ee;padding-block:10px;font:600 12px/1.5 var(--mono)}
+.pairedTicks{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.estimate{display:grid;gap:3px;font:13px/1.5 var(--mono)}
+.estimate strong{font-size:16px;color:var(--teal)}
+.estimate small{font-size:11.5px;color:var(--muted)}
+.intervalPlot{height:44px;position:relative;background:linear-gradient(to right,#f7f5fb 50%,#f0f8f6 50%);border-radius:4px}
+.intervalPlot:before{content:"";position:absolute;left:50%;height:100%;border-left:1px dashed #476363}
+.pairedRange{position:absolute;height:3px;top:calc(50% - 1.5px);background:#305660}
+.pairedRange:before,.pairedRange:after{content:"";position:absolute;top:-5px;height:13px;width:2px;background:#305660}
+.pairedRange:after{right:0}
+.pairedMean{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;background:var(--teal);border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px var(--teal)}
+@media(max-width:900px){
+ .pairedRow{grid-template-columns:1fr;gap:12px;padding:17px}
+ .pairedAxis{padding:10px 17px}
+ .pairedAxis>span:first-child{display:none}
+ .pairedAxis>span:last-child{grid-row:1;text-align:center}
+ .intervalPlot{height:36px}
+ .estimate{display:flex;flex-wrap:wrap;align-items:center;gap:3px 14px}
+ .estimate small{flex-basis:100%}
+}
+@media(max-width:400px){
+ .pairedRow{padding:12px}
+ .pairedTicks{font-size:11px}
+ #effects .selectors{flex-wrap:wrap}
+}

@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How layers remember · Hypercurious Lab</title>
 <meta name="description" content="Compare residual architectures in masked diffusion, block diffusion and autoregressive language models.">
-<link href="study.css" rel="stylesheet"><link href="examples.css" rel="stylesheet">
-<script src="examples.js" defer></script><script src="study.js" defer></script></head>
+<link href="study.css" rel="stylesheet"><link href="examples.css" rel="stylesheet"><link href="effects.css" rel="stylesheet">
+<script src="examples.js" defer></script><script src="effects.js" defer></script><script src="study.js" defer></script></head>
 <body>
 <header><nav><a class="brand" href="#top"><span class="mark" aria-hidden="true">⌁</span> Hypercurious Lab</a>
 <div class="links"><a href="#design">Design</a><a href="#combinations">All eight</a><a href="#monitor">Training</a><a href="#stories">Stories</a><a href="#runs">Matrix</a>
@@ -26,7 +26,18 @@
 <p id="prior"></p><p id="key"></p>
 <div class="table"><table><thead><tr><th scope="col">Diffusion</th><th scope="col">mHC</th><th scope="col">AttnRes</th><th scope="col">Architecture</th><th scope="col">Earlier evidence · lower loss is better</th><th scope="col">Our runs</th></tr></thead><tbody id="evidence"></tbody></table></div>
 <p id="limits" class="note"></p>
-<a id="notes" href="#">Read the source comparisons ↗</a></section>
+<a id="notes" href="#">Read the source comparisons ↗</a> &nbsp; <a href="#effects">Compare our checkpoints ↓</a></section>
+<section class="band" id="effects" aria-labelledby="effectTitle">
+<div class="split"><div><div class="eyebrow">Matched checkpoints &nbsp; / &nbsp; Loss differences</div>
+<h2 id="effectTitle">Which design helps?</h2></div>
+<div class="selectors">
+<label>Panel <select id="effectPanel"><option value="validation">Story validation</option><option value="test">Story test</option><option value="transfer">FineWeb-Edu</option><option value="transfer_ascii">FineWeb-Edu · ASCII</option></select></label>
+<label>Compare <select id="effectGroup"><option value="masked">Masked diffusion</option><option value="block">Block diffusion</option><option value="ar">Autoregressive</option><option value="across">Across objectives</option></select></label>
+</div></div>
+<p id="effectGuide"></p>
+<div id="effectRows" aria-live="polite"></div>
+<p class="note" id="effectCaption"></p>
+<a id="effectSource" href="#">Read all paired estimates ↗</a></section>
 <section class="band" id="monitor"><div class="split"><div><div class="eyebrow">02 &nbsp; / &nbsp; Checkpoints</div><h2>Training record</h2></div>
 <div class="selectors"><label>Run <select id="choose"></select></label><label>Metric <select id="metric"><option value="nll">Validation loss</option><option value="accuracy">Token accuracy</option><option value="speed">Recent tokens / s</option><option value="objective">Recent train loss</option></select></label></div></div>
 <div class="split"><p id="phase" role="status"></p><button id="follow" hidden>Follow active run</button></div>

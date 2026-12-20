@@ -5,7 +5,7 @@ from datetime import datetime
 from statistics import mean
 
 from .art import LABELS, figures
-from .context import RESULTS, ROOT, RUNS, STUDY, now, read, write
+from .context import RESULTS, ROOT, RUNS, STUDY, now, read
 
 REPORTS = ROOT / "reports"
 REPO = "https://github.com/" + STUDY["github"]
@@ -392,7 +392,6 @@ def generate():
     publish_endpoints(data)
     publish_structure()
     figures(data)
-    write(ROOT / "docs/study.json", data)
     records(data)
     render(data)
     short = status(data)
@@ -404,6 +403,10 @@ def generate():
 [Interactive explorer]({PAGES}) · [Paper](reports/paper.pdf) · [All experiments](reports/experiments/experiments.md) · [Data inventory](results/data/manifest.json)
 
 {validation_table(data)}
+
+[Plot the paired differences]({PAGES}#effects) · [Seed estimates and 95% document intervals](reports/validation-effects.md) · [First matched review](reports/reviews/10-T37.md)
+
+![Masked diffusion validation comparisons with matched seeds and paired document intervals](docs/figures/effects.png)
 
 [Same prompt across checkpoints](reports/validation.md) · [Intervention effects and intervals](reports/interventions.md) · [Held-out scores, paired effects, reasoning and generation](reports/endpoints.md)
 

@@ -9,7 +9,7 @@ from collections import deque
 import numpy as np
 import pytest
 
-from residual_lab.context import RESULTS, RUNS, STUDY, digest, read
+from residual_lab.context import RESULTS, ROOT, RUNS, STUDY, digest, read
 from residual_lab.integrity import records
 from residual_lab.numeric_checks import check_interval
 
@@ -61,6 +61,11 @@ def test_released_validation_table():
     """Recover every available seed, mean, spread and paired interval from the archived token scores."""
     report = read(RESULTS / "validation-effects.json")
     assert report["split"] == "validation"
+    # The browser must use the same paired intervals as the audited paper inputs.
+    snapshot = read(ROOT / "docs/study.json")
+    assert snapshot["updates"] == report["updates"]
+    assert snapshot["validation_effects"] == report["effects"]
+    assert "validation" not in snapshot["analysis"]
     observed = report["effects"].copy()
     for name, changes in differences(released_vectors(report)).items():
         available = np.isfinite(changes).all(axis=1)
