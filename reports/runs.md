@@ -2,25 +2,25 @@
 
 ## Progress and key results
 
-**2026-12-20 20:12 UTC** · 25 of 25 active runs trained, 25 checked, 1 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
+**2026-12-20 20:16 UTC** · 25 of 25 active runs trained, 25 checked, 2 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
-**Latest held-out scores** · T01 (masked diffusion, Direct hybrid, seed 17) reached 2.03590 nats per token on TinyStories and 6.27314 on FineWeb-Edu. Both answers were correct for 54.7% of recall pairs and 36.7% of deduction pairs.
+**Latest held-out scores** · T37 (masked diffusion, MSAR, seed 17) reached 2.02860 nats per token on TinyStories and 6.38629 on FineWeb-Edu. Both answers were correct for 71.1% of recall pairs and 43.4% of deduction pairs.
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
 **Published weights** · Replayed 25 of 25 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 25 of 25 replays.
 
-**First pending evaluation** · T37 (masked diffusion, MSAR, seed 17). 24 evaluations left.
+**First pending evaluation** · T03 (masked diffusion, Standard, seed 17). 23 evaluations left.
 
 **Last completed training** · T24 (block diffusion, mHC, seed 29) reached 1.80014 validation loss and 55.93% token accuracy in 65.7 active minutes. Updates averaged 94.8% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM.
 
 **Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh.
 
-**Held-out timing** · Completed evaluations took 2.9 min excluding gaps. About 1572.9 min of evaluation remain using matched times for 1 of 24 jobs and planned minutes for the rest.
+**Held-out timing** · Completed evaluations took 5.1 min excluding gaps. About 1445.1 min of evaluation remain using matched times for 2 of 23 jobs and planned minutes for the rest. Including typical gaps gives 26.06 h from the next start.
 
-**Time remaining** · Held-out evaluation has a separate 27.2 h allowance. Final review and publication take additional time.
+**Time remaining** · Held-out evaluation has a separate 26.2 h allowance. Final review and publication take additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -42,11 +42,21 @@
 
 [Progress and hardware](progress.md) · [Model sizes](parameters.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md) · [Evaluation amendment](amendments.md)
 
+### Held-out gains by objective
+
+Values are mean held-out loss differences in nats per token. Parentheses count matched training seeds. Positive differences favor the second design. B is standard, M is mHC, A is AttnRes and J is the hybrid. S is the joint gain minus the sum of the two separate gains. The ASCII subset reuses web documents. Dashes mark missing comparisons. [Per-seed effects, 95% document intervals and controls](endpoints.md)
+
+| Panel | Objective | B − J | M − J | A − J | S | J − MSAR | A − MSAR |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TinyStories | Masked | — | — | — | — | +0.00730 (1) | — |
+| FineWeb-Edu | Masked | — | — | — | — | −0.11315 (1) | — |
+| FineWeb-Edu · ASCII | Masked | — | — | — | — | −0.06887 (1) | — |
+
 ### Remaining training by seed
 
 | Seed | Trained | Tested | Postponed | Saved updates | Train min left | Training h left |
 | --- | --- | --- | --- | --- | --- | --- |
-| 17 | 15/15 | 1/15 | 0 | 245,760 | 0.0 | 0.00 |
+| 17 | 15/15 | 2/15 | 0 | 245,760 | 0.0 | 0.00 |
 | 29 | 10/10 | 0/10 | 5 | 163,840 | 0.0 | 0.00 |
 | 43 | — | — | 15 | 0 | 0.0 | 0.00 |
 
