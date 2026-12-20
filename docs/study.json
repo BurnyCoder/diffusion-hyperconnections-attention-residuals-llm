@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T20:44:57.962+00:00",
+  "utc": "2026-12-20T20:47:12.309+00:00",
   "runs": [
     {
       "order": "1",
@@ -4129,7 +4129,7 @@
       "accumulation": "4",
       "vram_gib": "3.00",
       "extras": "U I D",
-      "stage": "trained",
+      "stage": "evaluated",
       "step": 16384,
       "parameters": 6547464,
       "projected_min": 45.37472887441516,
@@ -4501,10 +4501,10 @@
           "elapsed": 2796.7097332999983
         }
       ],
-      "test": null,
-      "web": null,
-      "recall": null,
-      "deduction": null,
+      "test": 1.4348205444113917,
+      "web": 5.776628004200202,
+      "recall": 0.60546875,
+      "deduction": 0.4140625,
       "tps": 51951.823419492066,
       "gpu": 86.70441590114557,
       "cpu": 0.7814287512373107,
@@ -4527,7 +4527,8 @@
       },
       "swap": null,
       "intervention_seconds": 3.853898300003493,
-      "eval_seconds": null,
+      "eval_seconds": 44.9906570000021,
+      "eval_started": "2026-12-20T20:46:20.797+00:00",
       "replay_exact": true
     },
     {
@@ -11165,7 +11166,7 @@
     "mhc": 6542664
   },
   "trained": 25,
-  "evaluated": 10,
+  "evaluated": 11,
   "updates": 16384,
   "repo": "https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm",
   "collection": "https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2",
@@ -11790,7 +11791,7 @@
       }
     }
   },
-  "current": "T12",
+  "current": "T08",
   "pending": null,
   "plan": {
     "utc": "2026-12-20T00:16:08.038+00:00",
@@ -12461,6 +12462,14 @@
       "removed": 0.0,
       "speed": 3.2872798756641513,
       "penalty": 0.9046140708573076
+    },
+    {
+      "id": "T08",
+      "recall": 0.60546875,
+      "location": 0.78125,
+      "container": 0.046875,
+      "coin": 0.2109375,
+      "removed": 0.0
     }
   ],
   "budget": {
@@ -12478,7 +12487,7 @@
     "block_multiplier": 1.9268246415689558,
     "matched_designs": 5,
     "pilot_fallback": 0.0,
-    "evaluation": 15.0,
+    "evaluation": 14.666666666666666,
     "observed": 25,
     "watt_hours": {
       "T01": 40.12351918415948,
@@ -12539,8 +12548,8 @@
     "median_gap": 2.8728083333333334,
     "queue_hours": 0,
     "evaluation_timing": {
-      "measured_min": 18.589393353333435,
-      "pending": 15,
+      "measured_min": 19.3392376366668,
+      "pending": 14,
       "matched_min": {
         "T13": 2.9371768733333736,
         "T39": 2.2087681066666844,
@@ -12553,9 +12562,9 @@
         "T23": 1.4181612516666064,
         "T24": 1.7998548916667156
       },
-      "fallback_min": 100.0,
-      "median_gap_min": 0.8953531316666494,
-      "queue_min": 131.12433719666652
+      "fallback_min": 80.0,
+      "median_gap_min": 0.897684179166649,
+      "queue_min": 110.25928768249987
     }
   },
   "coverage": {
@@ -12572,7 +12581,7 @@
       [
         "17",
         "15/15",
-        "10/15",
+        "11/15",
         "0",
         "245,760",
         "0.0",
@@ -13111,16 +13120,29 @@
         "1.89",
         "22.69",
         "0.5566"
+      ],
+      [
+        "T08",
+        "0.75",
+        "23.83",
+        "88.7",
+        "0.037",
+        "0.191",
+        "2.78",
+        "0.91",
+        "1.60",
+        "22.44",
+        "0.1821"
       ]
     ],
     "note": "Eval min covers evaluation after loading weights. Gen s counts only synchronized generation batches, excluding warmups. GPU use and CPU cores are batch-duration-weighted sensor readings. Memory is in GiB. VRAM and Reserved are PyTorch peaks since the start of warmups. Device, process RSS and system RAM are sampled maxima. GPU Wh estimates whole-device energy during timed generation only. The estimates exclude scoring and setup times. The sensors can also reflect other processes and activity immediately before each batch. Diffusion runs time three reveal rules and AR times only one. Compare speeds at the same rule and batch size.",
-    "wh": 5.943641434419337,
-    "seconds": 592.4573257004522
+    "wh": 6.125718860655999,
+    "seconds": 616.2920407003257
   },
   "highlights": [
     [
-      "2026-12-20 20:44 UTC",
-      "25 of 25 active runs trained, 25 checked, 10 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
+      "2026-12-20 20:47 UTC",
+      "25 of 25 active runs trained, 25 checked, 11 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
     ],
     [
       "Held-out question",
@@ -13144,7 +13166,7 @@
     ],
     [
       "Test · Fact changes",
-      "Across 10 evaluated models, both answers were correct for 54.3% to 72.7% of recall pairs. On two-fact questions, models scored 57.8% to 83.6% when just one candidate location appeared and 1.6% to 4.7% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability."
+      "Across 11 evaluated models, both answers were correct for 54.3% to 72.7% of recall pairs. On two-fact questions, models scored 57.8% to 83.6% when just one candidate location appeared and 1.6% to 4.7% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability."
     ],
     [
       "Test · Faster generation",
@@ -13152,7 +13174,7 @@
     ],
     [
       "Latest held-out scores",
-      "T12 (block diffusion, mHC, seed 17) reached 1.83031 nats per token on TinyStories and 6.10650 on FineWeb-Edu. Both answers were correct for 72.7% of recall pairs and 37.1% of deduction pairs."
+      "T08 (autoregression, Direct hybrid, seed 17) reached 1.43482 nats per token on TinyStories and 5.77663 on FineWeb-Edu. Both answers were correct for 60.5% of recall pairs and 41.4% of deduction pairs."
     ],
     [
       "What we see on validation",
@@ -13164,7 +13186,7 @@
     ],
     [
       "First pending evaluation",
-      "T08 (autoregression, Direct hybrid, seed 17). 15 evaluations left."
+      "T38 (autoregression, MSAR, seed 17). 14 evaluations left."
     ],
     [
       "Last completed training",
@@ -13172,15 +13194,15 @@
     ],
     [
       "Time and cost",
-      "17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Timed generation took 9.87 min within the evaluations and used an estimated 5.94 GPU Wh. This excludes scoring and warmups."
+      "17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh. Timed generation took 10.27 min within the evaluations and used an estimated 6.13 GPU Wh. This excludes scoring and warmups."
     ],
     [
       "Held-out timing",
-      "Completed evaluations took 18.6 min excluding gaps. About 118.6 min of evaluation remain using matched times for 10 of 15 jobs and planned minutes for the rest. Including typical gaps gives 2.19 h from the next start."
+      "Completed evaluations took 19.3 min excluding gaps. About 98.6 min of evaluation remain using matched times for 10 of 14 jobs and planned minutes for the rest. Including typical gaps gives 1.84 h from the next start."
     ],
     [
       "Time remaining",
-      "Held-out evaluation has a separate 15.0 h allowance. Final review and publication take additional time."
+      "Held-out evaluation has a separate 14.7 h allowance. Final review and publication take additional time."
     ],
     [
       "How to read validation",
