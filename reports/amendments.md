@@ -2,6 +2,12 @@
 
 Record date, stage, changed rule, reason, data already accessed and affected jobs. The initial register is [preregistration.md](preregistration.md). No amendments at registration.
 
+## 20 December 2026 · Single-method comparisons on validation
+
+The [source comparison](combinations.md) asks what each method adds to standard residuals. The registered contrasts cover the hybrid's gain, its comparison with each component and the interaction. They do not directly tabulate the gain from adding each component alone. Final validation scores from T01, T37, T03 and T05 were already visible and T07 was training when this addition was specified. The story test, transfer and reasoning outcomes were still sealed.
+
+As a descriptive addition, show standard loss minus the loss of each of mHC, Block AttnRes and MSAR. Use all training objectives, available matched seeds and the same final validation windows and paired bootstrap. Retain all signs. Treat these extra rows as exploratory. Leave the held-out analysis, training decisions and thresholds unchanged.
+
 ## 20 December 2026 · Matched validation summaries
 
 The first masked hybrid and part of the first masked MSAR trajectory were visible when these extra displays were specified. No second final checkpoint or held-out model scores existed. This is a descriptive addition after registration. It does not change run order, training duration, checkpoint selection or any test decision.

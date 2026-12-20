@@ -75,6 +75,7 @@ Each row compares the same validation stories, seed and number of training updat
 | T37 | 17 | Masked | MSAR | 16384 | 1.9926 | 52.9% | — | — | — | — | 62060 | 0.72 |
 | T03 | 17 | Masked | Standard | 16384 | 2.0389 | 52.3% | — | — | — | — | 197146 | 0.40 |
 | T05 | 17 | Masked | AttnRes | 16384 | 2.0179 | 52.0% | — | — | — | — | 101975 | 0.72 |
+| T07 | 17 | Masked | mHC | 0 | 8.3383 | 0.0% | — | — | — | — | — | — |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -162,7 +163,7 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
 | 2 | T37 | 17 | Masked | MSAR | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | 0.67 |
 | 3 | T03 | 17 | Masked | Standard | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | 0.22 |
 | 4 | T05 | 17 | Masked | AttnRes | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | 0.42 |
-| 5 | T07 | 17 | Masked | mHC | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — |
+| 5 | T07 | 17 | Masked | mHC | partial | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | 0.00 |
 | 6 | T09 | 17 | Block | Direct hybrid | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
 | 7 | T43 | 17 | Block | MSAR | planned | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
 | 8 | T10 | 17 | Block | Standard | planned | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
