@@ -156,7 +156,8 @@ def render(data):
                 name = page.locator("#model" + side).input_value()
                 if name:
                     row = next(r for r in data["runs"] if r["id"] == name)
-                    assert f"{row['parameters']:,} parameters" in page.locator("#answer" + side).inner_text()
+                    answer = page.locator("#answer" + side).inner_text()
+                    assert f"{row['parameters']:,} parameters" in answer
             page.locator("#stories").screenshot(path=FIGURES / "stories.png")
             page.select_option("#storyIndex", "15")
             page.locator("#strips button").nth(31).click()
@@ -167,10 +168,15 @@ def render(data):
         page.select_option("#family", "block")
         page.locator("#tokens button").nth(9).click()
         assert page.locator("#tokens button").count() == 32
-        for design, size in data["sizes"].items():
+        # Await each diagram before navigating away, keeping MSAR selected for the phone preview.
+        # https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/decode
+        route = page.locator("#route")
+        for design in sorted(data["sizes"], key=lambda name: name == "msar"):
             page.select_option("#style", design)
+            route.evaluate("image => image.decode()")
+            assert route.get_attribute("src") == f"figures/{design}.svg"
+            size = data["sizes"][design]
             assert f"{size:,} parameters" in page.locator("#explain").inner_text()
-        page.select_option("#style", "msar")
         page.select_option("#seed", "17")
         assert page.locator("#rows tr").count() == 15
         for width in (560, 320, 390):

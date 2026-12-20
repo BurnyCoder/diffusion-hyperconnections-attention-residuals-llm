@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T09:49:58.913+00:00",
+  "utc": "2026-12-20T09:53:43.900+00:00",
   "runs": [
     {
       "order": "1",
@@ -4489,10 +4489,10 @@
       "vram_gib": "4.50",
       "extras": "U X",
       "stage": "partial",
-      "step": 820,
+      "step": 2458,
       "parameters": null,
       "projected_min": 45.37472887441516,
-      "hours": 0.03153447519444348,
+      "hours": 0.0930960007222206,
       "wall_hours": null,
       "validation": [
         {
@@ -4510,9 +4510,27 @@
           "nll": 2.7244530065705277,
           "ppl": 15.24807105064111,
           "accuracy": 0.44140625,
+          "seconds": 0.2140408999985084,
+          "elapsed": 113.52125709999382
+        },
+        {
+          "step": 1639,
+          "utc": "2026-12-20T09:51:34.021+00:00",
+          "nll": 2.0694481855327194,
+          "ppl": 7.920451292131693,
+          "accuracy": 0.522216796875,
+          "seconds": 0.23974290000478504,
+          "elapsed": 224.29361309999513
+        },
+        {
+          "step": 2458,
+          "utc": "2026-12-20T09:53:24.870+00:00",
+          "nll": 1.8746819106516348,
+          "ppl": 6.518745247081301,
+          "accuracy": 0.549560546875,
           "example": {
             "kind": "validation",
-            "utc": "2026-12-20T09:49:43.229+00:00",
+            "utc": "2026-12-20T09:53:24.851+00:00",
             "prompt": " the drum. He played it every day, and everyone liked to listen.\nOne day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.\nIn the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his",
             "prompt_ids": [
               261,
@@ -4612,40 +4630,40 @@
               473,
               340
             ],
-            "output": "le again. From that day on, Tim and the bird played together, and they both laughed and had fun. And not to be relaxing, the bird",
+            "output": "le knowing even more. The bird could not listen and sometimes talk, and Tim knew he could join. From that day, Tim and the bird became best",
             "output_ids": [
               302,
-              597,
+              652,
+              298,
+              866,
+              670,
+              13,
+              284,
+              417,
+              465,
+              363,
+              982,
+              266,
+              1478,
+              1161,
+              11,
+              266,
+              341,
+              671,
+              285,
+              465,
+              1471,
               13,
               931,
               381,
               326,
-              353,
               11,
               341,
               266,
               261,
               417,
-              473,
-              455,
-              11,
-              266,
-              361,
-              716,
-              697,
-              266,
-              364,
-              442,
-              13,
-              713,
-              363,
-              265,
-              321,
-              3311,
-              298,
-              11,
-              261,
-              417
+              687,
+              683
             ],
             "reference": " drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played",
             "reference_ids": [
@@ -4683,8 +4701,8 @@
               473
             ]
           },
-          "seconds": 0.2140408999985084,
-          "elapsed": 113.52125709999382
+          "seconds": 0.2160172000003513,
+          "elapsed": 335.1424993999972
         }
       ],
       "test": null,
@@ -6650,8 +6668,8 @@
   },
   "highlights": [
     [
-      "2026-12-20 09:49 UTC",
-      "11 of 45 trained, 34 training runs left. Validation checks on frozen weights finished for 11 models. 0 of 45 held-out evaluations complete. Saved updates cover 181,044 of 737,280 (24.56%)."
+      "2026-12-20 09:53 UTC",
+      "11 of 45 trained, 34 training runs left. Validation checks on frozen weights finished for 11 models. 0 of 45 held-out evaluations complete. Saved updates cover 182,682 of 737,280 (24.78%)."
     ],
     [
       "What we see on validation",
@@ -6659,7 +6677,7 @@
     ],
     [
       "First unfinished training run",
-      "T38 (autoregression, MSAR, seed 17) has 820 saved updates. Next in order is T02 (autoregression, Standard, seed 17)."
+      "T38 (autoregression, MSAR, seed 17) has 2,458 saved updates. Next in order is T02 (autoregression, Standard, seed 17)."
     ],
     [
       "Last completed training",
@@ -6667,7 +6685,7 @@
     ],
     [
       "Time and cost",
-      "8.58 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.453 kWh. Estimated training left is 22.7 h using observed rates and 26.2 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication."
+      "8.58 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.453 kWh. Estimated training left is 22.6 h using observed rates and 26.1 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication."
     ],
     [
       "Held-out question",
@@ -7360,18 +7378,18 @@
     ]
   },
   "budget": {
-    "updates": 181044,
+    "updates": 182682,
     "total": 737280,
     "active": 8.581961741500002,
-    "remaining": 22.669580234245736,
+    "remaining": 22.602660329855507,
     "seed_hours": {
-      "17": 1.8128850458568457,
+      "17": 1.7459651414666175,
       "29": 10.428347594194445,
       "43": 10.428347594194445
     },
     "block_multiplier": 1.9138615300299182,
     "matched_designs": 5,
-    "pilot_fallback": 26.201020057772144,
+    "pilot_fallback": 26.125413972672565,
     "evaluation": 45.0,
     "observed": 11,
     "kwh": 0.4532569156318619
