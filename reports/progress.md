@@ -1,28 +1,28 @@
 # Research progress
 
-Snapshot 2026-12-20T20:23:28.229+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T20:27:56.061+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 ## Progress and key results
 
-**2026-12-20 20:23 UTC** · 25 of 25 active runs trained, 25 checked, 3 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
+**2026-12-20 20:27 UTC** · 25 of 25 active runs trained, 25 checked, 4 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
-**Latest held-out scores** · T03 (masked diffusion, Standard, seed 17) reached 2.08660 nats per token on TinyStories and 6.48015 on FineWeb-Edu. Both answers were correct for 57.4% of recall pairs and 34.4% of deduction pairs.
+**Latest held-out scores** · T05 (masked diffusion, AttnRes, seed 17) reached 2.05507 nats per token on TinyStories and 6.35663 on FineWeb-Edu. Both answers were correct for 55.5% of recall pairs and 33.6% of deduction pairs.
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
 **Published weights** · Replayed 25 of 25 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 25 of 25 replays.
 
-**First pending evaluation** · T05 (masked diffusion, AttnRes, seed 17). 22 evaluations left.
+**First pending evaluation** · T07 (masked diffusion, mHC, seed 17). 21 evaluations left.
 
 **Last completed training** · T24 (block diffusion, mHC, seed 29) reached 1.80014 validation loss and 55.93% token accuracy in 65.7 active minutes. Updates averaged 94.8% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM.
 
 **Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh.
 
-**Held-out timing** · Completed evaluations took 6.3 min excluding gaps. About 1316.3 min of evaluation remain using matched times for 3 of 22 jobs and planned minutes for the rest. Including typical gaps gives 23.04 h from the next start.
+**Held-out timing** · Completed evaluations took 7.9 min excluding gaps. About 1187.9 min of evaluation remain using matched times for 4 of 21 jobs and planned minutes for the rest. Including typical gaps gives 21.59 h from the next start.
 
-**Time remaining** · Held-out evaluation has a separate 25.1 h allowance. Final review and publication take additional time.
+**Time remaining** · Held-out evaluation has a separate 24.0 h allowance. Final review and publication take additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -50,15 +50,15 @@ Values are mean held-out loss differences in nats per token. Parentheses count m
 
 | Panel | Objective | B − J | M − J | A − J | S | J − MSAR | A − MSAR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| TinyStories | Masked | +0.05070 (1) | — | — | — | +0.00730 (1) | — |
-| FineWeb-Edu | Masked | +0.20701 (1) | — | — | — | −0.11315 (1) | — |
-| FineWeb-Edu · ASCII | Masked | +0.14999 (1) | — | — | — | −0.06887 (1) | — |
+| TinyStories | Masked | +0.05070 (1) | — | +0.01917 (1) | — | +0.00730 (1) | +0.02647 (1) |
+| FineWeb-Edu | Masked | +0.20701 (1) | — | +0.08349 (1) | — | −0.11315 (1) | −0.02965 (1) |
+| FineWeb-Edu · ASCII | Masked | +0.14999 (1) | — | +0.03067 (1) | — | −0.06887 (1) | −0.03820 (1) |
 
 ### Remaining training by seed
 
 | Seed | Trained | Tested | Postponed | Saved updates | Train min left | Training h left |
 | --- | --- | --- | --- | --- | --- | --- |
-| 17 | 15/15 | 3/15 | 0 | 245,760 | 0.0 | 0.00 |
+| 17 | 15/15 | 4/15 | 0 | 245,760 | 0.0 | 0.00 |
 | 29 | 10/10 | 0/10 | 5 | 163,840 | 0.0 | 0.00 |
 | 43 | — | — | 15 | 0 | 0.0 | 0.00 |
 
@@ -80,9 +80,9 @@ The hybrid has more parameters than the standard model, so a gain could reflect 
 
 The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. The initial projection including overhead was 108.05 hours.
 
-Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **0.0 minutes (0.00 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 1505.0 minutes (25.08 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
+Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **0.0 minutes (0.00 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 1440.0 minutes (24.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
-The sum of planning allowances for unfinished training and evaluations is 1505.0 minutes (25.08 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
+The sum of planning allowances for unfinished training and evaluations is 1440.0 minutes (24.00 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
 
 One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. Device activity, memory, temperature and power include other processes. Allocation measures live tensors and reservation includes the PyTorch cache. Memory columns are measured peaks. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
 
@@ -127,7 +127,7 @@ System RAM covers all processes. GPU Wh estimates whole-device energy during syn
 | T01 | evaluated | 0.872 | 0.796 | 53732 | 92.2 | 1.23 | 1.41 | 4.96 | 0.78 | 1.88 | 23.76 | 40.12 | 75 | 57.8 | 33.4 | 176.2 |
 | T37 | evaluated | 0.673 | 0.669 | 62060 | 93.2 | 0.72 | 0.99 | 4.53 | 0.95 | 1.98 | 25.52 | 35.06 | 76 | 58.4 | 15.6 | 132.5 |
 | T03 | evaluated | 0.222 | 0.222 | 197146 | 85.1 | 0.40 | 0.60 | 4.22 | 0.94 | 0.84 | 24.55 | 10.76 | 75 | 56.9 | 0.2 | 67.0 |
-| T05 | trained | 0.417 | 0.416 | 101975 | 90.8 | 0.72 | 0.97 | 4.39 | 0.95 | 1.65 | 25.69 | 21.15 | 73 | 57.8 | 2.6 | — |
+| T05 | evaluated | 0.417 | 0.416 | 101975 | 90.8 | 0.72 | 0.97 | 4.39 | 0.95 | 1.65 | 25.69 | 21.15 | 73 | 57.8 | 2.6 | 100.7 |
 | T07 | trained | 0.541 | 0.539 | 77878 | 91.9 | 0.87 | 1.09 | 5.02 | 0.91 | 1.88 | 25.55 | 27.71 | 74 | 57.9 | 7.8 | — |
 | T09 | trained | 1.602 | 1.601 | 24859 | 97.3 | 2.16 | 2.55 | 6.62 | 0.75 | 2.04 | 25.42 | 88.20 | 75 | 58.8 | 11.3 | — |
 | T43 | trained | 1.430 | 1.292 | 32040 | 95.3 | 0.72 | 1.07 | 4.90 | 0.77 | 2.23 | 25.94 | 67.82 | 75 | 58.3 | 6.8 | — |
