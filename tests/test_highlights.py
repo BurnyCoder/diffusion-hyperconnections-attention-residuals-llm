@@ -83,6 +83,60 @@ def test_display_keeps_the_held_out_decision_separate():
     assert "consistent positive" not in text
 
 
+def test_replay_needs_the_entire_first_batch_and_exact_weights():
+    """Counts, archived tokens, run identity and pinned release must agree before marking a replay exact."""
+    from residual_lab.context import RESULTS
+    from residual_lab.monitoring import exact_replay
+
+    folder = RESULTS / "T01"
+    train = read(folder / "train.json")
+    record = read(folder / "hub-replay.json")
+    assert exact_replay(folder, train, record)
+    for wrong in (
+        {"run": "T13"},
+        {"sha256": "0" * 64},
+        {"hub_revision": "main"},
+        {"max_abs": 0.2},
+        {"mean_abs": 0.2},
+        {"identical_samples": 1},
+        {"identical_predictions": 0},
+        {"scores": 32, "identical_predictions": 32, "examples": 1, "identical_samples": 1},
+    ):
+        assert not exact_replay(folder, train, record | wrong)
+
+
+def test_checkpoint_resources_are_separate_from_last_completed_run():
+    """Use one frozen dashboard snapshot to verify hardware labels, missing metrics and replay counts."""
+    from copy import deepcopy
+
+    data = deepcopy(read(ROOT / "docs/study.json"))
+    completed = [r for r in data["runs"] if r["stage"] in ("trained", "evaluated")]
+    for index, row in enumerate(completed):
+        row["replay_exact"] = index == 0
+    partial = dict(
+        completed[-1],
+        id="T00",
+        stage="partial",
+        step=111,
+        validation=[],
+        gpu=88.3,
+        cpu=0.73,
+        vram=1.12,
+        device=4.32,
+        ram=2.54,
+        host_ram=21.43,
+    )
+    data["runs"].insert(0, partial)
+    status = dict(highlights(data, {}, data["budget"]))
+    current = status["First unfinished training run"]
+    assert "88.3%" in current and "0.73" in current
+    assert "1.12" in current and "4.32" in current and "21.43" in current and "2.54" in current
+    assert "T00" not in status["Last completed training"]
+    assert f"1 of {len(completed)}" in status["Published weights"]
+    partial.update(device=None)
+    assert "None" not in dict(highlights(data, {}, data["budget"]))["First unfinished training run"]
+
+
 def test_opposite_seed_signs_survive_an_informative_average():
     """A narrow document interval can coexist with disagreement across training seeds."""
     split = dict(mean=0.03, ci=[0.01, 0.05], by_seed={"17": -0.02, "29": 0.08})

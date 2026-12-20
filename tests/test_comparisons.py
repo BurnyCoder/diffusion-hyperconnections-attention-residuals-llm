@@ -1,6 +1,6 @@
 """Guard the sign and completeness of the exploratory validation comparison."""
 
-from residual_lab.comparisons import grouped, signed, stories
+from residual_lab.comparisons import grouped, signed, stories, validation_table
 
 
 def toy(name, style, value, step=10, seed="17"):
@@ -39,6 +39,20 @@ def test_paper_examples_match_the_table():
     group["hybrid"]["validation"][-1]["example"]["reference"] = "another ending"
     with pytest.raises(ValueError, match="Mismatched"):
         matched_story(group)
+
+
+def test_status_by_design_never_promotes_a_partial_score():
+    """Make all run IDs discoverable without filling in a final score from an earlier checkpoint."""
+    completed = toy("T01", "hybrid", 2.0)
+    partial = toy("T03", "standard", 7.77777, 9)
+    partial["step"] = 9
+    planned = dict(toy("T13", "hybrid", 0.0, seed="29"), stage="planned", validation=[], step=None)
+    text = validation_table(dict(updates=10, runs=[completed, partial, planned]))
+    assert "T01<br>2.00000" in text
+    assert "T03<br>90% saved" in text
+    assert "T13<br>Planned" in text
+    assert "| 29 | Masked " in text
+    assert "7.77777" not in text and "0.00000" not in text and "+5.77777" not in text
 
 
 def test_completion_required_at_identical_seed():

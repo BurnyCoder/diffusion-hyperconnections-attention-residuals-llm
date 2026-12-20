@@ -42,4 +42,4 @@ In the tree, he saw a little bird. The bird was not shouting at Tim. The bird wa
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 
-[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T10) · [Recomputed validation and update counts](../../../results/T10/integrity.json) · [Experiment index](../experiments.md).
+[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T10) · [Recomputed validation and update counts](../../../results/T10/integrity.json) · [First-batch replay, exact match](../../../results/T10/hub-replay.json) · [Experiment index](../experiments.md).

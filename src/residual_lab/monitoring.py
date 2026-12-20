@@ -1,6 +1,22 @@
-"""Persist the trainer's own summary at a validation boundary for offline reproduction."""
+"""Report saved training telemetry and pinned validation replays without running a model."""
+
+import re
 
 from .context import HOME, RESULTS, RUNS, read, write
+
+
+def exact_replay(folder, train, record):
+    """Check the full batch used by reproduce.py, including all sampled continuations."""
+    examples = read(folder / "validation" / f"{train['steps']}.json")
+    scores = sum(len(row["reference_ids"]) for row in examples)
+    return (
+        record["run"] == train["row"]["id"] == folder.name
+        and record["sha256"] == train["weights"]["sha256"]
+        and re.fullmatch(r"[a-f0-9]{40}", record.get("hub_revision") or "") is not None
+        and record["examples"] == record["identical_samples"] == len(examples) > 0
+        and record["scores"] == record.get("identical_predictions") == scores > 0
+        and record["max_abs"] == record["mean_abs"] == 0
+    )
 
 
 def matching_status(status, summary):

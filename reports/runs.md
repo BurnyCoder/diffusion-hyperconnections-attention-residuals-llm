@@ -2,17 +2,19 @@
 
 ## Progress and key results
 
-**2026-12-20 19:18 UTC** · 24 of 45 trained, 21 training runs left. Validation checks on frozen weights finished for 24 models. 0 of 45 held-out evaluations complete. Saved updates cover 398,951 of 737,280 (54.11%). 338,329 training updates remain (45.89%).
+**2026-12-20 19:25 UTC** · 24 of 45 trained, 21 training runs left. Validation checks on frozen weights finished for 24 models. 0 of 45 held-out evaluations complete. Saved updates cover 400,589 of 737,280 (54.33%). 336,691 training updates remain (45.67%).
 
-**What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
+**What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
-**First unfinished training run** · T24 (block diffusion, mHC, seed 29) has 5,735 saved updates. At update 5,735, validation loss was 2.14968 and token accuracy was 50.04%. Estimated training left for this run is 42.9 minutes. Next in order is T20 (autoregression, Direct hybrid, seed 29).
+**Published weights** · Replayed 24 of 24 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 24 of 24 replays.
 
-**Last completed training** · T23 (block diffusion, AttnRes, seed 29) reached 1.82421 validation loss and 55.32% token accuracy in 48.0 active minutes. Mean GPU use was 95.4% and mean CPU use was 0.97 cores. Peak tensor allocation was 1.25 GiB and peak process RAM was 2.61 GiB.
+**First unfinished training run** · T24 (block diffusion, mHC, seed 29) has 7,373 saved updates. At update 7,373, validation loss was 2.04369 and token accuracy was 51.73%. Estimated training left for this run is 36.3 minutes. Updates averaged 96.0% GPU use and 0.86 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 4.55 for the whole GPU, 2.62 for process RAM and 23.73 for system RAM. Next in order is T20 (autoregression, Direct hybrid, seed 29).
 
-**Time and cost** · 16.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.899 kWh. Partial runs add about 0.021 kWh through their saved steps. Matched runs suggest about 0.722 kWh for remaining updates.
+**Last completed training** · T23 (block diffusion, AttnRes, seed 29) reached 1.82421 validation loss and 55.32% token accuracy in 48.0 active minutes. Updates averaged 95.4% GPU use and 0.97 CPU cores. Peaks in GiB were 1.25 for GPU tensors, 4.24 for the whole GPU, 2.61 for process RAM and 23.28 for system RAM.
 
-**Time remaining** · About 13.5 h of active training remain. Including the median 2.9 min between runs gives about 14.5 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
+**Time and cost** · 16.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.899 kWh. Partial runs add about 0.027 kWh through their saved steps. Matched runs suggest about 0.716 kWh for remaining updates.
+
+**Time remaining** · About 13.4 h of active training remain. Including the median 2.9 min between runs gives about 14.4 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -41,7 +43,7 @@
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 0/15 | 245,760 | 0.0 | 0.00 |
-| 29 | 9/15 | 0/15 | 153,191 | 194.8 | 3.25 |
+| 29 | 9/15 | 0/15 | 154,829 | 188.2 | 3.14 |
 | 43 | 0/15 | 0/15 | 0 | 615.9 | 10.26 |
 
 ## Model sizes
@@ -88,7 +90,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T44 | 29 | Block | MSAR | 75.9 | 96.2 | 0.68 | 3.72 | 0.80 | 2.58 | 23.50 | 69.44 |
 | T22 | 29 | Block | Standard | 21.5 | 89.9 | 0.60 | 3.54 | 0.97 | 2.61 | 23.30 | 18.91 |
 | T23 | 29 | Block | AttnRes | 48.0 | 95.4 | 1.25 | 4.24 | 0.97 | 2.61 | 23.28 | 43.56 |
-| T24* | 29 | Block | mHC | 22.7 | 96.2 | 1.50 | 4.55 | 0.87 | 2.62 | 23.20 | 20.95 |
+| T24* | 29 | Block | mHC | 29.3 | 96.0 | 1.50 | 4.55 | 0.86 | 2.62 | 23.73 | 27.00 |
 
 <!-- original matrix -->
 The [compute report](compute.md) gives two estimates of training time remaining, the per-seed breakdown and GPU energy during recorded updates. The [live monitor](http://127.0.0.1:8765/#monitor) shows the current update and resource readings.
