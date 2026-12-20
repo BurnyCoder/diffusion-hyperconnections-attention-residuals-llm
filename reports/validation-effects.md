@@ -16,7 +16,7 @@ D subtracts the autoregressive gain G from the masked diffusion gain. The three-
 
 | Contrast | 17 | 29 | 43 | Mean | Seed SD | 95% document interval |
 | --- | --- | --- | --- | --- | --- | --- |
-| masked.G | +0.03589 | — | — | +0.03589 | — | +0.02010 to +0.05194 |
+| masked.G | +0.03589 | +0.04724 | — | +0.04156 | 0.00803 | +0.02850 to +0.05457 |
 | masked.M-J | +0.00140 | — | — | +0.00140 | — | −0.01235 to +0.01553 |
 | masked.A-J | +0.01495 | — | — | +0.01495 | — | +0.00105 to +0.02910 |
 | masked.S | −0.01954 | — | — | −0.01954 | — | −0.03903 to +0.00025 |
@@ -42,7 +42,7 @@ D subtracts the autoregressive gain G from the masked diffusion gain. The three-
 | block_msar_difference | −0.02542 | — | — | −0.02542 | — | −0.04684 to −0.00433 |
 | masked.B-M | +0.03449 | — | — | +0.03449 | — | +0.02004 to +0.04885 |
 | masked.B-A | +0.02093 | — | — | +0.02093 | — | +0.00506 to +0.03675 |
-| masked.B-MSAR | +0.04625 | — | — | +0.04625 | — | +0.02904 to +0.06368 |
+| masked.B-MSAR | +0.04625 | +0.01322 | — | +0.02973 | 0.02336 | +0.01616 to +0.04365 |
 | block.B-M | +0.04102 | — | — | +0.04102 | — | +0.02678 to +0.05509 |
 | block.B-A | +0.02930 | — | — | +0.02930 | — | +0.01423 to +0.04486 |
 | block.B-MSAR | +0.02477 | — | — | +0.02477 | — | +0.00973 to +0.04010 |
