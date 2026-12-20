@@ -1,5 +1,28 @@
 # Single run matrix
 
+## Progress and key results
+
+**2026-12-20 06:39 UTC** · 7 of 45 trained, 38 training runs left. Validation checks on frozen weights finished for 7 models. 0 of 45 held-out evaluations complete. Saved updates cover 121,242 of 737,280 (16.44%).
+
+**What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
+
+**First unfinished training run** · T10 (block diffusion, Standard, seed 17) has 6,554 saved updates. Next in order is T11 (block diffusion, AttnRes, seed 17).
+
+**Last completed training** · T43 (block diffusion, MSAR, seed 17) reached 1.80970 validation loss and 56.10% token accuracy in 77.5 active minutes. Mean GPU use was 95.3% and mean CPU use was 0.77 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 2.23 GiB.
+
+**Time and cost** · 5.53 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.291 kWh. Estimated training left is 25.3 h using observed rates and 38.7 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+
+**Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
+
+**How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
+
+**Masked diffusion** · For seed 17, hybrid loss was 0.03589 (+0.02010 to +0.05194) lower than standard residuals, 0.00140 (−0.01235 to +0.01553) lower than mHC alone, 0.01495 (+0.00105 to +0.02910) lower than AttnRes alone and 0.01036 (−0.00592 to +0.02621) higher than MSAR. The joint gain fell short of the sum of the separate gains by 0.01954 (−0.00025 to +0.03903).
+
+**Block diffusion** · For seed 17, hybrid loss was 0.01940 (+0.00486 to +0.03402) lower than MSAR.
+
+[Progress and hardware](progress.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md)
+
+<!-- original matrix -->
 The [compute report](compute.md) gives two estimates of training time remaining, the per-seed breakdown and GPU energy during recorded updates. The [live monitor](http://127.0.0.1:8765/#monitor) shows the current update and resource readings.
 
 The [eight core combinations](combinations.md) map the three binary choices to their stable run IDs. This is a lookup by architecture. Execution follows the single ordered matrix below.

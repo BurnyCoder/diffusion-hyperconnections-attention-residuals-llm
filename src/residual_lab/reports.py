@@ -155,29 +155,17 @@ def forecast(data):
     return training, evaluation
 
 
-def status(data):
-    """Separate planning projections from observed wall time and fixed endpoints."""
-    n = len(data["runs"])
-    text = (
-        f"**{data['trained']} of {n} trained · {data['evaluated']} evaluated on held-out data.** "
-        f"{n - data['trained']} training runs remain. "
-    )
-    if data["pending"]:
-        text += f"First unfinished run is {data['pending']}. "
+def schedule_note(data):
+    """Keep the original pilot estimate next to the protocol, separate from the current forecast."""
     plan = data["plan"]
     if plan:
-        progress = sum(r["step"] or 0 for r in data["runs"])
-        total = n * plan["updates"]
-        text += (
-            f"Saved updates cover {progress:,} of {total:,} ({100 * progress / total:.2f}%). "
+        return (
             f"The [pilot](results/pilot/{plan['pilot']}/timing.json) measured {plan['seconds'] * 1000:.1f} ms "
             f"at the 90th percentile. The [locked schedule](results/schedule.json) uses "
             f"{plan['updates']:,} updates and {plan['common_tokens']:,} source tokens per run. "
-            f"Initial projection including overhead is {plan['projected_training_hours'] + plan['overhead_hours']:.2f} hours. "
+            f"The initial projection including overhead was {plan['projected_training_hours'] + plan['overhead_hours']:.2f} hours."
         )
-    else:
-        text += "The common training tier awaits hardware calibration. "
-    return text.rstrip() + "\n\n" + data["conclusion"]
+    return "The common training tier awaits hardware calibration."
 
 
 def table(rows, heading):
@@ -281,6 +269,8 @@ def results_table(data, all_rows=False):
 
 def records(data):
     """Write individual experiment notes only for actual runs."""
+    from .highlights import markdown_summary
+
     base = REPORTS / "experiments"
     items = []
     learnings = []
@@ -363,6 +353,8 @@ The generated continuation is sampled without reference answers. Its tokens can 
     save(
         base / "experiments.md",
         "# Experiment index\n\n"
+        + markdown_summary(data["highlights"], "../")
+        + "\n\n"
         + common
         + "\n\n"
         + results_table(data)
@@ -383,6 +375,7 @@ def generate():
     from .comparisons import diagnostics, validation_report, validation_table
     from .endpoints import publish_endpoints
     from .exposure import publish_exposure
+    from .highlights import markdown_summary
     from .probe_check import publish_structure
     from .publication import render
 
@@ -394,17 +387,21 @@ def generate():
     publish_exposure()
     publish_structure()
     figures(data)
-    records(data)
     render(data)
-    short = status(data)
+    records(data)
+    short = schedule_note(data)
+    update = markdown_summary(data["highlights"], "")
+    # Keep the original allowances and ordered schedule intact below the changing summary.
+    path = REPORTS / "runs.md"
+    marker = "<!-- original matrix -->"
+    _, original = path.read_text(encoding="utf-8").split(marker, 1)
+    save(path, f"# Single run matrix\n\n{update}\n\n{marker}{original}")
     intro = (ROOT / "templates/overview.md").read_text(encoding="utf-8")
-    top = f"""## Current evidence
+    top = f"""## Evidence and figures
 
 {short}
 
 [Interactive explorer]({PAGES}) · [Paper](reports/paper.pdf) · [All experiments](reports/experiments/experiments.md) · [Data inventory](results/data/manifest.json)
-
-{validation_table(data)}
 
 [Plot the paired differences]({PAGES}#effects) · [Seed estimates and 95% document intervals](reports/validation-effects.md) · [First matched review](reports/reviews/10-T37.md)
 
@@ -437,7 +434,10 @@ def generate():
         "VRAM columns are original allowances. See [measurements](reports/progress.md) for GPU, CPU and RAM. "
         "A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks)."
     )
-    overview = intro.replace("{{STATUS}}", top)
+    lead = markdown_summary(data["highlights"]) + "\n\n" + validation_table(data)
+    overview = intro.replace("{{STATUS}}", top).replace(
+        "<!-- combinations -->", lead + "\n\n<!-- combinations -->"
+    )
     overview += (
         """## Running the study
 
@@ -523,20 +523,15 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
         if finished
         else "No training run has reached its scheduled endpoint."
     )
-    next_run = next((r for r in data["runs"] if r["id"] == data["pending"]), None)
-    upcoming = (
-        f"The first unfinished training row is **{next_run['id']}**, {LABELS[next_run['family']]} with {LABELS[next_run['residual']]} at seed {next_run['seed']}. "
-        f"It has {next_run['step'] or 0:,} durable updates. The local view can be ahead of this snapshot."
-        if next_run
-        else "All training rows have reached their endpoints."
-    )
     progress = f"""# Research progress
 
 Snapshot {data["utc"]}. [Local monitor](http://127.0.0.1:8765/) · [Published explorer]({PAGES})
 
-{short.replace("](results/", "](../results/")}
+{update}
 
-{upcoming}
+## Scheduling assumptions
+
+{short.replace("](results/", "](../results/")}
 
 Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **{train_min:.1f} minutes ({train_min / 60:.2f} h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of {eval_min:.1f} minutes ({eval_min / 60:.2f} h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
@@ -560,6 +555,8 @@ Update time covers synchronized optimizer steps. Active time includes validation
     save(
         REPORTS / "summary.md",
         "# Study summary\n\n"
+        + update
+        + "\n\n"
         + short.replace("](results/", "](../results/")
         + "\n\n"
         + markdown()

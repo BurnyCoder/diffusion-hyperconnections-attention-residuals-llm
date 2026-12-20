@@ -135,6 +135,19 @@ def manuscript(data, validation=None, profiles=None):
     <p>We first compare each hybrid with its standard residual control. The primary contrast asks whether that gain is larger for masked diffusion than for autoregression. A second comparison asks whether the joint gain exceeds the gains of the two individual components added together.</p>
     <div class="callout">The earlier results motivate a comparison. The four-stream diffusion precedent used a mixture of permutations. The depth-attention precedent tested memorization at different block sizes with the same grouping. Neither determines the outcome for this hybrid. {link("reports/literature-review.md", "Literature review")}</div>""",
     )
+    if data.get("highlights"):
+        findings = "".join(
+            f"<p><b>{escape(label)}</b> · {escape(statement)}</p>"
+            for label, statement in data["highlights"]
+        )
+        page(
+            "Research progress · matched comparisons",
+            f"""<h2>Progress and key results</h2><div class="edition">{findings}</div>
+            <p class="note">{link("reports/progress.md", "Run ledger")} ·
+            {link("reports/compute.md", "Time and energy assumptions")} ·
+            {link("reports/validation-effects.md", "Matched validation contrasts")} ·
+            {link("reports/endpoints.md", "Held-out endpoints")}</p>""",
+        )
     page(
         "Residual architectures",
         f"""

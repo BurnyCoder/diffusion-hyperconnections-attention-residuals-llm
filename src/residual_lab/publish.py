@@ -16,6 +16,7 @@ from huggingface_hub import CommitOperationAdd, HfApi
 from .combinations import markdown
 from .comparisons import validation_table
 from .context import HOME, RESULTS, ROOT, RUNS, STUDY, digest, now, read, write
+from .highlights import markdown_summary
 from .reports import COLLECTION, HUB, PAGES, REPO, generate, inventory, results_table
 from .state import commit_id
 
@@ -137,7 +138,7 @@ Libor “Burny” Burian · Hypercurious Lab
 
 This study compares full masked diffusion, block diffusion and causal next-token prediction. The five residual paths are standard, manifold-constrained hyper-connections, Block Attention Residuals, their direct sum and Multi-Stream Attention Residuals. TinyStories supplies all training examples. FineWeb-Edu is for evaluation only.
 
-**{data["trained"]} of {len(data["runs"])} trained. {data["evaluated"]} held-out evaluations.** {data["conclusion"]}
+{markdown_summary(data["highlights"], f"{REPO}/blob/{sha}/reports/")}
 
 [Paper](reports/paper.pdf) · [Interactive results]({PAGES}) · [Preregistration]({REPO}/blob/{sha}/reports/preregistration.md) · [Code at this revision]({REPO}/tree/{sha}) · [Collection]({COLLECTION})
 
@@ -167,7 +168,9 @@ These research checkpoints learn from synthetic English stories and may produce 
 
 def upload(title="Publish study evidence and checkpoint index"):
     """Mirror tracked evidence and verified weights. Never upload local optimizer files."""
-    data = inventory()
+    data = read(ROOT / "docs/study.json")
+    if data["runs"] != inventory()["runs"]:
+        raise RuntimeError("Run ledger changed after rendering. Refresh the publication first.")
     sha = commit_id()
     api = HfApi()
     repo = STUDY["repo"]

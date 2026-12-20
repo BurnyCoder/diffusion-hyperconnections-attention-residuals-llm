@@ -1,5 +1,7 @@
 /* A4 paper. Use page breaks only between sections whose content has been measured. */
 @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#182b31;font:15px/1.43 Georgia,"Times New Roman",serif}
+.edition p{font-size:14px;line-height:1.38;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.edition p:nth-child(2){border-left:3px solid #007b73;background:#edf5f2;padding:8px 14px}
 section{width:210mm;height:296.8mm;position:relative;padding:16mm 18mm 18mm;break-after:page}
 section:last-child{break-after:auto}.content{height:251mm}.running,footer{font:11.5px/1.3 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:1.35px;color:#496168;display:flex;justify-content:space-between}
 .running{border-bottom:1px solid #87aaa8;padding-bottom:9px;margin-bottom:19px}
