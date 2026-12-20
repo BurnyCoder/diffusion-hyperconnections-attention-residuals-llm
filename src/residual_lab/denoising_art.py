@@ -21,9 +21,9 @@ MASK = STUDY["mask"]
 SECONDS = (2.6, 1.6, *([1.5] * 7), 5.3)
 
 
-def timing():
+def timing(seconds=SECONDS):
     """Keep the loop autonomous in a README, with a static final sample for reduced motion."""
-    edges = [100 * value / sum(SECONDS) for value in accumulate(SECONDS, initial=0)]
+    edges = [100 * value / sum(seconds) for value in accumulate(seconds, initial=0)]
     css = [
         ".phase{opacity:0}.final{opacity:1}",
         ".phase text{font-variant-numeric:tabular-nums}",
@@ -36,7 +36,7 @@ def timing():
             stops += f"{end:g}%{{opacity:0}}"
         css += [
             f"@keyframes {name}{{{stops}100%{{opacity:0}}}}",
-            f"@media(prefers-reduced-motion:no-preference){{.p{i}{{animation:{name} {sum(SECONDS):g}s steps(1,end) infinite}}}}",
+            f"@media(prefers-reduced-motion:no-preference){{.p{i}{{animation:{name} {sum(seconds):g}s steps(1,end) infinite}}}}",
         ]
     return "<style>" + "".join(css) + "</style>"
 

@@ -30,4 +30,8 @@ th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}th{background:#e8f1ee;colo
 .samples td:last-child{font:14px/1.27 Georgia,serif}
 .samples tr td:nth-child(2){font-weight:600;color:#164c4c}
 .hardware table{font-size:12px}.hardware :is(th,td){padding:7px 3px}
+.tokens table{font-size:12px}.tokens :is(th,td){padding:1.35px 3px}
+.tokens :is(th,td):nth-child(7){text-align:left}
+.tokens :is(th,td):nth-child(6){border-left:2px solid #cad6d2}
+.tokens tr:nth-child(16) td{border-bottom:2px solid #6751ae}
 .hardware :is(th,td):nth-child(4){text-align:left}

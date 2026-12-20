@@ -4,29 +4,29 @@ When a model fills gaps in a story, it must keep the words it can see and use th
 
 We train models with [**6.10–6.55M parameters each**](#model-sizes) on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
 
+[Progress and results](#progress-and-key-results) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware and energy](#measured-training-time-hardware-and-energy) · [All scheduled runs](#ordered-run-matrix)
+
 ### Watch the model fill the gaps
 
-![T01 starts with a masked ending to a story about Tim and a singing bird. It fills four positions at a time, sometimes skipping over blanks.](docs/figures/denoising.svg)
+Two models read the same story about Tim and a singing bird. Each fills **one token per step**. A token can be a word, part of a word or punctuation. **Masked diffusion** can choose any of the 32 blanks. **Block diffusion** finishes the first 16 before it sees the next 16.
 
-The purple tiles show the original ending for comparison. The model sees only the prompt and 32 blanks. Each round it picks the four positions where it is most confident, then samples a token for each. **Orange** marks the new tokens. **Green** marks earlier choices. A token can be a word, part of a word or punctuation.
+![All 32 generation steps for masked diffusion on the left and block diffusion on the right. In step two, one fills “all” and the other skips a blank to fill “day”.](docs/figures/token-replay.svg)
 
-This is the first validation prompt and the unedited output of the masked hybrid. The model starts with “drum” but soon loses the thread of the story. This illustration uses a different reveal order from the main scoring run.
+**Orange** marks the new choice. **Green** marks earlier choices. A **purple** tile belongs to a future block. Both models open with “drum all day long.” The masked model fills the “s” in “voices” on step 17 and waits until step 32 to add “voice”. Neither model saw the original ending. These are unedited samples from the first validation prompt.
 
-[Pause or step through the animation](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) · [Read each round as text](reports/denoising.md) · [Recorded inputs and output](results/examples/T01-confidence4.json) · [How to reproduce it](docs/guide.md#trace-a-masked-continuation) · [Progress and results](#progress-and-key-results)
-
-[Remaining time by seed](#remaining-training-by-seed) · [Training hardware and energy](#measured-training-time-hardware-and-energy) · [All scheduled runs](#ordered-run-matrix)
+[Pause or choose any step](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#token-replay) · [All choices, probabilities and sentences](reports/token-replay.md) · [Masked trace](results/examples/T01-confidence1.json) · [Block trace](results/examples/T09-confidence1.json) · [Reproduce both samples](docs/guide.md#trace-a-masked-continuation)
 
 ## Progress and key results
 
-**2026-12-20 11:23 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 231,015 of 737,280 (31.33%). 506,265 training updates remain (68.67%).
+**2026-12-20 11:32 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 235,930 of 737,280 (32.00%). 501,350 training updates remain (68.00%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T06 (autoregression, mHC, seed 17) has 1,639 saved updates. At update 1,639, validation loss was 2.07588 and token accuracy was 52.21%. Estimated training left for this run is 29.1 minutes. Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
+**First unfinished training run** · T06 (autoregression, mHC, seed 17) has 6,554 saved updates. At update 6,554, validation loss was 1.60425 and token accuracy was 59.28%. Estimated training left for this run is 19.1 minutes. Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
 
 **Last completed training** · T04 (autoregression, AttnRes, seed 17) reached 1.41362 validation loss and 62.56% token accuracy in 24.1 active minutes. Mean GPU use was 85.9% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 1.92 GiB.
 
-**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.520 kWh. Partial runs add about 0.003 kWh through their saved steps. Estimated training left is 21.2 h using observed rates and 21.8 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.520 kWh. Partial runs add about 0.012 kWh through their saved steps. Estimated training left is 21.0 h using observed rates and 21.6 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -60,9 +60,9 @@ Each row compares the same validation stories, seed and number of training updat
 
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
-| 17 | 14/15 | 0/15 | 231,015 | 29.1 | 0.49 |
-| 29 | 0/15 | 0/15 | 0 | 621.4 | 10.36 |
-| 43 | 0/15 | 0/15 | 0 | 621.4 | 10.36 |
+| 17 | 14/15 | 0/15 | 235,930 | 19.1 | 0.32 |
+| 29 | 0/15 | 0/15 | 0 | 621.0 | 10.35 |
+| 43 | 0/15 | 0/15 | 0 | 621.0 | 10.35 |
 
 ## Model sizes
 
@@ -100,6 +100,16 @@ Compare numbers only within a source and metric. The earlier losses come from di
 
 **What we test.** Does adding both residual methods lower continuation loss more in masked diffusion than in autoregression? We also test whether the joint gain exceeds the sum of the individual gains.
 <!-- /combinations -->
+
+### What if the model fills four blanks at once?
+
+![T01 starts with a masked ending to a story about Tim and a singing bird. It fills four positions at a time, sometimes skipping over blanks.](docs/figures/denoising.svg)
+
+The purple tiles show the original ending for comparison. The model sees only the prompt and 32 blanks. Each round it picks the four positions where it is most confident, then samples a token for each. **Orange** marks the new tokens. **Green** marks earlier choices.
+
+This is the same validation prompt and a separate unedited sample from the masked hybrid. The model starts with “drum” but soon loses the thread of the story. Both illustrations use a different reveal order from the main scoring run.
+
+[Pause or step through the animation](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) · [Read each round as text](reports/denoising.md) · [Recorded inputs and output](results/examples/T01-confidence4.json) · [How to reproduce it](docs/guide.md#trace-a-masked-continuation) · [Progress and results](#progress-and-key-results)
 
 [Evidence and caveats](reports/combinations.md) · [Explore all eight combinations](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#combinations) · [Preregistration](reports/preregistration.md) · [Run matrix](reports/runs.md) · [Progress](reports/progress.md) · [Research plan](reports/plan.md) · [Hub collection](https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2)
 
@@ -165,7 +175,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T38 | 17 | AR | MSAR | 37.5 | 91.9 | 0.72 | 4.36 | 0.97 | 2.54 | 23.77 | 33.93 |
 | T02 | 17 | AR | Standard | 12.5 | 80.6 | 0.40 | 4.06 | 0.97 | 1.84 | 23.65 | 10.86 |
 | T04 | 17 | AR | AttnRes | 24.1 | 85.9 | 0.72 | 4.48 | 0.97 | 1.92 | 24.47 | 21.79 |
-| T06* | 17 | AR | mHC | 3.3 | 83.8 | 0.87 | 4.38 | 0.93 | 2.01 | 24.07 | 2.94 |
+| T06* | 17 | AR | mHC | 12.8 | 86.2 | 0.87 | 4.48 | 0.95 | 2.01 | 25.10 | 11.54 |
 
 ## Reproduce the corpus
 
@@ -203,7 +213,7 @@ The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percent
 | T38 | 17 | AR | MSAR | 6,298,675 | 16384 | 1.3883 | 63.6% | — | — | — | — | 64038 | 0.72 |
 | T02 | 17 | AR | Standard | 6,099,648 | 16384 | 1.4118 | 63.3% | — | — | — | — | 197831 | 0.40 |
 | T04 | 17 | AR | AttnRes | 6,104,448 | 16384 | 1.4136 | 62.6% | — | — | — | — | 99716 | 0.72 |
-| T06 | 17 | AR | mHC | 6,542,664 | 1639 | 2.0759 | 52.2% | — | — | — | — | 73535 | 0.87 |
+| T06 | 17 | AR | mHC | 6,542,664 | 6554 | 1.6043 | 59.3% | — | — | — | — | 75074 | 0.87 |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -303,7 +313,7 @@ Train h left uses observed rates for unfinished runs. The other estimates retain
 | 12 | T38 | 17 | AR | MSAR | 6,298,675 | trained | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | 0.63 |
 | 13 | T02 | 17 | AR | Standard | 6,099,648 | trained | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | 0.21 |
 | 14 | T04 | 17 | AR | AttnRes | 6,104,448 | trained | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | 0.40 |
-| 15 | T06 | 17 | AR | mHC | 6,542,664 | partial | 0.49 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | 0.05 |
+| 15 | T06 | 17 | AR | mHC | 6,542,664 | partial | 0.32 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | 0.21 |
 | 16 | T13 | 29 | Masked | Direct hybrid | 6,547,464 | planned | 0.80 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — |
 | 17 | T39 | 29 | Masked | MSAR | 6,298,675 | planned | 0.67 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
 | 18 | T15 | 29 | Masked | Standard | 6,099,648 | planned | 0.22 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
@@ -318,7 +328,7 @@ Train h left uses observed rates for unfinished runs. The other estimates retain
 | 27 | T40 | 29 | AR | MSAR | 6,298,675 | planned | 0.63 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
 | 28 | T14 | 29 | AR | Standard | 6,099,648 | planned | 0.21 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
 | 29 | T16 | 29 | AR | AttnRes | 6,104,448 | planned | 0.40 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
-| 30 | T18 | 29 | AR | mHC | 6,542,664 | planned | 0.54 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
+| 30 | T18 | 29 | AR | mHC | 6,542,664 | planned | 0.53 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
 | 31 | T25 | 43 | Masked | Direct hybrid | 6,547,464 | planned | 0.80 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — |
 | 32 | T41 | 43 | Masked | MSAR | 6,298,675 | planned | 0.67 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — |
 | 33 | T27 | 43 | Masked | Standard | 6,099,648 | planned | 0.22 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
@@ -333,4 +343,4 @@ Train h left uses observed rates for unfinished runs. The other estimates retain
 | 42 | T42 | 43 | AR | MSAR | 6,298,675 | planned | 0.63 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | — |
 | 43 | T26 | 43 | AR | Standard | 6,099,648 | planned | 0.21 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
 | 44 | T28 | 43 | AR | AttnRes | 6,104,448 | planned | 0.40 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
-| 45 | T30 | 43 | AR | mHC | 6,542,664 | planned | 0.54 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
+| 45 | T30 | 43 | AR | mHC | 6,542,664 | planned | 0.53 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |

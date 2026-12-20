@@ -148,7 +148,13 @@ Each model has **{span(data["sizes"])} parameters**. This study compares full ma
 
 [Paper](reports/paper.pdf) · [Interactive results]({PAGES}) · [Preregistration]({REPO}/blob/{sha}/reports/preregistration.md) · [Code at this revision]({REPO}/tree/{sha}) · [Collection]({COLLECTION})
 
-### Watch the masked hybrid fill the gaps
+### Masked and block diffusion, one token per step
+
+![All 32 steps of T01 masked diffusion and T09 block diffusion on the same story.](docs/figures/token-replay.svg)
+
+Both models read the same prompt. T01 can choose any blank. T09 finishes positions 1 through 16 before the second block appears. Orange shows the newest token, green shows earlier choices and purple marks positions unavailable to T09. At step 17 the masked model fills “s” and only at step 32 does it add “voice” to complete “voices”. [Choose a step]({PAGES}#token-replay) · [All decisions and probabilities]({REPO}/blob/{sha}/reports/token-replay.md)
+
+### Four masked positions per round
 
 ![A real T01 sample. The model fills four blank positions per round.](docs/figures/denoising.svg)
 
