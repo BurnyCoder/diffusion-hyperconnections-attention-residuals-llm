@@ -18,17 +18,17 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 ## Progress and key results
 
-**2026-12-20 15:37 UTC** · 20 of 45 trained, 25 training runs left. Validation checks on frozen weights finished for 20 models. 0 of 45 held-out evaluations complete. Saved updates cover 336,692 of 737,280 (45.67%). 400,588 training updates remain (54.33%).
+**2026-12-20 16:19 UTC** · 21 of 45 trained, 24 training runs left. Validation checks on frozen weights finished for 20 models. 0 of 45 held-out evaluations complete. Saved updates cover 344,064 of 737,280 (46.67%). 393,216 training updates remain (53.33%).
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T21 (block diffusion, Direct hybrid, seed 29) has 9,012 saved updates. At update 9,012, validation loss was 1.99051 and token accuracy was 52.20%. Estimated training left for this run is 43.2 minutes. Next in order is T44 (block diffusion, MSAR, seed 29).
+**First unfinished training run** · T44 (block diffusion, MSAR, seed 29). Estimated training left for this run is 77.5 minutes. Next in order is T22 (block diffusion, Standard, seed 29).
 
-**Last completed training** · T19 (masked diffusion, mHC, seed 29) reached 2.00800 validation loss and 52.27% token accuracy in 32.1 active minutes. Mean GPU use was 91.4% and mean CPU use was 0.95 cores. Peak tensor allocation was 0.87 GiB and peak process RAM was 1.90 GiB.
+**Last completed training** · T21 (block diffusion, Direct hybrid, seed 29) reached 1.81678 validation loss and 55.66% token accuracy in 94.1 active minutes. Mean GPU use was 97.0% and mean CPU use was 0.77 cores. Peak tensor allocation was 2.16 GiB and peak process RAM was 2.53 GiB.
 
-**Time and cost** · 12.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.681 kWh. Partial runs add about 0.047 kWh through their saved steps. Matched runs suggest about 0.912 kWh for remaining updates.
+**Time and cost** · 14.47 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.767 kWh. Matched runs suggest about 0.871 kWh for remaining updates.
 
-**Time remaining** · About 17.1 h of active training remain. Including the median 3.0 min between runs gives about 18.3 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
+**Time remaining** · About 16.4 h of active training remain. Including the median 3.0 min between runs gives about 17.5 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -62,14 +62,15 @@ Each row compares the same validation stories, seed and number of training updat
 | 17 | Block | 1.83447 | 1.79345 | 1.80517 | 1.79030 | 1.80970 | +0.04417 | -0.01940 |
 | 17 | AR | 1.41181 | 1.39802 | 1.41362 | 1.39433 | 1.38830 | +0.01749 | +0.00603 |
 | 29 | Masked | 2.05337 | 2.00800 | 2.02212 | 2.00614 | 2.04016 | +0.04724 | -0.03402 |
+| 29 | Block | — | — | — | 1.81678 | — | — | — |
 
 ### Remaining training by seed
 
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 0/15 | 245,760 | 0.0 | 0.00 |
-| 29 | 5/15 | 0/15 | 90,932 | 408.8 | 6.81 |
-| 43 | 0/15 | 0/15 | 0 | 618.0 | 10.30 |
+| 29 | 6/15 | 0/15 | 98,304 | 365.6 | 6.09 |
+| 43 | 0/15 | 0/15 | 0 | 617.0 | 10.28 |
 
 ## Model sizes
 
@@ -188,7 +189,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T15 | 29 | Masked | Standard | 12.8 | 83.1 | 0.40 | 3.24 | 0.96 | 2.52 | 22.20 | 10.60 |
 | T17 | 29 | Masked | AttnRes | 24.3 | 90.6 | 0.72 | 3.61 | 0.96 | 1.65 | 21.10 | 20.80 |
 | T19 | 29 | Masked | mHC | 32.1 | 91.4 | 0.87 | 3.73 | 0.95 | 1.90 | 21.54 | 27.71 |
-| T21* | 29 | Block | Direct hybrid | 51.7 | 97.0 | 2.16 | 5.21 | 0.77 | 2.53 | 23.33 | 47.32 |
+| T21 | 29 | Block | Direct hybrid | 94.1 | 97.0 | 2.16 | 5.21 | 0.77 | 2.53 | 23.33 | 85.94 |
 
 ## Reproduce the corpus
 
@@ -232,7 +233,7 @@ The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percent
 | T15 | 29 | Masked | Standard | 6,099,648 | 16384 | 2.0534 | 51.4% | — | — | — | — | 202200 | 0.40 |
 | T17 | 29 | Masked | AttnRes | 6,104,448 | 16384 | 2.0221 | 52.4% | — | — | — | — | 104317 | 0.72 |
 | T19 | 29 | Masked | mHC | 6,542,664 | 16384 | 2.0080 | 52.3% | — | — | — | — | 78156 | 0.87 |
-| T21 | 29 | Block | Direct hybrid | 6,547,464 | 9012 | 1.9905 | 52.2% | — | — | — | — | 25456 | 2.16 |
+| T21 | 29 | Block | Direct hybrid | 6,547,464 | 16384 | 1.8168 | 55.7% | — | — | — | — | 25461 | 2.16 |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -340,7 +341,7 @@ Train h left uses observed rates for unfinished runs. The other estimates retain
 | 18 | T15 | 29 | Masked | Standard | 6,099,648 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | 0.21 |
 | 19 | T17 | 29 | Masked | AttnRes | 6,104,448 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | 0.40 |
 | 20 | T19 | 29 | Masked | mHC | 6,542,664 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | 0.53 |
-| 21 | T21 | 29 | Block | Direct hybrid | 6,547,464 | partial | 0.72 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | 0.86 |
+| 21 | T21 | 29 | Block | Direct hybrid | 6,547,464 | trained | — | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | 1.57 |
 | 22 | T44 | 29 | Block | MSAR | 6,298,675 | planned | 1.29 | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
 | 23 | T22 | 29 | Block | Standard | 6,099,648 | planned | 0.37 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
 | 24 | T23 | 29 | Block | AttnRes | 6,104,448 | planned | 0.80 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |
@@ -355,7 +356,7 @@ Train h left uses observed rates for unfinished runs. The other estimates retain
 | 33 | T27 | 43 | Masked | Standard | 6,099,648 | planned | 0.22 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
 | 34 | T29 | 43 | Masked | AttnRes | 6,104,448 | planned | 0.41 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |
 | 35 | T31 | 43 | Masked | mHC | 6,542,664 | planned | 0.54 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — |
-| 36 | T33 | 43 | Block | Direct hybrid | 6,547,464 | planned | 1.60 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
+| 36 | T33 | 43 | Block | Direct hybrid | 6,547,464 | planned | 1.58 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 4.75 | C U I D | — |
 | 37 | T45 | 43 | Block | MSAR | 6,298,675 | planned | 1.29 | 113.4 | 95 | 208.4 / 3.47 | 8 × 8 | 4.50 | C U X | — |
 | 38 | T34 | 43 | Block | Standard | 6,099,648 | planned | 0.37 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 2.25 | C | — |
 | 39 | T35 | 43 | Block | AttnRes | 6,104,448 | planned | 0.80 | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | — |

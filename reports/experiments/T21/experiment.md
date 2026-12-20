@@ -1,8 +1,8 @@
 # T21 · Block · Direct hybrid · seed 29
 
-Status **partial** · [6,547,464 parameters](../../parameters.md) · [Machine record](../../../results/T21/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
+Status **trained** · [6,547,464 parameters](../../parameters.md) · [Machine record](../../../results/T21/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
-Validation loss changed by -6.34963 nats per token from initialization to update 9,012. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+Validation loss changed by -6.52336 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
 The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
@@ -20,6 +20,15 @@ The microbatch contains 16 windows, accumulated 4 times. A shared learning rate 
 | 7373 | 2.06144 | 7.857 | 51.4% | 42.29 |
 | 8192 | 2.02230 | 7.556 | 52.1% | 46.99 |
 | 9012 | 1.99051 | 7.319 | 52.2% | 51.73 |
+| 9831 | 1.95623 | 7.073 | 53.1% | 56.45 |
+| 10650 | 1.93060 | 6.894 | 54.1% | 61.15 |
+| 11469 | 1.90786 | 6.739 | 54.1% | 65.84 |
+| 12288 | 1.88014 | 6.554 | 54.4% | 70.54 |
+| 13108 | 1.85381 | 6.384 | 54.8% | 75.25 |
+| 13927 | 1.84362 | 6.319 | 55.3% | 79.97 |
+| 14746 | 1.83166 | 6.244 | 55.7% | 84.70 |
+| 15565 | 1.81973 | 6.170 | 55.7% | 89.40 |
+| 16384 | 1.81678 | 6.152 | 55.7% | 94.11 |
 
 ## Validation example
 
@@ -29,8 +38,9 @@ The generated continuation is sampled without reference answers. Its tokens can 
 One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.
 In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
 
-**Sample**  drum every day. They were the best friends. The bird played together, and Tim learned that it is good to be not scared of others. And the moral
+**Sample**  drum for a long time.
+The next day, Tim played his drum and the bird ran back to. But when he woke up, the bear said,
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 
-Final weights pending · [Experiment index](../experiments.md).
+[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T21) · [Recomputed validation and update counts](../../../results/T21/integrity.json) · [Experiment index](../experiments.md).
