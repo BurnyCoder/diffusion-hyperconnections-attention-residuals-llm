@@ -36,7 +36,9 @@ def checkpoint(run, train, hub, revision):
                     repo,
                     f"checkpoints/{run}/{name}",
                     revision=revision,
-                    cache_dir=HOME / "shared" / "models" / "hub",
+                    # Preserve the remote filenames without appending a second copy of
+                    # the long repo name and revision under the Windows checkout.
+                    local_dir=HOME / "hf",
                 )
             )
     else:
