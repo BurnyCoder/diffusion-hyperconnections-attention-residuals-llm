@@ -32,6 +32,10 @@ With no prompt, the command compares the first validation batch with the score a
 
 If a Hub transfer fails during a cache write, check free space and access to the destination. For a replay only, a temporary shell setting for `RESLAB_DATA` redirects the [Hub cache](https://huggingface.co/docs/huggingface_hub/guides/manage-cache) to `models/hub` beside that dataset directory. Keep the training configuration unchanged. The Hub also documents [how to disable Xet](https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables#hfhubdisablexet). Retry the same revision and verify the receipt. See the [block hybrid replay](../reports/reviews/15-T09.md#can-the-released-weights-be-reused).
 
+## Trace a masked continuation
+
+The [display protocol](../reports/amendments.md#20-december-2026--illustrative-denoising-example) fixes the prefix, checkpoint and random seed before the demonstration. Run `uv run python -m residual_lab.sampling_trace --hub --record tmp/trace.json` with a fresh output name. Omit `--hub` to use the locally saved model. This uses the [same sampler](../src/residual_lab/score.py) as the experiment. It logs the prompt, each model input, the probabilities used to choose positions, the unedited output and an independent call with recording disabled. Only the prompt is passed to the generator.
+
 ## Run locally
 
 ```powershell
