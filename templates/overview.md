@@ -2,7 +2,7 @@
 
 When a model fills gaps in a story, it must keep the words it can see and use them to guess the words that are missing. We test two ways of carrying that information through a Transformer. Manifold-constrained hyper-connections (mHC) keep four running representations. Block Attention Residuals (AttnRes) let each layer look back at earlier layers. We call their direct combination the **hybrid**. We also try a different method called Multi-Stream Attention Residuals (MSAR).
 
-We train small models on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
+We train models with [**{{SIZES}} parameters each**](#model-sizes) on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
 
 ### Watch the model fill the gaps
 

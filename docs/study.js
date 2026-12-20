@@ -21,11 +21,15 @@ function node(tag,str,style) {
 }
 function num(v,d=3){return v==null?"—":Number(v).toFixed(d)}
 function pct(v){return v==null?"—":num(100*v,1)+"%"}
+// A design has one size across objectives and seeds, including runs still in the queue.
+function sizeOf(name){return data.sizes?.[name]?.toLocaleString("en-US")||"—"}
 function design(){
   const name=byId("style").value;
   byId("route").src="figures/"+name+".svg";
   byId("route").alt=label[name]+" data flow";
-  byId("explain").textContent=designs[name];
+  const counts=node("a",sizeOf(name)+" parameters");
+  counts.href=data.repo+"/blob/main/reports/parameters.md";
+  byId("explain").replaceChildren(counts," · "+designs[name]);
 }
 function access(){
   const type=byId("family").value,grid=byId("tokens");
@@ -177,7 +181,7 @@ function render(){
     const cell=node("div",null,"metric");cell.append(node("small",k),node("strong",v),node("p",hint));byId("metrics").append(cell);
   }
   showActivity(local,current,step);
-  byId("phase").textContent=[current.id,label[current.family],label[current.residual],"seed "+current.seed,stage,local?.progress,
+  byId("phase").textContent=[current.id,label[current.family],label[current.residual],sizeOf(current.residual)+" parameters","seed "+current.seed,stage,local?.progress,
     step!=null?"update "+step+" / "+(local?.total||data.updates||"—"):""].filter(Boolean).join("  ·  ");
   byId("resources").replaceChildren();
   for(const [k,v,unit] of [["GPU",sensor?.gpu_pct??current.gpu," %"],["Tensor VRAM",sensor?.allocated_gib??current.vram," GiB peak"],
@@ -208,7 +212,9 @@ function render(){
     const r=node("tr",null,current.id===row.id?"active":"");
     const cell=node("td");
     cell.append(openRun(row.id));r.append(node("td",row.order),cell);
-    for(const field of [row.seed,label[row.family],label[row.residual],live?.run===row.id?live.phase:row.stage,
+    const count=node("td",sizeOf(row.residual));count.dataset.size=row.residual;
+    r.append(node("td",row.seed),node("td",label[row.family]),node("td",label[row.residual]),count);
+    for(const field of [live?.run===row.id?live.phase:row.stage,
       num(row.hours,2),num(row.validation.at(-1)?.nll),num(row.test),num(row.web),pct(row.recall),pct(row.deduction)])r.append(node("td",field));
     byId("rows").append(r);
   }

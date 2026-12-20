@@ -15,6 +15,7 @@ from .context import write
 from .examples import snapshot
 from .highlights import highlights
 from .paper import manuscript
+from .parameters import span
 from .profiles import publish as publish_profiles
 from .reports import REPORTS
 from .server import server
@@ -66,7 +67,7 @@ def poster(data, tall):
     .pipeline{{width:100%}}footer{{position:absolute;bottom:30px;left:64px;right:64px;border-top:1px solid #aebeba;padding-top:12px;font-size:17px}}
     </style><main><header><span>HYPERCURIOUS LAB &nbsp; / &nbsp; LANGUAGE MODELING</span><span>{updates}</span></header>
     <h1>Can earlier layers help fill missing words?</h1>
-    <p>Three objectives × five residual designs × three seeds. Each model sees the same story crops for its seed.</p>
+    <p>3 objectives × 5 designs × 3 seeds. Models with {span(data["sizes"])} parameters share story crops within each seed.</p>
     <div class="columns"><article><h2 style="color:#007b73">Direct hybrid &nbsp; / &nbsp; mHC + AttnRes</h2>
     <img src="figures/hybrid.svg"><p>Four persistent streams and a weighted read of earlier layers supply one shared sublayer.</p></article>
     <article><h2 style="color:#6751ae">Multi-Stream Attention Residuals</h2>
@@ -113,6 +114,10 @@ def render(data):
         page.goto(f"http://127.0.0.1:{site.server_port}/?snapshot")
         page.wait_for_selector("#rows tr")
         assert page.locator("#rows tr").count() == len(data["runs"])
+        if page.locator("#rows [data-size]").all_text_contents() != [
+            f"{data['sizes'][row['residual']]:,}" for row in data["runs"]
+        ]:
+            raise ValueError("The dashboard parameter counts differ from the weight inventory")
         if page.locator("#edition dd").all_text_contents() != [s for _, s in data["highlights"]]:
             raise ValueError("The dashboard highlights differ from the saved evidence")
         page.wait_for_selector("#combinations tbody tr")
@@ -157,6 +162,9 @@ def render(data):
         page.select_option("#family", "block")
         page.locator("#tokens button").nth(9).click()
         assert page.locator("#tokens button").count() == 32
+        for design, size in data["sizes"].items():
+            page.select_option("#style", design)
+            assert f"{size:,} parameters" in page.locator("#explain").inner_text()
         page.select_option("#style", "msar")
         page.select_option("#seed", "17")
         assert page.locator("#rows tr").count() == 15

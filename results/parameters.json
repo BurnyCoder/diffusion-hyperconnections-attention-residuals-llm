@@ -1,0 +1,454 @@
+{
+  "hybrid": {
+    "id": "T01",
+    "sha256": "7bfdc56e38f508932fd7e370f3e55ea0a7dbe2f619ee19a940a7def2005340dc",
+    "tensors": [
+      {
+        "name": "blocks.*.attn_norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.down.weight",
+        "shape": [
+          192,
+          512
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.ff_norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.out.weight",
+        "shape": [
+          192,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.qkv.weight",
+        "shape": [
+          576,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.up.weight",
+        "shape": [
+          1024,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "embed.weight",
+        "shape": [
+          4096,
+          192
+        ],
+        "copies": 1
+      },
+      {
+        "name": "mixers.*.bias",
+        "shape": [
+          24
+        ],
+        "copies": 24
+      },
+      {
+        "name": "mixers.*.proj",
+        "shape": [
+          24,
+          768
+        ],
+        "copies": 24
+      },
+      {
+        "name": "mixers.*.scales",
+        "shape": [
+          3
+        ],
+        "copies": 24
+      },
+      {
+        "name": "norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 1
+      },
+      {
+        "name": "queries",
+        "shape": [
+          25,
+          192
+        ],
+        "copies": 1
+      }
+    ]
+  },
+  "msar": {
+    "id": "T37",
+    "sha256": "0d05f6b842183a212b599d2fdcd5f9e497b7a4a7fc2d7bda38a3dee7b87d35c5",
+    "tensors": [
+      {
+        "name": "blocks.*.attn_norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.down.weight",
+        "shape": [
+          192,
+          512
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.ff_norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.out.weight",
+        "shape": [
+          192,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.qkv.weight",
+        "shape": [
+          576,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.up.weight",
+        "shape": [
+          1024,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "embed.weight",
+        "shape": [
+          4096,
+          192
+        ],
+        "copies": 1
+      },
+      {
+        "name": "norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 1
+      },
+      {
+        "name": "readers.*.alpha_pre",
+        "shape": [
+          1
+        ],
+        "copies": 23
+      },
+      {
+        "name": "readers.*.bias_pre",
+        "shape": [
+          4
+        ],
+        "copies": 23
+      },
+      {
+        "name": "readers.*.proj_pre",
+        "shape": [
+          768,
+          4
+        ],
+        "copies": 23
+      },
+      {
+        "name": "readers.*.query",
+        "shape": [
+          4,
+          192
+        ],
+        "copies": 23
+      },
+      {
+        "name": "writers.*.taps.0",
+        "shape": [
+          192,
+          1,
+          4
+        ],
+        "copies": 24
+      },
+      {
+        "name": "writers.*.taps.1",
+        "shape": [
+          192,
+          1,
+          8
+        ],
+        "copies": 24
+      },
+      {
+        "name": "writers.*.taps.2",
+        "shape": [
+          192,
+          1,
+          12
+        ],
+        "copies": 24
+      }
+    ]
+  },
+  "standard": {
+    "id": "T03",
+    "sha256": "69dd344b615e80e6f6f7fb244e9a7f2aac8d32e9c413c88672bde183ee6cc999",
+    "tensors": [
+      {
+        "name": "blocks.*.attn_norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.down.weight",
+        "shape": [
+          192,
+          512
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.ff_norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.out.weight",
+        "shape": [
+          192,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.qkv.weight",
+        "shape": [
+          576,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.up.weight",
+        "shape": [
+          1024,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "embed.weight",
+        "shape": [
+          4096,
+          192
+        ],
+        "copies": 1
+      },
+      {
+        "name": "norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 1
+      }
+    ]
+  },
+  "attnres": {
+    "id": "T05",
+    "sha256": "86fc1874b72846c84ac035b8510120cabb4d6c2db05ba83e5f52446cd3285fc5",
+    "tensors": [
+      {
+        "name": "blocks.*.attn_norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.down.weight",
+        "shape": [
+          192,
+          512
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.ff_norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.out.weight",
+        "shape": [
+          192,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.qkv.weight",
+        "shape": [
+          576,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.up.weight",
+        "shape": [
+          1024,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "embed.weight",
+        "shape": [
+          4096,
+          192
+        ],
+        "copies": 1
+      },
+      {
+        "name": "norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 1
+      },
+      {
+        "name": "queries",
+        "shape": [
+          25,
+          192
+        ],
+        "copies": 1
+      }
+    ]
+  },
+  "mhc": {
+    "id": "T07",
+    "sha256": "b3fea78da7fbed528d7d3d1b752a818089316b1ad8912bb0a1759ec58f11c8c0",
+    "tensors": [
+      {
+        "name": "blocks.*.attn_norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.down.weight",
+        "shape": [
+          192,
+          512
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.ff_norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.out.weight",
+        "shape": [
+          192,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.qkv.weight",
+        "shape": [
+          576,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "blocks.*.up.weight",
+        "shape": [
+          1024,
+          192
+        ],
+        "copies": 12
+      },
+      {
+        "name": "embed.weight",
+        "shape": [
+          4096,
+          192
+        ],
+        "copies": 1
+      },
+      {
+        "name": "mixers.*.bias",
+        "shape": [
+          24
+        ],
+        "copies": 24
+      },
+      {
+        "name": "mixers.*.proj",
+        "shape": [
+          24,
+          768
+        ],
+        "copies": 24
+      },
+      {
+        "name": "mixers.*.scales",
+        "shape": [
+          3
+        ],
+        "copies": 24
+      },
+      {
+        "name": "norm.weight",
+        "shape": [
+          192
+        ],
+        "copies": 1
+      }
+    ]
+  }
+}
