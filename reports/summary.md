@@ -2,7 +2,7 @@
 
 ## Progress and key results
 
-**2026-12-20 22:39 UTC** · 26 of 45 active runs trained, 25 checked, 25 of 45 held-out evaluations complete. Saved 425,984 of 737,280 updates (57.78%). The continuation reuses the first test panels after scores became public.
+**2026-12-20 22:43 UTC** · 26 of 45 active runs trained, 26 checked, 25 of 45 held-out evaluations complete. Saved 425,984 of 737,280 updates (57.78%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 

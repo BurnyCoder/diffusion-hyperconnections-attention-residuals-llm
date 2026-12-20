@@ -1,12 +1,12 @@
 # Research progress
 
-Snapshot 2026-12-20T22:39:45.733+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T22:43:07.034+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 The [first analysis](../results/first-wave/analysis.json) was available before the researcher requested [all remaining runs](amendments.md#completing-the-registered-matrix-after-seeing-test-scores). The same panels are reused. The joint estimate is conditional on the trained checkpoints.
 
 ## Progress and key results
 
-**2026-12-20 22:39 UTC** · 26 of 45 active runs trained, 25 checked, 25 of 45 held-out evaluations complete. Saved 425,984 of 737,280 updates (57.78%). The continuation reuses the first test panels after scores became public.
+**2026-12-20 22:43 UTC** · 26 of 45 active runs trained, 26 checked, 25 of 45 held-out evaluations complete. Saved 425,984 of 737,280 updates (57.78%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -200,7 +200,7 @@ System RAM covers all processes. GPU Wh estimates whole-device energy during syn
 | T22 | evaluated | 0.359 | 0.359 | 114137 | 89.9 | 0.60 | 0.90 | 3.54 | 0.97 | 2.61 | 23.30 | 18.91 | 74 | 57.9 | 0.3 | 71.7 |
 | T23 | evaluated | 0.800 | 0.800 | 50131 | 95.4 | 1.25 | 1.62 | 4.24 | 0.97 | 2.61 | 23.28 | 43.56 | 74 | 58.6 | 2.0 | 82.7 |
 | T24 | evaluated | 1.095 | 1.095 | 36621 | 94.8 | 1.50 | 1.88 | 5.15 | 0.85 | 2.62 | 26.82 | 59.61 | 74 | 58.6 | 3.4 | 107.7 |
-| T20 | trained | 0.728 | 0.727 | 54822 | 94.4 | 1.18 | 1.59 | 4.22 | 0.78 | 2.03 | 24.85 | 39.67 | 74 | 58.3 | — | — |
+| T20 | trained | 0.728 | 0.727 | 54822 | 94.4 | 1.18 | 1.59 | 4.22 | 0.78 | 2.03 | 24.85 | 39.67 | 74 | 58.3 | 3.8 | — |
 | T40 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T14 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T16 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
