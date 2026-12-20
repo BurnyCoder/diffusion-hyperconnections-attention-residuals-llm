@@ -41,6 +41,9 @@ Each document supplies one continuation. Accuracy uses the most probable token a
 | [T08](../results/T08/evaluation.json) | TinyStories | 2048 | 1.43482 | 1.412 to 1.458 | 4.199 | 62.4% |
 | [T08](../results/T08/evaluation.json) | FineWeb-Edu | 1024 | 5.77663 | 5.716 to 5.837 | 322.669 | 17.5% |
 | [T08](../results/T08/evaluation.json) | FineWeb-Edu · ASCII | 289 | 5.64954 | 5.540 to 5.759 | 284.162 | — |
+| [T38](../results/T38/evaluation.json) | TinyStories | 2048 | 1.42667 | 1.403 to 1.450 | 4.165 | 62.4% |
+| [T38](../results/T38/evaluation.json) | FineWeb-Edu | 1024 | 5.69667 | 5.637 to 5.755 | 297.875 | 18.1% |
+| [T38](../results/T38/evaluation.json) | FineWeb-Edu · ASCII | 289 | 5.54205 | 5.440 to 5.645 | 255.200 | — |
 
 ## Paired effects
 
@@ -58,12 +61,15 @@ For each contrast average matching document differences across available seeds, 
 | masked.S | 2048 | -0.02330 | — | — | -0.02330 | — | -0.02330 to -0.02330 | -0.03085 to -0.01583 |
 | masked.J-MSAR | 2048 | 0.00730 | — | — | 0.00730 | — | 0.00730 to 0.00730 | 0.00108 to 0.01340 |
 | masked.A-MSAR | 2048 | 0.02647 | — | — | 0.02647 | — | 0.02647 to 0.02647 | 0.02032 to 0.03251 |
+| ar.J-MSAR | 2048 | 0.00815 | — | — | 0.00815 | — | 0.00815 to 0.00815 | 0.00233 to 0.01387 |
 | block.G | 2048 | 0.04783 | — | — | 0.04783 | — | 0.04783 to 0.04783 | 0.04244 to 0.05313 |
 | block.M-J | 2048 | 0.00740 | — | — | 0.00740 | — | 0.00740 to 0.00740 | 0.00258 to 0.01233 |
 | block.A-J | 2048 | 0.02715 | — | — | 0.02715 | — | 0.02715 to 0.02715 | 0.02178 to 0.03242 |
 | block.S | 2048 | -0.01328 | — | — | -0.01328 | — | -0.01328 to -0.01328 | -0.02064 to -0.00612 |
 | block.J-MSAR | 2048 | -0.01719 | — | — | -0.01719 | — | -0.01719 to -0.01719 | -0.02276 to -0.01163 |
 | block.A-MSAR | 2048 | 0.00996 | — | — | 0.00996 | — | 0.00996 to 0.00996 | 0.00434 to 0.01539 |
+| msar_difference | 2048 | -0.00085 | — | — | -0.00085 | — | -0.00085 to -0.00085 | -0.00924 to 0.00754 |
+| block_msar_difference | 2048 | -0.02534 | — | — | -0.02534 | — | -0.02534 to -0.02534 | -0.03335 to -0.01747 |
 
 ### FineWeb-Edu
 
@@ -75,12 +81,15 @@ For each contrast average matching document differences across available seeds, 
 | masked.S | 1024 | -0.05615 | — | — | -0.05615 | — | -0.05615 to -0.05615 | -0.07855 to -0.03388 |
 | masked.J-MSAR | 1024 | -0.11315 | — | — | -0.11315 | — | -0.11315 to -0.11315 | -0.13404 to -0.09272 |
 | masked.A-MSAR | 1024 | -0.02965 | — | — | -0.02965 | — | -0.02965 to -0.02965 | -0.04535 to -0.01424 |
+| ar.J-MSAR | 1024 | 0.07995 | — | — | 0.07995 | — | 0.07995 to 0.07995 | 0.05827 to 0.10170 |
 | block.G | 1024 | 0.01207 | — | — | 0.01207 | — | 0.01207 to 0.01207 | -0.00233 to 0.02647 |
 | block.M-J | 1024 | -0.04386 | — | — | -0.04386 | — | -0.04386 to -0.04386 | -0.05812 to -0.02963 |
 | block.A-J | 1024 | 0.02264 | — | — | 0.02264 | — | 0.02264 to 0.02264 | 0.00774 to 0.03777 |
 | block.S | 1024 | -0.03329 | — | — | -0.03329 | — | -0.03329 to -0.03329 | -0.05473 to -0.01247 |
 | block.J-MSAR | 1024 | -0.01639 | — | — | -0.01639 | — | -0.01639 to -0.01639 | -0.03267 to -0.00034 |
 | block.A-MSAR | 1024 | 0.00625 | — | — | 0.00625 | — | 0.00625 to 0.00625 | -0.00951 to 0.02238 |
+| msar_difference | 1024 | -0.19310 | — | — | -0.19310 | — | -0.19310 to -0.19310 | -0.22400 to -0.16234 |
+| block_msar_difference | 1024 | -0.09634 | — | — | -0.09634 | — | -0.09634 to -0.09634 | -0.12358 to -0.06911 |
 
 ### FineWeb-Edu · ASCII
 
@@ -92,12 +101,15 @@ For each contrast average matching document differences across available seeds, 
 | masked.S | 289 | -0.08436 | — | — | -0.08436 | — | -0.08436 to -0.08436 | -0.12661 to -0.04312 |
 | masked.J-MSAR | 289 | -0.06887 | — | — | -0.06887 | — | -0.06887 to -0.06887 | -0.10184 to -0.03458 |
 | masked.A-MSAR | 289 | -0.03820 | — | — | -0.03820 | — | -0.03820 to -0.03820 | -0.06741 to -0.00881 |
+| ar.J-MSAR | 289 | 0.10750 | — | — | 0.10750 | — | 0.10750 to 0.10750 | 0.06643 to 0.14768 |
 | block.G | 289 | -0.00566 | — | — | -0.00566 | — | -0.00566 to -0.00566 | -0.03316 to 0.02259 |
 | block.M-J | 289 | -0.05463 | — | — | -0.05463 | — | -0.05463 to -0.05463 | -0.08056 to -0.02889 |
 | block.A-J | 289 | 0.01379 | — | — | 0.01379 | — | 0.01379 to 0.01379 | -0.01489 to 0.04261 |
 | block.S | 289 | -0.03519 | — | — | -0.03519 | — | -0.03519 to -0.03519 | -0.07196 to 0.00057 |
 | block.J-MSAR | 289 | 0.00842 | — | — | 0.00842 | — | 0.00842 to 0.00842 | -0.01841 to 0.03571 |
 | block.A-MSAR | 289 | 0.02221 | — | — | 0.02221 | — | 0.02221 to 0.02221 | -0.00641 to 0.05065 |
+| msar_difference | 289 | -0.17637 | — | — | -0.17637 | — | -0.17637 to -0.17637 | -0.22795 to -0.12203 |
+| block_msar_difference | 289 | -0.09908 | — | — | -0.09908 | — | -0.09908 to -0.09908 | -0.14903 to -0.04923 |
 
 ## Reasoning controls
 
@@ -237,6 +249,18 @@ Recall asks for one stated fact. Deduction asks about two linked facts. The comb
 | [T08](../results/T08/evaluation.json) | deduction | coin | 256 | 49.0% | 44.9% to 53.1% | 21.1% | 16.4% to 26.2% |
 | [T08](../results/T08/evaluation.json) | deduction_location | coin | 128 | 48.0% | 42.6% to 53.5% | 18.8% | 12.5% to 25.8% |
 | [T08](../results/T08/evaluation.json) | deduction_container | coin | 128 | 50.0% | 44.1% to 55.9% | 23.4% | 16.4% to 31.2% |
+| [T38](../results/T38/evaluation.json) | recall | intact | 256 | 86.1% | 83.4% to 88.9% | 72.3% | 66.8% to 77.7% |
+| [T38](../results/T38/evaluation.json) | recall | removed | 256 | 50.0% | 50.0% to 50.0% | 0.0% | 0.0% to 0.0% |
+| [T38](../results/T38/evaluation.json) | recall | coin | 256 | 50.6% | 46.1% to 55.1% | 26.6% | 21.1% to 32.0% |
+| [T38](../results/T38/evaluation.json) | deduction | intact | 256 | 65.6% | 62.3% to 68.9% | 34.8% | 28.9% to 40.6% |
+| [T38](../results/T38/evaluation.json) | deduction_location | intact | 128 | 83.2% | 79.3% to 87.1% | 66.4% | 58.6% to 74.2% |
+| [T38](../results/T38/evaluation.json) | deduction_container | intact | 128 | 48.0% | 45.3% to 50.8% | 3.1% | 0.8% to 6.2% |
+| [T38](../results/T38/evaluation.json) | deduction | removed | 256 | 49.8% | 49.4% to 50.0% | 0.0% | 0.0% to 0.0% |
+| [T38](../results/T38/evaluation.json) | deduction_location | removed | 128 | 50.0% | 50.0% to 50.0% | 0.0% | 0.0% to 0.0% |
+| [T38](../results/T38/evaluation.json) | deduction_container | removed | 128 | 49.6% | 48.8% to 50.0% | 0.0% | 0.0% to 0.0% |
+| [T38](../results/T38/evaluation.json) | deduction | coin | 256 | 49.0% | 44.9% to 53.1% | 21.1% | 16.4% to 26.2% |
+| [T38](../results/T38/evaluation.json) | deduction_location | coin | 128 | 48.0% | 42.6% to 53.5% | 18.8% | 12.5% to 25.8% |
+| [T38](../results/T38/evaluation.json) | deduction_container | coin | 128 | 50.0% | 44.1% to 55.9% | 23.4% | 16.4% to 31.2% |
 
 ## Generation and reveal policies
 
@@ -306,5 +330,7 @@ Reference loss uses the same fixed subset for all policies. Samples come from un
 | [T12](../results/T12/evaluation.json) | Confidence × 4 | 8 | 128 | 2.72853 | 2.604 to 2.847 | 384 | 27.6 | 29.1 | 9274.1 | 0.0% | 0.042 | 0.227 |
 | [T08](../results/T08/evaluation.json) | Left to right | 1 | 128 | 1.41477 | 1.311 to 1.517 | 384 | 53.0 | 57.1 | 598.9 | 0.1% | 0.029 | 0.176 |
 | [T08](../results/T08/evaluation.json) | Left to right | 8 | 128 | 1.41477 | 1.311 to 1.517 | 384 | 68.2 | 73.6 | 3705.2 | 0.2% | 0.037 | 0.191 |
+| [T38](../results/T38/evaluation.json) | Left to right | 1 | 128 | 1.38956 | 1.292 to 1.485 | 384 | 44.0 | 49.4 | 717.0 | 0.1% | 0.028 | 0.176 |
+| [T38](../results/T38/evaluation.json) | Left to right | 8 | 128 | 1.38956 | 1.292 to 1.485 | 384 | 65.3 | 69.0 | 3915.5 | 0.2% | 0.038 | 0.217 |
 
 [Timing protocol](preregistration.md#reasoning-and-efficiency) · [Raw scores and samples](../results/) · [Evaluation code](../src/residual_lab/evaluate.py)
