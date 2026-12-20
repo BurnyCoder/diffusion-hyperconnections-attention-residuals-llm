@@ -28,6 +28,22 @@ def test_matrix_and_manifest():
     assert (ROOT / "docs/index.html").exists()
 
 
+def test_snapshot_links_and_figure_claim():
+    """Keep the paper reachable without JS and label a changing validation measurement explicitly."""
+    from residual_lab.publication import poster
+    from residual_lab.reports import REPO
+
+    html = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+    assert f'href="{REPO}/blob/main/reports/paper.pdf"' in html
+    data = inventory()
+    for tall in [True, False]:
+        source, _, _ = poster(data, tall)
+        measured = [r for r in data["runs"] if r["validation"]]
+        if measured:
+            latest = measured[-1]["validation"][-1]
+            assert "Validation" in source and f"{latest['nll']:.4f}" in source
+
+
 def test_resource_projection_never_extrapolates_partial_controls():
     """Only estimate rows with the same objective and architecture from a completed observation."""
     from residual_lab.reports import forecast

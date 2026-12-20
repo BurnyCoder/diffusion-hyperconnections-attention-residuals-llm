@@ -2,7 +2,7 @@
 
 Status **partial**. [Machine record](../../../results/T01/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
-Validation loss changed by -6.26282 nats per token from initialization to update 12,288. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+Validation loss changed by -6.27623 nats per token from initialization to update 13,108. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
 The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
@@ -24,6 +24,7 @@ The microbatch contains 16 windows, accumulated 4 times. A shared learning rate 
 | 10650 | 2.13867 | 8.488 | 50.1% | 30.56 |
 | 11469 | 2.11688 | 8.305 | 50.5% | 32.84 |
 | 12288 | 2.07543 | 7.968 | 51.3% | 35.12 |
+| 13108 | 2.06202 | 7.862 | 52.0% | 37.41 |
 
 ## Validation example
 
@@ -33,7 +34,7 @@ The generated continuation is sampled without reference answers. Its tokens can 
 One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.
 In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
 
-**Sample**  drum again. From that day on, Tim and the bird played together, and they both laughed and had fun. And not, Tim was happy and less scared
+**Sample**  drum again. From that day on, Tim and the bird played together, and they both had lots of fun. And not that, something unexpected happened. The
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 
