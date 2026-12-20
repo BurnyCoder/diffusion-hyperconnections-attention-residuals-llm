@@ -213,10 +213,20 @@ function render(){
     byId("rows").append(r);
   }
 }
+// The published comparisons include only finished runs. Live partial updates stay in the monitor.
+function showHighlights(){
+  const rows=data.highlights||[];
+  byId("highlights").hidden=!rows.length;
+  byId("ledger").href=data.repo+"/blob/main/reports/progress.md";
+  byId("edition").replaceChildren(...rows.flatMap(([label,statement])=>[
+    node("dt",label),node("dd",statement)
+  ]));
+}
 async function load(){
   const snapshot=await fetch("study.json",{cache:"no-store"});
   if(!snapshot.ok)throw Error("Snapshot unavailable");
   data=await snapshot.json();
+  showHighlights();
   byId("source").href=data.repo;byId("protocol").href=data.repo+"/blob/main/reports/preregistration.md";
   byId("paper").href=data.repo+"/blob/main/reports/paper.pdf";byId("hub").href=data.collection;
   byId("timeTarget").href=data.repo+"/blob/main/reports/trajectories.md";
@@ -240,7 +250,7 @@ async function load(){
           if(update?.run){live=update;if(!manual)byId("choose").value=live.run}
           const previous=data.utc;
           data=await (await fetch("study.json",{cache:"no-store"})).json();
-          if(previous!==data.utc){showEffects();showReads()}
+          if(previous!==data.utc){showEffects();showReads();showHighlights()}
           if(previous!==data.utc||Object.keys(cases?.outputs||{}).length!==data.trained)await loadExamples();
           render();
         }

@@ -1,8 +1,39 @@
 # How should diffusion language models reuse earlier layers?
 
-When a model fills gaps in a story, it must keep the words it can see and use them to guess the words that are missing. We test two ways of carrying that information through a Transformer. One keeps four running representations. The other lets each layer look back at earlier layers. We also try their direct combination and a different method called Multi-Stream Attention Residuals (MSAR).
+When a model fills gaps in a story, it must keep the words it can see and use them to guess the words that are missing. We test two ways of carrying that information through a Transformer. Manifold-constrained hyper-connections (mHC) keep four running representations. Block Attention Residuals (AttnRes) let each layer look back at earlier layers. We call their direct combination the **hybrid**. We also try a different method called Multi-Stream Attention Residuals (MSAR).
 
 We train small models on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
+
+## Progress and key results
+
+**2026-12-20 06:54 UTC** · 8 of 45 trained, 37 training runs left. Validation checks on frozen weights finished for 8 models. 0 of 45 held-out evaluations complete. Saved updates cover 131,072 of 737,280 (17.78%).
+
+**What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
+
+**First unfinished training run** · T11 (block diffusion, AttnRes, seed 17). Next in order is T12 (block diffusion, mHC, seed 17).
+
+**Last completed training** · T10 (block diffusion, Standard, seed 17) reached 1.83447 validation loss and 55.41% token accuracy in 22.1 active minutes. Mean GPU use was 87.1% and mean CPU use was 0.94 cores. Peak tensor allocation was 0.60 GiB and peak process RAM was 0.96 GiB.
+
+**Time and cost** · 5.90 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.309 kWh. Estimated training left is 25.1 h using observed rates and 34.5 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+
+**Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
+
+**How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
+
+**Masked diffusion** · For seed 17, hybrid loss was 0.03589 (+0.02010 to +0.05194) lower than standard residuals, 0.00140 (−0.01235 to +0.01553) lower than mHC alone, 0.01495 (+0.00105 to +0.02910) lower than AttnRes alone and 0.01036 (−0.00592 to +0.02621) higher than MSAR. The joint gain fell short of the sum of the separate gains by 0.01954 (−0.00025 to +0.03903).
+
+**Block diffusion** · For seed 17, hybrid loss was 0.04417 (+0.03026 to +0.05842) lower than standard residuals and 0.01940 (+0.00486 to +0.03402) lower than MSAR.
+
+[Progress and hardware](reports/progress.md) · [Time assumptions](reports/compute.md) · [Paired validation scores](reports/validation-effects.md) · [All held-out results](reports/endpoints.md)
+
+### Matched final validation loss
+
+Each row compares the same validation stories, seed and number of training updates. Lower loss in nats per target token is better. A positive difference favors the method on the right of the subtraction sign. A dash means the comparison is pending. These descriptive validation results cannot settle the held-out hypothesis.
+
+| Seed | Objective | Standard | mHC | AttnRes | Direct hybrid | MSAR | Standard − hybrid | Hybrid − MSAR |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 17 | Masked | 2.03888 | 2.00439 | 2.01795 | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
+| 17 | Block | 1.83447 | — | — | 1.79030 | 1.80970 | +0.04417 | -0.01940 |
 
 <!-- combinations -->
 ## Diffusion LLM + mHC + Attention Residuals
@@ -53,6 +84,10 @@ The [compute report](reports/compute.md) gives remaining training time by seed, 
 
 The [first block hybrid](reports/reviews/15-T09.md) had lower validation loss than the full masked hybrid and took about twice as long to train. Removing either read also hurt prediction in this model. Comparing the two hybrids changes the training objective. To estimate what adding the residual methods did, compare each hybrid with its own standard baseline.
 
+The [first block MSAR comparison](reports/reviews/16-T43.md) shows a tradeoff. The hybrid predicted the reference continuations better, while MSAR trained faster and used less GPU memory. The ordering by loss reversed relative to the first masked comparison. Only the block comparison had a paired interval excluding zero. These observations concern the first seed. The [storage interruption and recovery](reports/amendments.md) also limit timing comparisons.
+
+Against the [standard block baseline](reports/reviews/17-T10.md), both the hybrid and MSAR reached lower validation loss at the end of training. Each first matched the baseline’s final loss after seeing fewer tokens, yet each took more than three times as many active minutes to do so. The [recorded checkpoints](reports/trajectories.md) show how the answer changes when we measure time instead of tokens.
+
 An architecture may need fewer stories and still take longer to train. We compare losses after the same number of source tokens, following [Wang’s BabyLM study](https://aclanthology.org/2026.babylm-main.68.pdf#page=5). The [timing table](reports/trajectories.md) also shows when each model first matched its baseline’s final validation loss. This exploratory comparison uses scheduled measurements and leaves the training duration unchanged.
 
 On the [first masked seed](reports/trajectories.md#time-to-the-standard-models-final-loss), every alternative reached that loss after seeing fewer tokens. All took longer on this GPU. The curves below show loss reduction relative to standard residuals. Above zero favors the alternative. The initial dip for MSAR and AttnRes reversed as training continued.
@@ -67,22 +102,11 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/), run `uv s
 
 To try a completed checkpoint without rebuilding the corpus, use `uv run python -m residual_lab.reproduce T01 --hub` after T01 has been published. The [replay guide](docs/guide.md#replay-a-published-checkpoint) also covers custom story prompts and the CPU reference.
 
-## Current evidence
+## Evidence and figures
 
-**8 of 45 trained · 0 evaluated on held-out data.** 37 training runs remain. First unfinished run is T11. Saved updates cover 131,072 of 737,280 (17.78%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
-
-The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
+The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. The initial projection including overhead was 108.05 hours.
 
 [Interactive explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/) · [Paper](reports/paper.pdf) · [All experiments](reports/experiments/experiments.md) · [Data inventory](results/data/manifest.json)
-
-### Matched final validation loss
-
-Each row compares the same validation stories, seed and number of training updates. Lower loss in nats per target token is better. A positive difference favors the method on the right of the subtraction sign. A dash means the comparison is pending. These descriptive validation results cannot settle the held-out hypothesis.
-
-| Seed | Objective | Standard | mHC | AttnRes | Direct hybrid | MSAR | Standard − hybrid | Hybrid − MSAR |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 17 | Masked | 2.03888 | 2.00439 | 2.01795 | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
-| 17 | Block | 1.83447 | — | — | 1.79030 | 1.80970 | +0.04417 | -0.01940 |
 
 [Plot the paired differences](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#effects) · [Seed estimates and 95% document intervals](reports/validation-effects.md) · [First matched review](reports/reviews/10-T37.md)
 

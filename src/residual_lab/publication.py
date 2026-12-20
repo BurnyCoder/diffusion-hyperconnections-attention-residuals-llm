@@ -13,6 +13,7 @@ from .combinations import KEY, LIMIT, TITLE, html_combinations
 from .compute import publish_resources
 from .context import write
 from .examples import snapshot
+from .highlights import highlights
 from .paper import manuscript
 from .profiles import publish as publish_profiles
 from .reports import REPORTS
@@ -94,6 +95,7 @@ def render(data):
     validation = publish_validation(data, vectors, REPORTS.parent)
     publish_trajectories(data, REPORTS.parent)
     budget = publish_resources(data, REPORTS.parent)
+    data["highlights"] = highlights(data, validation, budget)
     # One atomic snapshot keeps dashboard intervals synchronized with the paper's seed coverage.
     profiles = publish_profiles(data)
     write(
@@ -111,6 +113,8 @@ def render(data):
         page.goto(f"http://127.0.0.1:{site.server_port}/?snapshot")
         page.wait_for_selector("#rows tr")
         assert page.locator("#rows tr").count() == len(data["runs"])
+        if page.locator("#edition dd").all_text_contents() != [s for _, s in data["highlights"]]:
+            raise ValueError("The dashboard highlights differ from the saved evidence")
         page.wait_for_selector("#combinations tbody tr")
         assert page.locator("#combinations tbody tr").count() == 8
         page.wait_for_function("() => Array.from(document.images).every(i=>i.complete && i.naturalWidth)")

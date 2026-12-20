@@ -1,0 +1,203 @@
+"""Write the same dated progress and evidence summary into every edition.
+
+Only the paired comparisons in validation_effects.py describe monitoring data.
+The preregistered verdict comes separately from the held-out analysis in reports.inventory.
+"""
+
+from .art import LABELS
+from .comparisons import grouped
+from .validation_effects import signed
+
+FAMILIES = {"masked": "Masked diffusion", "block": "Block diffusion", "ar": "Autoregression"}
+
+
+def takeaway(data, effects):
+    """Translate the baseline comparison, keeping speed and quality on the same matched runs."""
+    gain = effects.get("masked.G")
+    if not gain:
+        return ""
+    groups = grouped(data)
+    pairs = [groups[str(seed), "masked"] for seed in gain["by_seed"]]
+    outcome = "lower" if gain["mean"] > 0 else "higher"
+    if gain["mean"] == 0:
+        outcome = "equal"
+    lines = [
+        f"On {seed_label(gain)}, the masked hybrid had {outcome} average loss "
+        "on the reference continuations compared with the standard masked model."
+    ]
+    if gain["ci"][0] <= 0 <= gain["ci"][1]:
+        lines.append("The direction of that difference is uncertain.")
+    if all(g[name].get("tps_seconds") for g in pairs for name in ("hybrid", "standard")):
+        ratio = sum(g["standard"]["tps_seconds"] for g in pairs) / sum(
+            g["hybrid"]["tps_seconds"] for g in pairs
+        )
+        lines.append(
+            f"It processed {100 * ratio:.0f}% as many source tokens per second as that baseline during training updates."
+        )
+    mhc = effects.get("masked.M-J")
+    if mhc and mhc["ci"][0] <= 0 <= mhc["ci"][1]:
+        lines.append("Whether it improved on mHC alone remains unclear.")
+    return " ".join(lines)
+
+
+def seed_label(item):
+    """Report the actual matched seeds when later runs have finished only some comparisons."""
+    seeds = list(map(str, item["by_seed"]))
+    return ("seed " if len(seeds) == 1 else "seeds ") + ", ".join(seeds)
+
+
+def difference(item, reverse=False):
+    """Give the interval for the direction described in words, reversing both bounds if needed."""
+    lo, hi = item["ci"]
+    if reverse:
+        lo, hi = -hi, -lo
+    return f"{abs(item['mean']):.5f} ({signed(lo)} to {signed(hi)})"
+
+
+def findings(effects):
+    """Always show the same comparators, even when the hybrid loses or the interval covers zero."""
+    rows = []
+    for family, label in FAMILIES.items():
+        by_seeds = {}
+        for term, name in (
+            ("G", "standard residuals"),
+            ("M-J", "mHC alone"),
+            ("A-J", "AttnRes alone"),
+            ("J-MSAR", "MSAR"),
+            ("S", "the sum"),
+        ):
+            item = effects.get(f"{family}.{term}")
+            if not item:
+                continue
+            value = item["mean"]
+            if term == "S":
+                verb = "exceeded" if value > 0 else "fell short of"
+                phrase = (
+                    f"The joint gain {verb} the sum of the separate gains by {difference(item, value < 0)}."
+                )
+                if value == 0:
+                    phrase = f"The joint gain matched the sum of the separate gains (difference {difference(item)})."
+            else:
+                # The stored J-MSAR difference has the opposite orientation to G, M-J and A-J.
+                gain = -value if term == "J-MSAR" else value
+                direction = "lower" if gain > 0 else "higher"
+                phrase = f"{difference(item, value < 0)} {direction} than {name}"
+                if gain == 0:
+                    phrase = f"equal to {name} (difference {difference(item)})"
+            by_seeds.setdefault(seed_label(item), []).append((term, phrase))
+        sentences = []
+        for seeds, parts in by_seeds.items():
+            comparisons = [phrase for term, phrase in parts if term != "S"]
+            if comparisons:
+                body = (
+                    ", ".join(comparisons[:-1]) + " and " + comparisons[-1]
+                    if len(comparisons) > 1
+                    else comparisons[0]
+                )
+                sentences.append(f"For {seeds}, hybrid loss was {body}.")
+            for term, phrase in parts:
+                if term == "S":
+                    sentences.append(
+                        phrase if comparisons else f"For {seeds}, {phrase[0].lower()}{phrase[1:]}"
+                    )
+        if sentences:
+            rows.append([label, " ".join(sentences)])
+    if item := effects.get("D"):
+        lo, hi = item["ci"]
+        rows.append(
+            [
+                "Gain by objective",
+                f"On {seed_label(item)}, the masked gain minus the autoregressive gain was "
+                f"{signed(item['mean'])} ({signed(lo)} to {signed(hi)}) on validation. "
+                "Positive values favor masked diffusion.",
+            ]
+        )
+    return rows
+
+
+def description(row):
+    """Expand stable IDs so a reader can identify the objective, residual method and seed."""
+    return f"{row['id']} ({FAMILIES[row['family']].lower()}, {LABELS[row['residual']]}, seed {row['seed']})"
+
+
+def highlights(data, effects, budget):
+    """Keep live updates distinct from saved progress and partial checkpoints out of comparisons."""
+    total = len(data["runs"])
+    complete = [r for r in data["runs"] if r["stage"] in ("trained", "evaluated")]
+    checks = sum(r.get("intervention_seconds") is not None for r in complete)
+    progress = (
+        f"{len(complete)} of {total} trained, {total - len(complete)} training runs left. "
+        f"Validation checks on frozen weights finished for {checks} models. "
+        f"{data['evaluated']} of {total} held-out evaluations complete."
+    )
+    if budget["total"]:
+        progress += (
+            f" Saved updates cover {budget['updates']:,} of {budget['total']:,} "
+            f"({100 * budget['updates'] / budget['total']:.2f}%)."
+        )
+    rows = [[data["utc"][:16].replace("T", " ") + " UTC", progress]]
+    if plain := takeaway(data, effects):
+        rows.append(["What we see on validation", plain])
+    pending = [r for r in data["runs"] if r["stage"] not in ("trained", "evaluated")]
+    if pending:
+        r = pending[0]
+        work = description(r)
+        if r["step"] is not None:
+            work += f" has {r['step']:,} saved updates"
+        if len(pending) > 1:
+            work += f". Next in order is {description(pending[1])}"
+        rows.append(["First unfinished training run", work + "."])
+    elif data["evaluated"] < total:
+        remaining = next(r for r in complete if r["stage"] != "evaluated")
+        rows.append(["First pending evaluation", description(remaining) + "."])
+    if complete:
+        r = complete[-1]
+        point = r["validation"][-1]
+        last = (
+            f"{description(r)} reached {point['nll']:.5f} validation loss and "
+            f"{100 * point['accuracy']:.2f}% token accuracy in {60 * r['hours']:.1f} active minutes."
+        )
+        if all(r.get(key) is not None for key in ("gpu", "vram", "cpu", "ram")):
+            last += (
+                f" Mean GPU use was {r['gpu']:.1f}% and mean CPU use was {r['cpu']:.2f} cores. "
+                f"Peak tensor allocation was {r['vram']:.2f} GiB and peak process RAM was {r['ram']:.2f} GiB."
+            )
+        rows.append(["Last completed training", last])
+    cost = f"{budget['active']:.2f} active hours across completed runs. Local GPU, $0 cloud rental."
+    if budget["kwh"] is not None:
+        cost += f" Sampled GPU energy during recorded updates was about {budget['kwh']:.3f} kWh."
+    if pending or budget["evaluation"]:
+        cost += (
+            f" Estimated training left is {budget['remaining']:.1f} h using observed rates and "
+            f"{budget['pilot_fallback']:.1f} h using pilot times for unmeasured designs. "
+            f"Allow another {budget['evaluation']:.1f} h for evaluation, plus review and publication."
+        )
+    rows.append(["Time and cost", cost])
+    rows.append(["Held-out question", data["conclusion"]])
+    matched = findings(effects)
+    if matched:
+        rows.append(
+            [
+                "How to read validation",
+                "Lower loss in nats per token is better. Parentheses give paired 95% intervals across "
+                "repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. "
+                "These intervals exclude retraining uncertainty.",
+            ]
+        )
+        rows.extend(matched)
+    return rows
+
+
+def markdown_summary(rows, reports="reports/"):
+    """Keep the text synchronized and route evidence links relative to each publication."""
+    text = "\n\n".join(f"**{label}** · {statement}" for label, statement in rows)
+    refs = " · ".join(
+        f"[{label}]({reports}{filename}.md)"
+        for label, filename in [
+            ("Progress and hardware", "progress"),
+            ("Time assumptions", "compute"),
+            ("Paired validation scores", "validation-effects"),
+            ("All held-out results", "endpoints"),
+        ]
+    )
+    return f"## Progress and key results\n\n{text}\n\n{refs}"

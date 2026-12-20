@@ -13,13 +13,20 @@
 <div class="hero"><section><div class="eyebrow"><span class="dot"></span> Language modeling &nbsp; / &nbsp; Research log</div>
 <h1>How layers<br><em>remember.</em></h1>
 <p class="lead">Does combining four memory streams with attention over earlier layers help a language model fill in missing text?</p>
-<div class="actions"><a class="button" href="#runs">Explore the runs ↓</a><a id="protocol" href="#">Read the protocol ↗</a></div>
+<div class="actions"><a class="button" href="#highlights">See the results ↓</a><a id="protocol" href="#">Read the protocol ↗</a></div>
 </section>
 <section class="folio" id="design"><div class="split"><span class="eyebrow">01 &nbsp; / &nbsp; Residual path</span>
 <label><span class="sr">Choose a residual design</span><select id="style"><option value="hybrid">Direct hybrid</option><option value="msar">MSAR</option><option value="standard">Standard</option><option value="attnres">Block AttnRes</option><option value="mhc">mHC</option></select></label></div>
 <img id="route" src="figures/hybrid.svg" alt="Four streams and a depth read feed a shared sublayer">
 <p id="explain"></p><div id="legend"><span>● Stream routing</span><span>● Depth attention</span><span>● Shared computation</span></div></section></div>
 <div class="metrics" id="metrics"></div>
+<section class="band" id="highlights" aria-labelledby="resultsTitle" hidden>
+<div class="split"><div><div class="eyebrow">Latest published snapshot</div>
+<h2 id="resultsTitle">Progress and key results</h2></div>
+<div class="links"><a href="#monitor">Training record ↓</a><a href="#runs">All runs ↓</a></div></div>
+<dl id="edition"></dl>
+<div class="links"><a href="#effects">Compare paired scores ↓</a><a id="ledger" href="#">Check the measurements ↗</a></div>
+</section>
 <section class="band" id="combinations" aria-labelledby="combinationTitle">
 <div class="eyebrow">Three choices &nbsp; / &nbsp; Eight architectures</div>
 <h2 id="combinationTitle">Which combinations have been tested?</h2>
