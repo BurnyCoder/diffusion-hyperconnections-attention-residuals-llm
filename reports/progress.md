@@ -1,12 +1,32 @@
 # Research progress
 
-Snapshot 2026-12-20T06:53:09.880+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T06:54:05.925+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
-**8 of 45 trained · 0 evaluated on held-out data.** 37 training runs remain. First unfinished run is T11. Saved updates cover 131,072 of 737,280 (17.78%). The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
+## Progress and key results
 
-The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
+**2026-12-20 06:54 UTC** · 8 of 45 trained, 37 training runs left. Validation checks on frozen weights finished for 8 models. 0 of 45 held-out evaluations complete. Saved updates cover 131,072 of 737,280 (17.78%).
 
-The first unfinished training row is **T11**, Block with AttnRes at seed 17. It has 0 durable updates. The local view can be ahead of this snapshot.
+**What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
+
+**First unfinished training run** · T11 (block diffusion, AttnRes, seed 17). Next in order is T12 (block diffusion, mHC, seed 17).
+
+**Last completed training** · T10 (block diffusion, Standard, seed 17) reached 1.83447 validation loss and 55.41% token accuracy in 22.1 active minutes. Mean GPU use was 87.1% and mean CPU use was 0.94 cores. Peak tensor allocation was 0.60 GiB and peak process RAM was 0.96 GiB.
+
+**Time and cost** · 5.90 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.309 kWh. Estimated training left is 25.1 h using observed rates and 34.5 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+
+**Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
+
+**How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
+
+**Masked diffusion** · For seed 17, hybrid loss was 0.03589 (+0.02010 to +0.05194) lower than standard residuals, 0.00140 (−0.01235 to +0.01553) lower than mHC alone, 0.01495 (+0.00105 to +0.02910) lower than AttnRes alone and 0.01036 (−0.00592 to +0.02621) higher than MSAR. The joint gain fell short of the sum of the separate gains by 0.01954 (−0.00025 to +0.03903).
+
+**Block diffusion** · For seed 17, hybrid loss was 0.04417 (+0.03026 to +0.05842) lower than standard residuals and 0.01940 (+0.00486 to +0.03402) lower than MSAR.
+
+[Progress and hardware](progress.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md)
+
+## Scheduling assumptions
+
+The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. The initial projection including overhead was 108.05 hours.
 
 Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **2069.6 minutes (34.49 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
