@@ -34,6 +34,7 @@ Loss is in nats per token of a hidden continuation. Accuracy is teacher-forced t
 | [T38](../results/T38/diagnostics.json) | Copy the raw view | 1.38830 | 5.87374 | +4.48544 | +4.40747 to +4.56578 | 9.7% | 256 |
 | [T38](../results/T38/diagnostics.json) | Average the views | 1.38830 | 3.16968 | +1.78138 | +1.72803 to +1.83885 | 34.9% | 256 |
 | [T04](../results/T04/diagnostics.json) | Uniform depth weights | 1.41362 | 5.81886 | +4.40523 | +4.31326 to +4.50001 | 12.7% | 256 |
+| [T06](../results/T06/diagnostics.json) | Identity transport | 1.39802 | 1.66584 | +0.26782 | +0.24567 to +0.29129 | 58.1% | 256 |
 
 ## Visible and masked read gates
 
@@ -61,6 +62,7 @@ An [exploratory numerical audit](amendments.md) followed the first recorded colu
 | [T09](../results/T09/balance.json) | 98,304 | 0.00153 | 0.036 | 0.0918 | 29,760 | 0 | 1.99e-07 | 0.0918 | 0.0133 | 0.00266 | 0.0012 |
 | [T12](../results/T12/balance.json) | 98,304 | 0.00796 | 0.175 | 0.502 | 46,611 | 8,505 | 3.85e-07 | 0.502 | 0.0181 | 0.00385 | 0.0119 |
 | [T08](../results/T08/balance.json) | 49,152 | 0.0025 | 0.0268 | 0.145 | 13,878 | 33 | 2.1e-07 | 0.145 | 0.0147 | 0.00335 | 0.000771 |
+| [T06](../results/T06/balance.json) | 49,152 | 0.00469 | 0.0437 | 0.5 | 19,328 | 557 | 2.83e-07 | 0.5 | 0.017 | 0.00373 | 0.00508 |
 
 ## Residual routing by sublayer
 
@@ -191,5 +193,29 @@ The first fixed instrumented batch supplies the largest row and column deviation
 | [T08](../results/T08/diagnostics.json) | 23 | 1.19e-07 | 3.74e-02 | 0.13216 | 13.9096 | 3.3844 | 0.6020 |
 | [T08](../results/T08/diagnostics.json) | 24 | 1.19e-07 | 1.19e-07 | 0.10817 | 18.1739 | 3.6765 | 0.7177 |
 | [T08](../results/T08/diagnostics.json) | Head | — | — | — | 15.4616 | 3.7441 | 0.7597 |
+| [T06](../results/T06/diagnostics.json) | 1 | 1.19e-07 | 1.19e-07 | 0.00000 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 2 | 1.79e-07 | 5.45e-02 | 0.03308 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 3 | 1.19e-07 | 4.50e-01 | 0.05982 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 4 | 1.19e-07 | 5.49e-02 | 0.05381 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 5 | 1.79e-07 | 6.43e-02 | 0.07425 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 6 | 1.19e-07 | 2.29e-02 | 0.06835 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 7 | 1.19e-07 | 1.22e-02 | 0.05987 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 8 | 1.19e-07 | 8.04e-02 | 0.08553 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 9 | 1.19e-07 | 5.52e-02 | 0.08470 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 10 | 1.79e-07 | 4.64e-02 | 0.08681 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 11 | 1.19e-07 | 6.71e-02 | 0.08539 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 12 | 1.79e-07 | 4.96e-02 | 0.09349 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 13 | 1.19e-07 | 4.70e-01 | 0.08924 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 14 | 1.19e-07 | 7.82e-02 | 0.10520 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 15 | 1.19e-07 | 5.29e-02 | 0.10770 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 16 | 1.19e-07 | 7.02e-02 | 0.12376 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 17 | 1.79e-07 | 5.08e-02 | 0.11484 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 18 | 1.19e-07 | 5.62e-02 | 0.12954 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 19 | 1.79e-07 | 6.20e-02 | 0.12096 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 20 | 1.79e-07 | 5.00e-01 | 0.13961 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 21 | 1.19e-07 | 9.93e-02 | 0.14395 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 22 | 1.19e-07 | 7.72e-02 | 0.15395 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 23 | 1.19e-07 | 2.35e-03 | 0.17692 | — | — | — |
+| [T06](../results/T06/diagnostics.json) | 24 | 1.19e-07 | 1.19e-07 | 0.11705 | — | — | — |
 
 [All validation examples](validation.md) · [Results and controls by model](experiments/experiments.md)

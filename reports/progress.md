@@ -1,10 +1,10 @@
 # Research progress
 
-Snapshot 2026-12-20T11:50:56.911+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T11:52:20.637+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 ## Progress and key results
 
-**2026-12-20 11:50 UTC** · 15 of 45 trained, 30 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 245,760 of 737,280 (33.33%). 491,520 training updates remain (66.67%).
+**2026-12-20 11:52 UTC** · 15 of 45 trained, 30 training runs left. Validation checks on frozen weights finished for 15 models. 0 of 45 held-out evaluations complete. Saved updates cover 245,760 of 737,280 (33.33%). 491,520 training updates remain (66.67%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
@@ -110,7 +110,7 @@ System RAM covers all processes. GPU Wh estimates whole-device energy during syn
 | T38 | trained | 0.626 | 0.625 | 64038 | 91.9 | 0.72 | 1.17 | 4.36 | 0.97 | 2.54 | 23.77 | 33.93 | 74 | 58.3 | 2.1 | — |
 | T02 | trained | 0.209 | 0.208 | 197831 | 80.6 | 0.40 | 0.75 | 4.06 | 0.97 | 1.84 | 23.65 | 10.86 | 74 | 57.6 | 0.3 | — |
 | T04 | trained | 0.403 | 0.402 | 99716 | 85.9 | 0.72 | 1.12 | 4.48 | 0.97 | 1.92 | 24.47 | 21.79 | 75 | 58.3 | 0.7 | — |
-| T06 | trained | 0.521 | 0.519 | 76929 | 89.5 | 0.87 | 1.28 | 4.48 | 0.95 | 2.02 | 25.10 | 28.16 | 75 | 58.1 | — | — |
+| T06 | trained | 0.521 | 0.519 | 76929 | 89.5 | 0.87 | 1.28 | 4.48 | 0.95 | 2.02 | 25.10 | 28.16 | 75 | 58.1 | 1.4 | — |
 | T13 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T39 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T15 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |

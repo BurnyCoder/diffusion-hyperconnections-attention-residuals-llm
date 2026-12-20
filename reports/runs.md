@@ -2,7 +2,7 @@
 
 ## Progress and key results
 
-**2026-12-20 11:50 UTC** · 15 of 45 trained, 30 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 245,760 of 737,280 (33.33%). 491,520 training updates remain (66.67%).
+**2026-12-20 11:52 UTC** · 15 of 45 trained, 30 training runs left. Validation checks on frozen weights finished for 15 models. 0 of 45 held-out evaluations complete. Saved updates cover 245,760 of 737,280 (33.33%). 491,520 training updates remain (66.67%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
