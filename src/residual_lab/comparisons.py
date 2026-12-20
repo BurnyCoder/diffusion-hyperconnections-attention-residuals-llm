@@ -73,8 +73,7 @@ def validation_table(data):
         scores = [run_cell(jobs.get(k), data["updates"]) for k in STYLES]
         rows.append(
             [
-                seed,
-                LABELS[family],
+                f"{seed}<br>{LABELS[family]}",
                 *scores,
                 delta(signed(group, "standard", "hybrid")),
                 delta(signed(group, "hybrid", "msar")),
@@ -82,14 +81,14 @@ def validation_table(data):
         )
     return (
         "### Matched final validation loss\n\n"
-        "Each cell shows a run ID and its final loss or training status. A percentage counts saved "
+        "Each model cell shows a run ID and its final loss or training status. A percentage counts saved "
         "updates in an unfinished run. Only completed runs contribute to the two differences. "
         "Each row compares the same validation stories, seed and number of training updates. "
         "Lower loss in nats per target token is better. A positive difference favors the method "
         "on the right of the subtraction sign. A dash means the comparison is pending. "
         "These descriptive validation results cannot settle the held-out hypothesis.\n\n"
         + table(
-            rows, ["Seed", "Objective", *[LABELS[k] for k in STYLES], "Standard − hybrid", "Hybrid − MSAR"]
+            rows, ["Seed<br>Objective", *[LABELS[k] for k in STYLES], "Standard − hybrid", "Hybrid − MSAR"]
         )
     )
 

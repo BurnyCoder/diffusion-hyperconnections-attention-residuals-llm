@@ -2,7 +2,7 @@
 
 Status **partial** · [6,542,664 parameters](../../parameters.md) · [Machine record](../../../results/T24/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
-Validation loss changed by -6.29642 nats per token from initialization to update 7,373. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+Validation loss changed by -6.33924 nats per token from initialization to update 8,192. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
 The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
@@ -18,6 +18,7 @@ The microbatch contains 16 windows, accumulated 4 times. A shared learning rate 
 | 5735 | 2.14968 | 8.582 | 50.0% | 22.73 |
 | 6554 | 2.10296 | 8.190 | 50.7% | 25.99 |
 | 7373 | 2.04369 | 7.719 | 51.7% | 29.27 |
+| 8192 | 2.00088 | 7.396 | 52.8% | 32.55 |
 
 ## Validation example
 
@@ -27,8 +28,8 @@ The generated continuation is sampled without reference answers. Its tokens can 
 One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.
 In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
 
-**Sample**  drum every day. He forgot the language and listened to the bird and singing. The bird was sad, but not listen to Tim.
-The moral
+**Sample**  drum every day. He forgot the language and sang even more fun about and about the fun day.
+Spake, Tim went home and told his
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 

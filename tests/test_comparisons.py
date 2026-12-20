@@ -51,7 +51,9 @@ def test_status_by_design_never_promotes_a_partial_score():
     assert "T01<br>2.00000" in text
     assert "T03<br>90% saved" in text
     assert "T13<br>Planned" in text
-    assert "| 29 | Masked " in text
+    assert "| Seed<br>Objective |" in text
+    assert "| 29<br>Masked |" in text
+    assert all(line.count("|") == 9 for line in text.splitlines() if line.startswith("|"))
     assert "7.77777" not in text and "0.00000" not in text and "+5.77777" not in text
 
 
