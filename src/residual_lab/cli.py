@@ -75,6 +75,7 @@ def execute(stage, external):
     from .diagnose import diagnose
     from .engine import free
     from .evaluate import SEAL, evaluate, seal
+    from .integrity import audit
     from .publish import milestone
     from .train import LOCK, calibrate, locked, train
 
@@ -105,9 +106,13 @@ def execute(stage, external):
                 if result is None:
                     milestone(f"Record an interrupted {name} checkpoint", external)
                     return
+                audit(row, publish=True)
                 milestone(f"Publish {name} final training weights and validation trajectory", external)
                 if stage == "run":
                     return
+            elif not (folder / "integrity.json").exists():
+                # First run started before this independent archive check was added.
+                audit(row, publish=True)
             if not (folder / "diagnostics.json").exists() and stage in ("diagnose", "queue"):
                 diagnose(row)
                 free()

@@ -294,6 +294,10 @@ def records(data):
             if r["stage"] in ("trained", "evaluated")
             else "Final weights pending"
         )
+        if (RESULTS / run / "integrity.json").exists():
+            artifact += (
+                f" · [Recomputed validation and update counts](../../../results/{run}/integrity.json)"
+            )
         text = f"""# {label}
 
 Status **{r["stage"]}**. [Machine record](../../../results/{run}/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
