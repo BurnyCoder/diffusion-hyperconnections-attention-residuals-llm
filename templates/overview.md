@@ -29,6 +29,14 @@ Compare numbers only within a source and metric. The earlier losses come from di
 
 [Evidence and caveats](reports/combinations.md) · [Explore all eight combinations](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#combinations) · [Preregistration](reports/preregistration.md) · [Run matrix](reports/runs.md) · [Progress](reports/progress.md) · [Research plan](reports/plan.md) · [Hub collection](https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2)
 
+### First three-way checkpoint
+
+The [first masked hybrid](reports/reviews/07-T01.md) learned to continue stories. With its weights frozen, removing either the stream read or the depth read made the original continuations less likely. Replacing the learned depth weights with an equal average hurt more than removing the depth read. In a separate task, matching the average read weights to visible and masked tokens gave lower reconstruction loss than swapping them.
+
+These are interventions on one trained network. We need the separately trained models to tell whether adding these paths helps. The [numerical audit](reports/reviews/09-finite-normalization.md) also found that the registered mixing procedure leaves measurable column-sum errors.
+
+![T01 continuation and reconstruction loss changes with paired 95% document intervals](docs/figures/interventions-T01.svg)
+
 ## Reproduce the corpus
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), run `uv sync` from the repository root and copy `.env.example` to `.env` with local storage paths. Use `uv run python -m residual_lab.corpus` for the pinned files, screening, tokenizer and per-seed crop manifests. Raw text and arrays stay local. The [data protocol](reports/preregistration.md#data-boundaries) explains the protected splits. Run `uv run pytest tests/test_data.py` for offline fixtures.

@@ -29,6 +29,14 @@ Compare numbers only within a source and metric. The earlier losses come from di
 
 [Evidence and caveats](reports/combinations.md) · [Explore all eight combinations](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#combinations) · [Preregistration](reports/preregistration.md) · [Run matrix](reports/runs.md) · [Progress](reports/progress.md) · [Research plan](reports/plan.md) · [Hub collection](https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2)
 
+### First three-way checkpoint
+
+The [first masked hybrid](reports/reviews/07-T01.md) learned to continue stories. With its weights frozen, removing either the stream read or the depth read made the original continuations less likely. Replacing the learned depth weights with an equal average hurt more than removing the depth read. In a separate task, matching the average read weights to visible and masked tokens gave lower reconstruction loss than swapping them.
+
+These are interventions on one trained network. We need the separately trained models to tell whether adding these paths helps. The [numerical audit](reports/reviews/09-finite-normalization.md) also found that the registered mixing procedure leaves measurable column-sum errors.
+
+![T01 continuation and reconstruction loss changes with paired 95% document intervals](docs/figures/interventions-T01.svg)
+
 ## Reproduce the corpus
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), run `uv sync` from the repository root and copy `.env.example` to `.env` with local storage paths. Use `uv run python -m residual_lab.corpus` for the pinned files, screening, tokenizer and per-seed crop manifests. Raw text and arrays stay local. The [data protocol](reports/preregistration.md#data-boundaries) explains the protected splits. Run `uv run pytest tests/test_data.py` for offline fixtures.
@@ -37,7 +45,7 @@ To try a completed checkpoint without rebuilding the corpus, use `uv run python 
 
 ## Current evidence
 
-**1 of 45 trained · 0 evaluated on held-out data.** 44 training runs remain. First unfinished run is T37. Saved updates cover 18,842 of 737,280 (2.56%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
+**1 of 45 trained · 0 evaluated on held-out data.** 44 training runs remain. First unfinished run is T37. Saved updates cover 19,661 of 737,280 (2.67%). The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -56,7 +64,7 @@ Each row compares the same validation stories, seed and number of training updat
 | Model | Seed | Family | Residuals | Update | Val. NLL ↓ | Val. acc. ↑ | Test NLL ↓ | Web NLL ↓ | Recall pair ↑ | Deduction pair ↑ | Source tok/s | Peak GiB |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T01 | 17 | Masked | Direct hybrid | 16384 | 2.0030 | 52.5% | — | — | — | — | 53732 | 1.23 |
-| T37 | 17 | Masked | MSAR | 2458 | 2.8606 | 39.8% | — | — | — | — | — | — |
+| T37 | 17 | Masked | MSAR | 3277 | 2.6719 | 41.9% | — | — | — | — | — | — |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -141,7 +149,7 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
 | Order | Run | Seed | Family | Residuals | Status | Train min est. | Eval min est. | Total min / h est. | Batch | VRAM GiB est. | Extras | Train h observed¹ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | T01 | 17 | Masked | Direct hybrid | trained | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 0.80 |
-| 2 | T37 | 17 | Masked | MSAR | partial | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | 0.10 |
+| 2 | T37 | 17 | Masked | MSAR | partial | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | 0.13 |
 | 3 | T03 | 17 | Masked | Standard | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — |
 | 4 | T05 | 17 | Masked | AttnRes | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — |
 | 5 | T07 | 17 | Masked | mHC | planned | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.25 | C I S | — |

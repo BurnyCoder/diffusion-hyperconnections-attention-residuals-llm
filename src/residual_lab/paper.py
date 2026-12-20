@@ -6,6 +6,7 @@ from html import escape
 from .art import LABELS
 from .combinations import KEY, LEAD, LIMIT, TITLE, html_combinations
 from .context import RESULTS, ROOT, STUDY, read
+from .mechanisms import intervention_figure
 from .reports import REPO, REPORTS, fmt, pct, save
 
 
@@ -75,6 +76,10 @@ def manuscript(data):
         (
             "NeurIPS. Paper checklist and reporting guidelines.",
             "https://neurips.cc/public/guides/PaperChecklist",
+        ),
+        (
+            "Yang and Gao. mHC-lite. Per-token matrix statistics and finite normalization, §4.3.",
+            "https://arxiv.org/html/2601.05732v1#S4.SS3",
         ),
     ]
 
@@ -293,6 +298,52 @@ def manuscript(data):
         {html_table(["ID", "−stream", "−depth", "Uniform", "Identity", "Copies", "Mean", "Swap"], controls)}
         <p>Read removal at every sublayer includes the final read. Uniform uses equal weights over depth. Identity disables stream transport. Copies replace filtered views with the raw source. Mean replaces sigmoid fusion by averaging. Swap uses masked reconstruction and compares swapped role means against matched role means. Its scale differs from the continuation columns.</p>
         <p class="note">{link("reports/experiments/experiments.md", "Per-run files and observations")} · {link("reports/preregistration.md", "Controls and calibration data")}</p>""",
+        )
+    for row in observed:
+        if row["residual"] != "hybrid" or row["family"] != "masked" or row.get("swap") is None:
+            continue
+        run = row["id"]
+        intervention_figure(row)
+        verdict = "higher" if row["swap"] > 0 else "no higher"
+        page(
+            f"Appendix B · Masked hybrid · {run}",
+            f"""<h2>Which paths does the frozen model use?</h2>
+        <p>We alter the stream read or depth read of a trained hybrid, including at the output. We also replace its depth weights by a uniform average or the mixing matrix by the identity. The upper panel compares each change with intact prediction on the same validation continuations.</p>
+        {fig("interventions-" + run, "Dots show means of within-document changes. The intervals condition on this model and, for the role comparisons, the fitted calibration means. They do not measure variation across training seeds.")}
+        <h3>Masked and visible positions</h3>
+        <p>The lower panel uses a separate masked-token task. At each sublayer we average read gates over the first 64 validation stories, pooling positions or separating them by corruption status. We then apply the same gates to the next 128 stories. In the swapped condition, visible positions use the masked average and vice versa. {cite(4)}</p>
+        <p>For {run}, swapping gave {verdict} reconstruction loss than matching. This comparison tests role assignment at fixed weights. A large loss increase after disabling a path can arise because the remaining inputs have an unfamiliar scale or direction. It does not show that training with the path improves performance.</p>
+        <p class="note">{link("results/" + run + "/diagnostics.json", "Document scores and controls")} · {link("reports/interventions.md", "All intervals and routing traces")} · {link("reports/preregistration.md", "Calibration and analysis")}</p>""",
+        )
+    balances = []
+    for row in observed:
+        path = RESULTS / row["id"] / "balance.json"
+        if not path.exists():
+            continue
+        audit = read(path)
+        actual = audit["actual"]
+        balances.append(
+            [
+                row["id"],
+                f"{audit['count']:,}",
+                f"{actual['median']:.3g}",
+                f"{actual['column_max']:.3g}",
+                f"{audit['kernel_max_abs']:.2g}",
+                *(f"{audit['reference'][k]['column_max']:.3g}" for k in ("20", "100", "400")),
+                f"{audit['product']['column_max']:.3g}",
+            ]
+        )
+    for first in range(0, len(balances), 10):
+        page(
+            "Appendix B · Numerical audit",
+            f"""<h2>How close are the mixing matrices to unit sums?</h2>
+        <p>This post hoc diagnostic followed the first observed column errors in T01. We collected the actual four-by-four matrices and their input scores at every token in the first instrumented validation batch. Each of the 20 normalization cycles scales columns and then rows. The last row scaling can move the column sums away from one. {cite(2, 16)}</p>
+        <p>For each matrix, take the largest absolute difference of a column sum from one. The table shows its median and maximum. The kernel gap is the largest absolute entrywise difference from an independent log-space FP64 calculation using the same 20 cycles. The next three columns show maximum column errors as the iteration count changes at fixed input scores.</p>
+        {html_table(["ID", "Matrices", "Median", "Max", "Kernel gap", "FP64 20", "100", "400", "Product"], balances[first : first + 10])}
+        <p>The last column measures the largest column error after multiplying the observed matrices in model order for each token, using FP64 for the products. This isolates only transport. The model also writes new information to the streams at every sublayer.</p>
+        <h3>Interpretation</h3>
+        <p>If the FP64 calculation reproduces the error at the original cycle count and additional iterations reduce it, finite normalization is a sufficient explanation for that discrepancy on these inputs. This check neither establishes instability nor shows that additional iterations would improve language modeling. No rebalanced matrix was used to generate a study score.</p>
+        <p class="note">{link("reports/amendments.md", "Reason for the additional audit")} · {link("reports/interventions.md", "Full per-model results")} · {link("src/residual_lab/balance.py", "Independent calculation")}</p>""",
         )
     d = data["analysis"].get("test", {})
     if d:
