@@ -53,7 +53,7 @@ This is the same validation prompt and a separate unedited sample from the maske
 
 [Evidence and caveats](reports/combinations.md) · [Explore all eight combinations](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#combinations) · [Preregistration](reports/preregistration.md) · [Run matrix](reports/runs.md) · [Progress](reports/progress.md) · [Research plan](reports/plan.md) · [Hub collection](https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2)
 
-### First three-way checkpoint
+### First three-way checkpoint on validation
 
 The [first masked hybrid](reports/reviews/07-T01.md) learned to continue stories. With its weights frozen, removing either the stream read or the depth read made the original continuations less likely. Replacing the learned depth weights with an equal average hurt more than removing the depth read. In a separate task, matching the average read weights to visible and masked tokens gave lower reconstruction loss than swapping them.
 

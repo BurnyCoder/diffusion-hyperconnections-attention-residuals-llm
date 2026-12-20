@@ -93,7 +93,8 @@ def publish_trajectories(data, directory):
     sections = [
         "# How did the gains change during training?",
         "This [post hoc comparison](amendments.md) uses the monitored stories. It includes every finished pair "
-        "with the same training seed, objective and source windows. Other comparisons remain pending. "
+        "with the same training seed, objective and source windows. "
+        "Postponed runs are excluded under the [amended scope](amendments.md#evaluation-after-t24). "
         "See the [ordered runs](runs.md) and [held-out decision](preregistration.md).",
         "## Time to the standard model’s final loss",
         "Take the standard model’s final validation loss in nats per target token as the reference for that group. "
