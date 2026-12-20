@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T20:31:03.939+00:00",
+  "utc": "2026-12-20T20:34:03.306+00:00",
   "runs": [
     {
       "order": "1",
@@ -2071,7 +2071,7 @@
       "accumulation": "4",
       "vram_gib": "4.75",
       "extras": "C U I D",
-      "stage": "trained",
+      "stage": "evaluated",
       "step": 16384,
       "parameters": 6547464,
       "projected_min": 113.4368221860379,
@@ -2443,10 +2443,10 @@
           "elapsed": 5762.5202573999995
         }
       ],
-      "test": null,
-      "web": null,
-      "recall": null,
-      "deduction": null,
+      "test": 1.8229077635669073,
+      "web": 6.150359669700606,
+      "recall": 0.57421875,
+      "deduction": 0.41015625,
       "tps": 24859.061417732068,
       "gpu": 97.26095910003963,
       "cpu": 0.750427220994171,
@@ -2469,7 +2469,8 @@
       },
       "swap": null,
       "intervention_seconds": 11.281666600003518,
-      "eval_seconds": null,
+      "eval_seconds": 126.71148189999803,
+      "eval_started": "2026-12-20T20:31:53.197+00:00",
       "replay_exact": true
     },
     {
@@ -11160,7 +11161,7 @@
     "mhc": 6542664
   },
   "trained": 25,
-  "evaluated": 5,
+  "evaluated": 6,
   "updates": 16384,
   "repo": "https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm",
   "collection": "https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2",
@@ -11479,7 +11480,7 @@
       }
     }
   },
-  "current": "T07",
+  "current": "T09",
   "pending": null,
   "plan": {
     "utc": "2026-12-20T00:16:08.038+00:00",
@@ -12065,7 +12066,7 @@
     "block_multiplier": 1.9268246415689558,
     "matched_designs": 5,
     "pilot_fallback": 0.0,
-    "evaluation": 22.916666666666668,
+    "evaluation": 21.333333333333332,
     "observed": 25,
     "watt_hours": {
       "T01": 40.12351918415948,
@@ -12126,18 +12127,19 @@
     "median_gap": 2.8728083333333334,
     "queue_hours": 0,
     "evaluation_timing": {
-      "measured_min": 10.172921078333456,
-      "pending": 20,
+      "measured_min": 12.284779110000091,
+      "pending": 19,
       "matched_min": {
         "T13": 2.9371768733333736,
         "T39": 2.2087681066666844,
         "T15": 1.1159615216667589,
         "T17": 1.6787085066665894,
-        "T19": 2.2323060700000497
+        "T19": 2.2323060700000497,
+        "T21": 2.111858031666634
       },
-      "fallback_min": 1050.0,
-      "median_gap_min": 3.1373441766666375,
-      "queue_min": 1119.7824604349996
+      "fallback_min": 860.0,
+      "median_gap_min": 0.9000152266666485,
+      "queue_min": 888.4850531899997
     }
   },
   "coverage": {
@@ -12154,7 +12156,7 @@
       [
         "17",
         "15/15",
-        "5/15",
+        "6/15",
         "0",
         "245,760",
         "0.0",
@@ -12551,8 +12553,8 @@
   },
   "highlights": [
     [
-      "2026-12-20 20:31 UTC",
-      "25 of 25 active runs trained, 25 checked, 5 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
+      "2026-12-20 20:34 UTC",
+      "25 of 25 active runs trained, 25 checked, 6 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast."
     ],
     [
       "Held-out question",
@@ -12560,7 +12562,7 @@
     ],
     [
       "Latest held-out scores",
-      "T07 (masked diffusion, mHC, seed 17) reached 2.04413 nats per token on TinyStories and 6.34051 on FineWeb-Edu. Both answers were correct for 59.8% of recall pairs and 39.1% of deduction pairs."
+      "T09 (block diffusion, Direct hybrid, seed 17) reached 1.82291 nats per token on TinyStories and 6.15036 on FineWeb-Edu. Both answers were correct for 57.4% of recall pairs and 41.0% of deduction pairs."
     ],
     [
       "What we see on validation",
@@ -12572,7 +12574,7 @@
     ],
     [
       "First pending evaluation",
-      "T09 (block diffusion, Direct hybrid, seed 17). 20 evaluations left."
+      "T43 (block diffusion, MSAR, seed 17). 19 evaluations left."
     ],
     [
       "Last completed training",
@@ -12584,11 +12586,11 @@
     ],
     [
       "Held-out timing",
-      "Completed evaluations took 10.2 min excluding gaps. About 1060.2 min of evaluation remain using matched times for 5 of 20 jobs and planned minutes for the rest. Including typical gaps gives 18.66 h from the next start."
+      "Completed evaluations took 12.3 min excluding gaps. About 872.3 min of evaluation remain using matched times for 6 of 19 jobs and planned minutes for the rest. Including typical gaps gives 14.81 h from the next start."
     ],
     [
       "Time remaining",
-      "Held-out evaluation has a separate 22.9 h allowance. Final review and publication take additional time."
+      "Held-out evaluation has a separate 21.3 h allowance. Final review and publication take additional time."
     ],
     [
       "How to read validation",

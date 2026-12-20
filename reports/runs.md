@@ -2,25 +2,25 @@
 
 ## Progress and key results
 
-**2026-12-20 20:31 UTC** · 25 of 25 active runs trained, 25 checked, 5 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
+**2026-12-20 20:34 UTC** · 25 of 25 active runs trained, 25 checked, 6 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
-**Latest held-out scores** · T07 (masked diffusion, mHC, seed 17) reached 2.04413 nats per token on TinyStories and 6.34051 on FineWeb-Edu. Both answers were correct for 59.8% of recall pairs and 39.1% of deduction pairs.
+**Latest held-out scores** · T09 (block diffusion, Direct hybrid, seed 17) reached 1.82291 nats per token on TinyStories and 6.15036 on FineWeb-Edu. Both answers were correct for 57.4% of recall pairs and 41.0% of deduction pairs.
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
 **Published weights** · Replayed 25 of 25 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 25 of 25 replays.
 
-**First pending evaluation** · T09 (block diffusion, Direct hybrid, seed 17). 20 evaluations left.
+**First pending evaluation** · T43 (block diffusion, MSAR, seed 17). 19 evaluations left.
 
 **Last completed training** · T24 (block diffusion, mHC, seed 29) reached 1.80014 validation loss and 55.93% token accuracy in 65.7 active minutes. Updates averaged 94.8% GPU use and 0.85 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 5.15 for the whole GPU, 2.62 for process RAM and 26.82 for system RAM.
 
 **Time and cost** · 17.99 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.959 kWh.
 
-**Held-out timing** · Completed evaluations took 10.2 min excluding gaps. About 1060.2 min of evaluation remain using matched times for 5 of 20 jobs and planned minutes for the rest. Including typical gaps gives 18.66 h from the next start.
+**Held-out timing** · Completed evaluations took 12.3 min excluding gaps. About 872.3 min of evaluation remain using matched times for 6 of 19 jobs and planned minutes for the rest. Including typical gaps gives 14.81 h from the next start.
 
-**Time remaining** · Held-out evaluation has a separate 22.9 h allowance. Final review and publication take additional time.
+**Time remaining** · Held-out evaluation has a separate 21.3 h allowance. Final review and publication take additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -56,7 +56,7 @@ Values are mean held-out loss differences in nats per token. Parentheses count m
 
 | Seed | Trained | Tested | Postponed | Saved updates | Train min left | Training h left |
 | --- | --- | --- | --- | --- | --- | --- |
-| 17 | 15/15 | 5/15 | 0 | 245,760 | 0.0 | 0.00 |
+| 17 | 15/15 | 6/15 | 0 | 245,760 | 0.0 | 0.00 |
 | 29 | 10/10 | 0/10 | 5 | 163,840 | 0.0 | 0.00 |
 | 43 | — | — | 15 | 0 | 0.0 | 0.00 |
 
