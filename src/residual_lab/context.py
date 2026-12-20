@@ -56,13 +56,17 @@ def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(path.suffix + ".tmp")
     temp.write_text(
-        json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8"
+        json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     os.replace(temp, path)
 
 
 def digest(path):
-    """Content-address files, including checkpoints larger than RAM."""
+    """Hash text with repository LF endings and hash binary checkpoints and datasets byte for byte."""
+    if path.suffix in {".json", ".py", ".csv", ".lock"}:
+        return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 

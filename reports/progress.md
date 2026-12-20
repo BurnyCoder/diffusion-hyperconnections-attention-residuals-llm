@@ -1,3 +1,61 @@
-# Progress at registration
+# Research progress
 
-0 of 45 planned models trained, 45 pending. The first run will be T01, the seed 17 masked hybrid. No inference, pilot or comparative training yet. No measured model resource costs. See the [planning scenario](runs.md) for budgets and the measurement plan.
+Snapshot 2026-12-20T00:08:54.711+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+
+**0 of 45 trained · 0 evaluated on held-out data.** 45 training runs remain. First unfinished run is T01. The common training tier awaits hardware calibration. 
+
+The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
+
+The sum of planning allowances for unfinished training and evaluations is 6385.5 minutes (106.42 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
+
+One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. GPU activity and device memory include other processes. Peak allocated memory measures tensors. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
+
+| Run | Status | Wall h | Tok/s | GPU % | Peak allocated GiB | CPU cores | Peak RSS GiB | Controls s | Final eval s |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T01 | planned | — | — | — | — | — | — | — | — |
+| T37 | planned | — | — | — | — | — | — | — | — |
+| T03 | planned | — | — | — | — | — | — | — | — |
+| T05 | planned | — | — | — | — | — | — | — | — |
+| T07 | planned | — | — | — | — | — | — | — | — |
+| T09 | planned | — | — | — | — | — | — | — | — |
+| T43 | planned | — | — | — | — | — | — | — | — |
+| T10 | planned | — | — | — | — | — | — | — | — |
+| T11 | planned | — | — | — | — | — | — | — | — |
+| T12 | planned | — | — | — | — | — | — | — | — |
+| T08 | planned | — | — | — | — | — | — | — | — |
+| T38 | planned | — | — | — | — | — | — | — | — |
+| T02 | planned | — | — | — | — | — | — | — | — |
+| T04 | planned | — | — | — | — | — | — | — | — |
+| T06 | planned | — | — | — | — | — | — | — | — |
+| T13 | planned | — | — | — | — | — | — | — | — |
+| T39 | planned | — | — | — | — | — | — | — | — |
+| T15 | planned | — | — | — | — | — | — | — | — |
+| T17 | planned | — | — | — | — | — | — | — | — |
+| T19 | planned | — | — | — | — | — | — | — | — |
+| T21 | planned | — | — | — | — | — | — | — | — |
+| T44 | planned | — | — | — | — | — | — | — | — |
+| T22 | planned | — | — | — | — | — | — | — | — |
+| T23 | planned | — | — | — | — | — | — | — | — |
+| T24 | planned | — | — | — | — | — | — | — | — |
+| T20 | planned | — | — | — | — | — | — | — | — |
+| T40 | planned | — | — | — | — | — | — | — | — |
+| T14 | planned | — | — | — | — | — | — | — | — |
+| T16 | planned | — | — | — | — | — | — | — | — |
+| T18 | planned | — | — | — | — | — | — | — | — |
+| T25 | planned | — | — | — | — | — | — | — | — |
+| T41 | planned | — | — | — | — | — | — | — | — |
+| T27 | planned | — | — | — | — | — | — | — | — |
+| T29 | planned | — | — | — | — | — | — | — | — |
+| T31 | planned | — | — | — | — | — | — | — | — |
+| T33 | planned | — | — | — | — | — | — | — | — |
+| T45 | planned | — | — | — | — | — | — | — | — |
+| T34 | planned | — | — | — | — | — | — | — | — |
+| T35 | planned | — | — | — | — | — | — | — | — |
+| T36 | planned | — | — | — | — | — | — | — | — |
+| T32 | planned | — | — | — | — | — | — | — | — |
+| T42 | planned | — | — | — | — | — | — | — | — |
+| T26 | planned | — | — | — | — | — | — | — | — |
+| T28 | planned | — | — | — | — | — | — | — | — |
+| T30 | planned | — | — | — | — | — | — | — | — |
+
+[Ordered training and evaluation matrix](../README.md#ordered-run-matrix) · [Original timing assumptions](runs.md) · [Study ledger](experiments/experiments.md)

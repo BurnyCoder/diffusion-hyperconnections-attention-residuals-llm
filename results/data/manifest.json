@@ -1,0 +1,179 @@
+{
+  "utc": "2026-12-19T23:57:06.438+00:00",
+  "elapsed_s": 680.8874616999992,
+  "sources": [
+    {
+      "name": "story",
+      "repo": "karpathy/tinystories-gpt4-clean",
+      "revision": "0397e27157956705a0260709da3095bb9c43d6a7",
+      "file": "tinystories_gpt4_clean.parquet",
+      "bytes": 672825299,
+      "sha256": "8bacd849e57784e06ebaaab3ef7b01077ca2d9d27ce7d95f2fbe465f1483548b"
+    },
+    {
+      "name": "web",
+      "repo": "HuggingFaceFW/fineweb-edu",
+      "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "file": "sample/10BT/000_00000.parquet",
+      "bytes": 2152819114,
+      "sha256": "b1ba7b2ce4cb5ea6ef42dca40263eabb85f37700d01693a68e9b30a31d78e871"
+    }
+  ],
+  "artifacts": {
+    "ids.npy": "638a90746a34de9a2fce7ea1662e1b64d3cc51f9ef90c6fff52b53ccc36d7e1e",
+    "keep.npy": "905fe638f228fe1c475d89fed43ef46b91e120743a43f0b892d37df1a9d9b24c",
+    "lengths.npy": "b92df0b79de2c22a328dfb646631d2b7dc98ea74abcb7eb3d67a62ac9e3c6f89",
+    "order-17.npy": "649116d4f3755b7fd33c289c089468f9d413c66530bb3bdb0f8f0d7cafd03b15",
+    "order-29.npy": "0f8e8fa6381a69761583de47be85583d82491817de108e9b53706808a088964d",
+    "order-43.npy": "694e76900ab6138a9388d53117978d0e855992f1b090c2b29245808656c627fc",
+    "questions.json": "ebab12af918d4c5de7a78f8e747f720b00006f10b00dc4a8d1faa24355544b83",
+    "screen.json": "a6d86affaeb0b43cac660cf2dfe53dba8240ff750f4f6dcc7ecc628ae80f45c7",
+    "starts.npy": "9529610df287b8fdb8807696bf71c091851c96716f291cefd4dbc89f8af63ac8",
+    "test.npy": "efcc5962de6dfbee296d350ac5ddba3db73a7fa6343c40c5e2344b068d5af82b",
+    "tokenizer.json": "f37068e1f26b6a05948ded4765dc3aeeda4859739c6788f99c0289575c66d5dd",
+    "train.bin": "49afbed23b7a1cd73861aafcb30759eaeb1f1764fdadfe1f521137512e5862d4",
+    "training.json": "bf1f3635a2d9e113cb254ef1584f0a5583d2d2b4207b8a560b71a7e57f5bdedb",
+    "transfer.npy": "bc0faa21755daf90bdaa9e1f982e006a657d9cd602671870e74c14e49a0649bb",
+    "validation.npy": "c9279406a106a2dc9d3f38c7df07516faca51a99e6b14c51e1864609d9a55ad0"
+  },
+  "screen": {
+    "held_excluded": [
+      21747,
+      22658,
+      23144,
+      23197,
+      23330
+    ],
+    "train_total": 2712634,
+    "train_overlap": 10,
+    "train_duplicate_or_empty": 0,
+    "train_retained": 2712624,
+    "web_considered": 4096,
+    "keep_digest": "905fe638f228fe1c475d89fed43ef46b91e120743a43f0b892d37df1a9d9b24c"
+  },
+  "training": {
+    "eligible": 2581043,
+    "short": 131581,
+    "tokens": 531600033,
+    "bytes_per_token": 3.9744822551581747,
+    "byte_values": [
+      10,
+      32,
+      33,
+      34,
+      36,
+      39,
+      44,
+      45,
+      46,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      63,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122
+    ]
+  },
+  "max_schedule": {
+    "17": {
+      "total": 1048576,
+      "unique": 1048576
+    },
+    "29": {
+      "total": 1048576,
+      "unique": 1048576
+    },
+    "43": {
+      "total": 1048576,
+      "unique": 1048576
+    }
+  },
+  "panels": {
+    "test": {
+      "windows": 2048,
+      "ascii": 2048,
+      "domains": 0,
+      "unseen_bytes": 0,
+      "bytes_per_token": 3.973531701210118,
+      "manifest": "6e6be64b31bb91e9cd3ee0321051e13339a6b693d6d81dcfc9e831ec276cf55d",
+      "excluded": 0
+    },
+    "validation": {
+      "windows": 256,
+      "ascii": 256,
+      "domains": 0,
+      "unseen_bytes": 0,
+      "bytes_per_token": 3.9547916353242063,
+      "manifest": "6fa5b7555b72b4b408afde8ef6ebb0d16ee44a64018511cacdd8c5c79e028841",
+      "excluded": 0
+    },
+    "transfer": {
+      "windows": 1024,
+      "ascii": 289,
+      "domains": 1024,
+      "unseen_bytes": 32880,
+      "bytes_per_token": 2.756058743899398,
+      "manifest": "0e660d891c66380abf3b3dd32f068f15d7963286780f9e6759ed5f26b6a6fcff",
+      "excluded": 5
+    }
+  }
+}

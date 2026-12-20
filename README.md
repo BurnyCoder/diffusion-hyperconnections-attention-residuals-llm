@@ -10,9 +10,27 @@ We train small models on TinyStories. For a common test we show 96 tokens, hide 
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), run `uv sync` from the repository root and copy `.env.example` to `.env` with local storage paths. Use `uv run python -m residual_lab.corpus` for the pinned files, screening, tokenizer and per-seed crop manifests. Raw text and arrays stay local. The [data protocol](reports/preregistration.md#data-boundaries) explains the protected splits. Run `uv run pytest tests/test_data.py` for offline fixtures.
 
-## Registration snapshot
+## Current evidence
 
-**0 of 45 trained.** No model results are available. First run T01 is the seed 17 masked hybrid. The planning example costs 118.44 hours, including 12 shared hours. The hardware pilot will select a single tier for all 45 models. The [budget](reports/plan.md#msar-extension) is a scenario.
+**0 of 45 trained · 0 evaluated on held-out data.** 45 training runs remain. First unfinished run is T01. The common training tier awaits hardware calibration. 
+
+The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
+
+[Interactive explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/) · [Paper](reports/paper.pdf) · [All experiments](reports/experiments/experiments.md) · [Data inventory](results/data/manifest.json)
+
+No validation or test scores have been measured. The run matrix lists every pending cell.
+
+![Study summary and evidence](docs/figures/social.png)
+
+[Full-size conference poster](docs/figures/poster.png) · [Interactive residual paths](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#design)
+
+![The study from screening through paired scoring](docs/figures/pipeline.svg)
+
+![Dashboard screenshot](docs/figures/dashboard.png)
+
+[Validation loss by source tokens](docs/figures/nll-tokens.svg) · [Loss by elapsed minutes](docs/figures/nll-minutes.svg) · [Token accuracy](docs/figures/accuracy-tokens.svg)
+
+
 
 ## How the experiment works
 
@@ -61,54 +79,58 @@ Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a
 4. Lock the tier, train the matrix and publish validation checkpoints. Keep the final tests sealed.
 5. Freeze available endpoints, score held-out panels and audit all claims.
 
-## Registration matrix
+## Running the study
 
-The example uses 8,192 updates per run and the default 12-layer backbone. Job timing is in minutes, with combined time also in hours. See [evaluation codes](reports/runs.md#extra-checks) for the controls.
+Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, local monitoring, testing and publication. Use `uv run reslab render` to rebuild all evidence views. Running the dashboard locally with `uv run reslab serve` shows live examples and telemetry on [localhost](http://127.0.0.1:8765/). The public website uses the latest published snapshot.
 
-| Order | Run | Seed | Family | Residuals | Train min | Eval min | Total min / h | Batch | VRAM GiB | Extras |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | T01 | 17 | Masked | Hybrid | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 3.00 | C U I D S |
-| 2 | T37 | 17 | Masked | MSAR | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 4.50 | C U X |
-| 3 | T03 | 17 | Masked | Standard | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 1.75 | C |
-| 4 | T05 | 17 | Masked | AttnRes | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.50 | C U |
-| 5 | T07 | 17 | Masked | mHC | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.25 | C I S |
-| 6 | T09 | 17 | Block | Hybrid | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 4.75 | C U I D |
-| 7 | T43 | 17 | Block | MSAR | 136.5 | 95 | 231.5 / 3.86 | 8 × 8 | 4.50 | C U X |
-| 8 | T10 | 17 | Block | Standard | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 2.25 | C |
-| 9 | T11 | 17 | Block | AttnRes | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.50 | C U |
-| 10 | T12 | 17 | Block | mHC | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.25 | C I |
-| 11 | T08 | 17 | AR | Hybrid | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 3.00 | U I D |
-| 12 | T38 | 17 | AR | MSAR | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 4.50 | U X |
-| 13 | T02 | 17 | AR | Standard | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 1.75 | — |
-| 14 | T04 | 17 | AR | AttnRes | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.50 | U |
-| 15 | T06 | 17 | AR | mHC | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.25 | I |
-| 16 | T13 | 29 | Masked | Hybrid | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 3.00 | C U I D S |
-| 17 | T39 | 29 | Masked | MSAR | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 4.50 | C U X |
-| 18 | T15 | 29 | Masked | Standard | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 1.75 | C |
-| 19 | T17 | 29 | Masked | AttnRes | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.50 | C U |
-| 20 | T19 | 29 | Masked | mHC | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.25 | C I S |
-| 21 | T21 | 29 | Block | Hybrid | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 4.75 | C U I D |
-| 22 | T44 | 29 | Block | MSAR | 136.5 | 95 | 231.5 / 3.86 | 8 × 8 | 4.50 | C U X |
-| 23 | T22 | 29 | Block | Standard | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 2.25 | C |
-| 24 | T23 | 29 | Block | AttnRes | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.50 | C U |
-| 25 | T24 | 29 | Block | mHC | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.25 | C I |
-| 26 | T20 | 29 | AR | Hybrid | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 3.00 | U I D |
-| 27 | T40 | 29 | AR | MSAR | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 4.50 | U X |
-| 28 | T14 | 29 | AR | Standard | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 1.75 | — |
-| 29 | T16 | 29 | AR | AttnRes | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.50 | U |
-| 30 | T18 | 29 | AR | mHC | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.25 | I |
-| 31 | T25 | 43 | Masked | Hybrid | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 3.00 | C U I D S |
-| 32 | T41 | 43 | Masked | MSAR | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 4.50 | C U X |
-| 33 | T27 | 43 | Masked | Standard | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 1.75 | C |
-| 34 | T29 | 43 | Masked | AttnRes | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.50 | C U |
-| 35 | T31 | 43 | Masked | mHC | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.25 | C I S |
-| 36 | T33 | 43 | Block | Hybrid | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 4.75 | C U I D |
-| 37 | T45 | 43 | Block | MSAR | 136.5 | 95 | 231.5 / 3.86 | 8 × 8 | 4.50 | C U X |
-| 38 | T34 | 43 | Block | Standard | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 2.25 | C |
-| 39 | T35 | 43 | Block | AttnRes | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.50 | C U |
-| 40 | T36 | 43 | Block | mHC | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.25 | C I |
-| 41 | T32 | 43 | AR | Hybrid | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 3.00 | U I D |
-| 42 | T42 | 43 | AR | MSAR | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 4.50 | U X |
-| 43 | T26 | 43 | AR | Standard | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 1.75 | — |
-| 44 | T28 | 43 | AR | AttnRes | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.50 | U |
-| 45 | T30 | 43 | AR | mHC | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.25 | I |
+## Ordered run matrix
+
+¹ Observed wall hours include initialization of validation panels and checkpoint intervals. Estimated training minutes use the shared timing scenario or locked tier. The evaluation and VRAM columns are original allowances. See [measurements](reports/progress.md) for GPU, CPU and RAM. A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks).
+
+| Order | Run | Seed | Family | Residuals | Status | Train min est. | Eval min est. | Total min / h est. | Batch | VRAM GiB est. | Extras | Train h observed¹ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | T01 | 17 | Masked | Direct hybrid | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 3.00 | C U I D S | — |
+| 2 | T37 | 17 | Masked | MSAR | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 4.50 | C U X | — |
+| 3 | T03 | 17 | Masked | Standard | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 1.75 | C | — |
+| 4 | T05 | 17 | Masked | AttnRes | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.50 | C U | — |
+| 5 | T07 | 17 | Masked | mHC | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.25 | C I S | — |
+| 6 | T09 | 17 | Block | Direct hybrid | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 4.75 | C U I D | — |
+| 7 | T43 | 17 | Block | MSAR | planned | 136.5 | 95 | 231.5 / 3.86 | 8 × 8 | 4.50 | C U X | — |
+| 8 | T10 | 17 | Block | Standard | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 2.25 | C | — |
+| 9 | T11 | 17 | Block | AttnRes | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.50 | C U | — |
+| 10 | T12 | 17 | Block | mHC | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.25 | C I | — |
+| 11 | T08 | 17 | AR | Direct hybrid | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 3.00 | U I D | — |
+| 12 | T38 | 17 | AR | MSAR | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 4.50 | U X | — |
+| 13 | T02 | 17 | AR | Standard | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 1.75 | — | — |
+| 14 | T04 | 17 | AR | AttnRes | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.50 | U | — |
+| 15 | T06 | 17 | AR | mHC | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.25 | I | — |
+| 16 | T13 | 29 | Masked | Direct hybrid | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 3.00 | C U I D S | — |
+| 17 | T39 | 29 | Masked | MSAR | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 4.50 | C U X | — |
+| 18 | T15 | 29 | Masked | Standard | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 1.75 | C | — |
+| 19 | T17 | 29 | Masked | AttnRes | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.50 | C U | — |
+| 20 | T19 | 29 | Masked | mHC | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.25 | C I S | — |
+| 21 | T21 | 29 | Block | Direct hybrid | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 4.75 | C U I D | — |
+| 22 | T44 | 29 | Block | MSAR | planned | 136.5 | 95 | 231.5 / 3.86 | 8 × 8 | 4.50 | C U X | — |
+| 23 | T22 | 29 | Block | Standard | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 2.25 | C | — |
+| 24 | T23 | 29 | Block | AttnRes | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.50 | C U | — |
+| 25 | T24 | 29 | Block | mHC | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.25 | C I | — |
+| 26 | T20 | 29 | AR | Direct hybrid | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 3.00 | U I D | — |
+| 27 | T40 | 29 | AR | MSAR | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 4.50 | U X | — |
+| 28 | T14 | 29 | AR | Standard | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 1.75 | — | — |
+| 29 | T16 | 29 | AR | AttnRes | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.50 | U | — |
+| 30 | T18 | 29 | AR | mHC | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.25 | I | — |
+| 31 | T25 | 43 | Masked | Direct hybrid | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 3.00 | C U I D S | — |
+| 32 | T41 | 43 | Masked | MSAR | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 4.50 | C U X | — |
+| 33 | T27 | 43 | Masked | Standard | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 1.75 | C | — |
+| 34 | T29 | 43 | Masked | AttnRes | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.50 | C U | — |
+| 35 | T31 | 43 | Masked | mHC | planned | 54.6 | 65 | 119.6 / 1.99 | 16 × 4 | 2.25 | C I S | — |
+| 36 | T33 | 43 | Block | Direct hybrid | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 4.75 | C U I D | — |
+| 37 | T45 | 43 | Block | MSAR | planned | 136.5 | 95 | 231.5 / 3.86 | 8 × 8 | 4.50 | C U X | — |
+| 38 | T34 | 43 | Block | Standard | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 2.25 | C | — |
+| 39 | T35 | 43 | Block | AttnRes | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.50 | C U | — |
+| 40 | T36 | 43 | Block | mHC | planned | 136.5 | 95 | 231.5 / 3.86 | 16 × 4 | 3.25 | C I | — |
+| 41 | T32 | 43 | AR | Direct hybrid | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 3.00 | U I D | — |
+| 42 | T42 | 43 | AR | MSAR | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 4.50 | U X | — |
+| 43 | T26 | 43 | AR | Standard | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 1.75 | — | — |
+| 44 | T28 | 43 | AR | AttnRes | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.50 | U | — |
+| 45 | T30 | 43 | AR | mHC | planned | 54.6 | 20 | 74.6 / 1.24 | 16 × 4 | 2.25 | I | — |

@@ -1,0 +1,296 @@
+"""Build the dated research manuscript from measured records and the frozen protocol."""
+
+from datetime import datetime
+from html import escape
+
+from .art import LABELS
+from .context import ROOT, STUDY
+from .reports import REPO, REPORTS, fmt, pct, save
+
+
+def html_table(labels, rows):
+    """String-escape data cells and distinguish absent measurements."""
+    head = "".join(f"<th>{escape(label)}</th>" for label in labels)
+    body = "".join(
+        "<tr>" + "".join(f"<td>{escape(str(value))}</td>" for value in row) + "</tr>" for row in rows
+    )
+    return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
+
+
+def manuscript(data):
+    """Generate an inspectable HTML source as well as a print version."""
+    day = datetime.now().astimezone().strftime("%d %B %Y")
+    papers = [
+        (
+            "Qin et al. Multi-Stream Attention Residuals. §4.4 and Table 2.",
+            "https://arxiv.org/html/2610.13630v1#S4.SS4",
+        ),
+        ("Xie et al. mHC: Manifold-Constrained Hyper-Connections. §4.", "https://arxiv.org/abs/2512.24880"),
+        (
+            "Kimi Team. Attention Residuals. Block form and depth weighting.",
+            "https://arxiv.org/abs/2603.15031",
+        ),
+        (
+            "Alimaskina et al. Residual streams in masked diffusion. Role interventions.",
+            "https://arxiv.org/html/2610.18407v1#S5",
+        ),
+        (
+            "Sahoo et al. Simple and Effective Masked Diffusion Language Models.",
+            "https://arxiv.org/abs/2406.07524",
+        ),
+        (
+            "Arriola et al. Block Diffusion. Clean and noisy views and caching.",
+            "https://arxiv.org/abs/2503.09573",
+        ),
+        (
+            "Zheng et al. Discrete mask-count objective and sampling precision.",
+            "https://arxiv.org/abs/2409.02908",
+        ),
+        (
+            "DUEL. Likelihood under deterministic position selection. §3 and Appendix D.",
+            "https://arxiv.org/html/2603.01367v3#S3",
+        ),
+        (
+            "Eldan and Li. TinyStories. Learning language at small model sizes.",
+            "https://arxiv.org/abs/2305.07759",
+        ),
+        (
+            "Lee et al. Deduplicating Training Data Makes Language Models Better.",
+            "https://aclanthology.org/2022.acl-long.577/",
+        ),
+        (
+            "FLARE. Block-aware local convolutions. Appendix A.3.1.",
+            "https://arxiv.org/pdf/2606.01774v2#page=34",
+        ),
+        ("EWoK. Matched contexts and world knowledge.", "https://aclanthology.org/2025.tacl-1.57/"),
+        (
+            "Weston et al. Towards AI-Complete Question Answering. bAbI tasks.",
+            "https://arxiv.org/abs/1502.05698",
+        ),
+        (
+            "NextTransformer. Reference MSAR operations and grouping.",
+            "https://github.com/Interactive-Active-AI/NextTransformer/commit/92e6f1c08b0f2a747b7de2a5886671bef685f438",
+        ),
+        (
+            "NeurIPS. Paper checklist and reporting guidelines.",
+            "https://neurips.cc/public/guides/PaperChecklist",
+        ),
+    ]
+
+    def cite(*nums):
+        return " ".join(f'<a href="{papers[n - 1][1]}">[{n}]</a>' for n in nums)
+
+    def link(path, caption):
+        return f'<a href="{REPO}/blob/main/{path}">{caption}</a>'
+
+    pages = []
+
+    def page(tag, body):
+        pages.append(
+            f'<section><div class="running"><span>Hypercurious Lab</span><span>{tag}</span></div>'
+            f'<div class="content">{body}</div><footer><span>Residual architectures in text diffusion</span>'
+            f"<span>{day} &nbsp; / &nbsp; {len(pages) + 1}</span></footer></section>"
+        )
+
+    def fig(name, caption, small=False):
+        css = "small" if small else ""
+        return f'<figure><img class="{css}" src="../docs/figures/{name}.svg" alt="{name}"><figcaption>{caption}</figcaption></figure>'
+
+    plan = data["plan"]
+    settings = STUDY["models"][plan.get("size", "default")]
+    prefix = "Selected" if plan else "Proposed"
+    stage = f"{data['trained']} of {len(data['runs'])} training runs complete. {data['evaluated']} held-out evaluations complete."
+    conclusion = escape(data["conclusion"])
+    page(
+        "Research report · rolling edition",
+        f"""
+    <h1>Do residual streams and depth attention help text diffusion more than autoregression?</h1>
+    <div class="authors"><b>Libor “Burny” Burian</b> &nbsp;·&nbsp; Hypercurious Lab<br>burian.lib@gmail.com &nbsp;·&nbsp; {day} &nbsp;·&nbsp; {link("reports/preregistration.md", "Preregistration")}</div>
+    <div class="abstract"><b>Abstract.</b> A denoising language model must preserve observed text while inferring missing words. We ask whether four persistent residual streams and learned attention over earlier layers improve its continuation likelihood more than they improve a causal model. Our design crosses three language objectives with five residual paths in small Transformers, using matched training windows and three seeds. We score the same hidden continuation one token at a time. {stage} {conclusion}</div>
+    <h2>1 &nbsp; Question and motivation</h2>
+    <p>Adding a sublayer output to a running state is inexpensive. It also forces later layers to recover the information they need from a single sum. Manifold-constrained hyper-connections (mHC) keep several states. Block Attention Residuals (AttnRes) retrieve earlier states by depth. A third design, Multi-Stream Attention Residuals (MSAR), computes several views of each source. {cite(1, 2, 3)}</p>
+    <p>The hybrid could help a denoiser route evidence differently at visible and masked positions. The mechanisms could also be redundant. We measure the gain from the combination, whether it exceeds the component gains added together, and whether the effect depends on the prediction objective. {cite(4)}</p>
+    {fig("pipeline", "Figure 1. Each run sees the same source crops for its seed. Training objectives and target counts differ. The evaluation pairs the same continuation across checkpoints.")}
+    <p class="note">Evidence and status are current to this edition. The <a href="{REPO}/tree/main/results">raw records</a> distinguish pilot timing, validation and held-out results.</p>""",
+    )
+    page(
+        "Residual architectures",
+        f"""
+    <h2>2 &nbsp; Related work and residual computation</h2>
+    <p>Qin et al. report a direct sum of mHC and Block AttnRes on a larger autoregressive mixture-of-experts model. Their rounded Pile loss was 1.861 for the sum, 1.867 for AttnRes, 1.871 for mHC and 1.898 for standard residuals. The combined improvement was smaller than the sum of the two gains. Their MSAR model reached 1.847. These values motivate our controls. None measures transfer to our denoisers. {cite(1)}</p>
+    <p>Prior masked diffusion work tested variants of stream mixing. Our {link("reports/literature-review.md", "literature review")} found related depth-attention systems and no verified evaluation of this exact three-way combination. This search cannot establish priority. {cite(4)}</p>
+    <div class="cols">{fig("hybrid", "Figure 2. Hybrid. Read both histories, then distribute a common sublayer output to both.")}{fig("msar", "Figure 3. MSAR. Convolve each source, attend over depth within each view, then fuse.")}</div>
+    <h3>2.1 &nbsp; Direct hybrid</h3>
+    <p>At a token, let H hold four width-d states as rows. From an RMS-normalized flattened H, predict sigmoid read gates a, twice-sigmoid writes b and matrix logits. Normalize the exponentiated matrix by columns then rows for 20 cycles to obtain P. Let A be a softmax-weighted combination of raw depth sources using normalized keys and a learned query. {cite(1, 2, 3)}</p>
+    <div class="eq">u = Hᵀa + A &nbsp;&nbsp; · &nbsp;&nbsp; Δ = F(RMSNorm(u)) &nbsp;&nbsp; · &nbsp;&nbsp; H′ = PH + bΔᵀ</div>
+    <p>Each source is the embedding, a completed sum of four sublayer outputs, or the nonempty current sum. Append Δ to the running group. Our final read adds the mean stream to the last depth read. The mHC and AttnRes controls retain one history each. Finite normalization leaves measurable row and column residuals.</p>
+    <h3>2.2 &nbsp; Alternative with temporal views</h3>
+    <p>MSAR uses the identity and three causal channel-wise filters with 4, 8 and 12 taps. It fuses four independently retrieved vectors using sigmoid gates. Following the reference implementation, the first attention sees the embedding and the last MLP adds its output to its input. There is no persistent stream mixing. {cite(1, 14)}</p>""",
+    )
+    panels = data["panels"]
+    page(
+        "Methods and data",
+        f"""
+    <h2>3 &nbsp; Matched experiment</h2>
+    <h3>3.1 &nbsp; Data and sequence construction</h3>
+    <p>The pinned TinyStories GPT-4 Clean source supplies {data["eligible"]:,} eligible training documents. We reserve the source test and validation rows before screening. Normalized exact matches, 50-word spans and five-word shingle Jaccard similarity of at least 0.8 trigger exclusions across splits. Hash candidates undergo word-level verification. The tokenizer fits the first 100,000 retained training stories. {cite(9, 10)} {link("results/data/manifest.json", "Data manifest")}</p>
+    {html_table(["Panel", "Windows", "ASCII documents", "Full-doc bytes/token", "Domains"], [[k, v["windows"], v["ascii"], fmt(v["bytes_per_token"]), v["domains"] or "—"] for k, v in panels.items()])}
+    <p>FineWeb-Edu transfer uses the first sample-10BT shard and one document per selected domain. A bounded candidate pool, length filter and tokenizer trained on stories constrain external validity. The ASCII-only sensitivity analysis uses a subset of the same panel.</p>
+    <h3>3.2 &nbsp; Objectives</h3>
+    <p>A causal Transformer sees a start symbol followed by the shifted text. Masked diffusion predicts hidden tokens bidirectionally. Block diffusion operates on eight 16-token blocks. For each denoising unit of length n, independently sample k uniformly from 1 through n and then k positions without replacement. Average within that set before averaging units. This time-independent estimator requires no additional inverse-time factor. {cite(5, 6, 7)}</p>
+    <div class="eq">ℓ = − (1 / k) ∑<sub>i ∈ masked</sub> log p<sub>θ</sub>(x<sub>i</sub> | corrupted input, permitted context)</div>
+    <p>A noisy block reads itself and strictly earlier clean blocks. A clean block reads itself and earlier clean blocks. Convolution lag taps must obey the same boundary. A noisy position reads the current noisy block and, for earlier lags, only clean history. We compare packed logits and derivatives to explicit clean-prefix computations. {cite(6, 11)}</p>
+    <h3>3.3 &nbsp; Shared training recipe</h3>
+    <p>{prefix} backbone of {settings["layers"]} layers, width {settings["width"]}, {settings["heads"]} attention heads, rotary positions, pre-RMSNorm, and a {settings["ffn"]}-unit SwiGLU. The tied output has 4,094 text classes. Start and mask symbols are input-only. AdamW uses β = (0.9, 0.95), a peak rate of 0.0006, 5% warm-up, cosine decay, norm clipping at one and 0.1 decay on dense branch weights. Each update uses 64 crops of 128 tokens. {link("reports/architecture.md", "Exact implementation choices")}</p>""",
+    )
+    page(
+        "Endpoints and uncertainty",
+        f"""
+    <h2>4 &nbsp; Evaluation and falsification</h2>
+    <h3>4.1 &nbsp; A common language-modeling outcome</h3>
+    <p>Hide the final 32 tokens after a 96-token prefix. For each position, measure the probability assigned to the reference token before revealing it. Autoregression computes those terms in a shifted causal pass. A denoiser repeatedly fills the leftmost unknown position. Block diffusion recomputes each completed block with clean inputs before adding it to the cache. {cite(6, 8)}</p>
+    <div class="eq">L = mean over documents of − (1 / 32) ∑<sub>t = 97…128</sub> log p<sub>θ</sub>(x<sub>t</sub> | x<sub>&lt;t</sub>, fixed horizon)</div>
+    <p>We use natural logarithms and temperature one. Perplexity is exp(L). This likelihood describes a specific reveal policy. Confidence-ranked generation at one or four tokens per pass receives a separate score. Within a group we score every selected position before revealing any. Categorical samples use double-precision noise. {cite(7, 8)}</p>
+    <h3>4.2 &nbsp; One primary comparison</h3>
+    <p>Let B, M, A and J denote the losses for standard, mHC, AttnRes and joint residuals. For each seed compute the improvement G = B − J. We predict a larger improvement for full masked diffusion than for autoregression.</p>
+    <div class="eq">D = G<sub>masked</sub> − G<sub>AR</sub> &nbsp;&nbsp;&nbsp; · &nbsp;&nbsp;&nbsp; S = M + A − B − J</div>
+    <p>A mean D at or below zero misses the direction predicted. An absolute masked benefit also requires positive masked G. The separate interaction S measures gain above addition. The difference in S across objectives is the three-way interaction. MSAR is a separate secondary comparator.</p>
+    <p>Average matched document differences over seeds first. Bootstrap documents 10,000 times with seed 2026 and report percentile limits. Consistent positive evidence requires all three seed differences and the full conditional interval above zero. Apply the mirror rule for reversal. A 1% perplexity ratio advantage corresponds to ln(1.01). Report the three seeds separately. The interval is conditional on the trained checkpoints.</p>
+    <h3>4.3 &nbsp; Reasoning and mechanisms</h3>
+    <p>Each task has 256 matched prompt pairs. A changed fact flips the correct single-token completion. Both strict wins are required for pair accuracy. Removed-fact and independent fair-coin controls expose shortcuts. Frozen interventions remove reads, force uniform attention, change mixing or replace gates by calibrated averages. {cite(4, 12, 13)} {link("reports/preregistration.md", "Analysis plan")}</p>""",
+    )
+    prior = (
+        f"Hardware calibration selected {data['updates']:,} updates per run. Tier selection uses the "
+        f"measured 90th percentile of {plan['seconds'] * 1000:.1f} ms. The initial training projection is "
+        f"{plan['projected_training_hours']:.2f} GPU hours before evaluation and publication."
+        if plan
+        else "The resource pilot has not yet locked the update count. The planned calibration measures fifty full updates after ten warm-ups. No timing assumption is a measured throughput result."
+    )
+    last = next((x for x in reversed(data["runs"]) if x["validation"]), None)
+    observed = [x for x in data["runs"] if x["validation"]]
+    if last:
+        lastpoint = last["validation"][-1]
+        example = lastpoint["example"]
+        findings = (
+            f"<h3>Latest available validation record · {last['id']}</h3><p>At update {lastpoint['step']:,}, "
+            f"validation loss was {lastpoint['nll']:.4f} nats per token, with {100 * lastpoint['accuracy']:.2f}% "
+            f"token accuracy. The initial loss was {last['validation'][0]['nll']:.4f}. "
+            f"{link('results/' + last['id'] + '/status.json', 'Checkpoint evidence')}</p>"
+            f'<div class="quote"><b>Prefix</b> {escape(example["prompt"])}<br><b>Sample</b> {escape(example["output"])}'
+            f"<br><b>Reference</b> {escape(example['reference'])}</div>"
+        )
+    else:
+        findings = "<p>No model outputs are available yet. Training loss, paired story loss, reasoning accuracy, latency and control effects remain unmeasured.</p>"
+    check = data["tests"]
+    tests = (
+        f"{check['passed']} checks passed, {check['failed']} failed and {check['skipped']} skipped. "
+        f"{link('results/verification.json', 'Test record')}"
+        if check
+        else "Model verification is pending."
+    )
+    page(
+        "Results and interpretation",
+        f"""
+    <h2>5 &nbsp; Results to date</h2>
+    <p class="callout"><b>{stage}</b> {conclusion}</p>
+    <p>{tests} {prior} {link("reports/progress.md", "Resource ledger")}</p>
+    {findings}
+    <h3>What would distinguish the mechanisms?</h3>
+    <p>Removing a trained read can expose sensitivity to the information it supplies. A substitution changes the input distribution, so the resulting loss change cannot predict the outcome of retraining a simpler network. We test the latter separately. A swapped-minus-matched gate effect at or below zero fails the role-matching prediction.</p>
+    <h2>6 &nbsp; Limitations and conclusion</h2>
+    <p>Matching the backbone leaves additional parameters in the routing models. Matching source tokens leaves different target counts and a second clean view for block diffusion. Fixed run order can confound speed with thermal drift. Three seeds offer limited evidence about training variability. The synthetic tasks measure sensitivity to local facts under constrained wording. They cannot establish general reasoning ability.</p>
+    <p>The central question concerns a relative change in continuation loss. It needs all twelve primary checkpoints. Monitoring curves describe optimization and do not resolve that question. The appendix reports checkpoint coverage, including missing cells and any negative changes.</p>
+    <p class="note">All runs use one local GPU. Cloud rental charges are zero. Power draw, when available, is a device sensor reading. We do not estimate electricity cost. {link("reports/runs.md", "Time and resource assumptions")}</p>""",
+    )
+    for seed in STUDY["seed_order"]:
+        subset = [r for r in data["runs"] if int(r["seed"]) == seed]
+        rows = []
+        for r in subset:
+            p = r["validation"][-1] if r["validation"] else {}
+            rows.append(
+                [
+                    r["id"],
+                    LABELS[r["family"]],
+                    LABELS[r["residual"]],
+                    fmt(p.get("nll")),
+                    fmt(r["test"]),
+                    fmt(r["web"]),
+                    pct(r["recall"]),
+                    pct(r["deduction"]),
+                    fmt(r["hours"], 2),
+                ]
+            )
+        page(
+            f"Appendix A · Seed {seed}",
+            f"""
+        <h2>Checkpoint coverage &nbsp;·&nbsp; seed {seed}</h2>
+        <p>Every row uses a common seed for shared weights and document order. The order follows the preregistered matrix. A dash means no result is available for that measure.</p>
+        {html_table(["ID", "Family", "Path", "Val.", "Story", "Web", "Recall", "Deduce", "Hours"], rows)}
+        <p class="note">Validation, held-out story and educational web losses are in nats per token, lower is better. The two accuracy columns give the fraction of complete counterfactual pairs answered correctly, higher is better. Hours measure training wall time including validation. {link("reports/experiments/experiments.md", "Evidence by checkpoint")}</p>
+        <h3>Controls and interpretation</h3>
+        <p>Each changed fact yields a pair of opposed correct labels. A deterministic prediction on the identical removed-fact prompt cannot get both right. Independent random choices have expected individual accuracy 50% and pair accuracy 25%. A strict tie counts as a miss. Pair bootstraps resample both contexts together.</p>
+        <p class="note">{link("config/runs.csv", "Order and control codes")} · {link("reports/reviews/01-design.md", "Design review")} · {link("reports/amendments.md", "Amendments")}</p>""",
+        )
+    for start in range(0, len(observed), 12):
+        subset = observed[start : start + 12]
+        controls = []
+        for r in subset:
+            controls.append(
+                [
+                    r["id"],
+                    *[
+                        fmt(r["controls"].get(key), 4)
+                        for key in ("no_stream", "no_depth", "uniform", "identity", "copies", "average")
+                    ],
+                    fmt(r["swap"], 4),
+                ]
+            )
+        page(
+            "Appendix B · Validation controls",
+            f"""
+        <h2>Frozen interventions</h2><p>Each change is the intervention loss minus intact loss in nats per target token. Positive values mean the intervention worsened predictions. A dash means unavailable or inapplicable.</p>
+        {html_table(["ID", "−stream", "−depth", "Uniform", "Identity", "Copies", "Mean", "Swap"], controls)}
+        <p>Read removal at every sublayer includes the final read. Uniform uses equal weights over depth. Identity disables stream transport. Copies replace filtered views with the raw source. Mean replaces sigmoid fusion by averaging. Swap uses masked reconstruction and compares swapped role means against matched role means. Its scale differs from the continuation columns.</p>
+        <p class="note">{link("reports/experiments/experiments.md", "Per-run files and observations")} · {link("reports/preregistration.md", "Controls and calibration data")}</p>""",
+        )
+    d = data["analysis"].get("test", {})
+    if d:
+        for i in range(0, len(d), 16):
+            entries = list(d.items())[i : i + 16]
+            tab = html_table(
+                ["Contrast", "Seed 17", "Seed 29", "Seed 43", "Mean", "SD", "95% interval"],
+                [
+                    [
+                        key,
+                        *[fmt(item["by_seed"].get(str(s)), 4) for s in STUDY["seed_order"]],
+                        fmt(item["mean"], 4),
+                        fmt(item["sd"], 4),
+                        " to ".join(fmt(v, 4) for v in item["ci"]),
+                    ]
+                    for key, item in entries
+                ],
+            )
+            page(
+                "Appendix C · Paired effects",
+                f"<h2>Story likelihood contrasts</h2>{tab}<p>All values are nats per token. Intervals describe paired document uncertainty for fixed checkpoints. Positive G means lower hybrid loss. D compares masked and AR gains. A positive J−MSAR favors MSAR. See {link('results/analysis.json', 'full analysis including web sensitivity')}.</p>",
+            )
+    refs = "".join(f'<li><a href="{url}">{escape(title)}</a></li>' for title, url in papers)
+    page(
+        "References and disclosure",
+        f"""
+    <h2>References and reproducibility</h2>
+    <ol class="refs">{refs}</ol>
+    <p class="note">See the {link("reports/literature-review.md", "literature review")}, {link("reports/state-of-the-art-review.md", "state of the art")}, {link("reports/standardized-methods-review.md", "methods review")} and {link("docs/guide.md", "reproduction guide")} for further sources, exact software versions, model code and source data. Review the {link("NOTICE.md", "licenses and data terms")} before redistribution.</p>
+    <h3>AI statement</h3>
+    <p>Codex wrote this codebase and paper. A human provided the exact specification that Codex executed. Human cleanup and rewriting are in progress.</p>""",
+    )
+    css = (ROOT / "templates/paper.css").read_text(encoding="utf-8")
+    save(
+        REPORTS / "paper.html",
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        "<title>Residual architectures in text diffusion — Libor “Burny” Burian</title><style>"
+        + css
+        + "</style><body>"
+        + "".join(pages)
+        + "</body></html>",
+    )

@@ -1,0 +1,152 @@
+/* Static snapshots on Pages, optional loopback-only process telemetry during a run. */
+"use strict";
+const byId=id=>document.getElementById(id);
+const label={standard:"Standard",mhc:"mHC",attnres:"Block AttnRes",hybrid:"Direct hybrid",msar:"MSAR",
+  ar:"AR",masked:"Masked",block:"Block"};
+const designs={
+  hybrid:"A sublayer reads a sum of two vectors. One comes from four persistent streams and the other from earlier depth groups. Both paths receive the same new output.",
+  standard:"The model adds the output of each sublayer to a single running representation of the token.",
+  mhc:"Four persistent streams supply the input. A near doubly stochastic matrix mixes the old streams and learned gates distribute the new output.",
+  attnres:"Each sublayer has a learned query. It assigns different weights to the embedding and earlier groups of four sublayer outputs, independently at every token.",
+  msar:"Each earlier source supplies four views. Three use causal filters of width 4, 8 and 12. The model retrieves a vector within each view, then combines them with sigmoid gates."
+};
+const accessText={
+  ar:"The input starts with a beginning token and is shifted one position. Each query can see itself and earlier inputs. Its target is the following token.",
+  masked:"The denoiser sees visible words and mask symbols on either side of a gap. It never sees the original token inside the gap.",
+  block:"The top row is the noisy view. The bottom row is clean. A noisy query can read its own noisy block and strictly earlier clean blocks. A clean query reads only clean blocks through its own."
+};
+let data,live,query=6,manual=false;
+function node(tag,str,style) {
+  const x=document.createElement(tag); if(str!=null) x.textContent=str; if(style) x.className=style; return x;
+}
+function num(v,d=3){return v==null?"—":Number(v).toFixed(d)}
+function pct(v){return v==null?"—":num(100*v,1)+"%"}
+function design(){
+  const name=byId("style").value;
+  byId("route").src="figures/"+name+".svg";
+  byId("route").alt=label[name]+" data flow";
+  byId("explain").textContent=designs[name];
+}
+function access(){
+  const type=byId("family").value,grid=byId("tokens");
+  byId("access").textContent=accessText[type];
+  if(type!=="block")query%=16;
+  const block=i=>Math.floor(i%16/4);
+  grid.replaceChildren();
+  for(let i=0;i<(type==="block"?32:16);i++){
+    const allowed=type==="masked"|| (type==="ar"?i<=query:
+      ((query>=16)===(i>=16)&&block(i)===block(query)) || (i>=16&&block(i)<block(query)));
+    const b=node("button",i===query?"◆":String(block(i)+1),i===query?"query":allowed?"allow":"");
+    b.setAttribute("aria-label","Position "+i+", "+(allowed?"allowed":"hidden"));
+    b.setAttribute("aria-pressed",i===query);
+    b.onclick=()=>{query=i;access();grid.children[i].focus({preventScroll:true})};
+    grid.append(b);
+  }
+}
+function chart(points,metric) {
+  const area=byId("plot");area.replaceChildren();
+  area.setAttribute("aria-label",metric+" at "+points.length+" recorded updates");
+  if(!points.length) {
+    area.append(node("div",metric==="objective"||metric==="speed"?"Per-step telemetry is available during local training. The published record includes validation checkpoints.":"Waiting for the first validation panel. No measurements are plotted until the run starts.","empty"));
+    return;
+  }
+  const ns="http://www.w3.org/2000/svg";
+  function add(tag,attrs,value,owner=svg){
+    const n=document.createElementNS(ns,tag);
+    for(const [key,val] of Object.entries(attrs))n.setAttribute(key,val);
+    if(value!=null)n.textContent=value;owner.append(n);return n;
+  }
+  const svg=document.createElementNS(ns,"svg"),width=Math.max(300,area.clientWidth-30),height=244;
+  svg.setAttribute("viewBox","0 0 "+width+" "+height);area.append(svg);
+  const x0=points[0][0],x1=Math.max(x0+1,points.at(-1)[0]),ys=points.map(p=>p[1]);
+  const bottom=Math.min(...ys),top=Math.max(...ys);
+  const span=Math.max(.02,top-bottom),lo=Math.max(0,bottom-.1*span),hi=top+.1*span;
+  const x=v=>66+(v-x0)/(x1-x0)*(width-96),y=v=>207-(v-lo)/(hi-lo)*182;
+  const fmt=v=>metric==="accuracy"?pct(v):num(v,metric==="speed"?0:2);
+  for(let i=0;i<5;i++){
+    const tick=lo+(hi-lo)*i/4;
+    add("line",{x1:66,x2:width-30,y1:y(tick),y2:y(tick),stroke:"#dce6e1"});
+    add("text",{x:58,y:y(tick)+4,"text-anchor":"end",fill:"#506764"},fmt(tick));
+  }
+  const ticks=points.length===1?[x0]:[x0,Math.round((x0+x1)/2),x1];
+  for(const t of new Set(ticks))add("text",{x:x(t),y:232,"text-anchor":"middle",fill:"#506764"},t);
+  add("polyline",{points:points.map(p=>x(p[0])+","+y(p[1])).join(" "),stroke:"#007b73",fill:"none","stroke-width":2.5,"stroke-linejoin":"round"});
+  for(const [s,v] of points){
+    const c=add("circle",{cx:x(s),cy:y(v),r:points.length>60?1.5:4,fill:"#007b73"});
+    add("title",{},"Update "+s+" · "+fmt(v),c);
+  }
+}
+function render(){
+  const current=data.runs.find(r=>r.id===byId("choose").value)||data.runs[0];
+  const local=live?.run===current.id?live:null;
+  const panels=local?.panels||current.validation,latest=panels.at(-1),metric=byId("metric").value;
+  const step=local?.step??current.step,stage=local?.phase||current.stage;
+  const sensor=local?.latest?.sensors;
+  byId("metrics").replaceChildren();
+  for(const [k,v,hint] of [["Checkpoints",data.trained+" / "+data.runs.length,"Completed training"],
+    ["Study design","3 × 5","Objectives × residuals"],
+    ["Shared schedule",data.updates?data.updates.toLocaleString("en-US"):"Pending",data.updates?"Updates per model":"Awaiting pilot"],
+    ["Held-out panels",data.evaluated+" / "+data.runs.length,"Completed evaluations"]]){
+    const cell=node("div",null,"metric");cell.append(node("small",k),node("strong",v),node("p",hint));byId("metrics").append(cell);
+  }
+  byId("phase").textContent=[current.id,label[current.family],label[current.residual],"seed "+current.seed,stage,
+    step!=null?"update "+step+" / "+(local?.total||data.updates||"—"):""].filter(Boolean).join("  ·  ");
+  byId("resources").replaceChildren();
+  for(const [k,v,unit] of [["GPU",sensor?.gpu_pct??current.gpu," %"],["VRAM",sensor?.allocated_gib??current.vram," GiB peak"],
+    ["CPU",sensor?.cpu_cores??current.cpu," cores"],["RAM",sensor?.ram_gib??current.ram," GiB"],["Rate",local?.latest?.source_tps??current.tps," tok/s"],
+    ["Loss",latest?.nll," nats"],["Accuracy",latest?.accuracy!=null?latest.accuracy*100:null," %"]]){
+    if(v!=null)byId("resources").append(node("span",k+" "+num(v,k==="Rate"?0:k==="Loss"?4:2)+unit));
+  }
+  const recent=metric==="objective"||metric==="speed";
+  chart(recent?(local?.curve||[]).map(p=>[p[0],p[metric==="speed"?2:1]]):panels.map(p=>[p.step,p[metric]]),metric);
+  byId("axisnote").textContent=recent?"Recent optimizer updates. Native losses differ by objective.":"Optimizer update · fixed validation stories · 32 teacher-forced target tokens per story.";
+  byId("clock").textContent=(local?"Local reading ":"Snapshot ")+(local?.utc||data.utc).slice(0,19).replace("T"," ")+" UTC";
+  const sample=latest?.example;
+  byId("example").replaceChildren();
+  if(sample){
+    const input=node("article"),output=node("article");
+    input.append(node("b","Validation prefix"),document.createTextNode(sample.prompt));
+    output.append(node("b","Generated continuation"),document.createTextNode(sample.output),node("br"),node("br"),node("b","Reference continuation"),document.createTextNode(sample.reference));
+    byId("example").append(input,output);
+  }
+  byId("finding").textContent=data.conclusion;
+  byId("rows").replaceChildren();
+  for(const row of data.runs){
+    if(byId("seed").value&&row.seed!==byId("seed").value)continue;
+    if(byId("filter").value&&row.family!==byId("filter").value)continue;
+    const r=node("tr",null,current.id===row.id?"active":"");
+    const cell=node("td"),button=node("button",row.id);
+    button.onclick=()=>{manual=true;byId("choose").value=row.id;render();byId("monitor").scrollIntoView()};
+    cell.append(button);r.append(node("td",row.order),cell);
+    for(const field of [row.seed,label[row.family],label[row.residual],live?.run===row.id?live.phase:row.stage,
+      num(row.hours,2),num(row.validation.at(-1)?.nll),num(row.test),num(row.web),pct(row.recall),pct(row.deduction)])r.append(node("td",field));
+    byId("rows").append(r);
+  }
+}
+async function load(){
+  const snapshot=await fetch("study.json",{cache:"no-store"});
+  if(!snapshot.ok)throw Error("Snapshot unavailable");
+  data=await snapshot.json();
+  byId("source").href=data.repo;byId("protocol").href=data.repo+"/blob/main/reports/preregistration.md";
+  byId("paper").href=data.repo+"/blob/main/reports/paper.pdf";byId("hub").href=data.collection;
+  for(const r of data.runs)byId("choose").add(new Option(r.id+" · "+label[r.family]+" · "+label[r.residual],r.id));
+  byId("choose").value=data.current||data.runs[0].id;
+  for(const id of ["choose","seed","filter","metric"])byId(id).onchange=()=>{if(id==="choose")manual=true;render()};
+  byId("style").onchange=design;byId("family").onchange=access;
+  design();access();render();
+  window.addEventListener("resize",render);
+  if(["localhost","127.0.0.1"].includes(location.hostname)&&location.search!=="?snapshot"){
+    async function poll(){
+      try {
+        const resp=await fetch("live.json",{cache:"no-store"});
+        if(resp.ok){
+          const update=await resp.json();
+          if(update?.run){live=update;if(!manual)byId("choose").value=live.run}
+          data=await (await fetch("study.json",{cache:"no-store"})).json();render();
+        }
+      }catch{byId("clock").textContent="Connection interrupted · showing last reading"}
+    }
+    await poll();setInterval(poll,4000);
+  }
+}
+load().catch(error=>{byId("phase").textContent="Could not load the research record. "+error.message});

@@ -1,0 +1,120 @@
+"""Render the dashboard, camera-ready figures and paper without executing a language model."""
+
+import os
+import threading
+from html import escape
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+from pypdf import PdfReader
+
+from .art import FIGURES
+from .paper import manuscript
+from .reports import REPORTS
+from .server import server
+
+
+def poster(data, tall):
+    """Use one measured coverage statement on both the social graphic and the large poster."""
+    width, height = (1440, 1900) if tall else (1600, 900)
+    stage = f"{data['trained']} / {len(data['runs'])} trained &nbsp; · &nbsp; {data['evaluated']} evaluated on held-out data"
+    caption = escape(data["conclusion"])
+    updates = f"{data['updates']:,} updates per run" if data["updates"] else "Training tier pending"
+    extra = (
+        """<h2>One experiment, three ways to predict text</h2><img class="pipeline" src="figures/pipeline.svg">
+    <div class="columns"><div><h2>What would count as a gain?</h2>
+    <p>For each seed, subtract hybrid loss from standard loss. Then subtract the AR gain from the masked diffusion gain. A positive difference favors the hypothesis. An absolute masked benefit requires a positive masked gain, too.</p></div>
+    <div><h2>How do we check it?</h2>
+    <p>Compare the same story continuations, report every seed and resample documents in pairs. Probe frozen routes, test educational web text, flip facts in paired stories and time generation on one GPU.</p></div></div>"""
+        if tall
+        else ""
+    )
+    return (
+        f"""<!doctype html><meta charset="utf-8"><style>
+    *{{box-sizing:border-box}}body{{width:{width}px;height:{height}px;overflow:hidden;padding:{"64px" if tall else "44px 65px"};margin:0;font:24px/1.35 "Segoe UI",sans-serif;color:#172e35;background:#f7f8f3}}
+    header,footer,.columns{{display:flex;justify-content:space-between;align-items:center;gap:32px}}
+    header,footer{{font:600 19px/1.4 Consolas,monospace;letter-spacing:1px;color:#007b73}}
+    h1{{font:normal {"70" if tall else "66"}px/1.04 Georgia;letter-spacing:-2.1px;margin:27px 0 17px}}
+    h2{{font:600 30px "Segoe UI";margin:19px 0 10px}}p{{margin:9px 0}}.columns{{margin:24px 0;align-items:stretch}}
+    .columns>div{{width:50%}}article{{background:white;padding:18px 28px;border:1px solid #d5dfd9;border-radius:20px;width:50%}}
+    article h2{{margin:0;font-size:26px}}article img{{width:100%;height:{"294px" if tall else "243px"};display:block;margin:10px auto}}
+    article p{{font-size:21px}}.bar{{color:white;background:#16343a;border-radius:15px;padding:20px 29px;font-size:23px;margin-top:24px}}
+    .bar strong{{display:block;color:#a7e7cf;font:600 19px Consolas,monospace;margin-bottom:8px}}
+    .pipeline{{width:100%}}footer{{position:absolute;bottom:30px;left:64px;right:64px;border-top:1px solid #aebeba;padding-top:12px;font-size:17px}}
+    </style><main><header><span>HYPERCURIOUS LAB &nbsp; / &nbsp; LANGUAGE MODELING</span><span>{updates}</span></header>
+    <h1>Can earlier layers help fill missing words?</h1>
+    <p>Three objectives × five residual designs × three seeds. Each model sees the same story crops for its seed.</p>
+    <div class="columns"><article><h2 style="color:#007b73">Direct hybrid &nbsp; / &nbsp; mHC + AttnRes</h2>
+    <img src="figures/hybrid.svg"><p>Four persistent streams and a weighted read of earlier layers supply one shared sublayer.</p></article>
+    <article><h2 style="color:#6751ae">Multi-Stream Attention Residuals</h2>
+    <img src="figures/msar.svg"><p>Keep a raw view and three filtered views. Each one attends over depth before the model combines them.</p></article></div>
+    {extra}<div class="bar"><strong>{stage}</strong>{caption}</div></main>
+    <footer><span>Libor “Burny” Burian &nbsp; · &nbsp; Hypercurious Lab</span><span>96 visible tokens &nbsp; / &nbsp; 32 scored tokens &nbsp; / &nbsp; TinyStories</span></footer>""",
+        width,
+        height,
+    )
+
+
+def browser_for(playwright):
+    """Use the host browser when available and Playwright's own Chromium otherwise."""
+    candidates = [
+        os.getenv("RESLAB_BROWSER"),
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    ]
+    binary = next((str(p) for p in candidates if p and Path(p).exists()), None)
+    return playwright.chromium.launch(headless=True, executable_path=binary, args=["--disable-gpu"])
+
+
+def render(data):
+    """Reject overflowing pages, missing local images, browser errors and omitted disclosures."""
+    manuscript(data)
+    with server(0) as site, sync_playwright() as pw:
+        thread = threading.Thread(target=site.serve_forever, daemon=True)
+        thread.start()
+        browser = browser_for(pw)
+        page = browser.new_page(viewport={"width": 1440, "height": 1080}, reduced_motion="reduce")
+        failures = []
+        page.on("pageerror", lambda e: failures.append(str(e)))
+        page.goto(f"http://127.0.0.1:{site.server_port}/?snapshot")
+        page.wait_for_selector("#rows tr")
+        assert page.locator("#rows tr").count() == len(data["runs"])
+        page.wait_for_function("() => Array.from(document.images).every(i=>i.complete && i.naturalWidth)")
+        page.screenshot(path=FIGURES / "dashboard.png")
+        page.select_option("#family", "block")
+        page.locator("#tokens button").nth(9).click()
+        assert page.locator("#tokens button").count() == 32
+        page.select_option("#style", "msar")
+        page.select_option("#seed", "17")
+        assert page.locator("#rows tr").count() == 15
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.evaluate("window.scrollTo({top:0, behavior:'instant'})")
+        if page.evaluate("document.body.scrollWidth>window.innerWidth"):
+            raise ValueError("Horizontal dashboard overflow")
+        page.screenshot(path=FIGURES / "phone.png")
+        for tall, name in [(False, "social"), (True, "poster")]:
+            content, width, height = poster(data, tall)
+            page.set_viewport_size({"width": width, "height": height})
+            page.set_content(content)
+            page.wait_for_function(
+                "() => Array.from(document.images).every(i=>i.complete && i.naturalWidth)"
+            )
+            gap = page.evaluate(
+                "document.querySelector('footer').getBoundingClientRect().top-document.querySelector('main').getBoundingClientRect().bottom"
+            )
+            if gap < 6:
+                raise ValueError(f"{name} footer margin {gap}")
+            page.screenshot(path=FIGURES / f"{name}.png")
+        page.goto((REPORTS / "paper.html").as_uri())
+        page.emulate_media(media="print")
+        page.wait_for_function("() => Array.from(document.images).every(i=>i.complete && i.naturalWidth)")
+        lengths = page.locator(".content").evaluate_all("els=>els.map(el=>el.scrollHeight-el.clientHeight)")
+        if max(lengths) > 1:
+            raise ValueError(f"Paper overflow, pixels {lengths}")
+        page.pdf(path=REPORTS / "paper.pdf", print_background=True, prefer_css_page_size=True)
+        browser.close()
+        site.shutdown()
+        thread.join()
+    pdf = PdfReader(REPORTS / "paper.pdf")
+    if len(pdf.pages) != len(lengths) or "Codex" not in pdf.pages[-1].extract_text() or failures:
+        raise ValueError(f"Invalid rendering {len(pdf.pages)} pages, {failures}")
