@@ -147,19 +147,20 @@
 <text x="165" y="487" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">0.00</text>
 <text x="177" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">0.0</text>
 <path d="M177 443 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
-<text x="165" y="448" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">8.65</text>
-<text x="393" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">1.7</text>
+<text x="165" y="448" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">10.76</text>
+<text x="393" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">3.4</text>
 <path d="M177 404 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
-<text x="165" y="409" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">17.29</text>
-<text x="609" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">3.4</text>
+<text x="165" y="409" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">21.52</text>
+<text x="609" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">6.7</text>
 <path d="M177 365 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
-<text x="165" y="370" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">25.94</text>
-<text x="825" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">5.0</text>
+<text x="165" y="370" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">32.28</text>
+<text x="825" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">10.1</text>
 <path d="M177 326 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
-<text x="165" y="331" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">34.59</text>
-<text x="1041" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">6.7</text>
+<text x="165" y="331" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">43.04</text>
+<text x="1041" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">13.4</text>
 <text x="610" y="532" text-anchor="middle" fill="#172e35" font-size="16" font-weight="500">Million source tokens</text>
-<path d="M177.00 482.00 L1041.00 336.21" stroke="#b94d2c" fill="none" stroke-width="2.5"/>
+<path d="M177.00 482.00 L609.26 364.83 L1041.00 336.21" stroke="#b94d2c" fill="none" stroke-width="2.5"/>
 <circle cx="177.0" cy="482.0" r="3.8" fill="#b94d2c"/>
+<circle cx="609.2635753508237" cy="364.83352006013075" r="3.8" fill="#b94d2c"/>
 <circle cx="1041.0" cy="336.2056074766355" r="3.8" fill="#b94d2c"/>
 </svg>

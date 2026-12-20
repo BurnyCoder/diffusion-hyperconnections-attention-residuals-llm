@@ -148,18 +148,19 @@
 <text x="177" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">0.0</text>
 <path d="M177 443 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
 <text x="165" y="448" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">2.23</text>
-<text x="393" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">1.2</text>
+<text x="393" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">2.3</text>
 <path d="M177 404 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
 <text x="165" y="409" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">4.46</text>
-<text x="609" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">2.4</text>
+<text x="609" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">4.7</text>
 <path d="M177 365 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
 <text x="165" y="370" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">6.69</text>
-<text x="825" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">3.5</text>
+<text x="825" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">7.0</text>
 <path d="M177 326 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
 <text x="165" y="331" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">8.92</text>
-<text x="1041" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">4.7</text>
+<text x="1041" y="505" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">9.4</text>
 <text x="610" y="532" text-anchor="middle" fill="#172e35" font-size="16" font-weight="500">Elapsed minutes</text>
-<path d="M184.63 336.21 L1041.00 420.62" stroke="#b94d2c" fill="none" stroke-width="2.5"/>
-<circle cx="184.63189553294058" cy="336.2056074766355" r="3.8" fill="#b94d2c"/>
-<circle cx="1041.0" cy="420.62229447763156" r="3.8" fill="#b94d2c"/>
+<path d="M180.83 336.21 L610.96 420.62 L1041.00 432.34" stroke="#b94d2c" fill="none" stroke-width="2.5"/>
+<circle cx="180.8332405626968" cy="336.2056074766355" r="3.8" fill="#b94d2c"/>
+<circle cx="610.957701841595" cy="420.62229447763156" r="3.8" fill="#b94d2c"/>
+<circle cx="1041.0" cy="432.3407837655761" r="3.8" fill="#b94d2c"/>
 </svg>

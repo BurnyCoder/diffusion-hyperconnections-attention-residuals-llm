@@ -6,6 +6,7 @@ The preregistered verdict comes separately from the held-out analysis in reports
 
 from .art import LABELS
 from .comparisons import grouped
+from .evaluation_time import timing_text
 from .validation_effects import signed
 
 FAMILIES = {"masked": "Masked diffusion", "block": "Block diffusion", "ar": "Autoregression"}
@@ -236,6 +237,8 @@ def highlights(data, effects, budget):
     if pending and budget.get("forecast_kwh") is not None:
         cost += f" Matched runs suggest about {budget['forecast_kwh']:.3f} kWh for remaining updates."
     rows.append(["Time and cost", cost])
+    if duration := timing_text(budget.get("evaluation_timing")):
+        rows.append(["Held-out timing", duration])
     timing = []
     if pending:
         timing.append(f"About {budget['remaining']:.1f} h of active training remain.")
