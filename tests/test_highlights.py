@@ -81,3 +81,26 @@ def test_display_keeps_the_held_out_decision_separate():
     text = dict(findings(effects))["Gain by objective"]
     assert "seeds 17, 29, 43" in text and "on validation" in text
     assert "consistent positive" not in text
+
+
+def test_opposite_seed_signs_survive_an_informative_average():
+    """A narrow document interval can coexist with disagreement across training seeds."""
+    split = dict(mean=0.03, ci=[0.01, 0.05], by_seed={"17": -0.02, "29": 0.08})
+    tied = dict(mean=0.01, ci=[-0.01, 0.03], by_seed={"17": 0.0, "29": 0.02})
+    effects = {
+        "masked.J-MSAR": split,
+        "masked.M-J": tied,
+        "block.S": split,
+        "ar.B-A": split,
+        "D": split,
+        "block_D": tied,
+    }
+    text = dict(findings(effects))
+    assert "higher than MSAR (ranking changed across seeds)" in text["Masked diffusion"]
+    assert "mean hybrid loss" in text["Masked diffusion"]
+    assert "mHC alone (ranking" not in text["Masked diffusion"]
+    assert "changed sign across seeds" in text["Block diffusion"]
+    assert "changed sign across seeds" in text["AttnRes alone"]
+    assert "changed sign across seeds" in text["Gain by objective"]
+    assert "changed sign" not in text["Block comparison"]
+    assert "above zero" in text["Gain by objective"]
