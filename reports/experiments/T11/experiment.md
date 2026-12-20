@@ -1,10 +1,12 @@
 # T11 · Block · AttnRes · seed 17
 
-Status **trained** · [6,104,448 parameters](../../parameters.md) · [Machine record](../../../results/T11/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
+Status **evaluated** · [6,104,448 parameters](../../parameters.md) · [Machine record](../../../results/T11/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
 Validation loss changed by -6.54229 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
 Frozen validation loss changes after intervention include uniform +4.76424.
+
+Held-out evaluation took 1.4 min. TinyStories loss was 1.85006 and FineWeb-Edu loss was 6.17300 nats per token. Both answers were correct for 54.3% of recall pairs and 35.5% of deduction pairs. [Paired controls and generation](experiment.md#held-out-evidence)
 
 The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
@@ -45,3 +47,67 @@ In the tree, he saw a little bird. The bird was not shouting at Tim. The bird wa
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 
 [Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T11) · [Recomputed validation and update counts](../../../results/T11/integrity.json) · [First-batch replay, exact match](../../../results/T11/hub-replay.json) · [Experiment index](../experiments.md).
+
+## Held-out evidence
+
+The 95% intervals resample complete documents or complete question pairs for these fixed weights. The ASCII sensitivity analysis uses a subset of the same FineWeb-Edu documents.
+
+| Panel | Windows | Loss | 95% interval | Token accuracy |
+| --- | --- | --- | --- | --- |
+| TinyStories | 2048 | 1.85006 | 1.823 to 1.876 | 55.0% |
+| FineWeb-Edu | 1024 | 6.17300 | 6.117 to 6.229 | 11.9% |
+| FineWeb-Edu · ASCII | 289 | 5.98891 | 5.900 to 6.079 | — |
+
+### Paired reasoning
+
+A pair requires both answers to be correct. Intact uses the facts. Removed uses identical context for opposite answers. Coin is a simulated fair guess on each question. The location and container rows subdivide the deduction task. See the [shortcut analysis](../../reviews/06-reasoning-cues.md).
+
+| Task | Condition | Pairs | Individual | Both | 95% interval for both |
+| --- | --- | --- | --- | --- | --- |
+| recall | intact | 256 | 77.1% | 54.3% | 48.0% to 60.5% |
+| recall | removed | 256 | 50.0% | 0.0% | 0.0% to 0.0% |
+| recall | coin | 256 | 50.6% | 26.6% | 21.1% to 32.0% |
+| deduction | intact | 256 | 67.2% | 35.5% | 29.7% to 41.4% |
+| deduction_location | intact | 128 | 84.4% | 68.8% | 60.2% to 76.6% |
+| deduction_container | intact | 128 | 50.0% | 2.3% | 0.0% to 5.5% |
+| deduction | removed | 256 | 50.0% | 0.0% | 0.0% to 0.0% |
+| deduction_location | removed | 128 | 50.0% | 0.0% | 0.0% to 0.0% |
+| deduction_container | removed | 128 | 50.0% | 0.0% | 0.0% to 0.0% |
+| deduction | coin | 256 | 49.0% | 21.1% | 16.4% to 26.2% |
+| deduction_location | coin | 128 | 48.0% | 18.8% | 12.5% to 25.8% |
+| deduction_container | coin | 128 | 50.0% | 23.4% | 16.4% to 31.2% |
+
+### Generation
+
+Loss uses the fixed timing subset of reference continuations. Latencies cover a full batch. Repeat measures the share of four-token spans already seen in the same continuation.
+
+| Rule | Batch | Loss | p50 ms | p90 ms | Tokens/s | Repeat |
+| --- | --- | --- | --- | --- | --- | --- |
+| Left to right | 1 | 1.80445 | 47.3 | 53.0 | 675.6 | 0.1% |
+| Left to right | 8 | 1.80445 | 54.4 | 64.5 | 4534.0 | 0.2% |
+| Confidence × 1 | 1 | 1.85422 | 53.5 | 62.1 | 591.3 | 0.1% |
+| Confidence × 1 | 8 | 1.85422 | 61.9 | 71.5 | 3987.9 | 0.2% |
+| Confidence × 4 | 1 | 2.73813 | 15.8 | 20.7 | 1916.4 | 0.0% |
+| Confidence × 4 | 8 | 2.73813 | 22.6 | 25.2 | 11050.9 | 0.0% |
+
+First prompt and unedited batch-one continuations from the first timed repeat for each policy.
+
+<pre> like it a lot.&quot;
+Mom said, &quot;No, Lily, you can&#x27;t order a bone from the museum. These bones are not for dogs. They are for learning and looking. They are very special and rare.&quot;
+Lily was sad. She did not understand why Rex could not have a bone. She thought Rex would be a good learner and looker too.
+Ben saw that Lily was sad. He had an idea. He whispered to Dad,</pre>
+
+**Left to right**
+
+<pre> &quot;Here you go. You can keep the things safe until you see, but you have to stay search to Ben. Bear can still have many,&quot; Lily said</pre>
+
+**Confidence × 1**
+
+<pre> &quot;Let&#x27;s make Jenn for Pef and have fun. Maybe you, Lily, if you search to Ben, Rex&#x27;ll get happy.&quot;
+Tim followed</pre>
+
+**Confidence × 4**
+
+<pre> &quot;id&#x27;s order a big or toy bone.&quot; Maybe I forg not a good dog, valueing Rex sold you his bone.I&#x27;m ashamedLily, Ben</pre>
+
+[All panels, matched effects and memory](../../endpoints.md) · [Evaluation protocol](../../preregistration.md#reasoning-and-efficiency)
