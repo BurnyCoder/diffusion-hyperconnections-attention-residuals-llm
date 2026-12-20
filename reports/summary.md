@@ -2,17 +2,17 @@
 
 ## Progress and key results
 
-**2026-12-20 14:44 UTC** · 20 of 45 trained, 25 training runs left. Validation checks on frozen weights finished for 20 models. 0 of 45 held-out evaluations complete. Saved updates cover 327,680 of 737,280 (44.44%). 409,600 training updates remain (55.56%).
+**2026-12-20 14:50 UTC** · 20 of 45 trained, 25 training runs left. Validation checks on frozen weights finished for 20 models. 0 of 45 held-out evaluations complete. Saved updates cover 328,500 of 737,280 (44.56%). 408,780 training updates remain (55.44%).
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T21 (block diffusion, Direct hybrid, seed 29). Estimated training left for this run is 96.0 minutes. Next in order is T44 (block diffusion, MSAR, seed 29).
+**First unfinished training run** · T21 (block diffusion, Direct hybrid, seed 29) has 820 saved updates. At update 820, validation loss was 3.51110 and token accuracy was 32.32%. Estimated training left for this run is 91.2 minutes. Next in order is T44 (block diffusion, MSAR, seed 29).
 
 **Last completed training** · T19 (masked diffusion, mHC, seed 29) reached 2.00800 validation loss and 52.27% token accuracy in 32.1 active minutes. Mean GPU use was 91.4% and mean CPU use was 0.95 cores. Peak tensor allocation was 0.87 GiB and peak process RAM was 1.90 GiB.
 
-**Time and cost** · 12.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.681 kWh. Matched runs suggest about 0.961 kWh for remaining updates.
+**Time and cost** · 12.90 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.681 kWh. Partial runs add about 0.004 kWh through their saved steps. Matched runs suggest about 0.956 kWh for remaining updates.
 
-**Time remaining** · About 18.0 h of active training remain. Including the median 3.0 min between runs gives about 19.2 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
+**Time remaining** · About 17.9 h of active training remain. Including the median 3.0 min between runs gives about 19.1 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -41,7 +41,7 @@
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 0/15 | 245,760 | 0.0 | 0.00 |
-| 29 | 5/15 | 0/15 | 81,920 | 461.7 | 7.69 |
+| 29 | 5/15 | 0/15 | 82,740 | 456.9 | 7.61 |
 | 43 | 0/15 | 0/15 | 0 | 618.0 | 10.30 |
 
 ## Model sizes
@@ -118,6 +118,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T15 | 29 | Masked | Standard | 12.8 | 83.1 | 0.40 | 3.24 | 0.96 | 2.52 | 22.20 | 10.60 |
 | T17 | 29 | Masked | AttnRes | 24.3 | 90.6 | 0.72 | 3.61 | 0.96 | 1.65 | 21.10 | 20.80 |
 | T19 | 29 | Masked | mHC | 32.1 | 91.4 | 0.87 | 3.73 | 0.95 | 1.90 | 21.54 | 27.71 |
+| T21* | 29 | Block | Direct hybrid | 4.7 | 97.8 | 2.16 | 5.20 | 0.77 | 2.52 | 21.94 | 4.31 |
 
 [Matched examples](validation.md) · [Validation control intervals](interventions.md) · [All held-out outcomes](endpoints.md)
 
@@ -145,5 +146,6 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T15 | 29 | Masked | Standard | 6,099,648 | 16384 | 2.0534 | 51.4% | — | — | — | — | 202200 | 0.40 |
 | T17 | 29 | Masked | AttnRes | 6,104,448 | 16384 | 2.0221 | 52.4% | — | — | — | — | 104317 | 0.72 |
 | T19 | 29 | Masked | mHC | 6,542,664 | 16384 | 2.0080 | 52.3% | — | — | — | — | 78156 | 0.87 |
+| T21 | 29 | Block | Direct hybrid | 6,547,464 | 820 | 3.5111 | 32.3% | — | — | — | — | 25539 | 2.16 |
 
 [Paper](paper.pdf) · [Hypotheses and limits](preregistration.md) · [Evidence](../results/)
