@@ -1,18 +1,18 @@
 # Research progress
 
-Snapshot 2026-12-20T11:04:13.335+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T11:07:41.164+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 ## Progress and key results
 
-**2026-12-20 11:04 UTC** · 13 of 45 trained, 32 training runs left. Validation checks on frozen weights finished for 13 models. 0 of 45 held-out evaluations complete. Saved updates cover 226,919 of 737,280 (30.78%).
+**2026-12-20 11:07 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 13 models. 0 of 45 held-out evaluations complete. Saved updates cover 229,376 of 737,280 (31.11%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T04 (autoregression, AttnRes, seed 17) has 13,927 saved updates. Next in order is T06 (autoregression, mHC, seed 17).
+**First unfinished training run** · T06 (autoregression, mHC, seed 17). Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
 
-**Last completed training** · T02 (autoregression, Standard, seed 17) reached 1.41181 validation loss and 63.28% token accuracy in 12.5 active minutes. Mean GPU use was 80.6% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.40 GiB and peak process RAM was 1.84 GiB.
+**Last completed training** · T04 (autoregression, AttnRes, seed 17) reached 1.41362 validation loss and 62.56% token accuracy in 24.1 active minutes. Mean GPU use was 85.9% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 1.92 GiB.
 
-**Time and cost** · 9.42 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.498 kWh. Estimated training left is 21.3 h using observed rates and 22.7 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.520 kWh. Estimated training left is 21.3 h using observed rates and 21.9 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -22,7 +22,7 @@ Snapshot 2026-12-20T11:04:13.335+00:00. [Local monitor](http://127.0.0.1:8765/) 
 
 **Block diffusion** · For seed 17, hybrid loss was 0.04417 (+0.03026 to +0.05842) lower than standard residuals, 0.00315 (−0.00938 to +0.01551) lower than mHC alone, 0.01487 (+0.00063 to +0.02888) lower than AttnRes alone and 0.01940 (+0.00486 to +0.03402) lower than MSAR. The joint gain fell short of the sum of the separate gains by 0.02615 (+0.00663 to +0.04580).
 
-**Autoregression** · For seed 17, hybrid loss was 0.01749 (+0.00555 to +0.02953) lower than standard residuals and 0.00603 (−0.00847 to +0.02056) higher than MSAR.
+**Autoregression** · For seed 17, hybrid loss was 0.01749 (+0.00555 to +0.02953) lower than standard residuals, 0.01930 (+0.00565 to +0.03318) lower than AttnRes alone and 0.00603 (−0.00847 to +0.02056) higher than MSAR.
 
 **Gain by objective** · On seed 17, the masked gain minus the autoregressive gain was +0.01840 (−0.00159 to +0.03883) on validation. Positive values favor masked diffusion.
 
@@ -46,9 +46,9 @@ The hybrid has more parameters than the standard model, so a gain could reflect 
 
 The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. The initial projection including overhead was 108.05 hours.
 
-Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **1363.5 minutes (22.73 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
+Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **1314.3 minutes (21.90 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
-The sum of planning allowances for unfinished training and evaluations is 4832.6 minutes (80.54 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
+The sum of planning allowances for unfinished training and evaluations is 4787.2 minutes (79.79 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
 
 One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. Device activity, memory, temperature and power include other processes. Allocation measures live tensors and reservation includes the PyTorch cache. Memory columns are measured peaks. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
 
@@ -71,6 +71,7 @@ Update time covers synchronized optimizer steps. Active time includes validation
 | T08 | 6,547,464 | 134217728 | 134217728 | 134217728 | 43.06 | 46.61 | 46.67 |
 | T38 | 6,298,675 | 134217728 | 134217728 | 134217728 | 34.93 | 37.52 | 37.57 |
 | T02 | 6,099,648 | 134217728 | 134217728 | 134217728 | 11.31 | 12.49 | 12.53 |
+| T04 | 6,104,448 | 134217728 | 134217728 | 134217728 | 22.43 | 24.13 | 24.17 |
 
 ## Resources per run
 
@@ -89,7 +90,7 @@ Update time covers synchronized optimizer steps. Active time includes validation
 | T08 | trained | 0.778 | 0.777 | 51952 | 86.7 | 1.18 | 1.59 | 5.42 | 0.78 | 2.03 | 75 | 57.5 | 3.9 | — |
 | T38 | trained | 0.626 | 0.625 | 64038 | 91.9 | 0.72 | 1.17 | 4.36 | 0.97 | 2.54 | 74 | 58.3 | 2.1 | — |
 | T02 | trained | 0.209 | 0.208 | 197831 | 80.6 | 0.40 | 0.75 | 4.06 | 0.97 | 1.84 | 74 | 57.6 | 0.3 | — |
-| T04 | partial | — | 0.342 | — | — | — | — | — | — | — | — | — | — | — |
+| T04 | trained | 0.403 | 0.402 | 99716 | 85.9 | 0.72 | 1.12 | 4.48 | 0.97 | 1.92 | 75 | 58.3 | — | — |
 | T06 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T13 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T39 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — |

@@ -1,8 +1,8 @@
 # T04 · AR · AttnRes · seed 17
 
-Status **partial** · [6,104,448 parameters](../../parameters.md) · [Machine record](../../../results/T04/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
+Status **trained** · [6,104,448 parameters](../../parameters.md) · [Machine record](../../../results/T04/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
 
-Validation loss changed by -6.90775 nats per token from initialization to update 13,927. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+Validation loss changed by -6.92511 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
 The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
@@ -26,6 +26,9 @@ The microbatch contains 16 windows, accumulated 4 times. A shared learning rate 
 | 12288 | 1.45186 | 4.271 | 62.1% | 18.10 |
 | 13108 | 1.44363 | 4.236 | 62.2% | 19.32 |
 | 13927 | 1.43098 | 4.183 | 62.6% | 20.53 |
+| 14746 | 1.42203 | 4.146 | 62.6% | 21.73 |
+| 15565 | 1.41429 | 4.114 | 62.7% | 22.93 |
+| 16384 | 1.41362 | 4.111 | 62.6% | 24.13 |
 
 ## Validation example
 
@@ -35,8 +38,8 @@ The generated continuation is sampled without reference answers. Its tokens can 
 One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.
 In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
 
-**Sample**  drum even louder. The bird and Tim became good friends, and everyone in the town knew that the magic drum made them both happy. And they all lived happily
+**Sample**  drum again. From that day on, Tim and the bird played together, and they both had lots of fun. And they were always honest friends, knowing they
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 
-Final weights pending · [Experiment index](../experiments.md).
+[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T04) · [Recomputed validation and update counts](../../../results/T04/integrity.json) · [Experiment index](../experiments.md).
