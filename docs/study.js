@@ -107,7 +107,7 @@ function showWorkload(){
     return card;
   }));
   const published=Object.fromEntries(data.highlights||[]);
-  byId("estimates").textContent="Published snapshot · "+(published["Time remaining"]||
+  byId("estimates").textContent="Published snapshot · "+(published["Held-out timing"]||published["Time remaining"]||
     (budget.evaluation?num(budget.evaluation,1)+" h evaluation allowance.":"Active evaluations complete. Postponed runs remain inactive."));
   byId("powerUse").textContent=(published["Time and cost"]||"")+
     " GPU measurements include other activity on this device and exclude the rest of the computer.";
@@ -244,6 +244,9 @@ function showHighlights(){
   showTable("seedProgress",data.coverage);
   showTable("hardwareRows",data.hardware);
   byId("hardwareNote").textContent=data.hardware?.note||"";
+  byId("generationHardware").hidden=!data.inference?.rows?.length;
+  showTable("generationRows",data.inference);
+  byId("generationNote").textContent=data.inference?.note||"";
   byId("computeReport").href=data.repo+"/blob/main/reports/compute.md";
   const rows=data.highlights||[];
   byId("highlights").hidden=!rows.length;
@@ -319,6 +322,7 @@ async function load(){
   for(const id of ["choose","seed","filter","metric"])byId(id).onchange=()=>{if(id==="choose")manual=true;render()};
   byId("style").onchange=design;byId("family").onchange=access;
   for(const id of ["effectPanel","effectGroup"])byId(id).onchange=showEffects;
+  if(Object.keys(data.analysis?.test||{}).length)byId("effectPanel").value="test";
   showEffects();showReads();
   byId("follow").onclick=()=>{manual=false;if(live)byId("choose").value=live.run;render()};
   design();access();render();

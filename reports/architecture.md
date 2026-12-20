@@ -2,7 +2,7 @@
 
 The [eight core architectures](combinations.md) switch the prediction objective, manifold-constrained hyper-connections and depth attention independently. Block diffusion and MSAR extend that comparison.
 
-The study uses one dense Transformer backbone across 45 models trained from scratch. The [parameter counts](parameters.md) show how much each residual design adds, down to individual weight matrices. Implementation notes identify design choices that extend published methods. Source comparisons are in [the methods review](standardized-methods-review.md).
+The [original matrix](runs.md) specifies one dense Transformer backbone for all models, with training from scratch. The [amended scope](amendments.md#evaluation-after-t24) ends training at T24. The [progress ledger](progress.md) distinguishes trained and postponed designs. The [parameter counts](parameters.md) show how much each residual design adds, down to individual weight matrices. Implementation notes identify design choices that extend published methods. Source comparisons are in [the methods review](standardized-methods-review.md).
 
 ## Shared Transformer
 

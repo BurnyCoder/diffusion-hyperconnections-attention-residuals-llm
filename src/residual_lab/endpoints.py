@@ -216,6 +216,25 @@ def sections(evaluations, analysis):
     return "\n\n".join(parts)
 
 
+def secondary_record(name, result):
+    """Keep both deduction subsets and compare reveal policies at the same batch size."""
+    pairs = result["reasoning"]
+    row = dict(
+        id=name,
+        recall=pairs["recall.intact"]["both"],
+        location=pairs["deduction_location.intact"]["both"],
+        container=pairs["deduction_container.intact"]["both"],
+        coin=pairs["deduction.coin"]["both"],
+        removed=pairs["deduction.removed"]["both"],
+    )
+    rules = result["policies"]
+    if "confidence4" in rules:
+        rates = {j["rule"]: j["tokens_per_second"] for j in result["generation"] if j["batch"] == 1}
+        row["speed"] = rates["confidence4"] / rates["confidence1"]
+        row["penalty"] = rules["confidence4"]["nll"] - rules["confidence1"]["nll"]
+    return row
+
+
 def publish_endpoints(data):
     """Reject scores without the corresponding final freeze or under a different model hash."""
     from .score_audit import replay
@@ -232,4 +251,5 @@ def publish_endpoints(data):
         validate_evaluation(result, frozen, row["family"])
         replay(row, result)
         selected.append((run, result))
+    data["secondary"] = [secondary_record(*entry) for entry in selected]
     save(REPORTS / "endpoints.md", sections(selected, data["analysis"]))

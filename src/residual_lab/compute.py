@@ -11,6 +11,8 @@ from statistics import mean, median
 from .art import LABELS
 from .context import write
 from .evaluation_time import evaluation_timing, timing_text
+from .inference_resources import publish as inference_details
+from .inference_resources import summary as inference_summary
 from .reports import fmt, forecast, save, table
 from .scope import included
 
@@ -205,6 +207,7 @@ def hardware(data):
         + HARDWARE_NOTE
         + "\n\n"
         + table(rows, HARDWARE_COLUMNS)
+        + ("\n\n" + inference_summary(data) if data.get("inference") else "")
     )
 
 
@@ -217,6 +220,7 @@ def publish_resources(data, directory):
         columns=HARDWARE_COLUMNS, rows=list(hardware_rows(data, info)), note=HARDWARE_NOTE
     )
     write(directory / "results/compute.json", info)
+    generation = inference_details(data, directory)
     breakdown = pace(data)
     energy = f"{info['kwh']:.4f} kWh" if info["kwh"] is not None else "unavailable"
     gaps = info["gap_minutes"]
@@ -278,6 +282,8 @@ Local GPU, no cloud rental. Estimated whole-device energy during synchronized op
 We multiply the [duration-weighted mean power](../src/residual_lab/train.py) in watts by each completed run’s synchronized update seconds, sum, and divide by 3,600,000 to convert to [kWh](https://www.eia.gov/energyexplained/electricity/measuring-electricity.php). The [sensor](../src/residual_lab/state.py) uses [NVML device power](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html), sampled at most once per second during ordinary training and reused across intervening updates. This is a sampled approximation. Missing readings do not enter the mean. Jobs without power data contribute no estimate.
 
 {hardware(data)}
+
+{generation}
 
 The [sampler](../src/residual_lab/state.py) reads [process memory](https://psutil.io/faq/) for the running queue. Summing resident set sizes can count shared pages more than once. Between models, [cleanup](../src/residual_lab/engine.py) releases unused [CUDA cache](https://docs.pytorch.org/docs/stable/notes/cuda.html#memory-management). The Python process continues across runs unless restarted. Memory measurements describe the actual run order and machine state. To estimate each design’s standalone memory requirement, a separate measurement in a fresh process would be needed.
 

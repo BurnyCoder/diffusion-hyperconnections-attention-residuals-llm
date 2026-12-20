@@ -66,11 +66,17 @@ def panel_markdown(analysis, reports):
     info = comparison(analysis)
     if not info["rows"]:
         return ""
+    graph = ""
+    if analysis.get("test"):
+        # README, model card, reports and nested experiment records share a repository-relative figure.
+        root = "" if reports == "reports/" or reports.startswith("https://") else reports + "../"
+        graph = f"\n\n![Held-out TinyStories differences by matched seed set with paired 95% document intervals]({root}docs/figures/held-out.svg)"
     return (
         "\n\n### Held-out gains by objective\n\n"
         + READING
         + f" [Per-seed effects, 95% document intervals and controls]({reports}endpoints.md)\n\n"
         + table(info["rows"], HEADINGS)
+        + graph
     )
 
 

@@ -4,9 +4,27 @@ from copy import deepcopy
 
 import pytest
 
-from residual_lab.endpoints import sections, validate_evaluation
+from residual_lab.endpoints import secondary_record, sections, validate_evaluation
 from residual_lab.outcomes import comparison, experiment, panel_markdown, primary
 from residual_lab.validation_effects import display_rows
+
+
+def test_headline_rates_pair_batch_one_and_the_same_confidence_policy():
+    record = evaluation()
+    assert "speed" not in secondary_record("ar", record)
+    record["reasoning"]["deduction_location.intact"] = {"both": 0.8}
+    record["reasoning"]["deduction_container.intact"] = {"both": 0.04}
+    for rule, loss, speed in [("confidence1", 2.3, 5), ("confidence4", 2.8, 15)]:
+        record["policies"][rule] = dict(nll=loss)
+        record["generation"].extend(
+            [
+                dict(rule=rule, batch=1, tokens_per_second=speed),
+                dict(rule=rule, batch=8, tokens_per_second=100),
+            ]
+        )
+    row = secondary_record("masked", record)
+    assert row["location"] == 0.8 and row["container"] == 0.04
+    assert row["speed"] == 3 and row["penalty"] == pytest.approx(0.5)
 
 
 def evaluation():

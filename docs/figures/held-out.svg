@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 705" role="img">
+<title>Held-out TinyStories loss differences and paired 95% document intervals</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
+<rect x="0" y="0" rx="10" width="1280" height="705" fill="#fbfcfa" stroke="none" stroke-width="1.5"/>
+<text x="28" y="46" text-anchor="start" fill="#172e35" font-size="32" font-weight="700">Which designs predicted new stories better?</text>
+<text x="28" y="81" text-anchor="start" fill="#172e35" font-size="21" font-weight="400">Mean loss differences in nats per token   /   Positive pair differences favor the second design.</text>
+<text x="28" y="126" text-anchor="start" fill="#172e35" font-size="19" font-weight="650">Comparison</text>
+<text x="913" y="126" text-anchor="middle" fill="#172e35" font-size="19" font-weight="650">Seeds</text>
+<text x="1117" y="126" text-anchor="middle" fill="#172e35" font-size="19" font-weight="650">Mean  [95% interval]</text>
+<text x="351" y="126" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">−0.060</text>
+<path d="M351 137 V652" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
+<text x="467.0" y="126" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">−0.030</text>
+<path d="M467.0 137 V652" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
+<text x="583" y="126" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">0</text>
+<path d="M583 137 V652" stroke="#91a4a8" fill="none" stroke-width="1.5"/>
+<text x="699.0" y="126" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">+0.030</text>
+<path d="M699.0 137 V652" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
+<text x="815" y="126" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">+0.060</text>
+<path d="M815 137 V652" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
+<rect x="12" y="138" rx="4" width="1256" height="37" fill="#e4f2ee" stroke="none" stroke-width="1.5"/>
+<text x="28" y="164" text-anchor="start" fill="#007b73" font-size="21" font-weight="700">Masked diffusion</text>
+<text x="28" y="206" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">Standard − hybrid</text>
+<path d="M756.3295922079121 199 H802.1658416894817" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M756.3295922079121 192 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M802.1658416894817 192 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="779.0481808732127" cy="199" r="7" fill="#007b73"/>
+<text x="913" y="206" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
+<text x="1117" y="206" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.05070  [+0.04483, +0.05668]</text>
+<text x="28" y="241" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">mHC − hybrid</text>
+<path d="M593.9724924643572 234 H635.795144938254" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M593.9724924643572 227 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M635.795144938254 227 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="614.8323753534686" cy="234" r="7" fill="#007b73"/>
+<text x="913" y="241" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
+<text x="1117" y="241" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.00823  [+0.00284, +0.01365]</text>
+<text x="28" y="276" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">AttnRes − hybrid</text>
+<path d="M635.3978483469474 269 H678.9558359440126" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M635.3978483469474 262 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M678.9558359440126 262 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="657.13415723556" cy="269" r="7" fill="#007b73"/>
+<text x="913" y="276" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
+<text x="1117" y="276" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.01917  [+0.01355, +0.02482]</text>
+<text x="28" y="311" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">Gain beyond addition</text>
+<path d="M463.6958106395998 304 H521.777101942352" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M463.6958106395998 297 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M521.777101942352 297 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="492.9183517158159" cy="304" r="7" fill="#007b73"/>
+<text x="913" y="311" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
+<text x="1117" y="311" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">−0.02330  [−0.03085, −0.01583]</text>
+<text x="28" y="346" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">Hybrid − MSAR</text>
+<path d="M587.1945102915244 339 H634.826212733172" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M587.1945102915244 332 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M634.826212733172 332 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="611.2276660752821" cy="339" r="7" fill="#007b73"/>
+<text x="913" y="346" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
+<text x="1117" y="346" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.00730  [+0.00108, +0.01340]</text>
+<text x="28" y="381" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">AttnRes − MSAR</text>
+<path d="M661.5782966130296 374 H708.6896480288244" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M661.5782966130296 367 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M708.6896480288244 367 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="685.361823310842" cy="374" r="7" fill="#007b73"/>
+<text x="913" y="381" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
+<text x="1117" y="381" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.02647  [+0.02032, +0.03251]</text>
+<rect x="12" y="394" rx="4" width="1256" height="37" fill="#e4f2ee" stroke="none" stroke-width="1.5"/>
+<text x="28" y="420" text-anchor="start" fill="#007b73" font-size="21" font-weight="700">Block diffusion</text>
+<text x="28" y="462" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">Standard − hybrid</text>
+<path d="M747.100129276841 455 H788.4398943425856" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M747.100129276841 448 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M788.4398943425856 448 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="767.9325082417688" cy="455" r="7" fill="#007b73"/>
+<text x="913" y="462" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
+<text x="1117" y="462" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.04783  [+0.04244, +0.05313]</text>
+<text x="28" y="497" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">mHC − hybrid</text>
+<path d="M592.9695300025228 490 H630.6830265976903" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M592.9695300025228 483 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M630.6830265976903 483 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="611.6225531856691" cy="490" r="7" fill="#007b73"/>
+<text x="913" y="497" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
+<text x="1117" y="497" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.00740  [+0.00258, +0.01233]</text>
+<text x="28" y="532" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">AttnRes − hybrid</text>
+<path d="M667.2173361399111 525 H708.3409401625818" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M667.2173361399111 518 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M708.3409401625818 518 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="687.970209802278" cy="525" r="7" fill="#007b73"/>
+<text x="913" y="532" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
+<text x="1117" y="532" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.02715  [+0.02178, +0.03242]</text>
+<text x="28" y="567" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">Gain beyond addition</text>
+<path d="M503.19183022715265 560 H559.3522544920964" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M503.19183022715265 553 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M559.3522544920964 553 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="531.6602547461782" cy="560" r="7" fill="#007b73"/>
+<text x="913" y="567" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
+<text x="1117" y="567" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">−0.01328  [−0.02064, −0.00612]</text>
+<text x="28" y="602" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">Hybrid − MSAR</text>
+<path d="M494.9951455155219 595 H538.0307420774925" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M494.9951455155219 588 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M538.0307420774925 588 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="516.5406529703946" cy="595" r="7" fill="#007b73"/>
+<text x="913" y="602" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
+<text x="1117" y="602" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">−0.01719  [−0.02276, −0.01163]</text>
+<text x="28" y="637" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">AttnRes − MSAR</text>
+<path d="M599.7812645125127 630 H642.4956101122572" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M599.7812645125127 623 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M642.4956101122572 623 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="621.5108627726727" cy="630" r="7" fill="#007b73"/>
+<text x="913" y="637" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
+<text x="1117" y="637" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.00996  [+0.00434, +0.01539]</text>
+<text x="28" y="686" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">Intervals resample paired stories at fixed weights. They exclude variation from retraining.</text>
+</svg>

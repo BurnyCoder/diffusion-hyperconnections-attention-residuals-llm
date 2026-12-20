@@ -68,7 +68,7 @@ def difference(item, reverse=False):
     return f"{abs(item['mean']):.5f} ({signed(lo)} to {signed(hi)})"
 
 
-def findings(effects):
+def family_findings(effects):
     """Always show the same comparators, even when the hybrid loses or the interval covers zero."""
     rows = []
     for family, label in FAMILIES.items():
@@ -120,6 +120,12 @@ def findings(effects):
                     )
         if sentences:
             rows.append([label, " ".join(sentences)])
+    return rows
+
+
+def findings(effects):
+    """Describe monitored validation alone. Its additional comparisons are exploratory."""
+    rows = family_findings(effects)
     single = []
     for family, label in FAMILIES.items():
         if item := effects.get(f"{family}.B-A"):
@@ -161,6 +167,85 @@ def findings(effects):
                 f"On {seed_label(item)}, the {comparison} was "
                 f"{signed(item['mean'])} ({signed(lo)} to {signed(hi)}) on validation. "
                 f"{direction}",
+            ]
+        )
+    return rows
+
+
+def held_out_findings(analysis):
+    """Keep the test and web panels separate. Compare rankings only within identical seed sets."""
+    test, web = analysis.get("test", {}), analysis.get("transfer", {})
+    rows = []
+    if stories := family_findings(test):
+        rows.append(
+            [
+                "Test · How to read the results",
+                "Lower loss in nats per token means more probability on the real continuation. "
+                "The next comparisons use held-out TinyStories. Parentheses give paired 95% document "
+                "intervals at fixed weights. A range spanning zero leaves the direction uncertain. "
+                "Check the seeds for each comparison. Secondary intervals are descriptive.",
+            ]
+        )
+        rows.extend([f"Test · {label}", text] for label, text in stories)
+    transfer = []
+    for family, label in FAMILIES.items():
+        matched = {}
+        for term, name in (
+            ("G", "standard − hybrid"),
+            ("M-J", "mHC − hybrid"),
+            ("A-J", "AttnRes − hybrid"),
+            ("J-MSAR", "hybrid − MSAR"),
+        ):
+            key = f"{family}.{term}"
+            if not (item := web.get(key)):
+                continue
+            story = test.get(key)
+            same = story and set(map(str, story["by_seed"])) == set(map(str, item["by_seed"]))
+            flip = same and item["mean"] * story["mean"] < 0
+            detail = " (mean ranking reversed from stories)" if flip else ""
+            if opposite_signs(item):
+                detail += " (ranking changed across seeds)"
+            matched.setdefault(seed_label(item), []).append(f"{name} {signed(item['mean'])}{detail}")
+        for seeds, pieces in matched.items():
+            transfer.append(f"{label} ({seeds}), " + ", ".join(pieces) + ".")
+    if transfer:
+        rows.append(["Test · FineWeb-Edu", "Positive favors the second design. " + " ".join(transfer)])
+    return rows
+
+
+def secondary_findings(records):
+    """Describe every available checkpoint and the same benchmark settings, including losses."""
+    if not records:
+        return []
+
+    def span(field):
+        scores = [r[field] for r in records]
+        lo, hi = min(scores), max(scores)
+        return f"{lo:.1%} to {hi:.1%}" if lo != hi else f"{lo:.1%}"
+
+    probes = (
+        f"Across {len(records)} evaluated models, both answers were correct for {span('recall')} "
+        f"of recall pairs. On two-fact questions, models scored {span('location')} when just one "
+        f"candidate location appeared and {span('container')} when both appeared. "
+        f"The pooled deduction controls scored {span('coin')} with independent guesses and "
+        f"{span('removed')} with the decisive fact hidden. Mentioning only the correct candidate "
+        "allows a shortcut. These prompts cannot establish general reasoning ability."
+    )
+    rows = [["Test · Fact changes", probes]]
+    grouped = [r for r in records if "speed" in r]
+    if grouped:
+        speeds = [r["speed"] for r in grouped]
+        delta = [r["penalty"] for r in grouped]
+        rates = f"{min(speeds):.2f}× to {max(speeds):.2f}×" if len(grouped) > 1 else f"{speeds[0]:.2f}×"
+        cost = f"{signed(min(delta))} to {signed(max(delta))}" if len(grouped) > 1 else signed(delta[0])
+        rows.append(
+            [
+                "Test · Faster generation" if min(speeds) > 1 else "Test · Generation",
+                f"At batch size one, revealing four high-confidence positions per pass produced {rates} "
+                "as many tokens per second as revealing one. Reference loss rose for "
+                f"{sum(x > 0 for x in delta)} of {len(grouped)} diffusion models "
+                f"(change {cost} nats per token on the fixed timing subset). "
+                "The main score always reveals one position at a time from left to right.",
             ]
         )
     return rows
@@ -210,6 +295,8 @@ def highlights(data, effects, budget):
     if evaluated:
         recent = evaluated[-1]
         rows.append(["Held-out question", data["conclusion"]])
+        rows.extend(held_out_findings(data.get("analysis", {})))
+        rows.extend(secondary_findings(data.get("secondary", [])))
         rows.append(
             [
                 "Latest held-out scores",
@@ -271,6 +358,11 @@ def highlights(data, effects, budget):
         cost += f" Partial runs add about {budget['partial_kwh']:.3f} kWh through their saved steps."
     if pending and budget.get("forecast_kwh") is not None:
         cost += f" Matched runs suggest about {budget['forecast_kwh']:.3f} kWh for remaining updates."
+    if info := data.get("inference"):
+        cost += f" Timed generation took {info['seconds'] / 60:.2f} min within the evaluations"
+        if info["wh"] is not None:
+            cost += f" and used an estimated {info['wh']:.2f} GPU Wh"
+        cost += ". This excludes scoring and warmups."
     rows.append(["Time and cost", cost])
     if duration := timing_text(budget.get("evaluation_timing")):
         rows.append(["Held-out timing", duration])
