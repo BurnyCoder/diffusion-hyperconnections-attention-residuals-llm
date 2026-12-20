@@ -21,7 +21,7 @@ def html_table(labels, rows):
     return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
 
 
-def manuscript(data, validation=None):
+def manuscript(data, validation=None, profiles=None):
     """Generate an inspectable HTML source as well as a print version."""
     day = datetime.now().astimezone().strftime("%d %B %Y")
     papers = [
@@ -347,6 +347,22 @@ def manuscript(data, validation=None):
         <p>The lower panel uses a separate masked-token task. At each sublayer we average read gates over the first 64 validation stories, pooling positions or separating them by corruption status. We then apply the same gates to the next 128 stories. In the swapped condition, visible positions use the masked average and vice versa. {cite(4)}</p>
         <p>For {run}, swapping gave {verdict} reconstruction loss than matching. This comparison tests role assignment at fixed weights. A large loss increase after disabling a path can arise because the remaining inputs have an unfamiliar scale or direction. It does not show that training with the path improves performance.</p>
         <p class="note">{link("results/" + run + "/diagnostics.json", "Document scores and controls")} · {link("reports/interventions.md", "All intervals and routing traces")} · {link("reports/preregistration.md", "Calibration and analysis")}</p>""",
+        )
+    for seed in observed_seeds:
+        runs = [r["id"] for r in observed if r["seed"] == seed and r["id"] in (profiles or {})]
+        if not runs:
+            continue
+        plots = "".join(
+            f'<img class="readouts" src="../docs/figures/readouts-{name}.svg" alt="{name} read lengths and cosine">'
+            for name in runs
+        )
+        page(
+            f"Appendix B · Hybrid readouts · seed {seed}",
+            f"""<h2>Before the two vectors are added</h2>
+        <p>For each token we measure both Euclidean lengths and the cosine of the angle between the two vectors. We average each quantity across positions in the first 16 validation stories. Odd sublayers use attention and even sublayers use feed-forward networks. The head uses the stream mean.</p>
+        {plots}
+        <p class="note">Masked inputs hide half the tokens. Block inputs also contribute the clean copy. AR inputs use shifted text. Lengths share a scale across checkpoints. A cosine of one indicates alignment. This batch describes the signals before normalization. It cannot measure their effect on prediction.</p>
+        <p class="note">{link("reports/interventions.md", "Recorded values and controls")} · {link("src/residual_lab/model.py", "Read computation")} · {link("src/residual_lab/diagnose.py", "Batch definition")}</p>""",
         )
     balances = []
     for row in observed:

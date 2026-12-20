@@ -41,6 +41,12 @@ In the [first complete masked set](reports/reviews/13-masked-seed-17.md), the hy
 
 ![T01 continuation and reconstruction loss changes with paired 95% document intervals](docs/figures/interventions-T01.svg)
 
+### What reaches each layer?
+
+The [interactive figure](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#reads) shows both vectors before addition. The top panel shows their average lengths. The bottom panel shows how closely they point in the same direction. At the first read, the depth path has only the embedding and all four streams hold copies of it. Alignment there follows from the design. Later reads can differ. These are averages on a [fixed validation batch](src/residual_lab/diagnose.py), so neither the larger vector nor the higher cosine identifies a better model.
+
+![Stream and depth read lengths and cosine similarity at every sublayer and the language head of the first masked hybrid](docs/figures/readouts-T01.svg)
+
 ## Reproduce the corpus
 
 The [training exposure audit](reports/training-exposure.md) counts how many stories, identical windows and individual token positions are shared across seeds. All models for one seed receive the same ordered story windows. Across seeds, the training text changes along with initialization and diffusion corruption.

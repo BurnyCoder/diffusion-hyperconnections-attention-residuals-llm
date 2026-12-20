@@ -4,7 +4,7 @@
 <title>How layers remember · Hypercurious Lab</title>
 <meta name="description" content="Compare residual architectures in masked diffusion, block diffusion and autoregressive language models.">
 <link href="study.css" rel="stylesheet"><link href="examples.css" rel="stylesheet"><link href="effects.css" rel="stylesheet">
-<script src="examples.js" defer></script><script src="effects.js" defer></script><script src="study.js" defer></script></head>
+<script src="examples.js" defer></script><script src="effects.js" defer></script><script src="reads.js" defer></script><script src="study.js" defer></script></head>
 <body>
 <header><nav><a class="brand" href="#top"><span class="mark" aria-hidden="true">⌁</span> Hypercurious Lab</a>
 <div class="links"><a href="#design">Design</a><a href="#combinations">All eight</a><a href="#monitor">Training</a><a href="#stories">Stories</a><a href="#runs">Matrix</a>
@@ -63,6 +63,17 @@
 <div id="inspection" aria-live="polite"></div><div id="strips"></div>
 <p class="note" id="storyScore"></p>
 </div></section>
+<section class="band" id="reads" aria-labelledby="readTitle" hidden>
+<div class="split"><div><div class="eyebrow">Direct hybrid &nbsp; / &nbsp; Frozen weights</div><h2 id="readTitle">What reaches each layer?</h2></div>
+<label>Checkpoint <select id="readRun"></select></label></div>
+<p>Each sublayer adds two vectors. One comes from four persistent streams. The other combines earlier layers. The upper chart compares their lengths before addition. The lower chart measures whether they point in the same direction.</p>
+<div id="readPlot"><img id="readImage" src="figures/hybrid.svg" alt="Mean lengths of the stream and depth vectors and their average cosine by sublayer"><span aria-hidden="true"></span></div>
+<label id="readPicker">Inspect a sublayer <input id="readStep" type="range" min="1" value="1" step="1"></label>
+<output id="readSummary" for="readRun readStep" aria-live="polite"></output>
+<p class="note">A cosine of +1 means aligned, 0 means perpendicular for two nonzero vectors, and −1 means opposite. We average per-token measurements over the first 16 validation stories. A mean near zero can hide both aligned and opposing vectors. A longer vector need not improve prediction.</p>
+<p class="note" id="readSample"></p>
+<div class="links"><a id="readSource" href="#reads">Recorded values ↗</a><a id="readFull" href="#reads">Open full-size chart ↗</a><a id="readControls" href="#monitor">Inspect this checkpoint’s controls ↑</a></div>
+</section>
 <section class="band"><div class="split"><div><div class="eyebrow">03 &nbsp; / &nbsp; Token access</div><h2>What can the model see?</h2></div>
 <label>Training objective <select id="family"><option value="masked">Masked diffusion</option><option value="block">Block diffusion</option><option value="ar">Autoregressive</option></select></label></div>
 <div class="view"><div><p id="access"></p><p class="note">Select a query along this illustrative sequence. A highlighted square is an allowed attention key. Each numbered group represents one block. The experiment uses 16 tokens per block.</p></div><div><div id="tokens"></div><div class="legend"><span>■ Allowed</span><span>□ Hidden</span><span>◆ Query</span></div></div></div></section>
