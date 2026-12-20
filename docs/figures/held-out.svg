@@ -48,12 +48,12 @@
 <text x="913" y="311" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
 <text x="1117" y="311" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">−0.02330  [−0.03085, −0.01583]</text>
 <text x="28" y="346" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">Hybrid − MSAR</text>
-<path d="M587.1945102915244 339 H634.826212733172" stroke="#007b73" fill="none" stroke-width="4"/>
-<path d="M587.1945102915244 332 v14" stroke="#007b73" fill="none" stroke-width="2"/>
-<path d="M634.826212733172 332 v14" stroke="#007b73" fill="none" stroke-width="2"/>
-<circle cx="611.2276660752821" cy="339" r="7" fill="#007b73"/>
-<text x="913" y="346" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
-<text x="1117" y="346" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.00730  [+0.00108, +0.01340]</text>
+<path d="M523.2508564540501 339 H559.414197990533" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M523.2508564540501 332 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M559.414197990533 332 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="541.4455810105138" cy="339" r="7" fill="#007b73"/>
+<text x="913" y="346" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17, 29</text>
+<text x="1117" y="346" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">−0.01075  [−0.01545, −0.00610]</text>
 <text x="28" y="381" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">AttnRes − MSAR</text>
 <path d="M661.5782966130296 374 H708.6896480288244" stroke="#007b73" fill="none" stroke-width="4"/>
 <path d="M661.5782966130296 367 v14" stroke="#007b73" fill="none" stroke-width="2"/>

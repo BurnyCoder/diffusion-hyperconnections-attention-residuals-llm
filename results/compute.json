@@ -13,7 +13,7 @@
   "block_multiplier": 1.9268246415689558,
   "matched_designs": 5,
   "pilot_fallback": 0.0,
-  "evaluation": 12.25,
+  "evaluation": 11.166666666666666,
   "observed": 25,
   "watt_hours": {
     "T01": 40.12351918415948,
@@ -74,10 +74,9 @@
   "median_gap": 2.8728083333333334,
   "queue_hours": 0,
   "evaluation_timing": {
-    "measured_min": 24.342127635000605,
-    "pending": 9,
+    "measured_min": 26.452559155000685,
+    "pending": 8,
     "matched_min": {
-      "T39": 2.2087681066666844,
       "T15": 1.1159615216667589,
       "T17": 1.6787085066665894,
       "T19": 2.2323060700000497,
@@ -88,7 +87,7 @@
       "T24": 1.7998548916667156
     },
     "fallback_min": 0.0,
-    "median_gap_min": 0.9360949216665292,
-    "queue_min": 23.140975853332293
+    "median_gap_min": 0.9417418349999613,
+    "queue_min": 20.035641218333105
   }
 }
