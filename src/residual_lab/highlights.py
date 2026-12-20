@@ -38,6 +38,12 @@ def takeaway(data, effects):
     mhc = effects.get("masked.M-J")
     if mhc and mhc["ci"][0] <= 0 <= mhc["ci"][1]:
         lines.append("Whether it improved on mHC alone remains unclear.")
+    interaction = effects.get("masked.S")
+    if interaction and interaction["by_seed"].keys() == gain["by_seed"].keys():
+        if interaction["ci"][1] < 0:
+            lines.append("The combined gain fell short of adding the two separate gains.")
+        elif interaction["ci"][0] > 0:
+            lines.append("The combined gain exceeded the sum of the two separate gains.")
     return " ".join(lines)
 
 
@@ -164,6 +170,17 @@ def description(row):
     return f"{row['id']} ({FAMILIES[row['family']].lower()}, {LABELS[row['residual']]}, seed {row['seed']})"
 
 
+def hardware_summary(row):
+    """Keep process and device totals separate. Missing readings must never become zeros."""
+    if any(row.get(k) is None for k in ("gpu", "cpu", "vram", "device", "ram", "host_ram")):
+        return ""
+    return (
+        f" Updates averaged {row['gpu']:.1f}% GPU use and {row['cpu']:.2f} CPU cores. "
+        f"Peaks in GiB were {row['vram']:.2f} for GPU tensors, {row['device']:.2f} for the whole GPU, "
+        f"{row['ram']:.2f} for process RAM and {row['host_ram']:.2f} for system RAM."
+    )
+
+
 def highlights(data, effects, budget):
     """Keep live updates distinct from saved progress and partial checkpoints out of comparisons."""
     total = len(data["runs"])
@@ -196,6 +213,16 @@ def highlights(data, effects, budget):
         )
     if plain := takeaway(data, effects):
         rows.append(["What we see on validation", plain])
+    replays = [r["replay_exact"] for r in complete if "replay_exact" in r]
+    if replays:
+        rows.append(
+            [
+                "Published weights",
+                f"Replayed {len(replays)} of {len(complete)} trained checkpoints from Hugging Face. "
+                f"First-batch validation scores, top predictions and sampled text matched exactly for "
+                f"{sum(replays)} of {len(replays)} replays.",
+            ]
+        )
     pending = [r for r in data["runs"] if r["stage"] not in ("trained", "evaluated")]
     if pending:
         r = pending[0]
@@ -210,9 +237,10 @@ def highlights(data, effects, budget):
                 )
         if r["id"] in budget["hours_left"]:
             work += f". Estimated training left for this run is {60 * budget['hours_left'][r['id']]:.1f} minutes"
+        work += "." + hardware_summary(r)
         if len(pending) > 1:
-            work += f". Next in order is {description(pending[1])}"
-        rows.append(["First unfinished training run", work + "."])
+            work += f" Next in order is {description(pending[1])}."
+        rows.append(["First unfinished training run", work])
     elif data["evaluated"] < total:
         remaining = next(r for r in complete if r["stage"] != "evaluated")
         rows.append(["First pending evaluation", description(remaining) + "."])
@@ -223,12 +251,7 @@ def highlights(data, effects, budget):
             f"{description(r)} reached {point['nll']:.5f} validation loss and "
             f"{100 * point['accuracy']:.2f}% token accuracy in {60 * r['hours']:.1f} active minutes."
         )
-        if all(r.get(key) is not None for key in ("gpu", "vram", "cpu", "ram")):
-            last += (
-                f" Mean GPU use was {r['gpu']:.1f}% and mean CPU use was {r['cpu']:.2f} cores. "
-                f"Peak tensor allocation was {r['vram']:.2f} GiB and peak process RAM was {r['ram']:.2f} GiB."
-            )
-        rows.append(["Last completed training", last])
+        rows.append(["Last completed training", last + hardware_summary(r)])
     cost = f"{budget['active']:.2f} active hours across completed runs. Local GPU, $0 cloud rental."
     if budget["kwh"] is not None:
         cost += f" GPU energy during completed runs’ updates was about {budget['kwh']:.3f} kWh."

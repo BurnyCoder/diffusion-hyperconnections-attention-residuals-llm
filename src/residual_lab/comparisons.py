@@ -47,14 +47,30 @@ def delta(x):
     return "—" if x is None else f"{x:+.5f}"
 
 
+def run_cell(run, updates):
+    """Show at most one final score. Progress percentages never enter the paired contrasts."""
+    if not run:
+        return "—"
+    state = run["stage"]
+    if state in ("trained", "evaluated"):
+        detail = fmt(run["validation"][-1]["nll"], 5)
+    elif state == "partial" and updates and run.get("step") is not None:
+        detail = f"{100 * run['step'] // updates}% saved"
+    else:
+        detail = state.capitalize()
+    return f"{run['id']}<br>{detail}"
+
+
 def validation_table(data):
-    """One row per measured family and seed. Always display both signs and incomplete cells."""
+    """Keep planned and unfinished jobs visible while matching only final measurements."""
     groups = grouped(data)
-    if not groups:
-        return ""
+    scheduled = defaultdict(dict)
+    for row in data["runs"]:
+        scheduled[row["seed"], row["family"]][row["residual"]] = row
     rows = []
-    for (seed, family), group in groups.items():
-        scores = [fmt(group[k]["validation"][-1]["nll"], 5) if k in group else "—" for k in STYLES]
+    for (seed, family), jobs in scheduled.items():
+        group = groups.get((seed, family), {})
+        scores = [run_cell(jobs.get(k), data["updates"]) for k in STYLES]
         rows.append(
             [
                 seed,
@@ -66,6 +82,8 @@ def validation_table(data):
         )
     return (
         "### Matched final validation loss\n\n"
+        "Each cell shows a run ID and its final loss or training status. A percentage counts saved "
+        "updates in an unfinished run. Only completed runs contribute to the two differences. "
         "Each row compares the same validation stories, seed and number of training updates. "
         "Lower loss in nats per target token is better. A positive difference favors the method "
         "on the right of the subtraction sign. A dash means the comparison is pending. "

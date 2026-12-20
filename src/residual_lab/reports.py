@@ -6,7 +6,7 @@ from statistics import mean
 
 from .art import LABELS, figures
 from .context import RESULTS, ROOT, RUNS, STUDY, now, read
-from .monitoring import matching_status
+from .monitoring import exact_replay, matching_status
 from .parameters import counts, span, summary
 
 REPORTS = ROOT / "reports"
@@ -109,6 +109,8 @@ def inventory():
         )
         if evaluation:
             row["eval_started"] = evaluation["utc"]
+        if training and (replay := optional(folder / "hub-replay.json")):
+            row["replay_exact"] = exact_replay(folder, training, replay)
         rows.append(row)
     trained = sum(r["stage"] in ("trained", "evaluated") for r in rows)
     evaluated = sum(r["stage"] == "evaluated" for r in rows)
@@ -341,6 +343,9 @@ def records(data):
             artifact += (
                 f" · [Recomputed validation and update counts](../../../results/{run}/integrity.json)"
             )
+        if "replay_exact" in r:
+            result = "exact match" if r["replay_exact"] else "check mismatch"
+            artifact += f" · [First-batch replay, {result}](../../../results/{run}/hub-replay.json)"
         text = f"""# {label}
 
 Status **{r["stage"]}** · [{data["sizes"][r["residual"]]:,} parameters](../../parameters.md) · [Machine record](../../../results/{run}/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
