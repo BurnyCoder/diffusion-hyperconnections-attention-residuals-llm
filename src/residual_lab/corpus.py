@@ -300,7 +300,9 @@ def prepare():
     if frozen.exists():
         old = read(frozen)
         if old["artifacts"] != artifacts or old["panels"] != panels:
-            raise ValueError("Reconstructed corpus differs from the frozen study. Check source and version.")
+            raise ValueError(
+                "Reconstructed corpus differs from the frozen study. Check source and version."
+            )
     else:
         write(frozen, results)
     (RESULTS / "data/tokenizer.json").write_bytes((CORPUS / "tokenizer.json").read_bytes())

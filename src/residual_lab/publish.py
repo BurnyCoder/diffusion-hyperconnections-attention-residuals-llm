@@ -1,0 +1,233 @@
+"""Opt-in milestone publication to the existing study targets only.
+
+https://huggingface.co/docs/huggingface_hub/guides/upload
+https://cli.github.com/manual/gh_pr_merge
+"""
+
+import hashlib
+import logging
+import os
+import re
+import subprocess
+import time
+
+from huggingface_hub import CommitOperationAdd, HfApi
+
+from .context import HOME, RESULTS, ROOT, RUNS, STUDY, digest, now, read, write
+from .reports import COLLECTION, PAGES, REPO, generate, inventory, results_table
+from .state import commit_id
+
+PUBLISH_ROOTS = ["README.md", "reports", "results", "docs"]
+
+
+def command(*args):
+    """Use argument arrays, an explicit working directory, and the authenticated Git credential helper."""
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GH_PROMPT_DISABLED="1")
+    return subprocess.check_output(args, cwd=ROOT, env=env, encoding="utf-8").strip()
+
+
+def git(*args):
+    """Never put tokens in URLs or arguments."""
+    return command(
+        "git", "-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential", *args
+    )
+
+
+def check_paths(files):
+    """Reject private materials and common credential formats before staging or uploading."""
+    for name in files:
+        p = ROOT / name
+        if not p.is_file() or p.is_symlink() or not p.resolve().is_relative_to(ROOT.resolve()):
+            raise ValueError(f"Unsafe publication path {name}")
+        if p.suffix.lower() not in {
+            ".json",
+            ".zst",
+            ".html",
+            ".css",
+            ".svg",
+            ".png",
+            ".pdf",
+            ".md",
+            ".js",
+            ".csv",
+            ".toml",
+            ".lock",
+            ".py",
+            ".txt",
+            ".example",
+        } and name not in ("docs/.nojekyll",):
+            raise ValueError(f"Unexpected study artifact {name}")
+        if p.suffix not in (".pdf", ".png", ".zst"):
+            if re.search(
+                rb"\b(?:hf_[A-Za-z0-9]{28,}|gh[pousr]_[A-Za-z0-9]{28,}|github_pat_[A-Za-z0-9_]{40,}|sk-[A-Za-z0-9_-]{32,})\b",
+                p.read_bytes(),
+            ):
+                raise ValueError(f"Possible credential in {name}")
+
+
+def github(title):
+    """One branch and merged pull request per publication unit."""
+    if (
+        git("remote", "get-url", "origin").removesuffix(".git") != REPO
+        or git("branch", "--show-current") != "main"
+    ):
+        raise RuntimeError("Publication requires the configured project on main")
+    if git("diff", "--cached", "--name-only"):
+        raise RuntimeError("A staged change needs separate treatment")
+    files = git("ls-files", "-mo", "--exclude-standard", "--", *PUBLISH_ROOTS).splitlines()
+    if not files:
+        return commit_id()
+    check_paths(files)
+    branch = f"evidence/{int(time.time())}"
+    git("switch", "-c", branch)
+    git("add", "--", *files)
+    git("commit", "-m", title)
+    git("push", "-u", "origin", branch)
+    link = command(
+        "gh",
+        "pr",
+        "create",
+        "--base",
+        "main",
+        "--head",
+        branch,
+        "--title",
+        title,
+        "--body",
+        "Publish the measured record, manuscript, figures and run status together. Keep pending endpoints explicit.",
+    )
+    logging.info("Milestone %s", link)
+    command("gh", "pr", "merge", link, "--merge", "--delete-branch")
+    if git("branch", "--show-current") != "main":
+        git("switch", "main")
+        git("pull", "--ff-only")
+    revision = commit_id()
+    if git("ls-remote", "origin", "refs/heads/main").split()[0] != revision:
+        raise RuntimeError("Could not verify the merged milestone")
+    return revision
+
+
+def model_card(data, sha):
+    """Use absolute provenance links on the Hub and never label a pending run as available."""
+    links = [
+        f"- [{r['id']} · {r['family']} · {r['residual']} · seed {r['seed']}](checkpoints/{r['id']})"
+        for r in data["runs"]
+        if r["stage"] in ("trained", "evaluated")
+    ]
+    checkpoints = (
+        "\n".join(links)
+        or "The initial publication precedes training. Checkpoints will appear here as they finish."
+    )
+    return f"""---
+language:
+- en
+tags:
+- research
+- diffusion
+- text-generation
+datasets:
+- karpathy/tinystories-gpt4-clean
+- HuggingFaceFW/fineweb-edu
+---
+# Residual architectures in text diffusion
+
+Libor “Burny” Burian · Hypercurious Lab
+
+This study compares full masked diffusion, block diffusion and causal next-token prediction. The five residual paths are standard, manifold-constrained hyper-connections, Block Attention Residuals, their direct sum and Multi-Stream Attention Residuals. TinyStories supplies all training examples. FineWeb-Edu is for evaluation only.
+
+**{data["trained"]} of {len(data["runs"])} trained. {data["evaluated"]} held-out evaluations.** {data["conclusion"]}
+
+[Paper](reports/paper.pdf) · [Interactive results]({PAGES}) · [Preregistration]({REPO}/blob/{sha}/reports/preregistration.md) · [Code at this revision]({REPO}/tree/{sha}) · [Collection]({COLLECTION})
+
+{results_table(data)}
+
+Loss is conditional negative log probability in nats per target token. Accuracy on a fact pair requires two correct decisions. The two tasks are short synthetic probes. Validation numbers are monitoring measurements. A dash indicates missing evidence.
+
+## Frozen models
+
+{checkpoints}
+
+Each completed checkpoint directory includes a config, a Safetensors file and validation continuations. Reconstruct the custom Transformer using [the guide]({REPO}/blob/{sha}/docs/guide.md) and [the exact code]({REPO}/blob/{sha}/src/residual_lab/model.py). Use the [training-only tokenizer](results/data/tokenizer.json). There is no need to run arbitrary remote code.
+
+## Limits
+
+These research checkpoints learn from synthetic English stories and may produce inaccurate, repetitive or inappropriate text. There is no instruction tuning, safety alignment or broad capability validation. Do not rely on samples for factual or consequential decisions. Hardware costs differ across configurations. See the [design review]({REPO}/blob/{sha}/reports/reviews/01-design.md), [terms]({REPO}/blob/{sha}/NOTICE.md) and [data inventory](results/data/manifest.json).
+"""
+
+
+def upload(title="Publish study evidence and checkpoint index"):
+    """Mirror tracked evidence and verified weights. Never upload local optimizer files."""
+    data = inventory()
+    sha = commit_id()
+    api = HfApi()
+    repo = STUDY["repo"]
+    snapshot = HOME / "hub-snapshot.json"
+    previous = read(snapshot) if snapshot.exists() else {}
+    current = {}
+    paths = git(
+        "ls-files",
+        "--",
+        "reports",
+        "results",
+        "docs",
+        "config",
+        "src",
+        "tests",
+        "templates",
+        "pyproject.toml",
+        "uv.lock",
+        "NOTICE.md",
+    ).splitlines()
+    check_paths(paths)
+    if git("status", "--short", "--", *PUBLISH_ROOTS, "src", "config", "templates", "tests"):
+        raise RuntimeError("Public evidence and tracked source must be committed before Hub upload")
+    files = {path: ROOT / path for path in paths}
+    files["README.md"] = model_card(data, sha).encode()
+    for row in RUNS:
+        run = row["id"]
+        result = RESULTS / run / "train.json"
+        if not result.exists():
+            continue
+        model = HOME / "models" / run
+        measured = read(result)
+        if digest(model / "model.safetensors") != measured["weights"]["sha256"]:
+            raise ValueError(f"Changed public checkpoint {run}")
+        for key in ("config.json", "model.safetensors"):
+            files[f"checkpoints/{run}/{key}"] = model / key
+        files[f"checkpoints/{run}/examples.json"] = (
+            result.parent / "validation" / f"{measured['steps']}.json"
+        )
+    operations = []
+    for name, value in files.items():
+        sig = hashlib.sha256(value if isinstance(value, bytes) else value.read_bytes()).hexdigest()
+        current[name] = sig
+        if previous.get(name) != sig:
+            operations.append(CommitOperationAdd(path_in_repo=name, path_or_fileobj=value))
+    info = api.model_info(repo)
+    if info.id != repo:
+        raise RuntimeError("Unexpected Hub repository")
+    if operations:
+        output = api.create_commit(
+            repo, operations=operations, commit_message=title, parent_commit=info.sha
+        )
+        logging.info("Hub commit %s", output.commit_url)
+    info = api.model_info(repo, files_metadata=True)
+    remote = {f.rfilename: f for f in info.siblings}
+    for path in files:
+        if path not in remote:
+            raise RuntimeError(f"Missing remote file {path}")
+        lfs = remote[path].lfs
+        if lfs and lfs.sha256 != current[path]:
+            raise RuntimeError(f"Hub content mismatch {path}")
+    write(snapshot, current)
+    logging.info("Verified %d project files at %s", len(files), info.sha)
+    return info.sha
+
+
+def milestone(title, external):
+    """Render each public update before advancing. Record both remote revisions locally."""
+    generate()
+    if external:
+        sha = github(title)
+        hub = upload(title)
+        write(HOME / "published.json", dict(utc=now(), title=title, github=sha, hub=hub))

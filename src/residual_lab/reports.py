@@ -1,0 +1,440 @@
+"""Assemble the current record once and regenerate all public summaries from recorded evidence."""
+
+import html
+
+from .art import LABELS, figures
+from .context import RESULTS, ROOT, RUNS, STUDY, now, read, write
+
+REPORTS = ROOT / "reports"
+REPO = "https://github.com/" + STUDY["github"]
+PAGES = (
+    "https://" + STUDY["github"].split("/")[0].lower() + ".github.io/" + STUDY["github"].split("/")[1] + "/"
+)
+HUB = "https://huggingface.co/" + STUDY["repo"]
+COLLECTION = "https://huggingface.co/collections/" + STUDY["collection"]
+
+
+def save(path, text):
+    """Use deterministic line endings and no repeated stale template regions."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text.rstrip() + "\n", encoding="utf-8", newline="\n")
+
+
+def optional(path):
+    return read(path) if path.exists() else {}
+
+
+def fmt(x, digits=3):
+    return "—" if x is None else f"{x:.{digits}f}"
+
+
+def pct(x):
+    return "—" if x is None else f"{100 * x:.1f}%"
+
+
+def inventory():
+    """Never use a validation result as a test measurement or turn an absent run into zero."""
+    schedule = optional(RESULTS / "schedule.json")
+    analysis = optional(RESULTS / "analysis.json")
+    test_stats = analysis.get("test", {})
+    n = schedule.get("updates")
+    rows = []
+    for config in RUNS:
+        folder = RESULTS / config["id"]
+        training = optional(folder / "train.json")
+        validation = optional(folder / "status.json")
+        diagnostics = optional(folder / "diagnostics.json")
+        evaluation = optional(folder / "evaluation.json")
+        stage = (
+            "evaluated" if evaluation else "trained" if training else "partial" if validation else "planned"
+        )
+        if (folder / "halt.json").exists():
+            stage = "halted"
+        panels = training.get("validation", validation.get("panels", []))
+        for point in panels[:-1]:
+            point.pop("example", None)
+        seconds = training.get("elapsed", validation.get("elapsed"))
+        expected = (
+            n * schedule["seconds"] * (2.5 if config["family"] == "block" else 1) / 60
+            if n
+            else float(config["train_minutes"])
+        )
+        row = dict(
+            **config,
+            stage=stage,
+            step=training.get("steps", validation.get("step")),
+            parameters=training.get("parameters"),
+            projected_min=expected,
+            hours=None if seconds is None else seconds / 3600,
+            validation=panels,
+            test=evaluation.get("test", {}).get("nll"),
+            web=evaluation.get("transfer", {}).get("nll"),
+            recall=evaluation.get("reasoning", {}).get("recall.intact", {}).get("both"),
+            deduction=evaluation.get("reasoning", {}).get("deduction.intact", {}).get("both"),
+            tps=training.get("source_tps"),
+            gpu=training.get("gpu_pct", {}).get("mean"),
+            cpu=training.get("cpu_cores", {}).get("mean"),
+            vram=training.get("allocated_gib", {}).get("peak"),
+            ram=training.get("ram_gib", {}).get("peak"),
+            tps_seconds=training.get("seconds"),
+            targets=training.get("targets"),
+            micro=validation.get("microbatch", int(config["microbatch"])),
+            controls={k: x["delta"]["mean"] for k, x in diagnostics.get("controls", {}).items()},
+            swap=diagnostics.get("routing", {}).get("swap_minus_match", {}).get("mean"),
+            intervention_seconds=diagnostics.get("seconds"),
+            eval_seconds=evaluation.get("seconds"),
+        )
+        rows.append(row)
+    trained = sum(r["stage"] in ("trained", "evaluated") for r in rows)
+    evaluated = sum(r["stage"] == "evaluated" for r in rows)
+    seen = [r["id"] for r in rows if r["validation"]]
+    pending = next((r["id"] for r in rows if r["stage"] not in ("trained", "evaluated")), None)
+    current = seen[-1] if seen else rows[0]["id"]
+    d = test_stats.get("D")
+    if not d or d["decision"] == "incomplete":
+        conclusion = "The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds."
+    else:
+        effect = test_stats["masked.G"]["mean"]
+        conclusion = (
+            f"Across the fixed checkpoints, the relative gain was {d['mean']:+.5f} nats per token "
+            f"(paired document 95% interval {d['ci'][0]:+.5f} to {d['ci'][1]:+.5f}, {d['decision']}). "
+            f"The masked gain alone was {effect:+.5f}. Training-seed uncertainty remains substantial."
+        )
+    manifest = read(RESULTS / "data/manifest.json")
+    return dict(
+        utc=now(),
+        runs=rows,
+        trained=trained,
+        evaluated=evaluated,
+        updates=n,
+        repo=REPO,
+        collection=COLLECTION,
+        conclusion=conclusion,
+        analysis=analysis,
+        current=current,
+        pending=pending,
+        plan=schedule,
+        eligible=manifest["training"]["eligible"],
+        panels=manifest["panels"],
+        tests=optional(RESULTS / "verification.json"),
+    )
+
+
+def status(data):
+    """Separate planning projections from observed wall time and fixed endpoints."""
+    n = len(data["runs"])
+    text = (
+        f"**{data['trained']} of {n} trained · {data['evaluated']} evaluated on held-out data.** "
+        f"{n - data['trained']} training runs remain. "
+    )
+    if data["pending"]:
+        text += f"First unfinished run is {data['pending']}. "
+    plan = data["plan"]
+    if plan:
+        text += (
+            f"The [pilot](results/pilot/{plan['pilot']}/timing.json) measured {plan['seconds'] * 1000:.1f} ms "
+            f"at the 90th percentile. The [locked schedule](results/schedule.json) uses "
+            f"{plan['updates']:,} updates and {plan['common_tokens']:,} source tokens per run. "
+            f"Initial projection including overhead is {plan['projected_training_hours'] + plan['overhead_hours']:.2f} hours. "
+        )
+    else:
+        text += "The common training tier awaits hardware calibration. "
+    return text + "\n\n" + data["conclusion"]
+
+
+def table(rows, heading):
+    """Compact table for columns with common units."""
+    return "\n".join(
+        [
+            "| " + " | ".join(heading) + " |",
+            "| " + " | ".join(["---"] * len(heading)) + " |",
+            *["| " + " | ".join(str(item) for item in row) + " |" for row in rows],
+        ]
+    )
+
+
+def matrix(data):
+    """Keep order and stable ID as separate columns, with planning uncertainty explicit."""
+    body = []
+    for r in data["runs"]:
+        minutes = r["projected_min"] + float(r["eval_minutes"])
+        body.append(
+            [
+                r["order"],
+                r["id"],
+                r["seed"],
+                LABELS[r["family"]],
+                LABELS[r["residual"]],
+                r["stage"],
+                fmt(r["projected_min"], 1),
+                r["eval_minutes"],
+                f"{minutes:.1f} / {minutes / 60:.2f}",
+                f"{r['micro']} × {64 // r['micro']}",
+                r["vram_gib"],
+                r["extras"] or "—",
+                fmt(r["hours"], 2),
+            ]
+        )
+    return table(
+        body,
+        [
+            "Order",
+            "Run",
+            "Seed",
+            "Family",
+            "Residuals",
+            "Status",
+            "Train min est.",
+            "Eval min est.",
+            "Total min / h est.",
+            "Batch",
+            "VRAM GiB est.",
+            "Extras",
+            "Train h observed¹",
+        ],
+    )
+
+
+def results_table(data, all_rows=False):
+    """Present all finished or partially measured checkpoints in one comparison."""
+    rows = []
+    for r in data["runs"]:
+        if not r["validation"] and not all_rows:
+            continue
+        p = r["validation"][-1] if r["validation"] else {}
+        rows.append(
+            [
+                r["id"],
+                r["seed"],
+                LABELS[r["family"]],
+                LABELS[r["residual"]],
+                r["step"] or "—",
+                fmt(p.get("nll"), 4),
+                pct(p.get("accuracy")),
+                fmt(r["test"], 4),
+                fmt(r["web"], 4),
+                pct(r["recall"]),
+                pct(r["deduction"]),
+                fmt(r["tps"], 0),
+                fmt(r["vram"], 2),
+            ]
+        )
+    if not rows:
+        return "No validation or test scores have been measured. The run matrix lists every pending cell."
+    return table(
+        rows,
+        [
+            "Model",
+            "Seed",
+            "Family",
+            "Residuals",
+            "Update",
+            "Val. NLL ↓",
+            "Val. acc. ↑",
+            "Test NLL ↓",
+            "Web NLL ↓",
+            "Recall pair ↑",
+            "Deduction pair ↑",
+            "Source tok/s",
+            "Peak GiB",
+        ],
+    )
+
+
+def records(data):
+    """Write individual experiment notes only for actual runs."""
+    base = REPORTS / "experiments"
+    items = []
+    learnings = []
+    for r in data["runs"]:
+        if not r["validation"]:
+            continue
+        run = r["id"]
+        p = r["validation"][-1]
+        example = p["example"]
+        label = f"{run} · {LABELS[r['family']]} · {LABELS[r['residual']]} · seed {r['seed']}"
+        items.append(f"- [{label}]({run}/experiment.md) · [Observations]({run}/learnings.md)")
+        change = p["nll"] - r["validation"][0]["nll"]
+        observation = (
+            f"Validation loss changed by {change:+.5f} nats per token from initialization to update "
+            f"{p['step']:,}. This describes one checkpoint trajectory. A difference between residual "
+            "designs needs the matched comparator."
+        )
+        if r["controls"]:
+            observation += (
+                "\n\nFrozen validation loss changes after intervention include "
+                + ", ".join(f"{key} {value:+.5f}" for key, value in r["controls"].items())
+                + "."
+            )
+        if r["swap"] is not None:
+            observation += (
+                f" Swapped minus matched role-gate loss was {r['swap']:+.5f} nats per masked token."
+            )
+        learnings.append(f"- [{run}]({run}/learnings.md) · {observation.splitlines()[0]}")
+        directory = base / run
+        save(
+            directory / "learnings.md",
+            f"# Observations · {label}\n\n{observation}\n\n[Evidence](../../../results/{run}/)",
+        )
+        detail = table(
+            [
+                [
+                    x["step"],
+                    fmt(x["nll"], 5),
+                    fmt(x["ppl"], 3),
+                    pct(x["accuracy"]),
+                    fmt(x["elapsed"] / 60, 2),
+                ]
+                for x in r["validation"]
+            ],
+            ["Update", "Loss", "Perplexity", "Token accuracy", "Elapsed min"],
+        )
+        text = f"""# {label}
+
+Status **{r["stage"]}**. [Machine record](../../../results/{run}/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).
+
+{observation}
+
+The microbatch contains {r["micro"]} windows, accumulated {64 // r["micro"]} times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
+
+{detail}
+
+## Validation example
+
+The generated continuation is sampled without reference answers. Its tokens can differ from the most likely teacher-forced predictions used to calculate accuracy.
+
+**Prefix** {html.escape(example["prompt"])}
+
+**Sample** {html.escape(example["output"])}
+
+**Reference** {html.escape(example["reference"])}
+
+[Full checkpoint artifacts]({HUB}/tree/main/checkpoints/{run}) · [Experiment index](../experiments.md).
+"""
+        save(directory / "experiment.md", text)
+    common = "Loss is the mean negative log probability of the hidden reference tokens. A pair counts as correct only when both answers follow the changed fact. A dash means unmeasured."
+    save(
+        base / "experiments.md",
+        "# Experiment index\n\n"
+        + common
+        + "\n\n"
+        + results_table(data)
+        + "\n\n"
+        + ("\n".join(items) or "No study weights have been trained.")
+        + "\n\n[Schedule](../runs.md) · [Hyperparameters and objectives](../architecture.md) · [Data](../../results/data/manifest.json)",
+    )
+    save(
+        base / "learnings.md",
+        "# Research observations\n\n[Earlier work](../literature-review.md) establishes the residual mechanisms individually. The [design review](../reviews/01-design.md) identifies hidden-state leakage and conditional uncertainty. The local trainer needs the [pre-1.0 Tokenizers API](https://github.com/huggingface/tokenizers/issues/2526) and explicit UTF-8 bytes for comparison hashes. The tokenizer uses the referenced release in the lock file.\n\n"
+        + ("\n".join(learnings) or "There are no measured checkpoint comparisons yet."),
+    )
+
+
+def generate():
+    """Regenerate the public site, auditable research records, README and paper from the same data."""
+    from .publication import render
+
+    data = inventory()
+    figures(data)
+    write(ROOT / "docs/study.json", data)
+    records(data)
+    render(data)
+    short = status(data)
+    intro = (ROOT / "templates/overview.md").read_text(encoding="utf-8")
+    top = f"""## Current evidence
+
+{short}
+
+[Interactive explorer]({PAGES}) · [Paper](reports/paper.pdf) · [All experiments](reports/experiments/experiments.md) · [Data inventory](results/data/manifest.json)
+
+{results_table(data)}
+
+![Study summary and evidence](docs/figures/social.png)
+
+[Full-size conference poster](docs/figures/poster.png) · [Interactive residual paths]({PAGES}#design)
+
+![The study from screening through paired scoring](docs/figures/pipeline.svg)
+
+![Dashboard screenshot](docs/figures/dashboard.png)
+
+[Validation loss by source tokens](docs/figures/nll-tokens.svg) · [Loss by elapsed minutes](docs/figures/nll-minutes.svg) · [Token accuracy](docs/figures/accuracy-tokens.svg)
+
+"""
+    if data["trained"]:
+        top += "![Validation learning curves](docs/figures/nll-tokens.svg)\n\n"
+        top += "[Matched validation inputs, samples and references](reports/experiments/experiments.md)\n"
+    time_note = (
+        "¹ Observed wall hours include initialization of validation panels and checkpoint intervals. "
+        "Estimated training minutes use the shared timing scenario or locked tier. The evaluation and "
+        "VRAM columns are original allowances. See [measurements](reports/progress.md) for GPU, CPU and RAM. "
+        "A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks)."
+    )
+    overview = intro.replace("{{STATUS}}", top)
+    overview += (
+        """## Running the study
+
+Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, local monitoring, testing and publication. Use `uv run reslab render` to rebuild all evidence views. Running the dashboard locally with `uv run reslab serve` shows live examples and telemetry on [localhost](http://127.0.0.1:8765/). The public website uses the latest published snapshot.
+
+## Ordered run matrix
+
+"""
+        + time_note
+        + "\n\n"
+        + matrix(data)
+    )
+    save(ROOT / "README.md", overview)
+    resources = table(
+        [
+            [
+                r["id"],
+                r["stage"],
+                fmt(r["hours"], 3),
+                fmt(r["tps"], 0),
+                fmt(r["gpu"], 1),
+                fmt(r["vram"], 2),
+                fmt(r["cpu"], 2),
+                fmt(r["ram"], 2),
+                fmt(r["intervention_seconds"], 1),
+                fmt(r["eval_seconds"], 1),
+            ]
+            for r in data["runs"]
+        ],
+        [
+            "Run",
+            "Status",
+            "Wall h",
+            "Tok/s",
+            "GPU %",
+            "Peak allocated GiB",
+            "CPU cores",
+            "Peak RSS GiB",
+            "Controls s",
+            "Final eval s",
+        ],
+    )
+    remaining = sum(r["projected_min"] for r in data["runs"] if r["stage"] not in ("trained", "evaluated"))
+    remaining += sum(float(r["eval_minutes"]) for r in data["runs"] if r["stage"] != "evaluated")
+    progress = f"""# Research progress
+
+Snapshot {data["utc"]}. [Local monitor](http://127.0.0.1:8765/) · [Published explorer]({PAGES})
+
+{short.replace("](results/", "](../results/")}
+
+The sum of planning allowances for unfinished training and evaluations is {remaining:.1f} minutes ({remaining / 60:.2f} hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
+
+One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. GPU activity and device memory include other processes. Peak allocated memory measures tensors. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
+
+{resources}
+
+[Ordered training and evaluation matrix](../README.md#ordered-run-matrix) · [Original timing assumptions](runs.md) · [Study ledger](experiments/experiments.md)
+"""
+    save(REPORTS / "progress.md", progress)
+    save(
+        REPORTS / "summary.md",
+        "# Study summary\n\n"
+        + short.replace("](results/", "](../results/")
+        + "\n\n"
+        + results_table(data)
+        + "\n\n[Paper](paper.pdf) · [Hypotheses and limits](preregistration.md) · [Evidence](../results/)",
+    )
+    return data

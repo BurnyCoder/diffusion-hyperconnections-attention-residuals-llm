@@ -1,0 +1,46 @@
+# Reproducing the study
+
+## Get the code and data
+
+Install [Git](https://git-scm.com/downloads), [uv](https://docs.astral.sh/uv/getting-started/installation/) and the NVIDIA driver for a BF16-capable CUDA device. Use a Windows x64 checkout for the locked environment. The paper renderer looks for Microsoft Edge, a local Chromium browser, or Playwright's browser install. The full study was designed for a single RTX 5070 Laptop GPU. Expect substantial local storage for raw data, memory-mapped text, optimizer checkpoints, model weights, logs and evidence. Use the same hardware and software for timing comparisons.
+
+```powershell
+git clone https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm.git
+Set-Location hyperconnections-attention-residuals-diffusion-llm
+uv sync --frozen
+Copy-Item .env.example .env
+uv run reslab data
+uv run reslab verify
+```
+
+Set `RESLAB_HOME` to a private project data directory and `RESLAB_DATA` to a shared dataset cache in `.env` before downloading the corpora. The [pinned shards](../config/sources.json) are public. The [preregistered source ranges](../reports/preregistration.md#data-boundaries) determine the initial splits. The data command verifies their digests, builds a cross-split index, fits one byte-level vocabulary on training stories, and writes the crop order and reasoning prompts. Hashes of text metadata use LF endings. The public [manifest](../results/data/manifest.json) records the exact source identities and local artifacts. Preserve it for verification.
+
+The duplicate screen orders five-word hashes globally by approximate frequency and hash, then verifies candidate matches using the actual word sets. At a Jaccard threshold of 4/5, a qualifying pair has at most one fifth of each set unmatched. Its first common item is therefore in both prefixes of length ⌊n/5⌋ + 1. This is the [prefix filter](https://www.vldb.org/pvldb/vol6/p1-bouros.pdf#page=4). Finite hashes, normalization, corpus selection and undetected paraphrases limit this screen. Within training, a 128-bit hash excludes exact duplicates. Exact 50-word matches are verified on protected splits. The BPE training code uses [Tokenizers 0.22.1](https://github.com/huggingface/tokenizers/tree/v0.22.1), since [the 1.0 Python API lacks the same trainer](https://github.com/huggingface/tokenizers/issues/2526).
+
+## Run locally
+
+```powershell
+uv run pytest -q
+uv run reslab serve
+```
+
+The second command serves [the read-only dashboard](http://127.0.0.1:8765/) from `docs` on loopback. Keep that terminal open. Set `RESLAB_PORT` in the local environment to change the port. No GPU is needed to serve a snapshot. To use the PDF renderer without an installed Edge browser, run `uv run playwright install chromium`.
+
+In another terminal, `uv run reslab pilot` runs the masked-hybrid synthetic timing pilot only when no tier is locked. `uv run reslab run` executes the next registered training row. `uv run reslab diagnose` applies outstanding validation controls to a completed checkpoint. `uv run reslab queue` continues in the registered order. All these commands are local by default. Only `--publish` opts into GitHub and Hub writes. Read [failure and reporting rules](../reports/preregistration.md#failure-and-reporting-rules) first.
+
+For an independent replication, use a separate clone and separate `RESLAB_HOME`. Preserve the published data manifest, settings and preregistration. Use the pre-execution Git tag `implementation-v1` for the original pipeline or the commit identified by the target checkpoint for its exact source. Archive prior run outputs outside the new clone. Use a fresh pilot for a new hardware study. To reproduce an existing tier, preserve its update count and source data while recording a fresh resource window in a separate protocol. Do not mix existing weights or optimizer files with a new run.
+
+All training has random seeds fixed by [config/runs.csv](../config/runs.csv). `T01` is the first main method. A full update covers 64 windows. During training, the runner mirrors UTC events, prompts, sampled continuations and validation targets into `logs/` and the terminal. The dashboard reads `live.json` under `RESLAB_HOME`. For a graceful stop, create a file named `PAUSE` there. The active optimizer update finishes and its checkpoint is saved. Remove that marker and rerun the same command to continue. Unexpected interruption resumes from the latest verified state. A checksum, identity or nonfinite failure halts the run for investigation.
+
+## Reading the evidence
+
+- The [architecture](../reports/architecture.md) describes the two residual histories, the MSAR alternative and the three training objectives. The [original run matrix](../reports/runs.md) defines the primary runs, validation jobs, paired tests, controls and resource assumptions. [Progress](../reports/progress.md) separates planned allowances and achieved wall times.
+- `results/T*/updates.jsonl.zst` contains per-step optimization and device readings. Read a compressed record stream with [python-zstandard](https://python-zstandard.readthedocs.io/en/latest/decompressor.html). `validation.jsonl.zst` contains per-token validation scores. The raw weights are in `checkpoints/T*/model.safetensors` on the [Hub](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm). They use the project-specific class in `src/residual_lab/model.py`. There is no remote Python code execution requirement.
+- A training example is a crop from a single story. Loss curves show the same validation continuations for all models. Accuracy counts top-1 teacher-forced predictions. Free samples use categorical draws and can disagree with those predictions. A model can fit common syntax without following facts in paired questions.
+- `uv run reslab evaluate` refuses to access held-out scoring until the registered checkpoint set is fixed. The first 128 story test windows supply the common generation and confidence-policy panel. Report paired reference losses, three timing repeats, throughput and repeated four-token spans. `uv run reslab render` rebuilds all current presentation artifacts from evidence. PDF, posters, plots and screenshot are generated locally with a headless browser.
+
+## Publishing
+
+Publication uses [GitHub CLI](https://cli.github.com/manual/gh_auth_login), [Hub authentication](https://huggingface.co/docs/huggingface_hub/guides/cli) and the configured repository identities. Set up both clients outside the project. Only a maintainer with write access should run `uv run reslab queue --publish` or `uv run reslab upload`. The queue checks the Git remote, stages only study outputs, creates a branch and pull request for each milestone, merges to main and mirrors the public evidence plus checkpoint Safetensors to one Hub repository. Keep `.env`, caches, the local data tree and optimizer state outside publication. See [NOTICE](../NOTICE.md) for source terms.
+
+The project files use [PyTorch SDPA](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html), [CUDA graphs](https://docs.pytorch.org/docs/stable/notes/cuda.html#cuda-graphs), [Triton reductions](https://triton-lang.org/main/getting-started/tutorials/02-fused-softmax.html), [Hugging Face uploads](https://huggingface.co/docs/huggingface_hub/guides/upload) and [Playwright PDF output](https://playwright.dev/python/docs/api/class-page#page-pdf).

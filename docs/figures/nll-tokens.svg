@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 348" role="img">
+<title>Validation loss · nats/token</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
+<rect x="0" y="0" rx="10" width="1080" height="348" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="39" text-anchor="start" fill="#172e35" font-size="23" font-weight="650">Validation loss · nats/token</text>
+<circle cx="425" cy="33" r="6" fill="#b94d2c"/>
+<text x="437" y="39" text-anchor="start" fill="#b94d2c" font-size="15" font-weight="600">Direct hybrid</text>
+<circle cx="553" cy="33" r="6" fill="#6751ae"/>
+<text x="565" y="39" text-anchor="start" fill="#6751ae" font-size="15" font-weight="600">MSAR</text>
+<circle cx="681" cy="33" r="6" fill="#172e35"/>
+<text x="693" y="39" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">Standard</text>
+<circle cx="809" cy="33" r="6" fill="#007b73"/>
+<text x="821" y="39" text-anchor="start" fill="#007b73" font-size="15" font-weight="600">mHC</text>
+<circle cx="937" cy="33" r="6" fill="#286cb3"/>
+<text x="949" y="39" text-anchor="start" fill="#286cb3" font-size="15" font-weight="600">AttnRes</text>
+<rect x="28" y="78" rx="10" width="1024" height="180" fill="#f3f6f1" stroke="none" stroke-width="1.5"/>
+<text x="540" y="166" text-anchor="middle" fill="#172e35" font-size="24" font-weight="600">No validation measurements yet</text>
+<text x="540" y="202" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">The first curve appears with the initial checkpoint.</text>
+</svg>

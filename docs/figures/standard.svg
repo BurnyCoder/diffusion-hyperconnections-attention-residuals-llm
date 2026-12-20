@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" role="img">
+<title>Standard residual path</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
+<text x="78" y="86" text-anchor="middle" fill="#007b73" font-size="16" font-weight="650">One state</text>
+<rect x="6" y="97" rx="10" width="144" height="74" fill="#e2f5ef" stroke="#007b73" stroke-width="1.5"/>
+<path d="M24 134 H132" stroke="#007b73" fill="none" stroke-width="4"/>
+<circle cx="42" cy="134" r="5" fill="#007b73"/>
+<path d="M150 134 H172" stroke="#007b73" fill="none" stroke-width="2" class="flow"/>
+<rect x="172" y="106" rx="10" width="145" height="56" fill="#e2f5ef" stroke="none" stroke-width="1.5"/>
+<text x="244" y="130" text-anchor="middle" fill="#007b73" font-size="16" font-weight="650">Identity read</text>
+<text x="244" y="149" text-anchor="middle" fill="#172e35" font-size="13" font-weight="500">Carry forward</text>
+<path d="M317 134 H346 V134 H355" stroke="#007b73" fill="none" stroke-width="2" class="flow"/>
+<circle cx="382" cy="134" r="27" fill="#172e35"/>
+<text x="382" y="141" text-anchor="middle" fill="white" font-size="24" font-weight="700">→</text>
+<path d="M409 134 H441" stroke="#b94d2c" fill="none" stroke-width="2" class="flow"/>
+<rect x="441" y="83" rx="10" width="172" height="102" fill="#fff0e6" stroke="#b94d2c" stroke-width="1.5"/>
+<text x="527" y="111" text-anchor="middle" fill="#b94d2c" font-size="17" font-weight="650">RMSNorm</text>
+<text x="527" y="138" text-anchor="middle" fill="#172e35" font-size="17" font-weight="600">Attention or</text>
+<text x="527" y="160" text-anchor="middle" fill="#172e35" font-size="17" font-weight="600">SwiGLU</text>
+<path d="M527 185 V239" stroke="#b94d2c" fill="none" stroke-width="2" class="flow"/>
+<rect x="344" y="237" rx="10" width="270" height="48" fill="#fff0e6" stroke="none" stroke-width="1.5"/>
+<text x="479" y="267" text-anchor="middle" fill="#b94d2c" font-size="16" font-weight="650">Add delta to input</text>
+</svg>

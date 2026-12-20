@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 374" role="img">
+<title>Training and matched continuation evaluation</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
+<rect x="0" y="0" rx="10" width="1200" height="374" fill="#f7f8f3" stroke="none" stroke-width="1.5"/>
+<text x="33" y="38" text-anchor="start" fill="#172e35" font-size="17" font-weight="700">01   DATA</text>
+<text x="341" y="38" text-anchor="start" fill="#172e35" font-size="17" font-weight="700">02   TRAINING</text>
+<text x="766" y="38" text-anchor="start" fill="#172e35" font-size="17" font-weight="700">03   FIXED EVALUATION</text>
+<rect x="28" y="66" rx="10" width="253" height="218" fill="#dff4eb" stroke="none" stroke-width="1.5"/>
+<text x="154" y="108" text-anchor="middle" fill="#007b73" font-size="28" font-weight="650">TinyStories</text>
+<text x="154" y="151" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">Overlap screening</text>
+<text x="154" y="181" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">Training-only BPE</text>
+<text x="154" y="211" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">One crop per story</text>
+<text x="154" y="241" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">Shared seed order</text>
+<path d="M281 170 H305 V96 H336" stroke="#007b73" fill="none" stroke-width="2" class="flow"/>
+<rect x="336" y="63" rx="10" width="363" height="65" fill="white" stroke="#007b73" stroke-width="1.5"/>
+<text x="350" y="87" text-anchor="start" fill="#007b73" font-size="18" font-weight="700">Masked</text>
+<text x="350" y="111" text-anchor="start" fill="#172e35" font-size="17" font-weight="500">Uniform positive mask count</text>
+<path d="M699 96 H729 V170 H757" stroke="#007b73" fill="none" stroke-width="2" class="flow"/>
+<path d="M281 170 H305 V174 H336" stroke="#6751ae" fill="none" stroke-width="2" class="flow"/>
+<rect x="336" y="141" rx="10" width="363" height="65" fill="white" stroke="#6751ae" stroke-width="1.5"/>
+<text x="350" y="165" text-anchor="start" fill="#6751ae" font-size="18" font-weight="700">Block</text>
+<text x="350" y="189" text-anchor="start" fill="#172e35" font-size="17" font-weight="500">Clean history + noisy block</text>
+<path d="M699 174 H729 V170 H757" stroke="#6751ae" fill="none" stroke-width="2" class="flow"/>
+<path d="M281 170 H305 V252 H336" stroke="#b94d2c" fill="none" stroke-width="2" class="flow"/>
+<rect x="336" y="219" rx="10" width="363" height="65" fill="white" stroke="#b94d2c" stroke-width="1.5"/>
+<text x="350" y="243" text-anchor="start" fill="#b94d2c" font-size="18" font-weight="700">AR</text>
+<text x="350" y="267" text-anchor="start" fill="#172e35" font-size="17" font-weight="500">Shift input by one position</text>
+<path d="M699 252 H729 V170 H757" stroke="#b94d2c" fill="none" stroke-width="2" class="flow"/>
+<rect x="757" y="66" rx="10" width="415" height="218" fill="#e8e7f7" stroke="none" stroke-width="1.5"/>
+<text x="964" y="109" text-anchor="middle" fill="#6751ae" font-size="24" font-weight="700">96 visible  +  32 hidden</text>
+<rect x="782" y="132" rx="4" width="19" height="30" fill="#007b73" stroke="#007b73" stroke-width="1.5"/>
+<rect x="805" y="132" rx="4" width="19" height="30" fill="#007b73" stroke="#007b73" stroke-width="1.5"/>
+<rect x="828" y="132" rx="4" width="19" height="30" fill="#007b73" stroke="#007b73" stroke-width="1.5"/>
+<rect x="851" y="132" rx="4" width="19" height="30" fill="#007b73" stroke="#007b73" stroke-width="1.5"/>
+<rect x="874" y="132" rx="4" width="19" height="30" fill="#007b73" stroke="#007b73" stroke-width="1.5"/>
+<rect x="897" y="132" rx="4" width="19" height="30" fill="#007b73" stroke="#007b73" stroke-width="1.5"/>
+<rect x="920" y="132" rx="4" width="19" height="30" fill="#007b73" stroke="#007b73" stroke-width="1.5"/>
+<rect x="943" y="132" rx="4" width="19" height="30" fill="#007b73" stroke="#007b73" stroke-width="1.5"/>
+<rect x="966" y="132" rx="4" width="19" height="30" fill="#007b73" stroke="#007b73" stroke-width="1.5"/>
+<rect x="989" y="132" rx="4" width="19" height="30" fill="#007b73" stroke="#007b73" stroke-width="1.5"/>
+<rect x="1012" y="132" rx="4" width="19" height="30" fill="#007b73" stroke="#007b73" stroke-width="1.5"/>
+<rect x="1035" y="132" rx="4" width="19" height="30" fill="#007b73" stroke="#007b73" stroke-width="1.5"/>
+<rect x="1058" y="132" rx="4" width="19" height="30" fill="#fff" stroke="#6751ae" stroke-width="1.5"/>
+<rect x="1081" y="132" rx="4" width="19" height="30" fill="#fff" stroke="#6751ae" stroke-width="1.5"/>
+<rect x="1104" y="132" rx="4" width="19" height="30" fill="#fff" stroke="#6751ae" stroke-width="1.5"/>
+<rect x="1127" y="132" rx="4" width="19" height="30" fill="#fff" stroke="#6751ae" stroke-width="1.5"/>
+<text x="964" y="199" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">Score one true token, then reveal it.</text>
+<text x="964" y="234" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">Pair losses by document and seed.</text>
+<text x="30" y="337" text-anchor="start" fill="#172e35" font-size="21" font-weight="600">Shared design   /   45 schedules   ·   three seeds   ·   five residual paths   ·   one tokenizer</text>
+</svg>
