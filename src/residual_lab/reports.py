@@ -238,13 +238,18 @@ def matrix(data):
 def results_table(data, all_rows=False):
     """Present all finished or partially measured checkpoints in one comparison."""
     rows = []
+    browser = optional(ROOT / "docs/inference/catalogue.json")
+    available = {item["id"] for item in browser.get("models", [])}
     for r in data["runs"]:
         if not r["validation"] and not all_rows:
             continue
         p = r["validation"][-1] if r["validation"] else {}
+        name = r["id"]
+        if name in available and r.get("replay_exact"):
+            name = f"[{name}]({PAGES}chat.html?run={name})"
         rows.append(
             [
-                r["id"],
+                name,
                 r["seed"],
                 LABELS[r["family"]],
                 LABELS[r["residual"]],
@@ -265,7 +270,7 @@ def results_table(data, all_rows=False):
     return table(
         rows,
         [
-            "Model",
+            "Model · chat",
             "Seed",
             "Family",
             "Residuals",
@@ -352,6 +357,8 @@ def records(data):
         if "replay_exact" in r:
             result = "exact match" if r["replay_exact"] else "check mismatch"
             artifact += f" · [First-batch replay, {result}](../../../results/{run}/hub-replay.json)"
+            if r["replay_exact"] and (RESULTS / "browser-chat.json").exists():
+                artifact += f" · [Chat with {run}]({PAGES}chat.html?run={run})"
         text = f"""# {label}
 
 Status **{r["stage"]}** · [{data["sizes"][r["residual"]]:,} parameters](../../parameters.md) · [Machine record](../../../results/{run}/) · [Settings](../../architecture.md) · [Analysis rules](../../preregistration.md).

@@ -38,3 +38,18 @@ def test_offsets_are_relative_to_payload(tmp_path):
     file.write_bytes(prefix + bytes(7))
     with pytest.raises(ValueError):
         layout(file)
+
+
+def test_score_links_select_only_verified_chat_checkpoints():
+    """Follow a score directly to its browser checkpoint without linking postponed models."""
+    from residual_lab.context import ROOT, read
+    from residual_lab.reports import PAGES, results_table
+
+    data = read(ROOT / "docs/study.json")
+    available = {r["id"] for r in read(ROOT / "docs/inference/catalogue.json")["models"]}
+    table = results_table(data, all_rows=True)
+    for row in data["runs"]:
+        name = row["id"]
+        link = f"[{name}]({PAGES}chat.html?run={name})"
+        assert (link in table) == (name in available)
+    assert table.count("chat.html?run=") == len(available)
