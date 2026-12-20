@@ -1,6 +1,6 @@
 # Time and GPU energy
 
-Snapshot 2026-12-20T17:38:09.296+00:00. The [ordered matrix](../README.md#ordered-run-matrix) and [preregistered rules](preregistration.md) fix the work. Neither estimate changes the budget. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
+Snapshot 2026-12-20T17:40:15.447+00:00. The [ordered matrix](../README.md#ordered-run-matrix) and [preregistered rules](preregistration.md) fix the work. Neither estimate changes the budget. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
 
 ### Remaining training by seed
 
