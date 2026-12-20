@@ -81,7 +81,35 @@ function openRun(id){
   button.onclick=()=>{manual=true;byId("choose").value=id;render();byId("monitor").scrollIntoView()};
   return button;
 }
+function showWorkload(){
+  const budget=data.budget;
+  byId("workload").hidden=!budget?.total;
+  if(!budget?.total)return;
+  // The train row can advance faster than the public snapshot and the user may be inspecting a different run.
+  const active=data.runs.find(r=>r.id===live?.run);
+  const newer=active&&live.phase==="training"?Math.max(0,live.step-(active.step||0)):0;
+  const done=budget.updates+newer;
+  byId("overall").textContent=num(100*done/budget.total,2)+"% of all training updates · "+
+    done.toLocaleString("en-US")+" of "+budget.total.toLocaleString("en-US")+" · Time and energy";
+  byId("hours").replaceChildren(...Object.entries(budget.seed_hours).map(([seed,hours])=>{
+    const jobs=data.runs.filter(r=>String(r.seed)===seed);
+    const trained=jobs.filter(r=>["trained","evaluated"].includes(r.stage)).length;
+    const card=node("div");
+    card.append(node("b","Seed "+seed),node("span",trained+" / "+jobs.length+" trained"),
+      node("strong",num(hours,2)+" h left"));
+    return card;
+  }));
+  byId("estimates").textContent="Training left at the published snapshot · "+num(budget.remaining,1)+
+    " h using observed rates with assumptions for unseen models, or "+num(budget.pilot_fallback,1)+
+    " h using pilot times where there is no completed match. Allow another "+num(budget.evaluation,1)+
+    " h for held-out evaluations. These estimates exclude review and publication.";
+  byId("powerUse").textContent="Cloud rental $0. "+(budget.kwh==null?"GPU energy unavailable.":
+    "About "+num(budget.kwh,3)+" kWh for GPU activity during optimizer updates across "+budget.observed+
+    " completed runs. The estimate includes other activity on this GPU and excludes the rest of the computer.");
+  byId("compute").href=data.repo+"/blob/main/reports/compute.md";
+}
 function showActivity(local,current,step){
+  showWorkload();
   const total=local?.total||data.updates;
   byId("follow").hidden=!live||!manual;
   byId("coverage").hidden=!total||step==null;
@@ -152,8 +180,9 @@ function render(){
   byId("phase").textContent=[current.id,label[current.family],label[current.residual],"seed "+current.seed,stage,local?.progress,
     step!=null?"update "+step+" / "+(local?.total||data.updates||"—"):""].filter(Boolean).join("  ·  ");
   byId("resources").replaceChildren();
-  for(const [k,v,unit] of [["GPU",sensor?.gpu_pct??current.gpu," %"],["VRAM",sensor?.allocated_gib??current.vram," GiB peak"],
-    ["CPU",sensor?.cpu_cores??current.cpu," cores"],["RAM",sensor?.ram_gib??current.ram," GiB"],["Rate",local?.latest?.source_tps??current.tps," tok/s"],
+  for(const [k,v,unit] of [["GPU",sensor?.gpu_pct??current.gpu," %"],["Tensor VRAM",sensor?.allocated_gib??current.vram," GiB peak"],
+    ["Device VRAM",sensor?.device_gib??current.device,sensor?" GiB":" GiB peak"],["GPU power",sensor?.power_w??current.power," W"],
+    ["CPU",sensor?.cpu_cores??current.cpu," cores"],["Process RAM",sensor?.ram_gib??current.ram,sensor?" GiB":" GiB peak"],["Rate",local?.latest?.source_tps??current.tps," tok/s"],
     ["Val. loss",latest?.nll," nats"],["Val. accuracy",latest?.accuracy!=null?latest.accuracy*100:null," %"]]){
     if(v!=null)byId("resources").append(node("span",k+" "+num(v,k==="Rate"?0:k==="Val. loss"?4:2)+unit));
   }

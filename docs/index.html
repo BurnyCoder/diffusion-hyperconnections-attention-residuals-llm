@@ -41,6 +41,11 @@
 <section class="band" id="monitor"><div class="split"><div><div class="eyebrow">02 &nbsp; / &nbsp; Checkpoints</div><h2>Training record</h2></div>
 <div class="selectors"><label>Run <select id="choose"></select></label><label>Metric <select id="metric"><option value="nll">Validation loss</option><option value="accuracy">Token accuracy</option><option value="speed">Recent tokens / s</option><option value="objective">Recent train loss</option></select></label></div></div>
 <div class="split"><p id="phase" role="status"></p><button id="follow" hidden>Follow active run</button></div>
+<details id="workload" hidden>
+<summary id="overall">Study progress</summary>
+<div id="hours"></div><p class="note" id="estimates"></p><p class="note" id="powerUse"></p>
+<a id="compute" href="#">Read the time and energy calculations ↗</a>
+</details>
 <div id="coverage" hidden><progress id="steps" aria-label="Fraction of scheduled training completed"></progress><span id="schedule"></span></div>
 <div id="resources"></div><div id="plot" role="img"></div>
 <div class="split"><p class="note" id="axisnote"></p><span id="clock" class="note"></span></div>
