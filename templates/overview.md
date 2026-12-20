@@ -1,6 +1,6 @@
 # How should diffusion language models reuse earlier layers?
 
-When a model fills gaps in a story, it must keep the words it can see and use them to guess the words that are missing. We test two ways of carrying that information through a Transformer. One keeps four running representations. The other lets each layer look back at earlier layers. We also try their direct combination and a different method called Multi-Stream Attention Residuals (MSAR).
+When a model fills gaps in a story, it must keep the words it can see and use them to guess the words that are missing. We test two ways of carrying that information through a Transformer. Manifold-constrained hyper-connections (mHC) keep four running representations. Block Attention Residuals (AttnRes) let each layer look back at earlier layers. We call their direct combination the **hybrid**. We also try a different method called Multi-Stream Attention Residuals (MSAR).
 
 We train small models on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
 
@@ -52,6 +52,8 @@ The [interactive figure](https://burnycoder.github.io/hyperconnections-attention
 The [compute report](reports/compute.md) gives remaining training time by seed, a separate evaluation allowance and a GPU energy estimate from the recorded power samples. Open **Time and energy** in the [training monitor](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#monitor) to compare timing assumptions.
 
 The [first block hybrid](reports/reviews/15-T09.md) had lower validation loss than the full masked hybrid and took about twice as long to train. Removing either read also hurt prediction in this model. Comparing the two hybrids changes the training objective. To estimate what adding the residual methods did, compare each hybrid with its own standard baseline.
+
+The [first block MSAR comparison](reports/reviews/16-T43.md) shows a tradeoff. The hybrid predicted the reference continuations better, while MSAR trained faster and used less GPU memory. The ordering by loss reversed relative to the first masked comparison. Only the block comparison had a paired interval excluding zero. These observations concern the first seed. The [storage interruption and recovery](reports/amendments.md) also limit timing comparisons.
 
 An architecture may need fewer stories and still take longer to train. We compare losses after the same number of source tokens, following [Wang’s BabyLM study](https://aclanthology.org/2026.babylm-main.68.pdf#page=5). The [timing table](reports/trajectories.md) also shows when each model first matched its baseline’s final validation loss. This exploratory comparison uses scheduled measurements and leaves the training duration unchanged.
 
