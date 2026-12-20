@@ -16,15 +16,15 @@ This is the first validation prompt and the unedited output of the masked hybrid
 
 ## Progress and key results
 
-**2026-12-20 09:53 UTC** · 11 of 45 trained, 34 training runs left. Validation checks on frozen weights finished for 11 models. 0 of 45 held-out evaluations complete. Saved updates cover 182,682 of 737,280 (24.78%).
+**2026-12-20 10:25 UTC** · 12 of 45 trained, 33 training runs left. Validation checks on frozen weights finished for 11 models. 0 of 45 held-out evaluations complete. Saved updates cover 196,608 of 737,280 (26.67%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T38 (autoregression, MSAR, seed 17) has 2,458 saved updates. Next in order is T02 (autoregression, Standard, seed 17).
+**First unfinished training run** · T02 (autoregression, Standard, seed 17). Next in order is T04 (autoregression, AttnRes, seed 17).
 
-**Last completed training** · T08 (autoregression, Direct hybrid, seed 17) reached 1.39433 validation loss and 63.48% token accuracy in 46.6 active minutes. Mean GPU use was 86.7% and mean CPU use was 0.78 cores. Peak tensor allocation was 1.18 GiB and peak process RAM was 2.03 GiB.
+**Last completed training** · T38 (autoregression, MSAR, seed 17) reached 1.38830 validation loss and 63.61% token accuracy in 37.5 active minutes. Mean GPU use was 91.9% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 2.54 GiB.
 
-**Time and cost** · 8.58 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.453 kWh. Estimated training left is 22.6 h using observed rates and 26.1 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
+**Time and cost** · 9.21 active hours across completed runs. Local GPU, $0 cloud rental. Sampled GPU energy during recorded updates was about 0.487 kWh. Estimated training left is 21.9 h using observed rates and 25.2 h using pilot times for unmeasured designs. Allow another 45.0 h for evaluation, plus review and publication.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -33,6 +33,8 @@ This is the first validation prompt and the unedited output of the masked hybrid
 **Masked diffusion** · For seed 17, hybrid loss was 0.03589 (+0.02010 to +0.05194) lower than standard residuals, 0.00140 (−0.01235 to +0.01553) lower than mHC alone, 0.01495 (+0.00105 to +0.02910) lower than AttnRes alone and 0.01036 (−0.00592 to +0.02621) higher than MSAR. The joint gain fell short of the sum of the separate gains by 0.01954 (−0.00025 to +0.03903).
 
 **Block diffusion** · For seed 17, hybrid loss was 0.04417 (+0.03026 to +0.05842) lower than standard residuals, 0.00315 (−0.00938 to +0.01551) lower than mHC alone, 0.01487 (+0.00063 to +0.02888) lower than AttnRes alone and 0.01940 (+0.00486 to +0.03402) lower than MSAR. The joint gain fell short of the sum of the separate gains by 0.02615 (+0.00663 to +0.04580).
+
+**Autoregression** · For seed 17, hybrid loss was 0.00603 (−0.00847 to +0.02056) higher than MSAR.
 
 [Progress and hardware](reports/progress.md) · [Model sizes](reports/parameters.md) · [Time assumptions](reports/compute.md) · [Paired validation scores](reports/validation-effects.md) · [All held-out results](reports/endpoints.md)
 
@@ -44,7 +46,7 @@ Each row compares the same validation stories, seed and number of training updat
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 17 | Masked | 2.03888 | 2.00439 | 2.01795 | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
 | 17 | Block | 1.83447 | 1.79345 | 1.80517 | 1.79030 | 1.80970 | +0.04417 | -0.01940 |
-| 17 | AR | — | — | — | 1.39433 | — | — | — |
+| 17 | AR | — | — | — | 1.39433 | 1.38830 | — | +0.00603 |
 
 ## Model sizes
 
@@ -158,7 +160,7 @@ The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percent
 | T11 | 17 | Block | AttnRes | 6,104,448 | 16384 | 1.8052 | 55.5% | — | — | — | — | 50326 | 1.25 |
 | T12 | 17 | Block | mHC | 6,542,664 | 16384 | 1.7935 | 56.2% | — | — | — | — | 36589 | 1.50 |
 | T08 | 17 | AR | Direct hybrid | 6,547,464 | 16384 | 1.3943 | 63.5% | — | — | — | — | 51952 | 1.18 |
-| T38 | 17 | AR | MSAR | 6,298,675 | 2458 | 1.8747 | 55.0% | — | — | — | — | — | — |
+| T38 | 17 | AR | MSAR | 6,298,675 | 16384 | 1.3883 | 63.6% | — | — | — | — | 64038 | 0.72 |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -253,7 +255,7 @@ Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, l
 | 9 | T11 | 17 | Block | AttnRes | 6,104,448 | trained | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.50 | C U | 0.80 |
 | 10 | T12 | 17 | Block | mHC | 6,542,664 | trained | 113.4 | 95 | 208.4 / 3.47 | 16 × 4 | 3.25 | C I | 1.10 |
 | 11 | T08 | 17 | AR | Direct hybrid | 6,547,464 | trained | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 3.00 | U I D | 0.78 |
-| 12 | T38 | 17 | AR | MSAR | 6,298,675 | partial | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | 0.09 |
+| 12 | T38 | 17 | AR | MSAR | 6,298,675 | trained | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | 0.63 |
 | 13 | T02 | 17 | AR | Standard | 6,099,648 | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | — |
 | 14 | T04 | 17 | AR | AttnRes | 6,104,448 | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | — |
 | 15 | T06 | 17 | AR | mHC | 6,542,664 | planned | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — |
