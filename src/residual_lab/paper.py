@@ -10,6 +10,8 @@ from .compute import HARDWARE_COLUMNS, HARDWARE_NOTE, SEED_COLUMNS, hardware_row
 from .context import RESULTS, ROOT, STUDY, read
 from .denoising_art import TRACE, transcript
 from .mechanisms import intervention_figure
+from .paired_animation import decisions
+from .paired_animation import samples as paired_samples
 from .parameters import span
 from .reports import PAGES, REPO, REPORTS, fmt, pct, save
 from .validation_effects import display_rows, signed
@@ -336,6 +338,25 @@ def manuscript(data, validation=None, profiles=None):
         <a href="{PAGES}#denoising">Interactive replay</a> · {link("reports/denoising.md", "Protocol and trace")}</p>
         """,
         )
+    paired = paired_samples()
+    headings, choices = decisions(paired)
+    page(
+        "Appendix A · One-token sampling",
+        f"""
+        <h2>Which blank does each denoiser fill next?</h2>
+        <p>Using the same validation prompt as the four-token example, both models choose
+        one blank per pass. The block model finishes positions 1–16 before the next block opens.
+        No reference token is supplied. {link("reports/amendments.md", "Display protocol")}</p>
+        <div class="tokens">{html_table(headings, choices)}</div>
+        <p class="note">Each row shows the position selected and the token drawn. A leading ␣ denotes a
+        space. Max is the probability of the most likely token at that position. Draw is the probability
+        of the sampled token. The order follows Max, with ties broken by position. T01 is the masked
+        model and T09 the block model. Both used sampling seed {paired["T01"]["seed"]} on CPU in FP32.</p>
+        <p>T01 adds the “s” at position 18 before “voice” at position 17. T09 fills “day” before “all”.
+        These examples illustrate ordering. They cannot establish a quality advantage.
+        <a href="{PAGES}#token-replay">Synchronized animation</a> · {link("reports/token-replay.md", "All intermediate sentences")}</p>
+        """,
+    )
     for (seed, family), group in grouped(data).items():
         if set(group) != set(STYLES):
             continue

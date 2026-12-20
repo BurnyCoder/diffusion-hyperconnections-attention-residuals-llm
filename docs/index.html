@@ -7,7 +7,7 @@
 <script src="examples.js" defer></script><script src="effects.js" defer></script><script src="reads.js" defer></script><script src="study.js" defer></script></head>
 <body>
 <header><nav><a class="brand" href="#top"><span class="mark" aria-hidden="true">⌁</span> Hypercurious Lab</a>
-<div class="links"><a href="#design">Design</a><a href="#combinations">All eight</a><a href="#monitor">Training</a><a href="#stories">Stories</a><a href="#runs">Matrix</a>
+<div class="links"><a href="#design">Design</a><a href="#combinations">All eight</a><a href="#monitor">Training</a><a href="#token-replay">Stories</a><a href="#runs">Matrix</a>
 <a class="external" id="paper" href="https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm/blob/main/reports/paper.pdf">Paper ↗</a></div></nav></header>
 <main id="top">
 <div class="hero"><section><div class="eyebrow"><span class="dot"></span> Language modeling &nbsp; / &nbsp; Research log</div>
@@ -63,6 +63,24 @@
 <div id="example"></div>
 <details id="events" hidden><summary>Recent local activity</summary><pre id="terminal"></pre></details>
 <div id="controls" hidden><h3>Frozen validation controls</h3><div id="comparisons"></div><p class="note">Each value shows changed loss minus intact loss in nats per hidden token. Positive changes indicate worse predictions. The gate swap compares swapped with matched role means on masked reconstruction. The 95% intervals resample paired stories for this checkpoint. They exclude training variation.</p></div></section>
+<section class="band" id="token-replay" aria-labelledby="tokenTitle">
+<div class="split"><div><div class="eyebrow">T01 &nbsp; / &nbsp; T09 &nbsp; · &nbsp; First validation story</div>
+<h2 id="tokenTitle">Two models, one token at a time</h2></div>
+<a href="#denoising">Four tokens per round ↓</a></div>
+<p>Both models read the same story. Masked diffusion can fill any blank. Block diffusion completes the first 16 tokens before it sees the second block. Both choose the most confident blank and draw a token there. Orange marks the latest choice.</p>
+<div class="replay">
+<object id="pair-sequence" data="figures/token-replay.svg" type="image/svg+xml" aria-label="All masked and block diffusion decisions for the same story"><a href="figures/token-replay.svg">Open the paired animation</a></object>
+<div class="transport">
+<div id="pair-playback" hidden>
+<div class="split"><b id="pair-frameName"></b><button type="button" id="pair-playStep">Play</button></div>
+<input id="pair-scrub" type="range" min="0" step="1" value="0" aria-label="Choose a one-token generation step">
+<div class="split"><button type="button" id="pair-backStep">← Previous</button><button type="button" id="pair-nextStep">Next →</button></div>
+<div class="choice"><h3>Masked diffusion</h3><b id="T01-choice"></b><p id="T01-text"></p></div>
+<div class="choice"><h3>Block diffusion</h3><b id="T09-choice"></b><p id="T09-text"></p></div>
+</div>
+<p class="note">Each percentage is the probability of the sampled token at that step. An ellipsis covers one or more missing pieces. These are unedited CPU samples.</p>
+<a id="pair-rawTrace" href="#">Read all 32 decisions ↗</a></div>
+</div></section>
 <section class="band" id="denoising" aria-labelledby="diffusionTitle">
 <div class="split"><div><div class="eyebrow">T01 &nbsp; / &nbsp; First validation story</div>
 <h2 id="diffusionTitle">Watch the model fill the gaps</h2></div>

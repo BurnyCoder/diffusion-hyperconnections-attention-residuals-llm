@@ -4,17 +4,17 @@ When a model fills gaps in a story, it must keep the words it can see and use th
 
 We train models with [**{{SIZES}} parameters each**](#model-sizes) on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
 
+[Progress and results](#progress-and-key-results) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware and energy](#measured-training-time-hardware-and-energy) · [All scheduled runs](#ordered-run-matrix)
+
 ### Watch the model fill the gaps
 
-![T01 starts with a masked ending to a story about Tim and a singing bird. It fills four positions at a time, sometimes skipping over blanks.](docs/figures/denoising.svg)
+Two models read the same story about Tim and a singing bird. Each fills **one token per step**. A token can be a word, part of a word or punctuation. **Masked diffusion** can choose any of the 32 blanks. **Block diffusion** finishes the first 16 before it sees the next 16.
 
-The purple tiles show the original ending for comparison. The model sees only the prompt and 32 blanks. Each round it picks the four positions where it is most confident, then samples a token for each. **Orange** marks the new tokens. **Green** marks earlier choices. A token can be a word, part of a word or punctuation.
+![All 32 generation steps for masked diffusion on the left and block diffusion on the right. In step two, one fills “all” and the other skips a blank to fill “day”.](docs/figures/token-replay.svg)
 
-This is the first validation prompt and the unedited output of the masked hybrid. The model starts with “drum” but soon loses the thread of the story. This illustration uses a different reveal order from the main scoring run.
+**Orange** marks the new choice. **Green** marks earlier choices. A **purple** tile belongs to a future block. Both models open with “drum all day long.” The masked model fills the “s” in “voices” on step 17 and waits until step 32 to add “voice”. Neither model saw the original ending. These are unedited samples from the first validation prompt.
 
-[Pause or step through the animation](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) · [Read each round as text](reports/denoising.md) · [Recorded inputs and output](results/examples/T01-confidence4.json) · [How to reproduce it](docs/guide.md#trace-a-masked-continuation) · [Progress and results](#progress-and-key-results)
-
-[Remaining time by seed](#remaining-training-by-seed) · [Training hardware and energy](#measured-training-time-hardware-and-energy) · [All scheduled runs](#ordered-run-matrix)
+[Pause or choose any step](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#token-replay) · [All choices, probabilities and sentences](reports/token-replay.md) · [Masked trace](results/examples/T01-confidence1.json) · [Block trace](results/examples/T09-confidence1.json) · [Reproduce both samples](docs/guide.md#trace-a-masked-continuation)
 
 <!-- combinations -->
 ## Diffusion LLM + mHC + Attention Residuals
@@ -38,6 +38,16 @@ Compare numbers only within a source and metric. The earlier losses come from di
 
 **What we test.** Does adding both residual methods lower continuation loss more in masked diffusion than in autoregression? We also test whether the joint gain exceeds the sum of the individual gains.
 <!-- /combinations -->
+
+### What if the model fills four blanks at once?
+
+![T01 starts with a masked ending to a story about Tim and a singing bird. It fills four positions at a time, sometimes skipping over blanks.](docs/figures/denoising.svg)
+
+The purple tiles show the original ending for comparison. The model sees only the prompt and 32 blanks. Each round it picks the four positions where it is most confident, then samples a token for each. **Orange** marks the new tokens. **Green** marks earlier choices.
+
+This is the same validation prompt and a separate unedited sample from the masked hybrid. The model starts with “drum” but soon loses the thread of the story. Both illustrations use a different reveal order from the main scoring run.
+
+[Pause or step through the animation](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) · [Read each round as text](reports/denoising.md) · [Recorded inputs and output](results/examples/T01-confidence4.json) · [How to reproduce it](docs/guide.md#trace-a-masked-continuation) · [Progress and results](#progress-and-key-results)
 
 [Evidence and caveats](reports/combinations.md) · [Explore all eight combinations](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#combinations) · [Preregistration](reports/preregistration.md) · [Run matrix](reports/runs.md) · [Progress](reports/progress.md) · [Research plan](reports/plan.md) · [Hub collection](https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2)
 

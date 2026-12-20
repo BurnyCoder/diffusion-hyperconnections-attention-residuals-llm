@@ -34,6 +34,19 @@ If a Hub transfer fails during a cache write, check free space and access to the
 
 ## Trace a masked continuation
 
+To reproduce [all 32 steps for both models](../reports/token-replay.md), use a new file for each model.
+
+```console
+uv run python -m residual_lab.sampling_trace --hub --single T01 --record tmp/masked.json
+uv run python -m residual_lab.sampling_trace --hub --single T09 --record tmp/block.json
+```
+
+These are real samples under the [paired display protocol](../reports/amendments.md#20-december-2026--paired-token-replay). The sampler picks the remaining blank whose most likely token has the largest probability, then draws a token from that position's distribution. The draw may differ from the most likely token. The next call sees that sampled token. In [block diffusion](https://arxiv.org/html/2503.09573v3#S3), each call sees only the active block and cached clean context. The first 16 draws complete one block and allow the next 16 masks to enter. The original continuation stays hidden.
+
+Compare the output IDs, probabilities, sampler inputs and block commits against the released [T01](../results/examples/T01-confidence1.json) and [T09](../results/examples/T09-confidence1.json) records. Timestamps vary. The two CPU examples use the same starting random seed. They do not measure quality across prompts. Run `uv run reslab render` to rebuild [the paired animation](figures/token-replay.svg) and [all intermediate sentences](../reports/token-replay.md) without a model call.
+
+### Four positions per round
+
 The [display protocol](../reports/amendments.md#20-december-2026--illustrative-denoising-example) fixes the prefix, checkpoint and random seed before the demonstration. Run `uv run python -m residual_lab.sampling_trace --hub --record tmp/trace.json` with a fresh output name. Omit `--hub` to use the locally saved model. This uses the [same sampler](../src/residual_lab/score.py) as the experiment. It logs the prompt, each model input, the probabilities used to choose positions, the unedited output and an independent call with recording disabled. Only the prompt is passed to the generator.
 
 The [saved trajectory](../results/examples/T01-confidence4.json) includes the input to each forward pass and the highest token probability at each remaining blank. The four largest such probabilities choose locations. A sampled token need not be the most probable token. The [renderer](../src/residual_lab/denoising_art.py) compares consecutive inputs, checks the chosen positions, then displays the saved tokens unchanged. Run `uv run reslab render` to rebuild the [animated SVG](figures/denoising.svg) without inference. The reference frame is for the reader. The entire ending is masked before generation begins.

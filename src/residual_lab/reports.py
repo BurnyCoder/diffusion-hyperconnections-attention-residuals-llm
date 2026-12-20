@@ -395,6 +395,7 @@ def generate():
     from .exposure import publish_exposure
     from .highlights import markdown_summary
     from .monitoring import capture
+    from .paired_animation import draw_pair
     from .parameters import publish as publish_parameters
     from .probe_check import publish_structure
     from .publication import render
@@ -409,6 +410,7 @@ def generate():
     publish_exposure()
     publish_structure()
     draw()
+    draw_pair()
     figures(data)
     render(data)
     records(data)
