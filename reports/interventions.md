@@ -25,6 +25,7 @@ Loss is in nats per token of a hidden continuation. Accuracy is teacher-forced t
 | [T43](../results/T43/diagnostics.json) | Copy the raw view | 1.80970 | 6.46490 | +4.65520 | +4.56889 to +4.74174 | 11.5% | 256 |
 | [T43](../results/T43/diagnostics.json) | Average the views | 1.80970 | 4.99561 | +3.18591 | +3.10991 to +3.26454 | 15.6% | 256 |
 | [T11](../results/T11/diagnostics.json) | Uniform depth weights | 1.80517 | 6.56941 | +4.76424 | +4.65684 to +4.86898 | 10.3% | 256 |
+| [T12](../results/T12/diagnostics.json) | Identity transport | 1.79345 | 3.12499 | +1.33153 | +1.28669 to +1.37743 | 34.8% | 256 |
 
 ## Visible and masked read gates
 
@@ -50,6 +51,7 @@ An [exploratory numerical audit](amendments.md) followed the first recorded colu
 | [T01](../results/T01/balance.json) | 49,152 | 0.0108 | 0.0625 | 0.155 | 25,248 | 310 | 2.31e-07 | 0.155 | 0.0163 | 0.00377 | 0.00233 |
 | [T07](../results/T07/balance.json) | 49,152 | 0.00292 | 0.0428 | 0.391 | 15,976 | 340 | 2.14e-07 | 0.391 | 0.0163 | 0.00353 | 0.00382 |
 | [T09](../results/T09/balance.json) | 98,304 | 0.00153 | 0.036 | 0.0918 | 29,760 | 0 | 1.99e-07 | 0.0918 | 0.0133 | 0.00266 | 0.0012 |
+| [T12](../results/T12/balance.json) | 98,304 | 0.00796 | 0.175 | 0.502 | 46,611 | 8,505 | 3.85e-07 | 0.502 | 0.0181 | 0.00385 | 0.0119 |
 
 ## Residual routing by sublayer
 
@@ -131,5 +133,29 @@ The first fixed instrumented batch supplies the largest row and column deviation
 | [T09](../results/T09/diagnostics.json) | 23 | 1.19e-07 | 3.00e-02 | 0.08828 | 17.6023 | 7.9002 | 0.3974 |
 | [T09](../results/T09/diagnostics.json) | 24 | 1.19e-07 | 1.19e-07 | 0.09328 | 14.7206 | 4.8507 | 0.6551 |
 | [T09](../results/T09/diagnostics.json) | Head | — | — | — | 11.2082 | 4.7265 | 0.6828 |
+| [T12](../results/T12/diagnostics.json) | 1 | 1.19e-07 | 1.19e-07 | 0.00000 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 2 | 1.79e-07 | 4.99e-01 | 0.05359 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 3 | 1.19e-07 | 1.04e-01 | 0.09580 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 4 | 1.79e-07 | 3.74e-02 | 0.09420 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 5 | 1.79e-07 | 5.00e-01 | 0.09402 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 6 | 1.79e-07 | 1.01e-01 | 0.08966 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 7 | 1.79e-07 | 5.02e-01 | 0.08020 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 8 | 1.19e-07 | 2.39e-02 | 0.07024 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 9 | 1.79e-07 | 6.70e-02 | 0.06279 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 10 | 1.19e-07 | 3.57e-02 | 0.06295 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 11 | 1.19e-07 | 3.85e-02 | 0.06699 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 12 | 1.19e-07 | 7.90e-05 | 0.06855 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 13 | 1.19e-07 | 4.76e-02 | 0.07237 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 14 | 1.19e-07 | 2.07e-02 | 0.07263 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 15 | 1.19e-07 | 3.50e-02 | 0.09678 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 16 | 1.79e-07 | 5.30e-02 | 0.09353 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 17 | 1.79e-07 | 1.64e-02 | 0.10964 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 18 | 1.19e-07 | 5.68e-03 | 0.09354 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 19 | 1.19e-07 | 4.40e-02 | 0.13909 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 20 | 1.79e-07 | 5.97e-02 | 0.13642 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 21 | 1.19e-07 | 4.52e-02 | 0.14798 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 22 | 1.79e-07 | 3.12e-02 | 0.15824 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 23 | 1.19e-07 | 7.15e-07 | 0.12332 | — | — | — |
+| [T12](../results/T12/diagnostics.json) | 24 | 1.19e-07 | 1.19e-07 | 0.06148 | — | — | — |
 
 [All validation examples](validation.md) · [Results and controls by model](experiments/experiments.md)
