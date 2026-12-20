@@ -6,13 +6,13 @@
 <text x="330" y="34" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">Source tokens per second</text>
 <text x="740" y="34" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">Peak tensor memory · GiB</text>
 <text x="330" y="61" text-anchor="start" fill="#172e35" font-size="13" font-weight="500">0</text>
-<text x="622" y="61" text-anchor="end" fill="#172e35" font-size="13" font-weight="500">54,722</text>
+<text x="622" y="61" text-anchor="end" fill="#172e35" font-size="13" font-weight="500">54,691</text>
 <text x="740" y="61" text-anchor="start" fill="#172e35" font-size="13" font-weight="500">0</text>
 <text x="984" y="61" text-anchor="end" fill="#172e35" font-size="13" font-weight="500">1.18</text>
 <text x="22" y="91" text-anchor="start" fill="#b94d2c" font-size="16" font-weight="600">T13  ·  29  ·  Masked  ·  Direct hybrid</text>
 <rect x="330" y="78" rx="3" width="292" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
 <rect x="330" y="78" rx="3" width="292.0" height="16" fill="#b94d2c" stroke="none" stroke-width="1.5"/>
-<text x="636" y="91" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">54,722</text>
+<text x="636" y="91" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">54,691</text>
 <rect x="740" y="78" rx="3" width="244" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
 <rect x="740" y="78" rx="3" width="244.0" height="16" fill="#b94d2c" stroke="none" stroke-width="1.5"/>
 <text x="998" y="91" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">1.18</text>
