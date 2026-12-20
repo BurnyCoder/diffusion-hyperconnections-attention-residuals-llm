@@ -155,6 +155,8 @@ def manuscript(data, validation=None, profiles=None):
             if label == "How to read validation":
                 section = comparisons
             target = tested if label.startswith("Test · ") else section
+            if label == "What we see on validation":
+                target = comparisons
             target.append(f"<p><b>{escape(label.removeprefix('Test · '))}</b> · {escape(statement)}</p>")
         page(
             "Research progress · training and evaluation",
@@ -338,8 +340,8 @@ def manuscript(data, validation=None, profiles=None):
             {link("reports/amendments.md", "Restart history")}</p>""",
         )
     if info := data.get("inference"):
-        for start in range(0, len(info["rows"]), 14):
-            part = info["rows"][start : start + 14]
+        for start in range(0, len(info["rows"]), 13):
+            part = info["rows"][start : start + 13]
             page(
                 "Appendix A · Evaluation hardware",
                 f"""<h2>Held-out evaluation and generation</h2>
