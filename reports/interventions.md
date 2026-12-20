@@ -44,6 +44,10 @@ Loss is in nats per token of a hidden continuation. Accuracy is teacher-forced t
 | [T39](../results/T39/diagnostics.json) | Average the views | 2.04016 | 5.72727 | +3.68711 | +3.61469 to +3.75977 | 13.5% | 256 |
 | [T17](../results/T17/diagnostics.json) | Uniform depth weights | 2.02212 | 6.52423 | +4.50211 | +4.40809 to +4.59475 | 7.7% | 256 |
 | [T19](../results/T19/diagnostics.json) | Identity transport | 2.00800 | 3.07256 | +1.06456 | +1.01922 to +1.11135 | 35.8% | 256 |
+| [T21](../results/T21/diagnostics.json) | Remove stream read | 1.81678 | 5.50899 | +3.69222 | +3.59904 to +3.78692 | 12.7% | 256 |
+| [T21](../results/T21/diagnostics.json) | Remove depth read | 1.81678 | 3.33165 | +1.51487 | +1.47006 to +1.55971 | 33.7% | 256 |
+| [T21](../results/T21/diagnostics.json) | Uniform depth weights | 1.81678 | 4.45158 | +2.63480 | +2.56622 to +2.70542 | 16.9% | 256 |
+| [T21](../results/T21/diagnostics.json) | Identity transport | 1.81678 | 1.87360 | +0.05682 | +0.04811 to +0.06584 | 54.6% | 256 |
 
 ## Visible and masked read gates
 
@@ -82,6 +86,7 @@ An [exploratory numerical audit](amendments.md) followed the first recorded colu
 | [T06](../results/T06/balance.json) | 49,152 | 0.00469 | 0.0437 | 0.5 | 19,328 | 557 | 2.83e-07 | 0.5 | 0.017 | 0.00373 | 0.00508 |
 | [T13](../results/T13/balance.json) | 49,152 | 0.00531 | 0.0441 | 0.0809 | 20,910 | 0 | 2.04e-07 | 0.0809 | 0.0131 | 0.00286 | 0.00209 |
 | [T19](../results/T19/balance.json) | 49,152 | 0.00964 | 0.0596 | 0.184 | 24,301 | 503 | 2.02e-07 | 0.184 | 0.015 | 0.00295 | 0.00444 |
+| [T21](../results/T21/balance.json) | 98,304 | 0.00218 | 0.0644 | 0.402 | 33,674 | 1,625 | 3.03e-07 | 0.402 | 0.0166 | 0.0038 | 0.000578 |
 
 ## Residual routing by sublayer
 
@@ -285,5 +290,30 @@ The first fixed instrumented batch supplies the largest row and column deviation
 | [T19](../results/T19/diagnostics.json) | 22 | 1.19e-07 | 4.15e-02 | 0.17876 | — | — | — |
 | [T19](../results/T19/diagnostics.json) | 23 | 1.19e-07 | 1.19e-07 | 0.13131 | — | — | — |
 | [T19](../results/T19/diagnostics.json) | 24 | 1.19e-07 | 1.19e-07 | 0.09995 | — | — | — |
+| [T21](../results/T21/diagnostics.json) | 1 | 1.19e-07 | 1.19e-07 | 0.00000 | 0.9299 | 0.9252 | 1.0000 |
+| [T21](../results/T21/diagnostics.json) | 2 | 1.19e-07 | 6.02e-02 | 0.02171 | 1.6275 | 1.1472 | 0.5731 |
+| [T21](../results/T21/diagnostics.json) | 3 | 1.19e-07 | 5.07e-06 | 0.03674 | 0.8028 | 0.9208 | 0.6962 |
+| [T21](../results/T21/diagnostics.json) | 4 | 1.19e-07 | 2.08e-02 | 0.05383 | 1.2335 | 1.9356 | 0.7082 |
+| [T21](../results/T21/diagnostics.json) | 5 | 1.19e-07 | 2.62e-02 | 0.05352 | 1.1534 | 0.9725 | 0.5858 |
+| [T21](../results/T21/diagnostics.json) | 6 | 1.19e-07 | 2.04e-02 | 0.04113 | 1.7917 | 1.3322 | 0.4428 |
+| [T21](../results/T21/diagnostics.json) | 7 | 1.19e-07 | 2.91e-02 | 0.04063 | 1.3300 | 0.9236 | 0.5260 |
+| [T21](../results/T21/diagnostics.json) | 8 | 1.79e-07 | 6.81e-02 | 0.04554 | 1.8110 | 2.0482 | 0.5268 |
+| [T21](../results/T21/diagnostics.json) | 9 | 1.79e-07 | 8.01e-02 | 0.04277 | 1.4604 | 0.9302 | 0.5152 |
+| [T21](../results/T21/diagnostics.json) | 10 | 1.19e-07 | 2.41e-02 | 0.05008 | 2.8589 | 1.9898 | 0.6669 |
+| [T21](../results/T21/diagnostics.json) | 11 | 1.79e-07 | 2.69e-01 | 0.08885 | 1.9462 | 0.9897 | 0.5025 |
+| [T21](../results/T21/diagnostics.json) | 12 | 1.79e-07 | 7.32e-03 | 0.10463 | 3.0698 | 2.4752 | 0.8045 |
+| [T21](../results/T21/diagnostics.json) | 13 | 1.79e-07 | 3.81e-02 | 0.11518 | 3.9548 | 1.4621 | 0.7065 |
+| [T21](../results/T21/diagnostics.json) | 14 | 1.19e-07 | 3.49e-02 | 0.09634 | 6.3633 | 2.4976 | 0.5277 |
+| [T21](../results/T21/diagnostics.json) | 15 | 1.79e-07 | 4.88e-02 | 0.14531 | 5.7742 | 2.1555 | 0.8158 |
+| [T21](../results/T21/diagnostics.json) | 16 | 1.79e-07 | 3.25e-02 | 0.12546 | 8.6827 | 4.4627 | 0.6776 |
+| [T21](../results/T21/diagnostics.json) | 17 | 1.19e-07 | 2.60e-02 | 0.15349 | 6.5426 | 3.0197 | 0.8336 |
+| [T21](../results/T21/diagnostics.json) | 18 | 1.19e-07 | 4.16e-02 | 0.13438 | 10.0845 | 2.6234 | 0.5973 |
+| [T21](../results/T21/diagnostics.json) | 19 | 1.79e-07 | 4.02e-01 | 0.15333 | 6.8794 | 2.3942 | 0.5381 |
+| [T21](../results/T21/diagnostics.json) | 20 | 1.19e-07 | 7.19e-02 | 0.20923 | 11.5139 | 3.6386 | 0.8633 |
+| [T21](../results/T21/diagnostics.json) | 21 | 1.79e-07 | 7.09e-02 | 0.20230 | 7.1536 | 2.6493 | 0.6104 |
+| [T21](../results/T21/diagnostics.json) | 22 | 1.79e-07 | 8.19e-02 | 0.19434 | 9.3195 | 2.9100 | 0.7763 |
+| [T21](../results/T21/diagnostics.json) | 23 | 1.79e-07 | 2.02e-02 | 0.17722 | 12.4985 | 4.1542 | 0.5671 |
+| [T21](../results/T21/diagnostics.json) | 24 | 1.19e-07 | 1.19e-07 | 0.14536 | 10.5823 | 3.6408 | 0.8200 |
+| [T21](../results/T21/diagnostics.json) | Head | — | — | — | 10.9924 | 3.6302 | 0.7754 |
 
 [All validation examples](validation.md) · [Results and controls by model](experiments/experiments.md)
