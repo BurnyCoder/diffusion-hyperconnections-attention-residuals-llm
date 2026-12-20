@@ -72,6 +72,7 @@ def execute(stage, external):
     import torch
 
     from .analysis import aggregate
+    from .balance import inspect_balance
     from .diagnose import diagnose
     from .engine import free
     from .evaluate import SEAL, evaluate, seal
@@ -113,8 +114,16 @@ def execute(stage, external):
             elif not (folder / "integrity.json").exists():
                 # First run started before this independent archive check was added.
                 audit(row, publish=True)
-            if not (folder / "diagnostics.json").exists() and stage in ("diagnose", "queue"):
-                diagnose(row)
+            needs_diagnostic = not (folder / "diagnostics.json").exists()
+            check_transport = (
+                row["residual"] in ("hybrid", "mhc") and not (folder / "balance.json").exists()
+            )
+            if (needs_diagnostic or check_transport) and stage in ("diagnose", "queue"):
+                if needs_diagnostic:
+                    diagnose(row)
+                    free()
+                if check_transport:
+                    inspect_balance(row)
                 free()
                 milestone(f"Report {name} validation controls and frozen checkpoint checks", external)
                 if stage == "diagnose":

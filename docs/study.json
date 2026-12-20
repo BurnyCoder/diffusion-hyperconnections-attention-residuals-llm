@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T01:12:39.144+00:00",
+  "utc": "2026-12-20T01:16:28.523+00:00",
   "runs": [
     {
       "order": "1",
@@ -2283,17 +2283,18 @@
     }
   },
   "tests": {
-    "utc": "2026-12-20T00:14:27.187+00:00",
-    "commit": "4b7e36952595e90d412a8651947fbcd5f3c9ee33",
+    "utc": "2026-12-20T01:15:25.175+00:00",
+    "commit": "5afd7d4cfde0f826633aa260f6a6910201f63048",
     "source": {
       "engine": "e7f886e4a9179f9448586e3cfc1e2c78e492ddee219ee1b26dfb50f16f37179a",
-      "model": "f5a5c2d563739d9dcc9bf8aae3779bb18f29185a553cda820d12eb05c6553de1",
+      "model": "90b111cefe79f407050206002442d548eb144051fdac810e768fb41177b0de8d",
       "objective": "b2f1b7187bffb415b3cea9e06392aba40de432ce5776f2deb7aab9097aef336a",
-      "residuals": "20e92caeaeb18ee21cca217ef4428822cbda49908d01b65f4dc89409ddbc3efc",
+      "residuals": "79eb3aae2395515453a03e632c4e8075147441150418d062941db2ea9d1850e9",
       "kernels": "2a94f11ffdf0525ebe4d354badb010bfdcdca035668d32ae0d71ac9270421446",
+      "msar_gpu": "8ec8d73370c4519e2800c3697cbf70d63b7414e2e48b29d9b631f6365ade5624",
       "train": "aa45780b813356688d6294bc9083d4aa92cca8599ab694f740c0d85b72d2fc6a",
       "score": "15987bb7de00e34129fefbb2b99deceeb78e71ed83eb7920b467d7f34611df5e",
-      "state": "20ccd15c5d772e3a7c19c6efc2616846fcc2db5e98d51f158aa68252974fa929",
+      "state": "a9d5d5070947b77e95b2f093881877bd8257c6b478cb50099d3968459bf8ebf5",
       "config/study.json": "46cbf16dbc8f8c6cee902f75523635de6eeab27eb6348685138eebaad2866fbc",
       "config/runs.csv": "eb42d782a3416b671157845828c6a16955baea12cc0f565318816967643dd88b",
       "uv.lock": "16cbceab3252533a7149b0c170d23db9e0c661ee0b1e4421fc0a445b22312592"
@@ -2302,7 +2303,7 @@
     "tests": [
       {
         "name": "tests.test_acceleration.test_sinkhorn_gpu_gradients[13]",
-        "seconds": 5.4,
+        "seconds": 3.533,
         "outcome": "passed"
       },
       {
@@ -2312,57 +2313,107 @@
       },
       {
         "name": "tests.test_acceleration.test_hybrid_accelerated_forward_backward",
-        "seconds": 0.782,
+        "seconds": 0.772,
         "outcome": "passed"
       },
       {
-        "name": "tests.test_acceleration.test_scoring_replay[ar]",
-        "seconds": 19.089,
+        "name": "tests.test_acceleration.test_scoring_replay[hybrid-ar]",
+        "seconds": 1.812,
         "outcome": "passed"
       },
       {
-        "name": "tests.test_acceleration.test_scoring_replay[masked]",
-        "seconds": 2.325,
+        "name": "tests.test_acceleration.test_scoring_replay[hybrid-masked]",
+        "seconds": 2.16,
         "outcome": "passed"
       },
       {
-        "name": "tests.test_acceleration.test_scoring_replay[block]",
-        "seconds": 2.581,
+        "name": "tests.test_acceleration.test_scoring_replay[hybrid-block]",
+        "seconds": 2.479,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_acceleration.test_scoring_replay[msar-ar]",
+        "seconds": 7.508,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_acceleration.test_scoring_replay[msar-masked]",
+        "seconds": 1.453,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_acceleration.test_scoring_replay[msar-block]",
+        "seconds": 5.302,
         "outcome": "passed"
       },
       {
         "name": "tests.test_analysis.test_conditional_document_resampling",
-        "seconds": 0.029,
+        "seconds": 0.03,
         "outcome": "passed"
       },
       {
         "name": "tests.test_analysis.test_three_way_is_separate",
-        "seconds": 0.102,
+        "seconds": 0.09,
         "outcome": "passed"
       },
       {
         "name": "tests.test_analysis.test_reversal_and_no_absolute_improvement",
-        "seconds": 0.008,
+        "seconds": 0.009,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_combinations.test_all_eight_cells_are_matched",
+        "seconds": 0.002,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_combinations.test_pair_table_limitations",
+        "seconds": 0.001,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_combinations.test_linked_sources_and_runs_in_all_formats",
+        "seconds": 0.034,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_comparisons.test_completion_required_at_identical_seed",
+        "seconds": 0.001,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_comparisons.test_examples_share_a_reference_and_preserve_markdown",
+        "seconds": 0.002,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_comparisons.test_reject_mixed_prefixes",
+        "seconds": 0.002,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_comparisons.test_curve_files_refresh_independently",
+        "seconds": 0.022,
         "outcome": "passed"
       },
       {
         "name": "tests.test_data.test_cross_split_screen",
-        "seconds": 0.989,
+        "seconds": 1.047,
         "outcome": "passed"
       },
       {
         "name": "tests.test_data.test_whole_pass_before_repeating",
-        "seconds": 0.003,
+        "seconds": 0.002,
         "outcome": "passed"
       },
       {
         "name": "tests.test_data.test_training_only_bpe_and_crops",
-        "seconds": 0.068,
+        "seconds": 0.073,
         "outcome": "passed"
       },
       {
         "name": "tests.test_data.test_balanced_paired_reasons",
-        "seconds": 0.753,
+        "seconds": 0.885,
         "outcome": "passed"
       },
       {
@@ -2372,12 +2423,67 @@
       },
       {
         "name": "tests.test_diagnostics.test_instrumentation_and_ablations",
-        "seconds": 0.078,
+        "seconds": 0.083,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_endpoints.test_require_matching_final_weights_and_all_policies",
+        "seconds": 0.002,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_endpoints.test_report_preserves_null_controls_and_paired_uncertainty",
+        "seconds": 0.001,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_integrity.test_recover_metrics",
+        "seconds": 0.003,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_integrity.test_paired_control_replay",
+        "seconds": 0.082,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_integrity.test_reconstruction_audit",
+        "seconds": 0.282,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_integrity.test_archive_replay",
+        "seconds": 0.037,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_integrity.test_archived_control_pairing",
+        "seconds": 0.022,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_integrity.test_missing_or_unpaired_predictions",
+        "seconds": 0.028,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_integrity.test_mask_counts_and_updates[masked]",
+        "seconds": 0.003,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_integrity.test_mask_counts_and_updates[ar]",
+        "seconds": 0.001,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_integrity.test_mask_counts_and_updates[block]",
+        "seconds": 0.004,
         "outcome": "passed"
       },
       {
         "name": "tests.test_model.test_counts_pairing_and_head",
-        "seconds": 1.068,
+        "seconds": 1.047,
         "outcome": "passed"
       },
       {
@@ -2387,102 +2493,227 @@
       },
       {
         "name": "tests.test_model.test_sinkhorn_order_and_mass",
-        "seconds": 0.004,
+        "seconds": 0.005,
         "outcome": "passed"
       },
       {
         "name": "tests.test_model.test_taps_match_lag_sums_and_visible_gradients",
-        "seconds": 0.067,
+        "seconds": 0.077,
         "outcome": "passed"
       },
       {
         "name": "tests.test_model.test_msar_parity_with_explicit_equations",
-        "seconds": 0.036,
+        "seconds": 0.038,
         "outcome": "passed"
       },
       {
         "name": "tests.test_model.test_depth_history",
-        "seconds": 0.091,
+        "seconds": 0.074,
         "outcome": "passed"
       },
       {
         "name": "tests.test_model.test_block_logits_and_gradients[standard]",
-        "seconds": 0.079,
+        "seconds": 0.072,
         "outcome": "passed"
       },
       {
         "name": "tests.test_model.test_block_logits_and_gradients[attnres]",
-        "seconds": 0.093,
+        "seconds": 0.105,
         "outcome": "passed"
       },
       {
         "name": "tests.test_model.test_block_logits_and_gradients[mhc]",
-        "seconds": 0.293,
+        "seconds": 0.248,
         "outcome": "passed"
       },
       {
         "name": "tests.test_model.test_block_logits_and_gradients[hybrid]",
-        "seconds": 0.35,
+        "seconds": 0.307,
         "outcome": "passed"
       },
       {
         "name": "tests.test_model.test_block_logits_and_gradients[msar]",
-        "seconds": 0.289,
+        "seconds": 0.244,
         "outcome": "passed"
       },
       {
         "name": "tests.test_model.test_visibility_and_caches[standard]",
-        "seconds": 0.112,
+        "seconds": 0.099,
         "outcome": "passed"
       },
       {
         "name": "tests.test_model.test_visibility_and_caches[attnres]",
-        "seconds": 0.151,
+        "seconds": 0.123,
         "outcome": "passed"
       },
       {
         "name": "tests.test_model.test_visibility_and_caches[mhc]",
-        "seconds": 0.341,
+        "seconds": 0.28,
         "outcome": "passed"
       },
       {
         "name": "tests.test_model.test_visibility_and_caches[hybrid]",
-        "seconds": 0.386,
+        "seconds": 0.31,
         "outcome": "passed"
       },
       {
         "name": "tests.test_model.test_visibility_and_caches[msar]",
-        "seconds": 0.417,
+        "seconds": 0.364,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_four_view_depth[2]",
+        "seconds": 1.037,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_four_view_depth[3]",
+        "seconds": 1.128,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_four_view_depth[4]",
+        "seconds": 1.354,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_four_view_depth[5]",
+        "seconds": 1.694,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_four_view_depth[6]",
+        "seconds": 1.706,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_four_view_depth[7]",
+        "seconds": 1.815,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_taps[masked-128]",
+        "seconds": 5.851,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_taps[ar-39]",
+        "seconds": 6.101,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_taps[block-256]",
+        "seconds": 7.618,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_taps[prefix-16]",
+        "seconds": 5.801,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_nonzero_forbidden_edges",
+        "seconds": 0.007,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_inference_history",
+        "seconds": 1.528,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_msar_optimized_model[masked-128]",
+        "seconds": 6.304,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_msar_optimized_model[ar-128]",
+        "seconds": 0.142,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_msar_optimized_model[block-256]",
+        "seconds": 8.223,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_msar_accelerated_cache[ar]",
+        "seconds": 2.005,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_msar_fast.test_msar_accelerated_cache[block]",
+        "seconds": 0.114,
         "outcome": "passed"
       },
       {
         "name": "tests.test_objective.test_corrupt[ar-128]",
-        "seconds": 0.443,
+        "seconds": 0.449,
         "outcome": "passed"
       },
       {
         "name": "tests.test_objective.test_corrupt[masked-128]",
-        "seconds": 0.404,
+        "seconds": 0.38,
         "outcome": "passed"
       },
       {
         "name": "tests.test_objective.test_corrupt[block-16]",
-        "seconds": 0.415,
+        "seconds": 0.419,
         "outcome": "passed"
       },
       {
         "name": "tests.test_objective.test_tiers_and_optimizer_groups",
-        "seconds": 1.983,
+        "seconds": 1.793,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_observer.test_event_labels_and_throttling",
+        "seconds": 0.06,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_observer.test_reasoning_observation_does_not_choose_ties",
+        "seconds": 0.031,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_probe_check.test_pointer_chain_is_semantic",
+        "seconds": 0.001,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_probe_check.test_wrong_answer_key_and_absent_evidence",
+        "seconds": 2.112,
         "outcome": "passed"
       },
       {
         "name": "tests.test_reports.test_reporting_order",
-        "seconds": 0.021,
+        "seconds": 0.026,
         "outcome": "passed"
       },
       {
         "name": "tests.test_reports.test_matrix_and_manifest",
-        "seconds": 0.004,
+        "seconds": 0.005,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_reports.test_snapshot_links_and_figure_claim",
+        "seconds": 0.878,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_reports.test_resource_projection_never_extrapolates_partial_controls",
+        "seconds": 0.002,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_reproduce.test_reject_unverified_weight_files",
+        "seconds": 0.021,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_reproduce.test_user_prefix",
+        "seconds": 0.001,
         "outcome": "passed"
       },
       {
@@ -2492,12 +2723,17 @@
       },
       {
         "name": "tests.test_runner.test_resume_and_integrity",
-        "seconds": 3.151,
+        "seconds": 3.04,
         "outcome": "passed"
       },
       {
-        "name": "tests.test_runner.test_graph_replay",
-        "seconds": 1.009,
+        "name": "tests.test_runner.test_graph_replay[hybrid]",
+        "seconds": 0.878,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_runner.test_graph_replay[msar]",
+        "seconds": 0.338,
         "outcome": "passed"
       },
       {
@@ -2507,43 +2743,53 @@
       },
       {
         "name": "tests.test_score.test_normalized_policy[left]",
-        "seconds": 0.041,
+        "seconds": 0.033,
         "outcome": "passed"
       },
       {
         "name": "tests.test_score.test_normalized_policy[confidence1]",
-        "seconds": 0.044,
+        "seconds": 0.034,
         "outcome": "passed"
       },
       {
         "name": "tests.test_score.test_normalized_policy[confidence4]",
-        "seconds": 0.021,
+        "seconds": 0.016,
         "outcome": "passed"
       },
       {
         "name": "tests.test_score.test_policy_reference[ar]",
-        "seconds": 0.145,
+        "seconds": 0.135,
         "outcome": "passed"
       },
       {
         "name": "tests.test_score.test_policy_reference[masked]",
-        "seconds": 0.223,
+        "seconds": 0.252,
         "outcome": "passed"
       },
       {
         "name": "tests.test_score.test_policy_reference[block]",
-        "seconds": 0.292,
+        "seconds": 0.295,
         "outcome": "passed"
       },
       {
         "name": "tests.test_score.test_partial_batch_panel",
-        "seconds": 0.007,
+        "seconds": 0.008,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_snapshot.test_transient_reader",
+        "seconds": 0.057,
+        "outcome": "passed"
+      },
+      {
+        "name": "tests.test_snapshot.test_permanent_failure_only_skips_monitor",
+        "seconds": 0.009,
         "outcome": "passed"
       }
     ],
-    "seconds": 56.958580299999085,
+    "seconds": 104.53142730000036,
     "exit_code": 0,
-    "passed": 48,
+    "passed": 97,
     "failed": 0,
     "skipped": 0
   }

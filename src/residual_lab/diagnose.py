@@ -58,15 +58,21 @@ def paired_change(left, right):
     return dict(mean=float(delta.mean()), ci=interval(delta), per_document=delta.tolist())
 
 
-@torch.no_grad()
-def routing(net, family, validation, swap):
-    """Check that instrumentation leaves logits invariant before reporting mechanism statistics."""
-    clean = validation[:192]
+def routing_inputs(family, clean):
+    """Keep the original row order and fixed corruption for the numerical replay."""
     inputs = masked_roles(clean)
     if family == "ar":
         inputs = torch.nn.functional.pad(clean[:, :-1], (1, 0), value=4094)
     if family == "block":
         inputs = torch.cat([inputs, clean], 1)
+    return inputs
+
+
+@torch.no_grad()
+def routing(net, family, validation, swap):
+    """Check that instrumentation leaves logits invariant before reporting mechanism statistics."""
+    clean = validation[:192]
+    inputs = routing_inputs(family, clean)
     trace = {}
     observed = net(inputs[:16], family, trace=trace)
     original = net(inputs[:16], family)

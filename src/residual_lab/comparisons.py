@@ -153,6 +153,7 @@ def diagnostics(data):
     continuation = []
     reconstruction = []
     routes = []
+    balances = []
     for r in data["runs"]:
         name = r["id"]
         path = RESULTS / name / "diagnostics.json"
@@ -162,6 +163,24 @@ def diagnostics(data):
         if read(path.with_name("train.json"))["weights"]["sha256"] != d["checkpoint"]:
             raise ValueError(f"Diagnostic weights differ in {name}")
         tag = f"[{name}](../results/{name}/diagnostics.json)"
+        audit = path.with_name("balance.json")
+        if audit.exists():
+            record = read(audit)
+            if record["checkpoint"] != d["checkpoint"] or record["run"] != name:
+                raise ValueError(f"Different balancing audit weights in {name}")
+            actual = record["actual"]
+            balances.append(
+                [
+                    f"[{name}](../results/{name}/balance.json)",
+                    f"{record['count']:,}",
+                    *(f"{actual[k]:.3g}" for k in ("median", "p95", "column_max")),
+                    f"{actual['over_0.01']:,}",
+                    f"{actual['over_0.1']:,}",
+                    f"{record['kernel_max_abs']:.3g}",
+                    *(f"{record['reference'][k]['column_max']:.3g}" for k in ("20", "100", "400")),
+                    f"{record['product']['column_max']:.3g}",
+                ]
+            )
         for op, item in d["controls"].items():
             change = item["delta"]
             continuation.append(
@@ -246,6 +265,33 @@ def diagnostics(data):
             ],
         )
         if reconstruction
+        else pending,
+        "## Finite normalization in mHC",
+        "An [exploratory numerical audit](amendments.md) followed the first recorded column deviation. "
+        "It uses the same fixed instrumented batch. For each token and sublayer, take the largest absolute deviation of any column sum from one. "
+        "The counts use the indicated strict thresholds. The kernel gap is the largest entrywise difference from an independent 20-cycle FP64 calculation. "
+        "FP64 columns show the maximum column error after the indicated number of cycles at fixed input scores. "
+        "The last column reports the worst column error of the original stream transport matrices multiplied in model order for each token, "
+        "with multiplication in FP64. This product leaves out learned writes and other paths. It cannot establish full-network stability. "
+        "[Related analysis](https://arxiv.org/html/2601.05732v1#S4.SS3) · [Code](../src/residual_lab/balance.py)",
+        table(
+            balances,
+            [
+                "Run",
+                "Matrices",
+                "Median",
+                "95th pct",
+                "Max",
+                "Count > 0.01",
+                "Count > 0.1",
+                "Kernel gap",
+                "FP64 20",
+                "FP64 100",
+                "FP64 400",
+                "Product max",
+            ],
+        )
+        if balances
         else pending,
         "## Residual routing by sublayer",
         "The first fixed instrumented batch supplies the largest row and column deviations from unit sums, root mean square deviation from the stream mean, mean norms of the two reads and their average cosine similarity. "

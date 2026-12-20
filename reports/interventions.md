@@ -24,6 +24,12 @@ This different task measures reconstruction in nats per masked token. Read gates
 | [T01](../results/T01/diagnostics.json) | intact | swap | 1.62243 | 1.82941 | +0.20697 | +0.18383 to +0.23005 | 128 |
 | [T01](../results/T01/diagnostics.json) | match | swap | 1.65312 | 1.82941 | +0.17629 | +0.15631 to +0.19655 | 128 |
 
+## Finite normalization in mHC
+
+An [exploratory numerical audit](amendments.md) followed the first recorded column deviation. It uses the same fixed instrumented batch. For each token and sublayer, take the largest absolute deviation of any column sum from one. The counts use the indicated strict thresholds. The kernel gap is the largest entrywise difference from an independent 20-cycle FP64 calculation. FP64 columns show the maximum column error after the indicated number of cycles at fixed input scores. The last column reports the worst column error of the original stream transport matrices multiplied in model order for each token, with multiplication in FP64. This product leaves out learned writes and other paths. It cannot establish full-network stability. [Related analysis](https://arxiv.org/html/2601.05732v1#S4.SS3) · [Code](../src/residual_lab/balance.py)
+
+No applicable frozen checkpoint has been measured yet.
+
 ## Residual routing by sublayer
 
 The first fixed instrumented batch supplies the largest row and column deviations from unit sums, root mean square deviation from the stream mean, mean norms of the two reads and their average cosine similarity. Odd sublayers use attention and even sublayers use a feed-forward network. Head is the final read. A dash indicates a quantity with no corresponding operation.
