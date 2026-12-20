@@ -4,6 +4,8 @@ Status **trained**. [Machine record](../../../results/T43/) · [Settings](../../
 
 Validation loss changed by -6.52820 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
+Frozen validation loss changes after intervention include uniform +3.25060, copies +4.65520, average +3.18591.
+
 The microbatch contains 8 windows, accumulated 8 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
 | Update | Loss | Perplexity | Token accuracy | Elapsed min |

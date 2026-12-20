@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T06:28:17.631+00:00",
+  "utc": "2026-12-20T06:29:12.027+00:00",
   "runs": [
     {
       "order": "1",
@@ -2842,9 +2842,13 @@
       "targets": 71312329,
       "processed": 268435456,
       "micro": 8,
-      "controls": {},
+      "controls": {
+        "uniform": 3.2505959010167444,
+        "copies": 4.655199156826008,
+        "average": 3.1859100541234184
+      },
       "swap": null,
-      "intervention_seconds": null,
+      "intervention_seconds": 6.765870899998845,
       "eval_seconds": null
     },
     {
