@@ -2,6 +2,12 @@
 
 Record date, stage, changed rule, reason, data already accessed and affected jobs. The initial register is [preregistration.md](preregistration.md). No amendments at registration.
 
+## 20 December 2026 · T43 storage interruption
+
+The host reported a [volume warning](https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/msft-volume) after cache-write errors and long gaps between training chunks. No new update was logged for several minutes. The request to save and pause did not complete. The process was stopped after securing the previous complete checkpoint and both of its slots, the [original segment since that checkpoint](../results/attempts/T43-discarded.jsonl.zst) and the [handover record](../results/attempts/T43-storage.json). The warning and stalled updates coincided. The precise cause is unknown.
+
+Keep the original data, split hashes, optimizer, RNG state, schedule, microbatch and run order. Resume the registered step from the verified copy on a different local volume. Compare the repeated updates with the retained segment and count them just once. Active time includes stalls on the retained trajectory. Wall time also includes replay and recovery. Storage conditions differ across jobs. This affects timing comparisons, particularly those involving block MSAR. No protected score was accessed. The [checkpoint implementation](../src/residual_lab/state.py) and [training code](../src/residual_lab/train.py) are unchanged.
+
 ## 20 December 2026 · Validation trajectories at equal exposure
 
 The first masked group had finished and the first block hybrid was training. Masked validation curves, initial block results and wall times were already visible. The new comparison is post hoc. The protected panels remain sealed. No schedule, model, intervention, decision or data split changes.

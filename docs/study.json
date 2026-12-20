@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T05:06:59.764+00:00",
+  "utc": "2026-12-20T05:35:21.970+00:00",
   "runs": [
     {
       "order": "1",
@@ -2456,10 +2456,10 @@
       "vram_gib": "4.50",
       "extras": "C U X",
       "stage": "partial",
-      "step": 820,
+      "step": 4916,
       "parameters": null,
       "projected_min": 113.4368221860379,
-      "hours": 0.06598523663888854,
+      "hours": 0.43406844858333293,
       "wall_hours": null,
       "validation": [
         {
@@ -2477,9 +2477,54 @@
           "nll": 3.610179798642946,
           "ppl": 36.97269985850049,
           "accuracy": 0.315673828125,
+          "seconds": 1.4275990999994974,
+          "elapsed": 237.53893869999956
+        },
+        {
+          "step": 1639,
+          "utc": "2026-12-20T05:10:28.516+00:00",
+          "nll": 2.8795721456221806,
+          "ppl": 17.80665289514691,
+          "accuracy": 0.3948974609375,
+          "seconds": 1.405332999998791,
+          "elapsed": 465.6986198000013
+        },
+        {
+          "step": 2458,
+          "utc": "2026-12-20T05:14:16.336+00:00",
+          "nll": 2.5670311960344563,
+          "ppl": 13.027092092344509,
+          "accuracy": 0.44140625,
+          "seconds": 1.4301498000022548,
+          "elapsed": 693.5189213000012
+        },
+        {
+          "step": 3277,
+          "utc": "2026-12-20T05:18:08.842+00:00",
+          "nll": 2.395514363229738,
+          "ppl": 10.97384114803281,
+          "accuracy": 0.4661865234375,
+          "seconds": 1.4301909999994677,
+          "elapsed": 926.0251166999988
+        },
+        {
+          "step": 4096,
+          "utc": "2026-12-20T05:22:24.924+00:00",
+          "nll": 2.2699935603364203,
+          "ppl": 9.679338482188644,
+          "accuracy": 0.484130859375,
+          "seconds": 1.4099892000012915,
+          "elapsed": 1182.1069519999983
+        },
+        {
+          "step": 4916,
+          "utc": "2026-12-20T05:28:45.338+00:00",
+          "nll": 2.2057334264965873,
+          "ppl": 9.07690637079308,
+          "accuracy": 0.495849609375,
           "example": {
             "kind": "validation",
-            "utc": "2026-12-20T05:06:40.336+00:00",
+            "utc": "2026-12-20T05:28:45.322+00:00",
             "prompt": " the drum. He played it every day, and everyone liked to listen.\nOne day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.\nIn the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his",
             "prompt_ids": [
               261,
@@ -2579,40 +2624,40 @@
               473,
               340
             ],
-            "output": " touched the room. He were very happy. From that day on, need and help, he will take your friends. You, it was happy and the bird",
+            "output": " drum every day. He forgot the bird and ran back down, still about and about the bird's magic. From that day on, Tim was not scared of",
             "output_ids": [
-              1987,
-              261,
-              712,
+              2261,
+              584,
+              326,
               13,
               316,
-              404,
-              376,
-              375,
+              1603,
+              261,
+              417,
+              266,
+              592,
+              511,
+              602,
+              11,
+              921,
+              663,
+              266,
+              663,
+              261,
+              417,
+              379,
+              923,
               13,
               931,
               381,
               326,
               353,
               11,
-              774,
-              266,
-              431,
-              11,
-              285,
-              614,
-              758,
-              623,
-              411,
-              13,
-              611,
-              11,
-              309,
+              341,
               282,
-              375,
-              266,
-              261,
-              417
+              363,
+              599,
+              369
             ],
             "reference": " drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played",
             "reference_ids": [
@@ -2650,8 +2695,8 @@
               473
             ]
           },
-          "seconds": 1.4275990999994974,
-          "elapsed": 237.53893869999956
+          "seconds": 1.3990309000000707,
+          "elapsed": 1562.521198800001
         }
       ],
       "test": null,

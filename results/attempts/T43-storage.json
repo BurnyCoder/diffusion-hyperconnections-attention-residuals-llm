@@ -1,0 +1,21 @@
+{
+  "run": "T43",
+  "utc": "2026-12-20T05:34:56.399+00:00",
+  "event": "Storage handover",
+  "volume_status": "Spot Fix Needed",
+  "checkpoint": {
+    "utc": "2026-12-20T05:28:55.665+00:00",
+    "identity": "5fd19707a4ccad29856b8e7212fb8577a61a9dae7946acf070e1581550c4e480",
+    "sha256": "5ef6589daeded346f7c35311907eadc2ebe429f2f3fb7dfc799087d1e24cecf5",
+    "step": 4916,
+    "slot": 0
+  },
+  "last_step_observed": 4992,
+  "last_step_utc": "2026-12-20T05:29:19.506+00:00",
+  "discarded_updates": 76,
+  "discarded_update_seconds": 20.00304650000544,
+  "discarded_archive_sha256": "6462d5b6d0810ddc88568b878b6f7ab2517e7cbec7968e33f062dc03f8efc6f0",
+  "verified_corpus_artifacts": 15,
+  "verified_model_exports": 6,
+  "verified_checkpoint_slots": 14
+}
