@@ -5,7 +5,7 @@ Loss is the mean negative log probability of the hidden reference tokens. A pair
 | Model | Seed | Family | Residuals | Update | Val. NLL ↓ | Val. acc. ↑ | Test NLL ↓ | Web NLL ↓ | Recall pair ↑ | Deduction pair ↑ | Source tok/s | Peak GiB |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T01 | 17 | Masked | Direct hybrid | 16384 | 2.0030 | 52.5% | — | — | — | — | 53732 | 1.23 |
-| T37 | 17 | Masked | MSAR | 1639 | 3.1894 | 34.8% | — | — | — | — | — | — |
+| T37 | 17 | Masked | MSAR | 2458 | 2.8606 | 39.8% | — | — | — | — | — | — |
 
 - [T01 · Masked · Direct hybrid · seed 17](T01/experiment.md) · [Observations](T01/learnings.md)
 - [T37 · Masked · MSAR · seed 17](T37/experiment.md) · [Observations](T37/learnings.md)
