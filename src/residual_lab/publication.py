@@ -117,10 +117,11 @@ def render(data):
         page.select_option("#style", "msar")
         page.select_option("#seed", "17")
         assert page.locator("#rows tr").count() == 15
-        page.set_viewport_size({"width": 390, "height": 844})
-        page.evaluate("window.scrollTo({top:0, behavior:'instant'})")
-        if page.evaluate("document.body.scrollWidth>window.innerWidth"):
-            raise ValueError("Horizontal dashboard overflow")
+        for width in (560, 320, 390):
+            page.set_viewport_size({"width": width, "height": 844})
+            page.evaluate("window.scrollTo({top:0, behavior:'instant'})")
+            if page.evaluate("document.documentElement.scrollWidth>document.documentElement.clientWidth"):
+                raise ValueError(f"Horizontal dashboard overflow at {width}px")
         page.screenshot(path=FIGURES / "phone.png")
         for tall, name in [(False, "social"), (True, "poster")]:
             content, width, height = poster(data, tall)
