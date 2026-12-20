@@ -10,6 +10,7 @@ from pypdf import PdfReader
 
 from .art import FIGURES, LABELS
 from .combinations import KEY, LIMIT, TITLE, html_combinations
+from .compute import publish_resources
 from .context import write
 from .examples import snapshot
 from .paper import manuscript
@@ -92,9 +93,13 @@ def render(data):
     vectors = snapshot(data, FIGURES.parent / "examples.json")
     validation = publish_validation(data, vectors, REPORTS.parent)
     publish_trajectories(data, REPORTS.parent)
+    budget = publish_resources(data, REPORTS.parent)
     # One atomic snapshot keeps dashboard intervals synchronized with the paper's seed coverage.
     profiles = publish_profiles(data)
-    write(FIGURES.parent / "study.json", dict(data, validation_effects=validation, readouts=profiles))
+    write(
+        FIGURES.parent / "study.json",
+        dict(data, validation_effects=validation, readouts=profiles, budget=budget),
+    )
     manuscript(data, validation, profiles)
     with server(0) as site, sync_playwright() as pw:
         thread = threading.Thread(target=site.serve_forever, daemon=True)

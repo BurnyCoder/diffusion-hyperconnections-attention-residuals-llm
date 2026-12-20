@@ -1,5 +1,7 @@
 # Single run matrix
 
+The [compute report](compute.md) gives two estimates of training time remaining, the per-seed breakdown and GPU energy during recorded updates. The [live monitor](http://127.0.0.1:8765/#monitor) shows the current update and resource readings.
+
 The [eight core combinations](combinations.md) map the three binary choices to their stable run IDs. This is a lookup by architecture. Execution follows the single ordered matrix below.
 
 The [current matrix with locked estimates and measured wall times](../README.md#ordered-run-matrix) and [per-run hardware ledger](progress.md) supersede the illustrative timing scenario for scheduling. The [pilot record](../results/pilot/P01/timing.json) and [schedule decision](../results/schedule.json) contain the raw timings and update count. The registration snapshot below is retained for comparison.

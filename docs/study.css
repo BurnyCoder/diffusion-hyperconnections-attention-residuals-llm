@@ -65,6 +65,12 @@ tr.active{background:#e8f7f1}footer{padding:42px 0 55px;font-size:14px}.sr{posit
   #combinations :is(th,td):nth-child(5){min-width:0}#evidence button{padding:6px 12px 4px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#workload{border:1px solid var(--line);border-radius:12px;padding:13px 18px;background:white;margin:4px 0 16px}
+#workload summary,#compute{cursor:pointer;color:var(--teal);font-weight:600;font-size:15px}
+#hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:16px}
+#hours>div{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:6px;padding:12px 16px;background:#eff5f1;border-radius:8px}
+#hours span{text-align:right;font:13px var(--mono);color:var(--muted)}
+#hours strong{grid-column:span 2;font-size:22px;font-variant-numeric:tabular-nums}
 /* Aligned with profiles.draw's shared sublayer axis, from x=150 to x=950 on a 1000-unit canvas. */
 #readPlot{position:relative;cursor:crosshair;margin-top:24px}
 #readImage{display:block;width:100%}
