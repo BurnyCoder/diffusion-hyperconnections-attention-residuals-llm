@@ -1,0 +1,15 @@
+# Review of paired token generation
+
+The [display decision](../amendments.md#20-december-2026--paired-token-replay) uses the already visible first validation story, the final direct hybrids and the same sampling seed. The source change [preceded sampling](https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm/pull/88). Rejected alternatives include selecting the most coherent of several samples and showing a left-to-right fill as though the model had chosen that order. The [paired viewer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#token-replay) preserves the first recorded outputs.
+
+## What the recording establishes
+
+The [policy](../../src/residual_lab/score.py) chooses positions by the highest available maximum probability. It then samples from the chosen distribution. The maximum can be much larger than the probability assigned to the actual draw. The two columns in the [decision table](../token-replay.md) distinguish those quantities. The sampler uses no reference IDs as input. Rerunning the uninstrumented policy from the same random state reproduced both sampled ID sequences. The [recorder](../../src/residual_lab/sampling_trace.py) requires this before writing a file.
+
+The [masked trajectory](../../results/examples/T01-confidence1.json) retains filled positions across passes. In the [block trajectory](../../results/examples/T09-confidence1.json), the full prompt and completed clean blocks are committed separately. A future block has no token IDs in the active query. The boundary in the animation marks the change of active block after the clean pass. Cache housekeeping is not an extra sample. This is consistent with the distinction between [masked generation](https://arxiv.org/abs/2406.07524) and [sampling one block at a time](https://arxiv.org/html/2503.09573v3#S3). The training implementation [samples a noise level directly](../../src/residual_lab/objective.py). The display shows the reverse generation process.
+
+## Failure modes and checks
+
+The [paired frame test](../../tests/test_paired_animation.py) compares the displayed IDs position by position with the next actual input and with final cache commits. Separate [adversarial inputs](../../tests/test_token_replay.py) change the selected blank, a prior token, a block boundary, a confidence or prompt. The earlier [four-token test](../../tests/test_sampling_trace.py) used a smaller synthetic record. Requiring checkpoint identity initially broke that fixture. It now supplies the original metadata and checks that dropping a field causes rejection. Neither the sampled IDs nor the trained weights changed.
+
+The [paper table](../paper.pdf) and plain-text replay work without animation. The public README and model card were checked for nonzero image dimensions and distinct moving frames. Manual controls were checked against both traces, including the boundary and final step. Reproduction can vary across hardware and numerical precision. CPU full-precision samples are illustrative. They cannot establish average quality, causal effects, speed or a held-out advantage for either model.

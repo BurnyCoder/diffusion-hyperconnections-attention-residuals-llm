@@ -37,6 +37,24 @@ def original(run=RUN):
 
 def protocol(data):
     """Bind the example to the preselected first validation story and public checkpoint."""
+    required = {
+        "run",
+        "rule",
+        "seed",
+        "split",
+        "index",
+        "device",
+        "weights",
+        "hub_revision",
+        "prompt",
+        "prompt_ids",
+        "reference",
+        "reference_ids",
+        "output",
+        "output_ids",
+        "steps",
+    }
+    require(required.issubset(data), "Missing example metadata")
     run = data["run"]
     train, example = original(run)
     require(data["rule"] in (("confidence1", RULE) if run == RUN else ("confidence1",)), "Wrong policy")
@@ -79,7 +97,10 @@ def validate(data):
     for i, step in enumerate(data["steps"]):
         begin = i * group // unit * unit
         before, scores = step["before"], step["confidence"]
-        require(before == state[begin : begin + unit] and len(scores) == unit, "Changed sampler input")
+        require(
+            before == state[begin : begin + unit] and len(scores) == unit,
+            "Sampler input is inconsistent with earlier confidence selections",
+        )
         hidden = [j for j in range(unit) if before[j] == mask]
         require(
             all(0 <= scores[j] <= 1 if j in hidden else scores[j] is None for j in range(unit)),

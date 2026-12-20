@@ -1,20 +1,20 @@
 # Research progress
 
-Snapshot 2026-12-20T11:39:03.203+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-20T11:43:30.990+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 ## Progress and key results
 
-**2026-12-20 11:39 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 239,207 of 737,280 (32.44%). 498,073 training updates remain (67.56%).
+**2026-12-20 11:43 UTC** · 14 of 45 trained, 31 training runs left. Validation checks on frozen weights finished for 14 models. 0 of 45 held-out evaluations complete. Saved updates cover 241,664 of 737,280 (32.78%). 495,616 training updates remain (67.22%).
 
 **What we see on validation** · On seed 17, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**First unfinished training run** · T06 (autoregression, mHC, seed 17) has 9,831 saved updates. At update 9,831, validation loss was 1.50004 and token accuracy was 61.33%. Estimated training left for this run is 12.6 minutes. Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
+**First unfinished training run** · T06 (autoregression, mHC, seed 17) has 12,288 saved updates. At update 12,288, validation loss was 1.43973 and token accuracy was 62.37%. Estimated training left for this run is 7.8 minutes. Next in order is T13 (masked diffusion, Direct hybrid, seed 29).
 
 **Last completed training** · T04 (autoregression, AttnRes, seed 17) reached 1.41362 validation loss and 62.56% token accuracy in 24.1 active minutes. Mean GPU use was 85.9% and mean CPU use was 0.97 cores. Peak tensor allocation was 0.72 GiB and peak process RAM was 1.92 GiB.
 
-**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.520 kWh. Partial runs add about 0.017 kWh through their saved steps.
+**Time and cost** · 9.82 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 0.520 kWh. Partial runs add about 0.021 kWh through their saved steps.
 
-**Time remaining** · About 20.9 h of active training remain. Using pilot estimates for unmeasured designs gives 21.5 h. Including the median 3.0 min between runs gives about 22.4 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
+**Time remaining** · About 20.8 h of active training remain. Using pilot estimates for unmeasured designs gives 21.3 h. Including the median 3.0 min between runs gives about 22.3 h to the last training export. Held-out evaluation has a separate 45.0 h allowance. Final review and publication take additional time.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -38,9 +38,9 @@ Snapshot 2026-12-20T11:39:03.203+00:00. [Local monitor](http://127.0.0.1:8765/) 
 
 | Seed | Trained | Tested | Saved updates | Training min left | Training h left |
 | --- | --- | --- | --- | --- | --- |
-| 17 | 14/15 | 0/15 | 239,207 | 12.6 | 0.21 |
-| 29 | 0/15 | 0/15 | 0 | 620.5 | 10.34 |
-| 43 | 0/15 | 0/15 | 0 | 620.5 | 10.34 |
+| 17 | 14/15 | 0/15 | 241,664 | 7.8 | 0.13 |
+| 29 | 0/15 | 0/15 | 0 | 620.4 | 10.34 |
+| 43 | 0/15 | 0/15 | 0 | 620.4 | 10.34 |
 
 ## Model sizes
 
@@ -60,7 +60,7 @@ The hybrid has more parameters than the standard model, so a gain could reflect 
 
 The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. The initial projection including overhead was 108.05 hours.
 
-Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **1287.0 minutes (21.45 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
+Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **1280.2 minutes (21.34 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 2700.0 minutes (45.00 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
 The sum of planning allowances for unfinished training and evaluations is 4787.2 minutes (79.79 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds as soon as the preceding checkpoint and publication checks finish. It checks for a pause after every update. The local dashboard refreshes every four seconds.
 
@@ -107,7 +107,7 @@ System RAM covers all processes. GPU Wh estimates whole-device energy during syn
 | T38 | trained | 0.626 | 0.625 | 64038 | 91.9 | 0.72 | 1.17 | 4.36 | 0.97 | 2.54 | 23.77 | 33.93 | 74 | 58.3 | 2.1 | — |
 | T02 | trained | 0.209 | 0.208 | 197831 | 80.6 | 0.40 | 0.75 | 4.06 | 0.97 | 1.84 | 23.65 | 10.86 | 74 | 57.6 | 0.3 | — |
 | T04 | trained | 0.403 | 0.402 | 99716 | 85.9 | 0.72 | 1.12 | 4.48 | 0.97 | 1.92 | 24.47 | 21.79 | 75 | 58.3 | 0.7 | — |
-| T06 | partial | — | 0.315 | 76101 | 88.0 | 0.87 | 1.28 | 4.48 | 0.95 | 2.02 | 25.10 | 17.08 | 74 | 58.1 | — | — |
+| T06 | partial | — | 0.392 | 76483 | 88.8 | 0.87 | 1.28 | 4.48 | 0.95 | 2.02 | 25.10 | 21.24 | 74 | 58.1 | — | — |
 | T13 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T39 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T15 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |

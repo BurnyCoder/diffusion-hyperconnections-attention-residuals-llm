@@ -4,8 +4,8 @@ import copy
 
 import pytest
 
-from residual_lab.context import STUDY, read
-from residual_lab.sampling_trace import TRACE, original, validate
+from residual_lab.context import RESULTS, STUDY, read
+from residual_lab.sampling_trace import RULE, RUN, SEED, TRACE, original, validate
 
 
 def fixture():
@@ -18,10 +18,15 @@ def fixture():
         scores = [(i + 1) / 40 if i < stop else None for i in range(len(values))]
         steps.append(dict(before=before, confidence=scores))
     return dict(
+        example,
+        run=RUN,
+        rule=RULE,
+        seed=SEED,
+        device="CPU FP32",
+        index=0,
+        split="validation",
+        hub_revision=read(RESULTS / RUN / "hub-replay.json")["hub_revision"],
         weights=train["weights"]["sha256"],
-        prompt_ids=example["prompt_ids"],
-        output_ids=values,
-        output=example["output"],
         steps=steps,
     )
 
@@ -54,6 +59,15 @@ def test_refuse_invented_or_edited_history():
     data = fixture()
     data["steps"][2]["before"][-1] += 1
     with pytest.raises(ValueError):
+        validate(data)
+
+
+@pytest.mark.parametrize("key", ["run", "device", "seed", "rule", "hub_revision", "reference_ids"])
+def test_missing_trace_identity(key):
+    """Reject incomplete metadata before drawing any frame."""
+    data = fixture()
+    del data[key]
+    with pytest.raises(ValueError, match="metadata"):
         validate(data)
 
 
