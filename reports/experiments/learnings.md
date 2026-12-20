@@ -2,7 +2,7 @@
 
 [Earlier work](../literature-review.md) establishes the residual mechanisms individually. The [design review](../reviews/01-design.md) identifies hidden-state leakage and conditional uncertainty. The local trainer needs the [pre-1.0 Tokenizers API](https://github.com/huggingface/tokenizers/issues/2526) and explicit UTF-8 bytes for comparison hashes. The tokenizer uses the referenced release in the lock file.
 
-- [T01](T01/learnings.md) · Validation loss changed by -6.33526 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
+- [T01](T01/learnings.md) · Validation loss changed by -6.33526 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator. Held-out evaluation took 2.9 min. TinyStories loss was 2.03590 and FineWeb-Edu loss was 6.27314 nats per token. Both answers were correct for 54.7% of recall pairs and 36.7% of deduction pairs.
 - [T37](T37/learnings.md) · Validation loss changed by -6.33393 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 - [T03](T03/learnings.md) · Validation loss changed by -6.29911 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 - [T05](T05/learnings.md) · Validation loss changed by -6.31119 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.

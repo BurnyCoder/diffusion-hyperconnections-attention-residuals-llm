@@ -130,6 +130,15 @@ def reasoning(net, family, path, monitor):
                 logging.info("Reasoning prompt=%r alternatives=%r logp=%r", text, row["answers"], pair)
                 completed += 1
                 monitor.reasoning(row, j, text, pair, completed, len(questions) * 3)
+    result = summarize_questions(questions)
+    dump_records(path, questions)
+    return result
+
+
+def summarize_questions(questions):
+    """Keep condition wins separate from the input field named 'removed'. See reports/amendments.md."""
+    for row in questions:
+        row["wins"] = {}
     result = {}
     for task in ("recall", "deduction"):
         data = [row for row in questions if row["task"] == task]
@@ -146,16 +155,15 @@ def reasoning(net, family, path, monitor):
                         else scores[label] > scores[1 - label]
                     )
                     accuracy.append(bool(win))
-                row[condition] = accuracy
+                row["wins"][condition] = accuracy
                 correct.append(accuracy)
             result[f"{task}.{condition}"] = pair_summary(np.array(correct))
             if task == "deduction":
                 # Descriptive template breakdown added before evaluating any model. Preserve the
                 # exact original pair decisions, including the already drawn random choices.
                 for change in ("location", "container"):
-                    subset = [r[condition] for r in data if r["change"] == change]
+                    subset = [r["wins"][condition] for r in data if r["change"] == change]
                     result[f"deduction_{change}.{condition}"] = pair_summary(np.asarray(subset))
-    dump_records(path, questions)
     return result
 
 
