@@ -34,6 +34,8 @@ All training has random seeds fixed by [config/runs.csv](../config/runs.csv). `T
 
 ## Reading the evidence
 
+The [local training record](http://127.0.0.1:8765/#monitor) shows the recent optimizer log, the latest validation sample and a time estimate based on elapsed active training. Select any other run to inspect it, then use **Follow active run** to return. During diagnostics and evaluation a bounded [local display](../src/residual_lab/observer.py) replaces optimizer activity with weight loading, panel status, forced-choice scores and generated continuations. Generation timing excludes these display writes. The public website uses saved snapshots, with validation examples and control effects for completed runs.
+
 Use `uv run python -m residual_lab.integrity all` for the CPU-only [training and validation audit](../src/residual_lab/integrity.py) after reconstructing the corpus. Substitute a run ID to check one model. Each finished run includes `predictions.jsonl.zst` for the top-one predictions, `validation.jsonl.zst` for reference log probabilities and `integrity.json` for the recomputed counts and archive hashes. This rechecks aggregation, target counts and decoded examples without running a model. It does not prove that the weights produced the logits. An unfinished run also needs local training logs and arrays.
 
 - The [architecture](../reports/architecture.md) describes the two residual histories, the MSAR alternative and the three training objectives. The [original run matrix](../reports/runs.md) defines the primary runs, validation jobs, paired tests, controls and resource assumptions. [Progress](../reports/progress.md) separates planned allowances and achieved wall times.

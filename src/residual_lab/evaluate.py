@@ -17,9 +17,10 @@ from .context import CORPUS, RESULTS, RUNS, STUDY, now, read, write
 from .corpus import verify
 from .diagnose import load_frozen
 from .engine import free
+from .observer import Observer
 from .score import Policy, score_windows
 from .state import Sensors, fingerprint
-from .train import LIVE, locked, log_example, panel_tensor
+from .train import locked, log_example, panel_tensor
 
 SEAL = RESULTS / "frozen-checkpoints.json"
 
@@ -88,7 +89,7 @@ def panel_result(policy, data, split, path):
 
 
 @torch.no_grad()
-def reasoning(net, family, path):
+def reasoning(net, family, path, monitor):
     """Score only the first answer position. Removed contexts use the same scores for both labels."""
     tokenizer = Tokenizer.from_file(str(CORPUS / "tokenizer.json"))
     questions = read(CORPUS / "questions.json")
@@ -99,6 +100,7 @@ def reasoning(net, family, path):
         for j, text in enumerate(row["prompts"] + [row["removed"]]):
             ids = tokenizer.encode(text).ids
             groups[len(ids)].append((ids, answers, row, j, text))
+    completed = 0
     for prefix, items in groups.items():
         for start in range(0, len(items), 16):
             chunk = items[start : start + 16]
@@ -117,6 +119,8 @@ def reasoning(net, family, path):
             for (_, _, row, j, text), pair in zip(chunk, scores.tolist(), strict=True):
                 row["scores"][j] = pair
                 logging.info("Reasoning prompt=%r alternatives=%r logp=%r", text, row["answers"], pair)
+                completed += 1
+                monitor.reasoning(row, j, text, pair, completed, len(questions) * 3)
     result = {}
     for task in ("recall", "deduction"):
         data = [row for row in questions if row["task"] == task]
@@ -146,10 +150,12 @@ def repeat_fraction(tokens):
     return 1 - len(set(grams)) / len(grams)
 
 
-def benchmark(net, family, examples, rule, batch, folder, sensors):
+def benchmark(net, family, examples, rule, batch, folder, sensors, monitor):
     """Five warmups and three complete synchronized repeats. Exclude logging and graph compilation."""
     tokenizer = Tokenizer.from_file(str(CORPUS / "tokenizer.json"))
     policy = Policy(net, family, batch, rule)
+    phase = f"Generating · {rule} · batch {batch}"
+    monitor.update(f"Preparing inference graphs · {rule} · batch {batch}")
     prompts = examples[:, :96].contiguous()
     if len(prompts) % batch:
         raise ValueError("Timing panel must have full batches")
@@ -176,6 +182,22 @@ def benchmark(net, family, examples, rule, batch, folder, sensors):
             stats = sensors.sample()
             for j, (ids, ctx) in enumerate(zip(output.tolist(), prefix.tolist(), strict=True)):
                 example = log_example(tokenizer, "generation", ctx, ids)
+                if j == 0:
+                    monitor.update(
+                        phase,
+                        immediate=False,
+                        progress=f"Warmup {i + 1} / 5"
+                        if rep < 0
+                        else f"Repeat {rep + 1} / 3 · batch {i + 1} / {len(chunks)}",
+                        sample=dict(
+                            kind="Generated continuation",
+                            prompt=example["prompt"],
+                            output=example["output"],
+                            reference=tokenizer.decode(examples[i * batch, 96:].tolist()),
+                        ),
+                        scores={"Batch seconds": duration, "Generated tok/s": batch * 32 / duration},
+                        latest={"sensors": stats},
+                    )
                 repetition = repeat_fraction(ids)
                 if rep >= 0:
                     repeats.append(repetition)
@@ -218,6 +240,8 @@ def evaluate(row):
     plan = locked()
     if read(SEAL)["plan"] != fingerprint(plan):
         raise ValueError("Changed evaluation plan")
+    monitor = Observer(run_id)
+    monitor.update("Verifying and loading final weights")
     net, train = load_frozen(row)
     if train["weights"]["sha256"] != read(SEAL)["checkpoints"][run_id]:
         raise ValueError("Checkpoint changed after freeze")
@@ -225,18 +249,23 @@ def evaluate(row):
     sensors = Sensors()
     started = time.monotonic()
     result = dict(utc=now(), checkpoint=train["weights"]["sha256"], generation=[], policies={})
-    write(LIVE, dict(utc=now(), run=run_id, phase="evaluation", panels=train["validation"]))
     scorer = Policy(net, family, 16)
     story = panel_tensor("test")
     for name, panel in [("test", story), ("transfer", panel_tensor("transfer"))]:
+        monitor.update(f"Scoring {name} panel", progress=f"{len(panel)} fixed windows")
         result[name] = panel_result(scorer, panel, name, folder / f"{name}.jsonl.zst")
+        monitor.update(
+            f"Scored {name} panel",
+            scores={"NLL": result[name]["nll"], "Accuracy %": result[name]["accuracy"] * 100},
+        )
         logging.info("%s %s %.6f nats/token", run_id, name, result[name]["nll"])
     del scorer
     free()
-    result["reasoning"] = reasoning(net, family, folder / "reasoning.jsonl.zst")
+    result["reasoning"] = reasoning(net, family, folder / "reasoning.jsonl.zst", monitor)
     generation = story[: STUDY["sampling_prompts"]]
     for rule in ["left"] if family == "ar" else ["left", "confidence1", "confidence4"]:
         if rule != "left":
+            monitor.update(f"Scoring reveal policy · {rule}")
             policy = Policy(net, family, 16, rule)
             result["policies"][rule] = panel_result(
                 policy, generation, "test", folder / f"{rule}.jsonl.zst"
@@ -249,8 +278,14 @@ def evaluate(row):
                 windows=len(losses), nll=float(losses.mean()), ci=interval(losses)
             )
         for batch in (1, 8):
-            result["generation"].append(benchmark(net, family, generation, rule, batch, folder, sensors))
+            result["generation"].append(
+                benchmark(net, family, generation, rule, batch, folder, sensors, monitor)
+            )
             free()
     result["seconds"] = time.monotonic() - started
     write(folder / "evaluation.json", result)
+    monitor.update(
+        "Evaluation complete",
+        scores={"Story NLL": result["test"]["nll"], "Web NLL": result["transfer"]["nll"]},
+    )
     return result

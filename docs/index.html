@@ -28,16 +28,20 @@
 <a id="notes" href="#">Read the source comparisons ↗</a></section>
 <section class="band" id="monitor"><div class="split"><div><div class="eyebrow">02 &nbsp; / &nbsp; Checkpoints</div><h2>Training record</h2></div>
 <div class="selectors"><label>Run <select id="choose"></select></label><label>Metric <select id="metric"><option value="nll">Validation loss</option><option value="accuracy">Token accuracy</option><option value="speed">Recent tokens / s</option><option value="objective">Recent train loss</option></select></label></div></div>
-<p id="phase" role="status"></p><div id="resources"></div><div id="plot" role="img"></div>
+<div class="split"><p id="phase" role="status"></p><button id="follow" hidden>Follow active run</button></div>
+<div id="coverage" hidden><progress id="steps" aria-label="Fraction of scheduled training completed"></progress><span id="schedule"></span></div>
+<div id="resources"></div><div id="plot" role="img"></div>
 <div class="split"><p class="note" id="axisnote"></p><span id="clock" class="note"></span></div>
-<div id="example"></div></section>
+<div id="example"></div>
+<details id="events" hidden><summary>Recent local activity</summary><pre id="terminal"></pre></details>
+<div id="controls" hidden><h3>Frozen validation controls</h3><div id="comparisons"></div><p class="note">Each value shows changed loss minus intact loss in nats per hidden token. Positive changes indicate worse predictions. The gate swap compares swapped with matched role means on masked reconstruction.</p></div></section>
 <section class="band"><div class="split"><div><div class="eyebrow">03 &nbsp; / &nbsp; Token access</div><h2>What can the model see?</h2></div>
 <label>Training objective <select id="family"><option value="masked">Masked diffusion</option><option value="block">Block diffusion</option><option value="ar">Autoregressive</option></select></label></div>
 <div class="view"><div><p id="access"></p><p class="note">Select a query along this illustrative sequence. A highlighted square is an allowed attention key. Each numbered group represents one block. The experiment uses 16 tokens per block.</p></div><div><div id="tokens"></div><div class="legend"><span>■ Allowed</span><span>□ Hidden</span><span>◆ Query</span></div></div></div></section>
 <section class="band" id="runs"><div class="split"><div><div class="eyebrow">04 &nbsp; / &nbsp; Results</div><h2>Run matrix</h2></div>
 <div class="selectors"><label>Seed <select id="seed"><option value="">All</option><option>17</option><option>29</option><option>43</option></select></label>
 <label>Family <select id="filter"><option value="">All</option><option value="masked">Masked</option><option value="block">Block</option><option value="ar">AR</option></select></label></div></div>
-<p id="finding"></p><p class="note">Select a run ID to inspect its training record. Loss is in nats per target token. Lower is better. Dashes mark unavailable measurements. Hours show training wall time including validation.</p>
+<p id="finding"></p><p class="note">Select a run ID to inspect its training record. Loss is in nats per target token. Lower is better. Dashes mark unavailable measurements. Hours count active training including validation. The resource ledger includes interruptions.</p>
 <div class="table"><table><thead><tr><th>Order</th><th>ID</th><th>Seed</th><th>Family</th><th>Residuals</th><th>Status</th><th>Hours</th><th>Val. loss</th><th>Test loss</th><th>Web loss</th><th>Pair recall</th><th>Pair deduction</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <footer><span>Libor “Burny” Burian · Hypercurious Lab</span><div class="links"><a id="source" href="#">GitHub ↗</a><a id="hub" href="#">Model collection ↗</a><a href="#top">Top ↑</a></div></footer>
 </main></body></html>

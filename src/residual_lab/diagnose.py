@@ -13,6 +13,7 @@ from safetensors.torch import load_file
 from .analysis import interval
 from .context import HOME, RESULTS, digest, now, read, write
 from .engine import build, free
+from .observer import Observer
 from .score import Policy, score_windows
 from .state import Sensors
 from .train import locked, panel_tensor
@@ -106,6 +107,8 @@ def diagnose(row):
     path = folder / "diagnostics.json"
     if path.exists():
         return read(path)
+    monitor = Observer(row["id"])
+    monitor.update("Verifying and loading frozen checkpoint")
     begun = time.monotonic()
     net, train = load_frozen(row)
     sensors = Sensors()
@@ -115,6 +118,7 @@ def diagnose(row):
     data = panel_tensor("validation")
     results = dict(utc=now(), checkpoint=train["weights"]["sha256"], intact=final["nll"], controls={})
     if net.mixers:
+        monitor.update("Checking residual routing on validation stories")
         results["routing"] = routing(net, row["family"], data, "S" in row["extras"])
     for code, changes in {
         "D": ["no_stream", "no_depth"],
@@ -125,6 +129,7 @@ def diagnose(row):
         if code not in row["extras"]:
             continue
         for control in changes:
+            monitor.update("Validation control · " + control.replace("_", " "))
             began = time.monotonic()
             policy = Policy(net, row["family"], 16, control=control)
             scored = score_windows(policy, data)
@@ -143,8 +148,16 @@ def diagnose(row):
                 scored["nll"],
                 scored["nll"] - final["nll"],
             )
+            monitor.update(
+                "Measured · " + control.replace("_", " "),
+                scores={"Control NLL": scored["nll"], "Change": scored["nll"] - final["nll"]},
+            )
             del policy
             free()
     results["seconds"] = time.monotonic() - begun
     write(path, results)
+    monitor.update(
+        "Validation controls complete",
+        scores={k: v["delta"]["mean"] for k, v in results["controls"].items()},
+    )
     return results

@@ -26,3 +26,25 @@ def test_matrix_and_manifest():
     for key, panel in data["panels"].items():
         assert panel["manifest"] == digest(RESULTS / "data" / f"{key}.json")
     assert (ROOT / "docs/index.html").exists()
+
+
+def test_resource_projection_never_extrapolates_partial_controls():
+    """Only estimate rows with the same objective and architecture from a completed observation."""
+    from residual_lab.reports import forecast
+
+    record = dict(
+        seed="17",
+        family="masked",
+        residual="hybrid",
+        hours=0.5,
+        step=100,
+        stage="trained",
+        projected_min=55.0,
+        eval_minutes="65",
+    )
+    pending = {**record, "stage": "planned", "hours": None, "step": None, "seed": "29"}
+    active = {**pending, "stage": "partial", "step": 25, "hours": 0.1}
+    other = {**pending, "residual": "msar"}
+    data = dict(updates=100, runs=[record, active, other])
+    assert forecast(data) == (22.5 + 55, 3 * 65)
+    assert forecast(dict(updates=100, runs=[{**record, "stage": "evaluated"}])) == (0, 0)
