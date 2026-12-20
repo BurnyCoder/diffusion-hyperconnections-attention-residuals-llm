@@ -1,0 +1,270 @@
+"""Separate illustrative validation contrasts from the registered held-out hypotheses.
+
+Only final scheduled checkpoints enter these tables. See reports/preregistration.md.
+"""
+
+from collections import defaultdict
+from html import escape
+
+from .art import LABELS
+from .context import RESULTS, read
+from .reports import REPORTS, fmt, pct, save, table
+
+STYLES = ("standard", "mhc", "attnres", "hybrid", "msar")
+CONTROLS = {
+    "no_stream": "Remove stream read",
+    "no_depth": "Remove depth read",
+    "uniform": "Uniform depth weights",
+    "identity": "Identity transport",
+    "copies": "Copy the raw view",
+    "average": "Average the views",
+}
+
+
+def grouped(data):
+    """Match by seed and prediction objective. No partial run can stand in for a planned endpoint."""
+    groups = defaultdict(dict)
+    for row in data["runs"]:
+        if row["stage"] not in ("trained", "evaluated"):
+            continue
+        if row["validation"][-1]["step"] != data["updates"]:
+            raise ValueError(f"Unmatched endpoint {row['id']}")
+        group = groups[row["seed"], row["family"]]
+        if row["residual"] in group:
+            raise ValueError("Duplicate seed, family and residual design")
+        group[row["residual"]] = row
+    return dict(groups)
+
+
+def signed(group, left, right):
+    """The difference is positive when the right-hand method has lower loss."""
+    if left not in group or right not in group:
+        return None
+    return group[left]["validation"][-1]["nll"] - group[right]["validation"][-1]["nll"]
+
+
+def delta(x):
+    return "—" if x is None else f"{x:+.5f}"
+
+
+def validation_table(data):
+    """One row per measured family and seed. Always display both signs and incomplete cells."""
+    groups = grouped(data)
+    if not groups:
+        return ""
+    rows = []
+    for (seed, family), group in groups.items():
+        scores = [fmt(group[k]["validation"][-1]["nll"], 5) if k in group else "—" for k in STYLES]
+        rows.append(
+            [
+                seed,
+                LABELS[family],
+                *scores,
+                delta(signed(group, "standard", "hybrid")),
+                delta(signed(group, "hybrid", "msar")),
+            ]
+        )
+    return (
+        "### Matched final validation loss\n\n"
+        "Each row compares the same validation stories, seed and number of training updates. "
+        "Lower loss in nats per target token is better. A positive difference favors the method "
+        "on the right of the subtraction sign. A dash means the comparison is pending. "
+        "These descriptive validation results cannot settle the held-out hypothesis.\n\n"
+        + table(
+            rows, ["Seed", "Objective", *[LABELS[k] for k in STYLES], "Standard − hybrid", "Hybrid − MSAR"]
+        )
+    )
+
+
+def quoted(text):
+    """Protect the Markdown table from free text, including newlines, pipes and formatting."""
+    return (
+        "<code>"
+        + escape(text).replace("|", "&#124;").replace("`", "&#96;").replace("\n", "</code><br><code>")
+        + "</code>"
+    )
+
+
+def stories(group):
+    """Display the first preassigned validation example from every available model."""
+    rows = []
+    ref = None
+    for name in STYLES:
+        if name not in group:
+            continue
+        item = group[name]
+        point = item["validation"][-1]
+        example = point["example"]
+        identity = (example["prompt"], example["reference"])
+        if ref and ref != identity:
+            raise ValueError("Mismatched validation example")
+        ref = identity
+        rows.append(
+            [
+                item["id"],
+                LABELS[name],
+                fmt(point["nll"], 5),
+                pct(point["accuracy"]),
+                quoted(example["output"]),
+            ]
+        )
+    return f"**Same prefix** {quoted(ref[0])}\n\n**Reference** {quoted(ref[1])}\n\n" + table(
+        rows, ["Model", "Residuals", "Panel loss", "Panel accuracy", "Sampled continuation"]
+    )
+
+
+def validation_report(data):
+    """Show the same sampled prefix for every completed checkpoint, with links to all other samples."""
+    sections = [
+        "# Validation examples and comparisons",
+        "These are the first validation prompts in frozen order. Each model samples a continuation without the true suffix. "
+        "Panel accuracy counts the most likely token when the true preceding tokens are provided. "
+        "That score does not describe a single free sample. All prompts and outputs from each validation point "
+        "are in the associated [raw records](../results/).",
+        validation_table(data) or "No checkpoint has finished its complete schedule.",
+    ]
+    for (seed, family), group in grouped(data).items():
+        sections.extend([f"## {LABELS[family]} · seed {seed}", stories(group)])
+        sections.append(
+            f"[Loss by source tokens](../docs/figures/nll-tokens-{seed}.svg) · "
+            f"[Loss by time](../docs/figures/nll-minutes-{seed}.svg) · "
+            f"[Accuracy by source tokens](../docs/figures/accuracy-tokens-{seed}.svg)"
+        )
+        links = [
+            f"[{r['id']} samples](../results/{r['id']}/validation/{data['updates']}.json)"
+            for r in group.values()
+        ]
+        sections.append(" · ".join(links))
+    sections.extend(
+        [
+            "[Validation controls](interventions.md) · [Data and outcomes](preregistration.md) · [All training curves](../docs/figures/nll-tokens.svg)"
+        ]
+    )
+    save(REPORTS / "validation.md", "\n\n".join(sections))
+
+
+def bounds(item):
+    """The archived interval is conditional on the fixed weights and paired validation documents."""
+    return " to ".join(f"{n:+.5f}" for n in item["ci"])
+
+
+def diagnostics(data):
+    """Compare frozen controls with intact scores and check the definition of the role swap."""
+    continuation = []
+    reconstruction = []
+    routes = []
+    for r in data["runs"]:
+        name = r["id"]
+        path = RESULTS / name / "diagnostics.json"
+        if not path.exists():
+            continue
+        d = read(path)
+        if read(path.with_name("train.json"))["weights"]["sha256"] != d["checkpoint"]:
+            raise ValueError(f"Diagnostic weights differ in {name}")
+        tag = f"[{name}](../results/{name}/diagnostics.json)"
+        for op, item in d["controls"].items():
+            change = item["delta"]
+            continuation.append(
+                [
+                    tag,
+                    CONTROLS[op],
+                    fmt(d["intact"], 5),
+                    fmt(item["nll"], 5),
+                    delta(change["mean"]),
+                    bounds(change),
+                    pct(item["accuracy"]),
+                    len(change["per_document"]),
+                ]
+            )
+        routing = d.get("routing")
+        if not routing:
+            continue
+        if "masked_ce" in routing:
+            losses = routing["masked_ce"]
+            for method in ["global", "match", "swap", "swap_minus_match"]:
+                if method == "swap_minus_match":
+                    change = routing[method]
+                    base, altered = "match", "swap"
+                else:
+                    change = routing["effects"][method]
+                    base, altered = "intact", method
+                reconstruction.append(
+                    [
+                        tag,
+                        base,
+                        altered,
+                        fmt(losses[base], 5),
+                        fmt(losses[altered], 5),
+                        delta(change["mean"]),
+                        bounds(change),
+                        len(change["per_document"]),
+                    ]
+                )
+        for i, (errors, spread) in enumerate(zip(routing["errors"], routing["spread"], strict=True)):
+            reads = routing.get("reads")
+            magnitudes = reads[i] if reads else [None] * 3
+            routes.append(
+                [
+                    tag,
+                    i + 1,
+                    *[f"{v:.2e}" for v in errors],
+                    fmt(spread, 5),
+                    *[fmt(v, 4) for v in magnitudes],
+                ]
+            )
+        if routing.get("reads"):
+            routes.append([tag, "Head", "—", "—", "—", *[fmt(v, 4) for v in routing["reads"][-1]]])
+    pending = "No applicable frozen checkpoint has been measured yet."
+    sections = [
+        "# Frozen validation interventions",
+        "All comparisons use [prespecified inputs](preregistration.md#reasoning-and-efficiency) and [the same checkpoint](../src/residual_lab/diagnose.py) on both sides. "
+        "A positive change means the intervention raised loss. The 95% intervals resample paired documents and condition on the trained weights. "
+        "A large effect can reflect an unfamiliar input distribution after an intervention. The separate training runs answer what happens after retraining.",
+        "## Continuation prediction",
+        "Loss is in nats per token of a hidden continuation. Accuracy is teacher-forced top-one accuracy after the change. "
+        "Disabled reads include the terminal read. Uniform depth attention, identity stream transport, raw view copies and equal fusion each change just one operation.",
+        table(
+            continuation,
+            ["Run", "Change", "Intact", "Changed", "Difference", "95% interval", "Accuracy", "Stories"],
+        )
+        if continuation
+        else pending,
+        "## Visible and masked read gates",
+        "This different task measures reconstruction in nats per masked token. Read gates use the average over the calibration sample, the matching role average or the swapped role average. "
+        "The swap versus match row tests role assignment directly. A nonpositive change misses the prediction. This is separate from changing stream transport.",
+        table(
+            reconstruction,
+            [
+                "Run",
+                "Reference",
+                "Changed",
+                "Reference loss",
+                "Changed loss",
+                "Difference",
+                "95% interval",
+                "Stories",
+            ],
+        )
+        if reconstruction
+        else pending,
+        "## Residual routing by sublayer",
+        "The first fixed instrumented batch supplies the largest row and column deviations from unit sums, root mean square deviation from the stream mean, mean norms of the two reads and their average cosine similarity. "
+        "Odd sublayers use attention and even sublayers use a feed-forward network. Head is the final read. A dash indicates a quantity with no corresponding operation.",
+        table(
+            routes,
+            [
+                "Run",
+                "Sublayer",
+                "Row error",
+                "Column error",
+                "Stream spread",
+                "Stream norm",
+                "Depth norm",
+                "Cosine",
+            ],
+        )
+        if routes
+        else pending,
+        "[All validation examples](validation.md) · [Results and controls by model](experiments/experiments.md)",
+    ]
+    save(REPORTS / "interventions.md", "\n\n".join(sections))

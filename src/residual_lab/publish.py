@@ -14,6 +14,7 @@ import time
 from huggingface_hub import CommitOperationAdd, HfApi
 
 from .combinations import markdown
+from .comparisons import validation_table
 from .context import HOME, RESULTS, ROOT, RUNS, STUDY, digest, now, read, write
 from .reports import COLLECTION, PAGES, REPO, generate, inventory, results_table
 from .state import commit_id
@@ -141,6 +142,10 @@ This study compares full masked diffusion, block diffusion and causal next-token
 [Paper](reports/paper.pdf) · [Interactive results]({PAGES}) · [Preregistration]({REPO}/blob/{sha}/reports/preregistration.md) · [Code at this revision]({REPO}/tree/{sha}) · [Collection]({COLLECTION})
 
 {markdown()}
+
+{validation_table(data)}
+
+[Matched examples]({REPO}/blob/{sha}/reports/validation.md) · [Frozen control effects]({REPO}/blob/{sha}/reports/interventions.md)
 
 ## Current measurements
 

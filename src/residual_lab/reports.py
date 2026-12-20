@@ -342,10 +342,13 @@ The generated continuation is sampled without reference answers. Its tokens can 
 def generate():
     """Regenerate the public site, auditable research records, README and paper from the same data."""
     from .combinations import markdown, publish_table
+    from .comparisons import diagnostics, validation_report, validation_table
     from .publication import render
 
     data = inventory()
     publish_table(ROOT)
+    validation_report(data)
+    diagnostics(data)
     figures(data)
     write(ROOT / "docs/study.json", data)
     records(data)
@@ -357,6 +360,10 @@ def generate():
 {short}
 
 [Interactive explorer]({PAGES}) · [Paper](reports/paper.pdf) · [All experiments](reports/experiments/experiments.md) · [Data inventory](results/data/manifest.json)
+
+{validation_table(data)}
+
+[Same prompt across checkpoints](reports/validation.md) · [Intervention effects and intervals](reports/interventions.md)
 
 {results_table(data)}
 
@@ -446,6 +453,9 @@ One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured.
         + short.replace("](results/", "](../results/")
         + "\n\n"
         + markdown()
+        + "\n\n"
+        + validation_table(data)
+        + "\n\n[Matched examples](validation.md) · [Validation control intervals](interventions.md)"
         + "\n\n## Current measurements\n\n"
         + results_table(data)
         + "\n\n[Paper](paper.pdf) · [Hypotheses and limits](preregistration.md) · [Evidence](../results/)",

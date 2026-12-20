@@ -24,6 +24,10 @@ The [separate four-layer checkpoint](https://huggingface.co/ffurfaro/kairos/blob
 
 The [contemporary trainer](https://github.com/fabienfrfr/Kairos/blob/563c96347e4fa558da457b0f4e9dfe6f99374c6f/kairos/trainer.py#L11-L43) uses random token replacement. The exact trainer revision for the checkpoint is uncertain. This supports a trained related pairing, while the benefit of canonical Block AttnRes in masked diffusion remains open.
 
+### Related diffusion experiments in other modalities
+
+A follow-up search during T01 found a particularly close removal experiment in [SANA-Video 2.0, §5.3.2 and Table 3a](https://arxiv.org/html/2607.21553#S5.SS3.SSS2). Continued training with the router yielded a slightly lower held-out mean squared error than removing it. The authors describe the difference as too small to support a quality advantage. Their queries are shared across layers and the task is video generation. In [image generation with Diffusion-Adaptive Routing, §4 and §5](https://arxiv.org/html/2605.20708#S4), the authors report improvements with a modified aggregation rule that incorporates the diffusion timestep. Neither comparison estimates held-out text likelihood for Block AttnRes. The eight-row table therefore keeps the denoising-language result and its limitations explicit.
+
 ## Search coverage and limits
 
 Searches combined mHC, manifold-constrained hyper-connections, mHC-lite, AttnRes, attention residuals, depth attention, MDLM, masked diffusion, block diffusion and diffusion language models. We looked for a shared forward pass in a trained text denoiser. Separate baselines, generic support for both features and citations alone do not establish this.

@@ -246,6 +246,19 @@ def manuscript(data):
         <p>Each changed fact yields a pair of opposed correct labels. A deterministic prediction on the identical removed-fact prompt cannot get both right. Independent random choices have expected individual accuracy 50% and pair accuracy 25%. A strict tie counts as a miss. Pair bootstraps resample both contexts together.</p>
         <p class="note">{link("config/runs.csv", "Order and control codes")} · {link("reports/reviews/01-design.md", "Design review")} · {link("reports/amendments.md", "Amendments")}</p>""",
         )
+    observed_seeds = sorted({x["seed"] for x in observed})
+    for seed in observed_seeds:
+        # A single seed also has a complete all-data figure, including in an older running renderer.
+        name = "nll-tokens" if len(observed_seeds) == 1 else f"nll-tokens-{seed}"
+        page(
+            f"Appendix A · Validation trajectories · seed {seed}",
+            f"""<h2>Validation loss over training · seed {seed}</h2>
+        <p>Each point scores the same held-back validation continuations. The horizontal axis counts the original source tokens seen during training. It counts only one copy per source in block diffusion. The curves include initialization. Lower loss in nats per target token is better.</p>
+        {fig(name, "Trajectories are shown through the latest saved validation checkpoint for each run. The legend lists all five planned residual paths. An absent path has no measurements yet. Axes can differ across panels.")}
+        <h3>Reading these curves</h3>
+        <p>The shape of a curve describes optimization under the common training recipe. It cannot determine the primary hypothesis. That comparison requires paired test documents and three matched training seeds. The clean copy in block diffusion and different prediction counts make source tokens a measure of exposure, not computational cost.</p>
+        <p class="note">{link("docs/figures/nll-minutes.svg", "Loss by elapsed time")} · {link("docs/figures/accuracy-tokens.svg", "Teacher-forced accuracy")} · {link("reports/validation.md", "Matched continuations")} · {link("reports/interventions.md", "Intervention intervals")}</p>""",
+        )
     for start in range(0, len(observed), 12):
         subset = observed[start : start + 12]
         controls = []
@@ -263,7 +276,7 @@ def manuscript(data):
         page(
             "Appendix B · Validation controls",
             f"""
-        <h2>Frozen interventions</h2><p>Each change is the intervention loss minus intact loss in nats per target token. Positive values mean the intervention worsened predictions. A dash means unavailable or inapplicable.</p>
+        <h2>Frozen interventions</h2><p>Continuation columns show intervention minus intact loss in nats per target token. Swap compares two replacements on a separate masked-token task. Positive values mean the intervention worsened predictions. A dash means unavailable or inapplicable.</p>
         {html_table(["ID", "−stream", "−depth", "Uniform", "Identity", "Copies", "Mean", "Swap"], controls)}
         <p>Read removal at every sublayer includes the final read. Uniform uses equal weights over depth. Identity disables stream transport. Copies replace filtered views with the raw source. Mean replaces sigmoid fusion by averaging. Swap uses masked reconstruction and compares swapped role means against matched role means. Its scale differs from the continuation columns.</p>
         <p class="note">{link("reports/experiments/experiments.md", "Per-run files and observations")} · {link("reports/preregistration.md", "Controls and calibration data")}</p>""",
