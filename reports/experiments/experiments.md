@@ -11,6 +11,7 @@ Loss is the mean negative log probability of the hidden reference tokens. A pair
 | T07 | 17 | Masked | mHC | 16384 | 2.0044 | 52.5% | — | — | — | — | 77878 | 0.87 |
 | T09 | 17 | Block | Direct hybrid | 16384 | 1.7903 | 56.4% | — | — | — | — | 24859 | 2.16 |
 | T43 | 17 | Block | MSAR | 16384 | 1.8097 | 56.1% | — | — | — | — | 32040 | 0.72 |
+| T10 | 17 | Block | Standard | 16384 | 1.8345 | 55.4% | — | — | — | — | 113654 | 0.60 |
 
 - [T01 · Masked · Direct hybrid · seed 17](T01/experiment.md) · [Observations](T01/learnings.md)
 - [T37 · Masked · MSAR · seed 17](T37/experiment.md) · [Observations](T37/learnings.md)
@@ -19,5 +20,6 @@ Loss is the mean negative log probability of the hidden reference tokens. A pair
 - [T07 · Masked · mHC · seed 17](T07/experiment.md) · [Observations](T07/learnings.md)
 - [T09 · Block · Direct hybrid · seed 17](T09/experiment.md) · [Observations](T09/learnings.md)
 - [T43 · Block · MSAR · seed 17](T43/experiment.md) · [Observations](T43/learnings.md)
+- [T10 · Block · Standard · seed 17](T10/experiment.md) · [Observations](T10/learnings.md)
 
 [Eight core combinations](../combinations.md) · [Schedule](../runs.md) · [Hyperparameters and objectives](../architecture.md) · [Data](../../results/data/manifest.json)
