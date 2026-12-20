@@ -11,7 +11,7 @@ Each row compares the same validation stories, seed and number of training updat
 | 17 | Masked | 2.03888 | 2.00439 | 2.01795 | 2.00299 | 1.99263 | +0.03589 | +0.01036 |
 | 17 | Block | 1.83447 | 1.79345 | 1.80517 | 1.79030 | 1.80970 | +0.04417 | -0.01940 |
 | 17 | AR | 1.41181 | 1.39802 | 1.41362 | 1.39433 | 1.38830 | +0.01749 | +0.00603 |
-| 29 | Masked | 2.05337 | — | 2.02212 | 2.00614 | 2.04016 | +0.04724 | -0.03402 |
+| 29 | Masked | 2.05337 | 2.00800 | 2.02212 | 2.00614 | 2.04016 | +0.04724 | -0.03402 |
 
 ## Masked · seed 17
 
@@ -76,12 +76,13 @@ Each row compares the same validation stories, seed and number of training updat
 | Model | Residuals | Parameters | Panel loss | Panel accuracy | Sampled continuation |
 | --- | --- | --- | --- | --- | --- |
 | T15 | Standard | 6,099,648 | 2.05337 | 51.4% | <code> drum again. From that day on, Tim and the bird played together, and they couldn&#x27;t catch the drum anymore. Tim was very relaxed and the bird</code> |
+| T19 | mHC | 6,542,664 | 2.00800 | 52.3% | <code> drum again. He became good at language all day. And everyone in the park learned that it is important to listen to your friends and say hello to everyone</code> |
 | T17 | AttnRes | 6,104,448 | 2.02212 | 52.4% | <code> drum again. From that day on, Tim and the bird played together, and they had lots of fun. Tim was not scared of his drum anymore, but</code> |
 | T13 | Direct hybrid | 6,547,464 | 2.00614 | 52.6% | <code> drum every day. He forgot the language and went outside to play, and he told him that the drum was not not to tell something. Tim wished he</code> |
 | T39 | MSAR | 6,298,675 | 2.04016 | 51.4% | <code> drum again. From that day on, Tim and the bird played together, and they both had fun. They lived happily ever after. The bird and the bird</code> |
 
 [Loss by source tokens](../docs/figures/nll-tokens-29.svg) · [Loss by time](../docs/figures/nll-minutes-29.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-29.svg)
 
-[T13 samples](../results/T13/validation/16384.json) · [T39 samples](../results/T39/validation/16384.json) · [T15 samples](../results/T15/validation/16384.json) · [T17 samples](../results/T17/validation/16384.json)
+[T13 samples](../results/T13/validation/16384.json) · [T39 samples](../results/T39/validation/16384.json) · [T15 samples](../results/T15/validation/16384.json) · [T17 samples](../results/T17/validation/16384.json) · [T19 samples](../results/T19/validation/16384.json)
 
 [Validation controls](interventions.md) · [Data and outcomes](preregistration.md) · [All training curves](../docs/figures/nll-tokens.svg)
