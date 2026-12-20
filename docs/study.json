@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T01:28:58.239+00:00",
+  "utc": "2026-12-20T01:33:49.678+00:00",
   "runs": [
     {
       "order": "1",
@@ -423,10 +423,10 @@
       "vram_gib": "4.50",
       "extras": "C U X",
       "stage": "partial",
-      "step": 4096,
+      "step": 5735,
       "parameters": null,
       "projected_min": 45.37472887441516,
-      "hours": 0.16742397419444438,
+      "hours": 0.2328722455277774,
       "wall_hours": null,
       "validation": [
         {
@@ -480,9 +480,27 @@
           "nll": 2.5530409894366812,
           "ppl": 12.846109327646701,
           "accuracy": 0.4388427734375,
+          "seconds": 4.197989800000869,
+          "elapsed": 602.7127911999996
+        },
+        {
+          "step": 4916,
+          "utc": "2026-12-20T01:30:33.172+00:00",
+          "nll": 2.4595675154719814,
+          "ppl": 11.699750484579404,
+          "accuracy": 0.440185546875,
+          "seconds": 4.222739700000602,
+          "elapsed": 720.5158775
+        },
+        {
+          "step": 5735,
+          "utc": "2026-12-20T01:32:30.992+00:00",
+          "nll": 2.3755329311860347,
+          "ppl": 10.75674426328393,
+          "accuracy": 0.461181640625,
           "example": {
             "kind": "validation",
-            "utc": "2026-12-20T01:28:35.347+00:00",
+            "utc": "2026-12-20T01:32:30.970+00:00",
             "prompt": " the drum. He played it every day, and everyone liked to listen.\nOne day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.\nIn the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his",
             "prompt_ids": [
               261,
@@ -582,7 +600,7 @@
               473,
               340
             ],
-            "output": " drum again. He saw a bird with a triangle. The bird liked the trick about the funny sound. But the big toy, it was a big bird!",
+            "output": " drum again. He saw a bird flying in a big tree.\nTim and the bird played together. They gave the toy to it for a big hug.",
             "output_ids": [
               2261,
               597,
@@ -591,31 +609,31 @@
               382,
               258,
               417,
-              327,
+              1668,
+              313,
               258,
-              3081,
-              13,
-              284,
-              417,
-              525,
-              261,
-              3034,
-              663,
-              261,
-              1111,
-              1145,
-              13,
-              537,
-              261,
               345,
+              496,
+              13,
+              198,
+              647,
+              266,
+              261,
+              417,
+              473,
+              455,
+              13,
+              311,
+              750,
+              261,
               441,
-              11,
+              265,
               309,
-              282,
+              385,
               258,
               345,
-              417,
-              0
+              686,
+              13
             ],
             "reference": " drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played",
             "reference_ids": [
@@ -653,8 +671,8 @@
               473
             ]
           },
-          "seconds": 4.197989800000869,
-          "elapsed": 602.7127911999996
+          "seconds": 4.260729099998571,
+          "elapsed": 838.3353856999984
         }
       ],
       "test": null,

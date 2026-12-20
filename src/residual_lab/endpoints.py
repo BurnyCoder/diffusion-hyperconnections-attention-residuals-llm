@@ -217,6 +217,8 @@ def sections(evaluations, analysis):
 
 def publish_endpoints(data):
     """Reject scores without the corresponding final freeze or under a different model hash."""
+    from .score_audit import replay
+
     selected = []
     for row in data["runs"]:
         if row["stage"] != "evaluated":
@@ -227,5 +229,6 @@ def publish_endpoints(data):
             raise ValueError(f"Checkpoint changed for {run}")
         result = read(RESULTS / run / "evaluation.json")
         validate_evaluation(result, frozen, row["family"])
+        replay(row, result)
         selected.append((run, result))
     save(REPORTS / "endpoints.md", sections(selected, data["analysis"]))
