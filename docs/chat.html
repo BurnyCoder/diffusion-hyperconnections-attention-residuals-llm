@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat with the models · Hypercurious Lab</title>
+<meta name="description" content="Try the TinyStories checkpoints in your browser and watch their tokens appear.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="study.css"><link rel="stylesheet" href="chat.css">
+<script type="module" src="chat.js"></script>
+</head>
+<body>
+<header><nav>
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">⌁</span> Hypercurious Lab</a>
+  <div class="links"><a href="./#runs">Experiment matrix</a><a href="./#token-replay">Token replay</a><a class="external" href="./">← Study</a></div>
+</nav></header>
+<main>
+<section class="intro">
+  <div><div class="eyebrow"><span class="dot"></span> Interactive inference</div>
+  <h1>Chat with the <em>models.</em></h1></div>
+  <p>These small models learned to continue children’s stories. They can invent details, repeat themselves or stop mid-sentence. Dialogue turns your messages into a story about Lily and Tom.</p>
+</section>
+<div class="studio">
+  <aside class="settings" aria-label="Model and generation settings">
+    <div class="heading"><label for="model">Checkpoint</label><a id="weights" class="source" rel="noopener noreferrer" target="_blank" hidden>Weights ↗</a></div>
+    <select id="model" disabled><option>Loading models…</option></select>
+    <div id="modelInfo" class="note"></div>
+    <div id="mechanism">
+      <div class="heading"><strong id="family"></strong><span id="seed"></span></div>
+      <div id="scheme" aria-hidden="true"></div>
+      <p id="method"></p>
+    </div>
+    <div class="heading"><label for="mode">Prompt format</label></div>
+    <select id="mode"><option value="dialogue">Dialogue</option><option value="story">Story continuation</option></select>
+    <details id="settings"><summary>Generation settings</summary>
+      <label for="rule">Token order</label>
+      <select id="rule"><option value="confidence1">Most confident first</option><option value="confidence4">Four at a time</option><option value="left">Left to right</option></select>
+      <label for="length">Reply length</label>
+      <select id="length"><option value="32">32 tokens</option><option value="16">16 tokens</option></select>
+      <div class="heading"><label for="temperature">Temperature</label><output id="temp" for="temperature">1.0</output></div>
+      <input id="temperature" type="range" min="0" max="1.5" step="0.1" value="1">
+      <div class="note">0 picks the highest score. 1 samples from the model. Higher values vary the text more.</div>
+    </details>
+  </aside>
+  <section class="conversation" aria-label="Chat">
+    <div class="toolbar">
+      <div><span class="lamp" aria-hidden="true"></span><span id="state" role="status">Loading catalogue</span></div>
+      <button id="new" class="quiet" type="button">New chat</button>
+    </div>
+    <progress id="progress" max="100" aria-label="Loading or generation progress" hidden></progress>
+    <div id="thread" tabindex="0" aria-label="Messages">
+      <div id="empty">
+        <div class="illustration" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 id="starter">What happens next?</h2>
+        <p id="hint">Write a message for Tom or try a starter.</p>
+        <div id="suggestions"></div>
+      </div>
+      <div id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+    </div>
+    <div id="trace" hidden>
+      <div class="heading"><strong id="step"></strong><span id="direction"></span></div>
+      <div id="tokens" aria-label="Generated token positions"></div>
+      <div class="key"><span>Filled</span><span>Just chosen</span><span>Hidden</span><span id="future">Future block</span></div>
+    </div>
+    <div id="problem" role="alert" hidden></div>
+    <form id="composer">
+      <label class="sr" for="input">Message or story prompt</label>
+      <textarea id="input" rows="2" maxlength="4000" placeholder="Write a message…" required></textarea>
+      <div class="actionsBar">
+        <span class="note" id="contextCount">Latest 96 input tokens</span>
+        <div><button id="continue" class="quiet" type="button" hidden>Continue</button><button id="retry" class="quiet" type="button" hidden>Regenerate</button>
+        <button id="stop" type="button" hidden>Stop</button>
+        <button id="send" class="mainButton" type="submit" disabled>Send ↑</button></div>
+      </div>
+    </form>
+  </section>
+</div>
+<div class="privacy"><strong>In this browser</strong><span id="downloadInfo">A first reply loads the selected weights from Hugging Face and the WebAssembly runtime. Your text stays in this tab.</span></div>
+<section class="record">
+  <div class="heading"><h2>Inference log</h2><button class="quiet" id="save">Save log ↓</button></div>
+  <p class="note">Time in UTC. The log includes the exact model inputs, generated token IDs and replies. Save it before starting a new chat or leaving the page.</p>
+  <pre id="log" tabindex="0" aria-label="Timestamped loading and inference events"></pre>
+</section>
+<footer><span>Interactive examples are separate from the held-out evaluation.</span>
+  <div class="links"><a href="https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm/blob/main/docs/chat.md">How it works ↗</a><a href="./#highlights">Study results →</a></div>
+</footer></main>
+</body></html>

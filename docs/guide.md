@@ -1,5 +1,7 @@
 # Reproducing the study
 
+To try a checkpoint directly, [open chat in your browser](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html). The same page is available at [local chat](http://127.0.0.1:8765/chat.html) during `uv run reslab serve`. See [model selection, generation and browser verification](chat.md).
+
 ## Get the code and data
 
 Install [Git](https://git-scm.com/downloads), [uv](https://docs.astral.sh/uv/getting-started/installation/) and the NVIDIA driver for a BF16-capable CUDA device. Use a Windows x64 checkout for the locked environment. The paper renderer looks for Microsoft Edge, a local Chromium browser, or Playwright's browser install. The full study was designed for a single RTX 5070 Laptop GPU. Expect substantial local storage for raw data, memory-mapped text, optimizer checkpoints, model weights, logs and evidence. Use the same hardware and software for timing comparisons.

@@ -6,6 +6,8 @@ We train models with [**6.10–6.55M parameters each**](#model-sizes) on TinySto
 
 [Progress and results](#progress-and-key-results) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware and energy](#measured-training-time-hardware-and-energy) · [All scheduled runs](#ordered-run-matrix)
 
+**[Chat with the trained models](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html)** · Send a message or start a story, watch each token appear, then retry the same prompt with another checkpoint. These are story-completion models. Dialogue gives them two characters to write about. The [browser implementation](docs/chat.md) loads the selected weights from Hugging Face and processes your text locally.
+
 ### Watch the model fill the gaps
 
 Two models read the same story about Tim and a singing bird. Each fills **one token per step**. A token can be a word, part of a word or punctuation. **Masked diffusion** can choose any of the 32 blanks. **Block diffusion** finishes the first 16 before it sees the next 16.
@@ -18,7 +20,7 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 ## Progress and key results
 
-**2026-12-20 20:18 UTC** · 25 of 25 active runs trained, 25 checked, 3 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
+**2026-12-20 20:23 UTC** · 25 of 25 active runs trained, 25 checked, 3 of 25 held-out evaluations complete. Saved 409,600 of 409,600 active updates (100.00% active, 55.56% of the original 737,280). 20 of the original 45 runs are postponed. The researcher moved evaluation to after T24, leaving only seed 17 for the primary contrast.
 
 **Held-out question** · The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
