@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T06:51:52.121+00:00",
+  "utc": "2026-12-20T06:53:09.880+00:00",
   "runs": [
     {
       "order": "1",
@@ -3252,7 +3252,7 @@
       "micro": 16,
       "controls": {},
       "swap": null,
-      "intervention_seconds": null,
+      "intervention_seconds": 0.2478700000065146,
       "eval_seconds": null
     },
     {
