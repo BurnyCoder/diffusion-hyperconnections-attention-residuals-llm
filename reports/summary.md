@@ -1,6 +1,6 @@
 # Study summary
 
-**5 of 45 trained · 0 evaluated on held-out data.** 40 training runs remain. First unfinished run is T09. Saved updates cover 84,378 of 737,280 (11.44%). The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
+**5 of 45 trained · 0 evaluated on held-out data.** 40 training runs remain. First unfinished run is T09. Saved updates cover 90,112 of 737,280 (12.22%). The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. Initial projection including overhead is 108.05 hours.
 
 The primary comparison is unresolved. It requires masked and autoregressive standard and hybrid checkpoints for all three seeds.
 
@@ -44,6 +44,6 @@ Each row compares the same validation stories, seed and number of training updat
 | T03 | 17 | Masked | Standard | 16384 | 2.0389 | 52.3% | — | — | — | — | 197146 | 0.40 |
 | T05 | 17 | Masked | AttnRes | 16384 | 2.0179 | 52.0% | — | — | — | — | 101975 | 0.72 |
 | T07 | 17 | Masked | mHC | 16384 | 2.0044 | 52.5% | — | — | — | — | 77878 | 0.87 |
-| T09 | 17 | Block | Direct hybrid | 2458 | 2.5554 | 43.8% | — | — | — | — | — | — |
+| T09 | 17 | Block | Direct hybrid | 8192 | 2.0169 | 52.0% | — | — | — | — | — | — |
 
 [Paper](paper.pdf) · [Hypotheses and limits](preregistration.md) · [Evidence](../results/)
