@@ -28,7 +28,9 @@ This different task measures reconstruction in nats per masked token. Read gates
 
 An [exploratory numerical audit](amendments.md) followed the first recorded column deviation. It uses the same fixed instrumented batch. For each token and sublayer, take the largest absolute deviation of any column sum from one. The counts use the indicated strict thresholds. The kernel gap is the largest entrywise difference from an independent 20-cycle FP64 calculation. FP64 columns show the maximum column error after the indicated number of cycles at fixed input scores. The last column reports the worst column error of the original stream transport matrices multiplied in model order for each token, with multiplication in FP64. This product leaves out learned writes and other paths. It cannot establish full-network stability. [Related analysis](https://arxiv.org/html/2601.05732v1#S4.SS3) · [Code](../src/residual_lab/balance.py)
 
-No applicable frozen checkpoint has been measured yet.
+| Run | Matrices | Median | 95th pct | Max | Count > 0.01 | Count > 0.1 | Kernel gap | FP64 20 | FP64 100 | FP64 400 | Product max |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [T01](../results/T01/balance.json) | 49,152 | 0.0108 | 0.0625 | 0.155 | 25,248 | 310 | 2.31e-07 | 0.155 | 0.0163 | 0.00377 | 0.00233 |
 
 ## Residual routing by sublayer
 
