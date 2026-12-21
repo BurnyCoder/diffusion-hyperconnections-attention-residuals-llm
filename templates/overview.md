@@ -6,7 +6,7 @@ We train models with [**{{SIZES}} parameters each**](#model-sizes) on TinyStorie
 
 {{OVERVIEW}}
 
-[Progress and results](#progress-and-key-results) · [Held-out comparisons](#held-out-gains-by-objective) · [Gain and cost](#what-did-the-hybrid-gain-and-cost) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware](#measured-training-time-hardware-and-energy) · [Generation costs](#measured-held-out-evaluation-and-generation) · [All scheduled runs](#ordered-run-matrix)
+[Progress and results](#progress-and-key-results) · [Held-out comparisons](#held-out-gains-by-objective) · [Cost of completing the matrix](#cost-of-completing-the-matrix) · [Gain and cost](#what-did-the-hybrid-gain-and-cost) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware](#measured-training-time-hardware-and-energy) · [Generation costs](#measured-held-out-evaluation-and-generation) · [All scheduled runs](#ordered-run-matrix)
 
 **[Chat with the trained models](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html)** · Send a message or start a story, watch each token appear, then retry the same prompt with another checkpoint. These are story-completion models. Dialogue gives them two characters to write about. The [browser implementation](docs/chat.md) loads the selected weights from Hugging Face and processes your text locally.
 
@@ -158,7 +158,7 @@ The model size and training data are deliberately small. Matching source tokens 
 
 The [registered order](config/runs.csv) covers seeds 17, 29 and 43. Each seed starts with masked diffusion, then block diffusion, then AR. Each family tests the hybrid, MSAR, standard, AttnRes and mHC, in that order. Stable IDs identify models, even when their order differs.
 
-**Current scope.** The [first evaluation](reports/amendments.md#evaluation-after-t24) covered every model through T24. After seeing [those scores](results/first-wave/analysis.json), the researcher requested [all remaining runs](reports/amendments.md#completing-the-registered-matrix-after-seeing-test-scores). The [fixed continuation](config/continuation.json) finishes seed 29 autoregression and then seed 43. All additional models must finish training before any new held-out evaluation. Comparisons use only matched seeds. Reusing the same test stories limits independent confirmation.
+**Completed scope.** The [first evaluation](reports/amendments.md#evaluation-after-t24) covered every model through T24. After seeing [those scores](results/first-wave/analysis.json), the researcher requested [all remaining runs](reports/amendments.md#completing-the-registered-matrix-after-seeing-test-scores). The [fixed continuation](config/continuation.json) completed seed 29 autoregression and then seed 43. We [froze all additional models together](results/continuation-checkpoints.json) before scoring them. Comparisons use only matched seeds. Reusing the same test stories limits independent confirmation.
 
 Only [TinyStories GPT-4 Clean](https://huggingface.co/datasets/karpathy/tinystories-gpt4-clean/tree/0397e27157956705a0260709da3095bb9c43d6a7) supplies training stories and the tokenizer fit. [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT) is a transfer set. Keep the two corpora separate. See [data terms and software notices](NOTICE.md).
 
@@ -175,3 +175,4 @@ Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a
 - [x] Score the first set and [check the results from saved predictions](reports/reviews/36-held-out-evidence.md).
 - [{{TRAINED}}] Complete the [remaining training runs](config/continuation.json) using the original schedule.
 - [{{EVALUATED}}] Evaluate the second set and [reconstruct the matched comparisons](tests/test_heldout_reproduction.py).
+- [{{EVALUATED}}] [Review the completed matrix](reports/reviews/38-completed-matrix.md) and report the results, limitations and costs.

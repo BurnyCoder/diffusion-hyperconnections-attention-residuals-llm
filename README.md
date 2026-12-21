@@ -4,7 +4,7 @@ When a model fills gaps in a story, it must keep the words it can see and use th
 
 We train models with [**6.10–6.55M parameters each**](#model-sizes) on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
 
-**2026-12-21 12:21 UTC** · **45/45 trained** · **45/45 evaluated** · 100.00% of training updates saved
+**2026-12-21 12:37 UTC** · **45/45 trained** · **45/45 evaluated** · 100.00% of training updates saved
 
 | Objective | Trained | Tested | Validation gain | Story test gain |
 | --- | --- | --- | --- | --- |
@@ -15,9 +15,13 @@ We train models with [**6.10–6.55M parameters each**](#model-sizes) on TinySto
 
 Gain is standard loss minus hybrid loss in nats per token. Positive values mean the hybrid predicted better. Parentheses count paired seeds. The last row compares the two gains on matching seeds only. Validation tracks training. The decision uses the story test.
 
-**[What we found](reports/endpoints.md#paired-effects)** · The hybrid predicted unseen story endings better than standard residuals in 9 of 9 matched comparisons. Each comparison holds the training objective and seed fixed. Against mHC alone, the masked models changed rank across seeds. The masked gain exceeded the autoregressive gain on 3 of 3 matched seeds. The remaining runs were requested after the first held-out results were known.
+**[What we found](reports/endpoints.md#paired-effects)** · The hybrid predicted unseen story endings better than standard residuals in 9 of 9 matched comparisons. Each comparison holds the training objective and seed fixed. Against mHC alone, the masked models changed rank across seeds. The masked gain exceeded the autoregressive gain on 3 of 3 matched seeds. In masked diffusion, combining the methods gave less than the sum of their separate gains on every matched seed. The autoregressive hybrid still had lower absolute loss on every matched seed. We resumed training after seeing the first test results and reused the same stories.
 
-[Progress and results](#progress-and-key-results) · [Held-out comparisons](#held-out-gains-by-objective) · [Gain and cost](#what-did-the-hybrid-gain-and-cost) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware](#measured-training-time-hardware-and-energy) · [Generation costs](#measured-held-out-evaluation-and-generation) · [All scheduled runs](#ordered-run-matrix)
+![Masked minus autoregressive gain on validation and test by seed, with intervals for the mean](docs/figures/seed-gains.svg)
+
+The gains were closest on seed 43. Masked minus autoregressive gain was +0.00019 on the story test and −0.01404 on validation, in nats per token. The test difference varied across training seeds (sample standard deviation 0.01500). The intervals resample stories with the models held fixed. [Checks and limitations](reports/reviews/38-completed-matrix.md)
+
+[Progress and results](#progress-and-key-results) · [Held-out comparisons](#held-out-gains-by-objective) · [Cost of completing the matrix](#cost-of-completing-the-matrix) · [Gain and cost](#what-did-the-hybrid-gain-and-cost) · [Remaining time by seed](#remaining-training-by-seed) · [Training hardware](#measured-training-time-hardware-and-energy) · [Generation costs](#measured-held-out-evaluation-and-generation) · [All scheduled runs](#ordered-run-matrix)
 
 **[Chat with the trained models](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html)** · Send a message or start a story, watch each token appear, then retry the same prompt with another checkpoint. These are story-completion models. Dialogue gives them two characters to write about. The [browser implementation](docs/chat.md) loads the selected weights from Hugging Face and processes your text locally.
 
@@ -33,11 +37,11 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 ## Progress and key results
 
-**2026-12-21 12:21 UTC** · 45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public.
+**2026-12-21 12:37 UTC** · 45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seeds 17, 29, 43, combining the two paths changed masked diffusion loss from 2.08164 to 2.04494 and autoregressive loss from 1.45639 to 1.43117 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
-**Held-out question** · Masked minus autoregressive hybrid gain on held-out stories was +0.01148 nats per token (paired 95% document interval +0.00700 to +0.01609). The registered rule gives “consistent positive”. The masked gain alone was +0.03670. Training-seed uncertainty remains substantial.
+**Held-out question** · Masked minus autoregressive hybrid gain on held-out stories was +0.01148 nats per token (paired 95% document interval +0.00700 to +0.01609). The registered rule gives “consistent positive”. The masked gain alone was +0.03670. The difference was closest to zero on seed 43 (+0.00019).
 
 **Test · Size of the difference** · Divide standard by hybrid perplexity in each family. Comparing those ratios for masked diffusion versus autoregression gives a relative difference of +1.15% (paired 95% document interval +0.70% to +1.62%). The preregistered practical reference is 1%.
 
@@ -89,7 +93,7 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 **Block interaction** · On seeds 17, 29, 43, the block interaction minus the autoregressive interaction was −0.01813 (−0.03516 to −0.00108) on validation. The document interval is below zero.
 
-[Progress and hardware](reports/progress.md) · [Model sizes](reports/parameters.md) · [Time assumptions](reports/compute.md) · [Paired validation scores](reports/validation-effects.md) · [All held-out results](reports/endpoints.md) · [Training overlap](reports/training-exposure.md) · [Evaluation amendment](reports/amendments.md) · [Held-out review](reports/reviews/36-held-out-evidence.md)
+[Progress and hardware](reports/progress.md) · [Model sizes](reports/parameters.md) · [Time assumptions](reports/compute.md) · [Paired validation scores](reports/validation-effects.md) · [All held-out results](reports/endpoints.md) · [Training overlap](reports/training-exposure.md) · [Evaluation amendment](reports/amendments.md) · [First held-out review](reports/reviews/36-held-out-evidence.md) · [Completed matrix review](reports/reviews/38-completed-matrix.md)
 
 ### Held-out gains by objective
 
@@ -229,6 +233,16 @@ An architecture may need fewer stories and still take longer to train. We compar
 On the [first masked seed](reports/trajectories.md#time-to-the-standard-models-final-loss), every alternative reached that loss after seeing fewer tokens. All took longer on this GPU. The curves below show loss reduction relative to standard residuals. Above zero favors the alternative. The initial dip for MSAR and AttnRes reversed as training continued.
 
 ![Change in validation loss relative to standard residuals at equal training exposure](docs/figures/validation-gains.svg)
+
+### Cost of completing the matrix
+
+| Models | Runs | Train h | Eval min | GPU % | VRAM | Device | CPU cores | RSS | RAM | GPU kWh |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| First set | 25 | 17.99 | 39.56 | 93.2 | 2.16 | 6.62 | 0.86 | 2.62 | 27.70 | 0.959 |
+| Resumed | 20 | 12.60 | 23.69 | 93.8 | 2.16 | 6.33 | 0.85 | 2.47 | 27.56 | 0.679 |
+| All | 45 | 30.59 | 63.25 | 93.5 | 2.16 | 6.62 | 0.85 | 2.62 | 27.70 | 1.638 |
+
+The resumed runs completed seed 29 autoregression and all of seed 43. Training hours include validation. Evaluation starts after loading. Both exclude publication gaps. GPU use and CPU cores are averages weighted by update time. GPU energy covers updates only. Peaks in GiB cover tensors (VRAM), the whole GPU (Device), trainer memory (RSS) and system RAM.
 
 ### What did the hybrid gain and cost?
 
@@ -485,7 +499,7 @@ The model size and training data are deliberately small. Matching source tokens 
 
 The [registered order](config/runs.csv) covers seeds 17, 29 and 43. Each seed starts with masked diffusion, then block diffusion, then AR. Each family tests the hybrid, MSAR, standard, AttnRes and mHC, in that order. Stable IDs identify models, even when their order differs.
 
-**Current scope.** The [first evaluation](reports/amendments.md#evaluation-after-t24) covered every model through T24. After seeing [those scores](results/first-wave/analysis.json), the researcher requested [all remaining runs](reports/amendments.md#completing-the-registered-matrix-after-seeing-test-scores). The [fixed continuation](config/continuation.json) finishes seed 29 autoregression and then seed 43. All additional models must finish training before any new held-out evaluation. Comparisons use only matched seeds. Reusing the same test stories limits independent confirmation.
+**Completed scope.** The [first evaluation](reports/amendments.md#evaluation-after-t24) covered every model through T24. After seeing [those scores](results/first-wave/analysis.json), the researcher requested [all remaining runs](reports/amendments.md#completing-the-registered-matrix-after-seeing-test-scores). The [fixed continuation](config/continuation.json) completed seed 29 autoregression and then seed 43. We [froze all additional models together](results/continuation-checkpoints.json) before scoring them. Comparisons use only matched seeds. Reusing the same test stories limits independent confirmation.
 
 Only [TinyStories GPT-4 Clean](https://huggingface.co/datasets/karpathy/tinystories-gpt4-clean/tree/0397e27157956705a0260709da3095bb9c43d6a7) supplies training stories and the tokenizer fit. [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT) is a transfer set. Keep the two corpora separate. See [data terms and software notices](NOTICE.md).
 
@@ -502,6 +516,8 @@ Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a
 - [x] Score the first set and [check the results from saved predictions](reports/reviews/36-held-out-evidence.md).
 - [x] Complete the [remaining training runs](config/continuation.json) using the original schedule.
 - [x] Evaluate the second set and [reconstruct the matched comparisons](tests/test_heldout_reproduction.py).
+- [x] [Review the completed matrix](reports/reviews/38-completed-matrix.md) and report the results, limitations and costs.
+
 ## Running the study
 
 Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, local monitoring, testing and publication. Use `uv run reslab render` to rebuild all evidence views. Running the dashboard locally with `uv run reslab serve` shows live examples and telemetry on [localhost](http://127.0.0.1:8765/). The public website uses the latest published snapshot.

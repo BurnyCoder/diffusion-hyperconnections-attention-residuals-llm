@@ -46,7 +46,21 @@ def overview(data):
             f" The masked gain exceeded the autoregressive gain on {sum(x > 0 for x in gains)} "
             f"of {len(gains)} matched seeds."
         )
-    statement += " The remaining runs were requested after the first held-out results were known."
+        if (s := test.get("masked.S")) and max(s["by_seed"].values()) < 0:
+            statement += (
+                " In masked diffusion, combining the methods gave less than the sum of their "
+                "separate gains on every matched seed."
+            )
+        if data.get("runs"):
+            cells = scored_models(data)
+            if all(
+                cells[str(seed), "ar", "hybrid"]["test"] < cells[str(seed), "masked", "hybrid"]["test"]
+                for seed in d["by_seed"]
+            ):
+                statement += (
+                    " The autoregressive hybrid still had lower absolute loss on every matched seed."
+                )
+    statement += " We resumed training after seeing the first test results and reused the same stories."
     return statement
 
 

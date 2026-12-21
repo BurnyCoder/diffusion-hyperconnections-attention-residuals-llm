@@ -1,5 +1,7 @@
 # Reproducing the study
 
+The scheduled study is complete. Start with the [run ledger](../reports/progress.md), [paired test estimates](../reports/endpoints.md#paired-effects) and [review of the complete matrix](../reports/reviews/38-completed-matrix.md). The [seed comparison](figures/seed-gains.svg) contrasts monitored validation with the story test. The [cost breakdown](../reports/compute.md#cost-of-completing-the-matrix) separates the first release from the runs completed after those scores became public. You can check the numbers from the saved evidence without retraining.
+
 To try a checkpoint directly, [open chat in your browser](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html). The same page is available at [local chat](http://127.0.0.1:8765/chat.html) during `uv run reslab serve`. See [model selection, generation and browser verification](chat.md).
 
 ## Get the code and data

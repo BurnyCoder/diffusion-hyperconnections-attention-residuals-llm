@@ -260,6 +260,11 @@ function showHighlights(){
     byId("probeReport").href=data.repo+"/blob/main/reports/endpoints.md";
   }
   showTable("seedProgress",data.coverage);
+  byId("waveCosts").hidden=!data.wave_costs?.rows?.length;
+  if(data.wave_costs?.rows?.length){
+    showTable("waveRows",data.wave_costs);
+    byId("waveNote").textContent=data.wave_costs.note;
+  }
   byId("matchedCosts").hidden=!data.matched_costs?.rows?.length;
   showTable("costRows",data.matched_costs);
   byId("costNote").textContent=data.matched_costs?.note||"";
@@ -271,6 +276,12 @@ function showHighlights(){
   byId("computeReport").href=data.repo+"/blob/main/reports/compute.md";
   const rows=data.highlights||[];
   byId("highlights").hidden=!rows.length;
+  byId("seedPanel").hidden=!data.seed_note;
+  if(data.seed_note){
+    byId("seedChart").src="figures/seed-gains.svg";
+    byId("seedNote").textContent=data.seed_note;
+    byId("seedReview").href=data.repo+"/blob/main/reports/reviews/38-completed-matrix.md";
+  }
   byId("ledger").href=data.repo+"/blob/main/reports/progress.md";
   byId("edition").replaceChildren(...rows.flatMap(([label,statement])=>[
     node("dt",label),node("dd",statement)

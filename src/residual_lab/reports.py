@@ -294,7 +294,9 @@ def records(data):
     """Write individual experiment notes only for actual runs."""
     from .compute import hardware, pace
     from .highlights import markdown_summary
+    from .interpretation import overview
     from .outcomes import experiment
+    from .seed_plot import seed_markdown
 
     base = REPORTS / "experiments"
     items = []
@@ -388,6 +390,9 @@ The generated continuation is sampled without reference answers. Its tokens can 
     save(
         base / "experiments.md",
         "# Experiment index\n\n"
+        + overview(data)
+        + seed_markdown(data, "../../", "../")
+        + "\n\n"
         + markdown_summary(data["highlights"], "../", data["analysis"])
         + "\n\n"
         + pace(data)
@@ -406,7 +411,9 @@ The generated continuation is sampled without reference answers. Its tokens can 
         "# Research observations\n\n[Earlier work](../literature-review.md) establishes the residual mechanisms individually. The [design review](../reviews/01-design.md) identifies hidden-state leakage and conditional uncertainty. The local trainer needs the [pre-1.0 Tokenizers API](https://github.com/huggingface/tokenizers/issues/2526) and explicit UTF-8 bytes for comparison hashes. The tokenizer uses the referenced release in the lock file.\n\n"
         + (
             "## Lessons across experiments\n\n"
-            "The [matched test comparisons](../endpoints.md#paired-effects) separate gains over standard residuals "
+            + overview(data)
+            + seed_markdown(data, "../../", "../")
+            + "\n\nThe [matched test comparisons](../endpoints.md#paired-effects) separate gains over standard residuals "
             "from gains over mHC alone. The [fixed-weight interventions](../interventions.md) ask a different "
             "question about removing a path after learning. The [held-out review](../reviews/36-held-out-evidence.md) "
             "examines ranking reversals, unequal target counts, transfer and question shortcuts. "
@@ -438,6 +445,7 @@ def generate():
     from .parameters import publish as publish_parameters
     from .probe_check import publish_structure
     from .publication import render
+    from .seed_plot import seed_markdown
 
     capture()
     data = inventory()
@@ -458,7 +466,7 @@ def generate():
     at_a_glance = brief(data)
     update = "\n\n".join(
         [
-            at_a_glance,
+            at_a_glance + seed_markdown(data, "../", ""),
             markdown_summary(data["highlights"], "", data["analysis"]),
             pace(data),
             summary(data, ""),
@@ -527,6 +535,7 @@ def generate():
             at_a_glance
             + (
                 f"\n\n**[What we found](reports/endpoints.md#paired-effects)** · {headline}"
+                + seed_markdown(data)
                 if headline
                 else ""
             ),
@@ -536,7 +545,7 @@ def generate():
         .replace("<!-- combinations -->", lead + "\n\n<!-- combinations -->")
     )
     overview += (
-        """## Running the study
+        """\n## Running the study
 
 Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, local monitoring, testing and publication. Use `uv run reslab render` to rebuild all evidence views. Running the dashboard locally with `uv run reslab serve` shows live examples and telemetry on [localhost](http://127.0.0.1:8765/). The public website uses the latest published snapshot.
 

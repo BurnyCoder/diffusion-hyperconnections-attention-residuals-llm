@@ -39,10 +39,11 @@ def primary(test):
     matched = len(d["by_seed"])
     if matched != target or d["decision"] == "incomplete":
         return f"{estimate} With {matched} of {target} matched seeds the primary decision is unresolved."
+    seed, closest = min(d["by_seed"].items(), key=lambda pair: abs(pair[1]))
     return (
         f"{estimate} The registered rule gives “{d['decision']}”. "
         f"The masked gain alone was {signed(test['masked.G']['mean'])}. "
-        "Training-seed uncertainty remains substantial."
+        f"The difference was closest to zero on seed {seed} ({signed(closest)})."
     )
 
 

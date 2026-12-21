@@ -165,17 +165,48 @@ def manuscript(data, validation=None, profiles=None):
             if label in ("Test · Fact changes", "Test · Faster generation", "Test · Generation"):
                 target = secondary
             target.append(f"<p><b>{escape(label.removeprefix('Test · '))}</b> · {escape(statement)}</p>")
+        breakdown = ""
+        if waves := data.get("wave_costs"):
+            breakdown = f"""<h3>Cost of completing the matrix</h3>
+            <div class="hardware">{html_table(waves["columns"], waves["rows"])}</div>
+            <p class="note">{escape(waves["note"])}</p>"""
         page(
             "Research progress · training and evaluation",
             f"""<h2>Progress and key results</h2><div class="edition">{"".join(status)}</div>
             <h3>Remaining training by seed</h3>
             {html_table(SEED_COLUMNS, seed_rows(data, data["budget"]))}
+            {breakdown}
             <p class="note">The {link("reports/amendments.md#evaluation-after-t24", "first freeze")} ended at T24. The {link("reports/amendments.md#completing-the-registered-matrix-after-seeing-test-scores", "remaining runs")} were requested after the first scores became public.</p>
             <p class="note">{link("reports/progress.md", "Run ledger")} ·
             {link("reports/compute.md", "Time and energy assumptions")} ·
             {link("reports/validation-effects.md", "Matched validation contrasts")} ·
             {link("reports/endpoints.md", "Held-out endpoints")}</p>""",
         )
+        if note := data.get("seed_note"):
+            effect = data["analysis"]["test"]["D"]
+            web = data["analysis"]["transfer"]["D"]
+            ascii_web = data["analysis"]["transfer_ascii"]["D"]
+            page(
+                "Primary comparison · variation across seeds",
+                f"""<h2>How stable was the extra gain?</h2>
+                <p>For each seed we subtract hybrid loss from standard loss in each family, then
+                subtract the autoregressive gain from the masked gain. Zero means equal gains.
+                The primary endpoint uses the story test. We monitored validation during training.</p>
+                {fig("seed-gains", "Each row uses the same four trained models on two sets of stories. Each bar is a paired percentile interval for the mean across seeds.")}
+                <p>{escape(note)}</p>
+                <h3>What the comparison can establish</h3>
+                <p>Applying the {link("reports/preregistration.md#main-hypothesis-and-decision", "registered rule")}
+                to {effect["documents"]:,} stories gives “{escape(effect["decision"])}” for these checkpoints.
+                We resumed the fixed schedule after the first results became public. Reusing the same
+                test stories limits the evidence for independent replication.</p>
+                <p>The analogous gain difference was {signed(web["mean"])} on {web["documents"]:,}
+                FineWeb-Edu documents and {signed(ascii_web["mean"])} on the {ascii_web["documents"]:,}
+                ASCII-only documents. The latter subset shares examples with the former.
+                Neither comparison establishes generality across domains or scripts.</p>
+                <p class="note">{link("reports/validation-effects.md", "Validation estimates")} ·
+                {link("reports/endpoints.md#paired-effects", "Held-out estimates")} ·
+                {link("reports/reviews/38-completed-matrix.md", "Checks and limitations")}</p>""",
+            )
         if tested:
             page(
                 "Held-out results · matched comparisons",

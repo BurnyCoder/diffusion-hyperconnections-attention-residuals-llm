@@ -85,6 +85,47 @@ def test_progress_costs_across_publications():
             assert all(f"{value:.2f}" in text for text in publications)
 
 
+def test_costs_of_the_two_freezes_use_actual_durations_and_dedicated_sensors():
+    """Derive each total from the frozen IDs and receipts, independently of dashboard rows."""
+    from residual_lab.compute import wave_costs
+
+    data = read(ROOT / "docs/study.json")
+    first, second = [
+        list(read(RESULTS / path)["checkpoints"])
+        for path in ("frozen-checkpoints.json", "continuation-checkpoints.json")
+    ]
+    report = wave_costs(data)
+    for row, group in zip(report["rows"], [first, second, first + second], strict=True):
+        jobs = [read(RESULTS / name / "train.json") for name in group]
+        eval_seconds = sum(read(RESULTS / name / "evaluation.json")["seconds"] for name in group)
+        seconds = sum(r["seconds"] for r in jobs)
+        active = sum(r["elapsed"] for r in jobs)
+
+        def weighted(field, jobs=jobs, seconds=seconds):
+            return sum(r[field]["mean"] * r["seconds"] for r in jobs) / seconds
+
+        assert row[1:] == [
+            str(len(group)),
+            f"{active / 3600:.2f}",
+            f"{eval_seconds / 60:.2f}",
+            f"{weighted('gpu_pct'):.1f}",
+            f"{max(r['allocated_gib']['peak'] for r in jobs):.2f}",
+            f"{max(r['device_gib']['peak'] for r in jobs):.2f}",
+            f"{weighted('cpu_cores'):.2f}",
+            f"{max(r['ram_gib']['peak'] for r in jobs):.2f}",
+            f"{max(r['host_ram_gib']['peak'] for r in jobs):.2f}",
+            f"{weighted('power_w') * seconds / 3_600_000:.3f}",
+        ]
+    data["runs"][-1]["stage"] = "trained"
+    assert not wave_costs(data)
+    data["runs"][-1].update(stage="evaluated", gpu=None, power=None, vram=None)
+    assert wave_costs(data)["rows"][0] == report["rows"][0]
+    for row in wave_costs(data)["rows"][1:]:
+        assert row[4] == row[5] == row[-1] == "—"
+    data["runs"].append(dict(id="T00", stage="planned"))
+    assert not wave_costs(data)
+
+
 def test_separate_intervals_for_objectives_and_interactions():
     """A positive estimate spanning zero must stay uncertain even if the secondary interval excludes it."""
     effects = {

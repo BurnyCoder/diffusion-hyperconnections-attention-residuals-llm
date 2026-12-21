@@ -22,6 +22,7 @@ from .highlights import markdown_summary
 from .interpretation import overview
 from .parameters import span, summary
 from .reports import COLLECTION, HUB, PAGES, REPO, generate, inventory, results_table
+from .seed_plot import seed_markdown
 from .state import commit_id
 
 PUBLISH_ROOTS = ["README.md", "reports", "results", "docs"]
@@ -149,7 +150,7 @@ Each model has **{span(data["sizes"])} parameters**. This study compares full ma
 
 {brief(data)}
 
-{overview(data)} [Paired results]({REPO}/blob/{sha}/reports/endpoints.md#paired-effects)
+{overview(data)} [Paired results]({REPO}/blob/{sha}/reports/endpoints.md#paired-effects){seed_markdown(data, reports=f"{REPO}/blob/{sha}/reports/")}
 
 **[Chat with the trained models]({PAGES}chat.html)** · Send a message or continue a story. Pick another checkpoint to retry the same prompt. The [browser interface]({REPO}/blob/{sha}/docs/chat.md) checks the selected weights and runs the model on your device. These small models learn story continuations and can invent facts.
 
