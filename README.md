@@ -22,7 +22,7 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 ## Progress and key results
 
-**2026-12-21 00:04 UTC** · 29 of 45 active runs trained, 28 checked, 25 of 45 held-out evaluations complete. Saved 475,136 of 737,280 updates (64.44%). The continuation reuses the first test panels after scores became public.
+**2026-12-21 00:06 UTC** · 29 of 45 active runs trained, 29 checked, 25 of 45 held-out evaluations complete. Saved 475,136 of 737,280 updates (64.44%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -50,7 +50,7 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
-**Published weights** · Replayed 28 of 29 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 28 of 28 replays.
+**Published weights** · Replayed 29 of 29 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 29 of 29 replays.
 
 **Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
 
@@ -353,7 +353,7 @@ The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percent
 | [T20](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T20) | 29 | AR | Direct hybrid | 6,547,464 | 16384 | 1.3942 | 63.0% | — | — | — | — | 54822 | 1.18 |
 | [T40](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T40) | 29 | AR | MSAR | 6,298,675 | 16384 | 1.3949 | 63.2% | — | — | — | — | 63232 | 0.72 |
 | [T14](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T14) | 29 | AR | Standard | 6,099,648 | 16384 | 1.4147 | 62.8% | — | — | — | — | 205531 | 0.40 |
-| T16 | 29 | AR | AttnRes | 6,104,448 | 16384 | 1.4069 | 62.6% | — | — | — | — | 104578 | 0.72 |
+| [T16](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T16) | 29 | AR | AttnRes | 6,104,448 | 16384 | 1.4069 | 62.6% | — | — | — | — | 104578 | 0.72 |
 
 ![Study summary and evidence](docs/figures/social.png)
 
