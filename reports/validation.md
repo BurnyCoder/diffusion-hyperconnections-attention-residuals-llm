@@ -15,7 +15,7 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | 29<br>Block | T22<br>1.83315 | T24<br>1.80014 | T23<br>1.82421 | T21<br>1.81678 | T44<br>1.81613 | +0.01637 | +0.00065 |
 | 29<br>AR | T14<br>1.41470 | T18<br>1.38678 | T16<br>1.40689 | T20<br>1.39418 | T40<br>1.39488 | +0.02052 | -0.00071 |
 | 43<br>Masked | T27<br>2.04644 | T31<br>2.00322 | T29<br>2.03358 | T25<br>2.02161 | T41<br>2.01446 | +0.02482 | +0.00715 |
-| 43<br>Block | T34<br>Planned | T36<br>Planned | T35<br>Planned | T33<br>40% saved | T45<br>Planned | — | — |
+| 43<br>Block | T34<br>Planned | T36<br>Planned | T35<br>Planned | T33<br>1.80608 | T45<br>Planned | — | — |
 | 43<br>AR | T26<br>Planned | T30<br>Planned | T28<br>Planned | T32<br>Planned | T42<br>Planned | — | — |
 
 ## Masked · seed 17
@@ -143,5 +143,19 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 [Loss by source tokens](../docs/figures/nll-tokens-43.svg) · [Loss by time](../docs/figures/nll-minutes-43.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-43.svg)
 
 [T25 samples](../results/T25/validation/16384.json) · [T41 samples](../results/T41/validation/16384.json) · [T27 samples](../results/T27/validation/16384.json) · [T29 samples](../results/T29/validation/16384.json) · [T31 samples](../results/T31/validation/16384.json)
+
+## Block · seed 43
+
+**Same prefix** <code> the drum. He played it every day, and everyone liked to listen.</code><br><code>One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.</code><br><code>In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his</code>
+
+**Reference** <code> drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played</code>
+
+| Model | Residuals | Parameters | Panel loss | Panel accuracy | Sampled continuation |
+| --- | --- | --- | --- | --- | --- |
+| T33 | Direct hybrid | 6,547,464 | 1.80608 | 55.7% | <code> drum again. From that day on, Tim and the bird played together, and they were both very happy. The moral of the story is that if you don</code> |
+
+[Loss by source tokens](../docs/figures/nll-tokens-43.svg) · [Loss by time](../docs/figures/nll-minutes-43.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-43.svg)
+
+[T33 samples](../results/T33/validation/16384.json)
 
 [Validation controls](interventions.md) · [Data and outcomes](preregistration.md) · [All training curves](../docs/figures/nll-tokens.svg)

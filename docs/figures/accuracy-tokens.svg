@@ -915,26 +915,38 @@
 <text x="165" y="1903" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">0.00</text>
 <text x="177" y="1921" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">0.0</text>
 <path d="M177 1859 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
-<text x="165" y="1864" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">13.54</text>
-<text x="393" y="1921" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">13.4</text>
+<text x="165" y="1864" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">14.91</text>
+<text x="393" y="1921" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">33.6</text>
 <path d="M177 1820 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
-<text x="165" y="1825" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">27.09</text>
-<text x="609" y="1921" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">26.8</text>
+<text x="165" y="1825" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">29.81</text>
+<text x="609" y="1921" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">67.1</text>
 <path d="M177 1781 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
-<text x="165" y="1786" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">40.63</text>
-<text x="825" y="1921" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">40.3</text>
+<text x="165" y="1786" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">44.72</text>
+<text x="825" y="1921" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">100.7</text>
 <path d="M177 1742 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
-<text x="165" y="1747" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">54.18</text>
-<text x="1041" y="1921" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">53.7</text>
+<text x="165" y="1747" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">59.63</text>
+<text x="1041" y="1921" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">134.2</text>
 <text x="610" y="1948" text-anchor="middle" fill="#172e35" font-size="16" font-weight="500">Million source tokens</text>
-<path d="M177.00 1898.00 L285.10 1803.66 L393.07 1783.70 L501.03 1771.78 L609.00 1765.07 L716.97 1762.12 L825.07 1757.83 L933.03 1754.70 L1041.00 1752.21" stroke="#b94d2c" fill="none" stroke-width="2.5"/>
+<path d="M177.00 1898.00 L220.24 1812.28 L263.43 1794.14 L306.62 1783.31 L349.81 1777.21 L393.00 1774.53 L436.24 1770.63 L479.43 1767.79 L522.62 1765.52 L565.81 1763.19 L609.00 1762.04 L652.24 1761.28 L695.43 1757.99 L738.62 1758.08 L781.81 1758.18 L825.00 1756.52 L868.24 1754.35 L911.43 1754.25 L954.62 1753.58 L997.81 1753.00 L1041.00 1752.21" stroke="#b94d2c" fill="none" stroke-width="2.5"/>
 <circle cx="177.0" cy="1898.0" r="3.8" fill="#b94d2c"/>
-<circle cx="285.09887091852306" cy="1803.6624518966464" r="3.8" fill="#b94d2c"/>
-<circle cx="393.06591394568204" cy="1783.698321001451" r="3.8" fill="#b94d2c"/>
-<circle cx="501.0329569728411" cy="1771.7831090763254" r="3.8" fill="#b94d2c"/>
-<circle cx="609.0" cy="1765.0698185816382" r="3.8" fill="#b94d2c"/>
-<circle cx="716.967043027159" cy="1762.1173766886868" r="3.8" fill="#b94d2c"/>
-<circle cx="825.0659139456822" cy="1757.8293063203525" r="3.8" fill="#b94d2c"/>
-<circle cx="933.0329569728409" cy="1754.7011238385348" r="3.8" fill="#b94d2c"/>
+<circle cx="220.2421875" cy="1812.279923432046" r="3.8" fill="#b94d2c"/>
+<circle cx="263.431640625" cy="1794.1394601345057" r="3.8" fill="#b94d2c"/>
+<circle cx="306.62109375" cy="1783.312669539671" r="3.8" fill="#b94d2c"/>
+<circle cx="349.810546875" cy="1777.2126193815193" r="3.8" fill="#b94d2c"/>
+<circle cx="393.0" cy="1774.5298748093478" r="3.8" fill="#b94d2c"/>
+<circle cx="436.24218750000006" cy="1770.6335076926227" r="3.8" fill="#b94d2c"/>
+<circle cx="479.431640625" cy="1767.7910759435363" r="3.8" fill="#b94d2c"/>
+<circle cx="522.62109375" cy="1765.5235180313437" r="3.8" fill="#b94d2c"/>
+<circle cx="565.810546875" cy="1763.1920852483852" r="3.8" fill="#b94d2c"/>
+<circle cx="609.0" cy="1762.0423375745975" r="3.8" fill="#b94d2c"/>
+<circle cx="652.2421875" cy="1761.2758391254056" r="3.8" fill="#b94d2c"/>
+<circle cx="695.431640625" cy="1757.9862832809572" r="3.8" fill="#b94d2c"/>
+<circle cx="738.62109375" cy="1758.0820955871063" r="3.8" fill="#b94d2c"/>
+<circle cx="781.8105468750001" cy="1758.1779078932552" r="3.8" fill="#b94d2c"/>
+<circle cx="825.0000000000001" cy="1756.5171612533395" r="3.8" fill="#b94d2c"/>
+<circle cx="868.2421875" cy="1754.345415647296" r="3.8" fill="#b94d2c"/>
+<circle cx="911.431640625" cy="1754.2496033411471" r="3.8" fill="#b94d2c"/>
+<circle cx="954.62109375" cy="1753.5789171981041" r="3.8" fill="#b94d2c"/>
+<circle cx="997.8105468750001" cy="1753.0040433612103" r="3.8" fill="#b94d2c"/>
 <circle cx="1041.0" cy="1752.2056074766356" r="3.8" fill="#b94d2c"/>
 </svg>
