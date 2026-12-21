@@ -214,11 +214,14 @@ def cost_table(data):
 
 def hardware(data):
     """Include every measured run, with no future measurements imputed."""
+    from .brief import outlook
+
     rows = list(hardware_rows(data, data["budget"]))
     if not rows:
         return ""
     return (
         cost_table(data)
+        + outlook(data)
         + "### Measured training time, hardware and energy\n\n"
         + HARDWARE_NOTE
         + "\n\n"

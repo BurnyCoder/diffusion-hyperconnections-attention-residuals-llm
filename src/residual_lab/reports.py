@@ -422,6 +422,7 @@ The generated continuation is sampled without reference answers. Its tokens can 
 
 def generate():
     """Regenerate the public site, auditable research records, README and paper from the same data."""
+    from .brief import brief, outlook
     from .browser_report import publish as publish_chat
     from .combinations import markdown, publish_table
     from .comparisons import diagnostics, validation_report, validation_table
@@ -454,8 +455,14 @@ def generate():
     render(data)
     records(data)
     short = schedule_note(data)
+    at_a_glance = brief(data)
     update = "\n\n".join(
-        [markdown_summary(data["highlights"], "", data["analysis"]), pace(data), summary(data, "")]
+        [
+            at_a_glance,
+            markdown_summary(data["highlights"], "", data["analysis"]),
+            pace(data),
+            summary(data, ""),
+        ]
     )
     # Keep the original allowances and ordered schedule intact below the changing summary.
     path = REPORTS / "runs.md"
@@ -517,7 +524,12 @@ def generate():
         .replace("{{EVALUATED}}", "x" if data["evaluated"] == len(included(data["runs"])) else " ")
         .replace(
             "{{OVERVIEW}}",
-            f"**[What we found](reports/endpoints.md#paired-effects)** · {headline}" if headline else "",
+            at_a_glance
+            + (
+                f"\n\n**[What we found](reports/endpoints.md#paired-effects)** · {headline}"
+                if headline
+                else ""
+            ),
         )
         .replace("{{HARDWARE}}", hardware(data))
         .replace("{{STATUS}}", top)
@@ -631,7 +643,7 @@ The sum of planning allowances for unfinished training and evaluations is {remai
 
 One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. Device activity, memory, temperature and power include other processes. Allocation measures live tensors and reservation includes the PyTorch cache. Memory columns are measured peaks. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
 
-## Processed examples and elapsed time
+{outlook(data)}## Processed examples and elapsed time
 
 Update time covers synchronized optimizer steps. Active time includes validation and checkpoint intervals on the retained trajectory. Wall time runs from the initial training state to final weight export, including interruptions. It excludes initial construction, final archiving, diagnostics and publication. Block diffusion processes clean and noisy copies of the same source. Only corrupted positions supply diffusion targets. See [interruption records](amendments.md).
 

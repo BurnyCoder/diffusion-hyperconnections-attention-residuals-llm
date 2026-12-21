@@ -66,7 +66,7 @@ function chart(points,metric) {
   const bottom=Math.min(...ys),top=Math.max(...ys);
   const span=Math.max(.02,top-bottom),lo=Math.max(0,bottom-.1*span),hi=top+.1*span;
   const x=v=>66+(v-x0)/(x1-x0)*(width-96),y=v=>207-(v-lo)/(hi-lo)*182;
-  const fmt=v=>metric==="accuracy"?pct(v):num(v,metric==="speed"?0:2);
+  const fmt=v=>metric==="accuracy"?pct(v):num(v,metric==="speed"?0:hi-lo<.05?4:2);
   for(let i=0;i<5;i++){
     const tick=lo+(hi-lo)*i/4;
     add("line",{x1:66,x2:width-30,y1:y(tick),y2:y(tick),stroke:"#dce6e1"});
@@ -94,9 +94,9 @@ function showWorkload(){
   const newer=active&&live.phase==="training"?Math.max(0,live.step-(active.step||0)):0;
   const done=budget.updates+newer;
   const activeTotal=budget.active_total ?? budget.total;
-  byId("overall").textContent=num(100*done/activeTotal,2)+"% of active training updates · "+
+  byId("overall").textContent=num(100*done/activeTotal,2)+"% of training updates · "+
     done.toLocaleString("en-US")+" of "+activeTotal.toLocaleString("en-US")+
-    " · "+num(100*done/budget.total,2)+"% of original plan";
+    (activeTotal===budget.total?"":" · "+num(100*done/budget.total,2)+"% of original plan");
   byId("hours").replaceChildren(...Object.entries(budget.seed_hours).map(([seed,hours])=>{
     const jobs=data.runs.filter(r=>String(r.seed)===seed);
     const trained=jobs.filter(r=>["trained","evaluated"].includes(r.stage)).length;
@@ -180,7 +180,7 @@ function render(){
   const sensor=local?.latest?.sensors;
   byId("metrics").replaceChildren();
   const eligible=data.runs.filter(r=>r.stage!=="postponed").length;
-  for(const [k,v,hint] of [["Checkpoints",data.trained+" / "+eligible,(data.runs.length-eligible)+" postponed"],
+  for(const [k,v,hint] of [["Checkpoints",data.trained+" / "+eligible,(eligible-data.trained)+" left to train"],
     ["Study design","3 × 5","Objectives × residuals"],
     ["Shared schedule",data.updates?data.updates.toLocaleString("en-US"):"Pending",data.updates?"Updates per model":"Awaiting pilot"],
     ["Held-out panels",data.evaluated+" / "+eligible,"Completed evaluations"]]){

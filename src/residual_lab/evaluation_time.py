@@ -69,5 +69,5 @@ def timing_text(clock):
             f"{matched} of {count} jobs and planned minutes for the rest."
         )
         if count > 1 and clock["queue_min"] is not None:
-            text += f" Including typical gaps gives {clock['queue_min'] / 60:.2f} h from the next start."
+            text += f" With typical gaps this is {clock['queue_min'] / 60:.2f} h from the next evaluation start."
     return text

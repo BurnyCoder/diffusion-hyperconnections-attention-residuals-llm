@@ -406,7 +406,7 @@ def highlights(data, effects, budget):
             )
     if budget["evaluation"]:
         timing.append(
-            f"Held-out evaluation has a separate {budget['evaluation']:.1f} h allowance. Final review and publication take additional time."
+            f"The original evaluation allowance is {budget['evaluation']:.1f} h. Do not add it to the matched forecast. Final review takes additional time."
         )
     if timing:
         rows.append(["Time remaining", " ".join(timing)])
