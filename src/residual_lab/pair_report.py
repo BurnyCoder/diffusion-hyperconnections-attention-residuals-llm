@@ -1,6 +1,6 @@
 """Use one set of direct comparisons for the paper, README, model card and explorer."""
 
-from .art import LABELS
+from .art import INK, LABELS, SVG
 from .context import RESULTS, STUDY, write
 from .endpoints import ci
 from .numeric_checks import require
@@ -9,6 +9,11 @@ from .reports import REPORTS, save, table
 from .validation_effects import signed
 
 PAIRS = {"mhc": "Diffusion + mHC", "attnres": "Diffusion + AttnRes", "ar": "mHC + AttnRes (AR)"}
+PATTERN = (
+    "With either diffusion objective, the hybrid beat AttnRes alone on every seed. "
+    "Against mHC alone the result depended on the seed. In block diffusion, "
+    "one loss outweighed two smaller wins."
+)
 
 
 def probability(p):
@@ -59,6 +64,7 @@ def presentation(record, test):
     )
     return dict(
         title="Did combining all three beat the pairs?",
+        pattern=PATTERN,
         answer=(
             "On TinyStories, adding mHC to diffusion + AttnRes helped. Adding AttnRes to diffusion "
             "+ mHC gave no statistically significant gain. Autoregressive mHC + AttnRes beat both "
@@ -102,7 +108,57 @@ def presentation(record, test):
     )
 
 
-def summary_table(data, reports="reports/"):
+def seed_grid(record):
+    """Encode the direction of each difference twice, with a sign and a categorical color.
+
+    All cells use unrounded matched differences, including the mean. The colors encode
+    direction only, so the larger AR gaps do not obscure small within-objective effects.
+    """
+    rows = [r for r in record["rows"] if r["panel"] == "test"]
+    seeds = [str(n) for n in STUDY["seed_order"]]
+    require(len(seeds) == 3 and len(rows) == 6, "Review the dimensions of the paired figure")
+    chart = SVG(1160, 420, "TinyStories loss differences for each matched training seed")
+    chart.box(0, 0, 1160, 420, "#f7f9f7", radius=14)
+    chart.label(24, 42, "Did the hybrid win on every seed?", 31, INK, 700, "start")
+    chart.label(
+        24, 77, "TinyStories  ·  Pair loss minus hybrid loss in nats per token", 21, INK, 400, "start"
+    )
+    chart.label(838, 53, "+ Hybrid better", 23, "#00665c", 700)
+    chart.label(1049, 53, "− Pair better", 23, "#993a20", 700)
+    chart.label(24, 125, "Hybrid", 21, INK, 650, "start")
+    chart.label(159, 125, "Compared with", 21, INK, 650, "start")
+    for j, caption in enumerate([*(f"Seed {s}" for s in seeds), "Mean", "Wins"]):
+        chart.label(469 + j * 155, 125, caption, 21, INK, 650)
+    for i, row in enumerate(rows):
+        y = 138 + 43 * i + (8 if i >= 3 else 0)
+        chart.label(24, y + 27, LABELS[row["family"]], 22, INK, 600, "start")
+        chart.label(159, y + 27, PAIRS[row["pair"]], 22, INK, 500, "start")
+        values = [row["by_seed"][s] for s in seeds]
+        for j, value in enumerate([*values, row["mean"]]):
+            x = 469 + j * 155
+            bg, color = ("#d5efe6", "#00564e") if value > 0 else ("#fce4d9", "#8a341f")
+            if value == 0:
+                bg, color = "#e5ebeb", INK
+            chart.box(x - 73, y, 146, 38, bg, radius=6)
+            chart.label(x, y + 27, signed(value), 23, color, 700 if j == len(seeds) else 550)
+        chart.label(1089, y + 27, f"{row['wins']} / {len(seeds)}", 22, INK, 600)
+        # A directional explanation depends on the full-precision values and the win counts.
+        wins = {"attnres": 3, "ar": 0, "mhc": 1 if row["family"] == "masked" else 2}
+        require(row["wins"] == wins[row["pair"]], "Review which seeds favored each model")
+        if row["pair"] == "mhc":
+            require(row["mean"] < 0, "Review the average against mHC")
+    return chart
+
+
+def seed_illustration(figures):
+    """Keep the text interpretation next to the figure, including in non-graphical readers."""
+    return (
+        "![Positive values favor the hybrid. The autoregressive pair beat both diffusion hybrids "
+        f"on every seed.]({figures}hybrid-by-seed.svg)\n\n{PATTERN}"
+    )
+
+
+def summary_table(data, reports="reports/", figures="docs/figures/"):
     """Use a short table in the opening, with all uncertainty estimates one link away."""
     if not (info := data.get("pairwise")):
         return ""
@@ -113,6 +169,8 @@ def summary_table(data, reports="reports/"):
         + f"**Transfer.** {info['transfer']}\n\n{info['primary']}\n\n"
         + f"[Intervals, seed results and FineWeb-Edu]({reports}pairwise.md) · "
         + f"[Registered comparison]({reports}preregistration.md#main-hypothesis-and-decision)"
+        + "\n\n"
+        + seed_illustration(figures)
     )
 
 
@@ -122,6 +180,7 @@ def publish_pairs(data):
         return {}
     info = presentation(record, data["analysis"]["test"])
     write(RESULTS / "pairwise.json", record)
+    seed_grid(record).save("hybrid-by-seed")
     sections = [f"# {info['title']}", info["answer"], info["key"], info["docs"], info["seeds"]]
     for panel, detail in zip(info["panels"], (info["caution"], info["transfer"]), strict=True):
         sections += [f"## {panel['title']}", table(panel["rows"], info["headings"]), detail]
@@ -154,6 +213,7 @@ def publish_pairs(data):
         "The correction covers these document tests only. We resumed training after the first results "
         "were public and reused both panels. This limits independent confirmation.",
         "## Differences by training seed",
+        seed_illustration("../docs/figures/"),
         table(
             [
                 [

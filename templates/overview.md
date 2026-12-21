@@ -6,7 +6,7 @@ Diffusion fills gaps in a story. Can two ways of reusing earlier layers help it 
 
 We trained [{{RUNS}} small Transformers](#completed-models-by-objective) in PyTorch with [{{SIZES}} parameters each](#model-sizes). We compared [masked diffusion](https://arxiv.org/abs/2406.07524), [block diffusion](https://arxiv.org/abs/2503.09573) and autoregressive next-token prediction (AR). We included [Multi-Stream Attention Residuals (MSAR)](https://arxiv.org/html/2610.13630v1#S3.SS3) as an alternative.
 
-[Paper](reports/paper.pdf) · [Interactive results]({{PAGES}}) · [Video]({{PAGES}}figures/token-replay.mp4) · [Chat]({{PAGES}}chat.html) · [Checkpoints](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) · [Run locally](#running-the-study) · [All runs](#ordered-run-matrix)
+[Paper](reports/paper.pdf) · [Read with animations]({{PAGES}}paper.html) · [Interactive results]({{PAGES}}) · [Video]({{PAGES}}figures/token-replay.mp4) · [Chat]({{PAGES}}chat.html) · [Checkpoints](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) · [Run locally](#running-the-study) · [All runs](#ordered-run-matrix)
 
 ## Which model predicted the endings best?
 

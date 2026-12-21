@@ -15,7 +15,6 @@ from .art import FIGURES, GREEN, INK, LABELS, ORANGE, SVG, VIOLET
 from .context import ROOT, RUNS, STUDY, read
 from .numeric_checks import require
 from .paired_animation import HEIGHT, SECONDS, WIDTH
-from .publication import browser_for
 
 SEED = STUDY["seed_order"][0]
 DESIGNS = ("hybrid", "standard", "mhc", "attnres", "msar")
@@ -98,6 +97,8 @@ def encode(folder, target, *options):
 
 def export():
     """Capture each discrete state once with Chromium, then encode both media from those frames."""
+    from .publication import browser_for
+
     frames = decisions(read(ROOT / "docs/examples.json"))
     with TemporaryDirectory(dir=FIGURES) as temp, sync_playwright() as pw:
         folder = Path(temp)
@@ -112,6 +113,17 @@ def export():
                 "A reference label would be clipped",
             )
             page.screenshot(path=folder / f"prediction-{i:02}.png")
+        # A static alternative for print and reduced motion. Show the common mask panel
+        # where the standard model alone predicts the reference word "great".
+        contrast = next(
+            i
+            for i, frame in enumerate(frames, 1)
+            if frame["target"] == "great"
+            and [r["id"] for r in frame["rows"] if r["correct"]] == [MASKED["standard"]]
+        )
+        (FIGURES / "original-token.png").write_bytes(
+            (folder / f"prediction-{contrast:02}.png").read_bytes()
+        )
         encode(
             folder,
             "next-token.gif",
@@ -142,6 +154,9 @@ def export():
             )
             name = f"reveal-{i:02}.png"
             page.screenshot(path=folder / name)
+            if i == STUDY["block"]:
+                # This exact boundary shows which half of the text is available to each model.
+                (FIGURES / "block-boundary.png").write_bytes((folder / name).read_bytes())
             playlist.extend([f"file {name}", "option framerate 20", f"duration {seconds}"])
         browser.close()
         # A final boundary makes the last frame's full duration explicit to the concat demuxer.
