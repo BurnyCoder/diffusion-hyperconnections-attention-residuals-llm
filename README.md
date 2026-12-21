@@ -22,7 +22,7 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 ## Progress and key results
 
-**2026-12-21 00:39 UTC** · 30 of 45 active runs trained, 30 checked, 25 of 45 held-out evaluations complete. Saved 491,520 of 737,280 updates (66.67%). The continuation reuses the first test panels after scores became public.
+**2026-12-21 01:25 UTC** · 31 of 45 active runs trained, 30 checked, 25 of 45 held-out evaluations complete. Saved 507,904 of 737,280 updates (68.89%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -50,19 +50,19 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
-**Published weights** · Replayed 30 of 30 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 30 of 30 replays.
+**Published weights** · Replayed 30 of 31 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 30 of 30 replays.
 
 **Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
 
-**First unfinished training run** · T25 (masked diffusion, Direct hybrid, seed 43). Estimated training left for this run is 46.7 minutes. Next in order is T41 (masked diffusion, MSAR, seed 43).
+**First unfinished training run** · T41 (masked diffusion, MSAR, seed 43). Estimated training left for this run is 39.7 minutes. Next in order is T27 (masked diffusion, Standard, seed 43).
 
-**Last completed training** · T18 (autoregression, mHC, seed 29) reached 1.38678 validation loss and 63.17% token accuracy in 30.8 active minutes. Updates averaged 92.1% GPU use and 0.90 CPU cores. Peaks in GiB were 0.87 for GPU tensors, 4.68 for the whole GPU, 2.18 for process RAM and 27.04 for system RAM.
+**Last completed training** · T25 (masked diffusion, Direct hybrid, seed 43) reached 2.02161 validation loss and 51.75% token accuracy in 45.1 active minutes. Updates averaged 93.0% GPU use and 0.78 CPU cores. Peaks in GiB were 1.18 for GPU tensors, 4.68 for the whole GPU, 2.47 for process RAM and 25.79 for system RAM.
 
-**Time and cost** · 20.46 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.092 kWh. Matched runs suggest about 0.546 kWh for remaining updates. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups.
+**Time and cost** · 21.21 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.131 kWh. Matched runs suggest about 0.506 kWh for remaining updates. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups.
 
 **Held-out timing** · Completed evaluations took 39.6 min excluding gaps. About 24.1 min of evaluation remain using matched times for 20 of 20 jobs and planned minutes for the rest. Including typical gaps gives 0.73 h from the next start.
 
-**Time remaining** · About 10.2 h of active training remain. Including the median 2.8 min between runs gives about 10.9 h to the last training export. Held-out evaluation has a separate 16.7 h allowance. Final review and publication take additional time.
+**Time remaining** · About 9.4 h of active training remain. Including the median 2.8 min between runs gives about 10.0 h to the last training export. Held-out evaluation has a separate 16.7 h allowance. Final review and publication take additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -120,7 +120,7 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | 29<br>Masked | T15<br>2.05337 | T19<br>2.00800 | T17<br>2.02212 | T13<br>2.00614 | T39<br>2.04016 | +0.04724 | -0.03402 |
 | 29<br>Block | T22<br>1.83315 | T24<br>1.80014 | T23<br>1.82421 | T21<br>1.81678 | T44<br>1.81613 | +0.01637 | +0.00065 |
 | 29<br>AR | T14<br>1.41470 | T18<br>1.38678 | T16<br>1.40689 | T20<br>1.39418 | T40<br>1.39488 | +0.02052 | -0.00071 |
-| 43<br>Masked | T27<br>Planned | T31<br>Planned | T29<br>Planned | T25<br>Planned | T41<br>Planned | — | — |
+| 43<br>Masked | T27<br>Planned | T31<br>Planned | T29<br>Planned | T25<br>2.02161 | T41<br>Planned | — | — |
 | 43<br>Block | T34<br>Planned | T36<br>Planned | T35<br>Planned | T33<br>Planned | T45<br>Planned | — | — |
 | 43<br>AR | T26<br>Planned | T30<br>Planned | T28<br>Planned | T32<br>Planned | T42<br>Planned | — | — |
 
@@ -130,7 +130,7 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | --- | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
 | 29 | 15/15 | 10/15 | 0 | 245,760 | 0.0 | 0.00 |
-| 43 | 0/15 | 0/15 | 0 | 0 | 613.7 | 10.23 |
+| 43 | 1/15 | 0/15 | 0 | 16,384 | 567.0 | 9.45 |
 
 ## Model sizes
 
@@ -271,6 +271,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T14 | 29 | AR | Standard | 12.1 | 85.8 | 0.40 | 3.38 | 0.93 | 2.17 | 24.99 | 10.44 |
 | T16 | 29 | AR | AttnRes | 23.2 | 92.5 | 0.72 | 3.75 | 0.93 | 2.19 | 25.15 | 20.75 |
 | T18 | 29 | AR | mHC | 30.8 | 92.1 | 0.87 | 4.68 | 0.90 | 2.18 | 27.04 | 27.56 |
+| T25 | 43 | Masked | Direct hybrid | 45.1 | 93.0 | 1.18 | 4.68 | 0.78 | 2.47 | 25.79 | 39.57 |
 
 ### Measured held-out evaluation and generation
 
@@ -356,6 +357,7 @@ The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percent
 | [T14](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T14) | 29 | AR | Standard | 6,099,648 | 16384 | 1.4147 | 62.8% | — | — | — | — | 205531 | 0.40 |
 | [T16](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T16) | 29 | AR | AttnRes | 6,104,448 | 16384 | 1.4069 | 62.6% | — | — | — | — | 104578 | 0.72 |
 | [T18](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T18) | 29 | AR | mHC | 6,542,664 | 16384 | 1.3868 | 63.2% | — | — | — | — | 78319 | 0.87 |
+| T25 | 43 | Masked | Direct hybrid | 6,547,464 | 16384 | 2.0216 | 51.7% | — | — | — | — | 55040 | 1.18 |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -481,7 +483,7 @@ Train h left uses observed rates for unfinished runs. The other estimates retain
 | 28 | T14 | 29 | AR | Standard | 6,099,648 | trained | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | 12.10 / 0.202 | — |
 | 29 | T16 | 29 | AR | AttnRes | 6,104,448 | trained | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | 23.21 / 0.387 | — |
 | 30 | T18 | 29 | AR | mHC | 6,542,664 | trained | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | 30.85 / 0.514 | — |
-| 31 | T25 | 43 | Masked | Direct hybrid | 6,547,464 | planned | 0.78 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | — | — |
+| 31 | T25 | 43 | Masked | Direct hybrid | 6,547,464 | trained | — | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 3.00 | C U I D S | 45.10 / 0.752 | — |
 | 32 | T41 | 43 | Masked | MSAR | 6,298,675 | planned | 0.66 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 4.50 | C U X | — | — |
 | 33 | T27 | 43 | Masked | Standard | 6,099,648 | planned | 0.22 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 1.75 | C | — | — |
 | 34 | T29 | 43 | Masked | AttnRes | 6,104,448 | planned | 0.41 | 45.4 | 65 | 110.4 / 1.84 | 16 × 4 | 2.50 | C U | — | — |
