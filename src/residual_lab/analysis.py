@@ -38,14 +38,21 @@ def pair_summary(correct):
     )
 
 
-def contrast(rows):
-    """Resample after averaging seeds. Show seed spread separately from the conditional interval."""
+def contrast(rows, *, require_positive=None):
+    """Resample after averaging seeds. Show seed spread separately from the conditional interval.
+
+    Global context:
+        Implements reports/preregistration.md#main-hypothesis-and-decision. When
+        require_positive is supplied (for D and block_D), "consistent positive"
+        also requires the diffusion family's own mean hybrid gain (G) to be
+        strictly positive so a smaller degradation cannot register as a benefit.
+    """
     data = np.stack(list(rows.values()))
     by_seed = data.mean(1)
     ci = interval(data.mean(0))
     if set(rows) != set(STUDY["seed_order"]):
         decision = "incomplete"
-    elif (by_seed > 0).all() and ci[0] > 0:
+    elif (by_seed > 0).all() and ci[0] > 0 and (require_positive is None or require_positive > 0):
         decision = "consistent positive"
     elif (by_seed < 0).all() and ci[1] < 0:
         decision = "consistent reversal"
@@ -83,7 +90,15 @@ def analyze(cells):
                 a, b = effects.get(f"{family}.{field}", {}), effects.get(f"ar.{field}", {})
                 if seed in a and seed in b:
                     effects.setdefault(prefix + name, {})[seed] = a[seed] - b[seed]
-    return {name: contrast(x) for name, x in effects.items()}
+    results = {}
+    for name, x in effects.items():
+        guard = None
+        if name == "D" and "masked.G" in effects:
+            guard = float(np.stack(list(effects["masked.G"].values())).mean())
+        elif name == "block_D" and "block.G" in effects:
+            guard = float(np.stack(list(effects["block.G"].values())).mean())
+        results[name] = contrast(x, require_positive=guard)
+    return results
 
 
 def frozen_cells(split):
