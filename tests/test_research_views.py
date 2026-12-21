@@ -142,7 +142,10 @@ def test_conference_poster_records_the_comparison_at_actual_print_size():
         assert all(value in poster for value in row[1:])
     mhc = data["pairwise"]["rows"][0]
     assert mhc[2] in poster and mhc[4] in poster
-    assert "Hypercurious Lab" in poster and "Libor" in poster and "FineWeb-Edu" in poster
+    # Chromium writes the small-cap affiliation in the PDF as uppercase glyphs.
+    assert "hypercurious lab" in poster.casefold()
+    assert "Libor" in poster and "Burian" in poster and "burian.lib@gmail.com" in poster
+    assert "FineWeb-Edu" in poster
     for path in [WEB / "index.html", REPORTS / "paper.html", ROOT / "README.md"]:
         assert "poster.pdf" in path.read_text(encoding="utf-8")
 
