@@ -329,6 +329,17 @@
       "sha256": "a64da039167baeb4a3e02ac4e0ebfc5f9dce90cc6fe28b85893dedcc98bf54b5",
       "bytes": 26183432,
       "parameters": 6542664
+    },
+    {
+      "id": "T25",
+      "family": "masked",
+      "residual": "hybrid",
+      "seed": "43",
+      "steps": 16384,
+      "revision": "06b3a207518a9ec7c648d41a1aa52eb3d1349fbb",
+      "sha256": "036ecd2596239de83e0ef389fca828121f05754ba7e8a3e10afcdff11d7ae057",
+      "bytes": 26202720,
+      "parameters": 6547464
     }
   ],
   "graphs": {
