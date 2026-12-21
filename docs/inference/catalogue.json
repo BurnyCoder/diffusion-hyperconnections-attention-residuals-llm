@@ -351,6 +351,17 @@
       "sha256": "bc3905c19ec25f442042879c6ca11c844e9a674c96d0f39ae97cc78f37f033fc",
       "bytes": 25215876,
       "parameters": 6298675
+    },
+    {
+      "id": "T27",
+      "family": "masked",
+      "residual": "standard",
+      "seed": "43",
+      "steps": 16384,
+      "revision": "f13929611baa35d95e4d5428247b7a45f9a37774",
+      "sha256": "f1b372674a7f6ceb3b884d301c211fb5112e1fa38e197c55c58ebbcb36b76912",
+      "bytes": 24405456,
+      "parameters": 6099648
     }
   ],
   "graphs": {
