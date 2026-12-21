@@ -7,12 +7,21 @@ function showComparison(){
   if(!view?.test)return;
   byId("mainFinding").textContent=view.headline;
   byId("scoreScope").textContent=view.seeds+" training seeds · Final checkpoints";
+  const webCaveat=data.audit_sensitivity?.transfer_bytes?
+    " Caveat: "+data.audit_sensitivity.transfer_bytes.target_tokens_unseen_pct.toFixed(2)+
+    "% of FineWeb-Edu targets are bytes unseen in TinyStories training ("+
+    data.audit_sensitivity.transfer_bytes.documents_full_unseen_gt0+"/"+
+    data.audit_sensitivity.transfer_bytes.documents_total+
+    " docs); on seen-byte tokens, masked mHC−hybrid is +"+
+    data.audit_sensitivity.transfer_bytes.masked_mj_seen_mean.toFixed(5)+
+    " ("+data.audit_sensitivity.transfer_bytes.masked_mj_seen_pos+"/3 seeds) and block mHC−hybrid is "+
+    data.audit_sensitivity.transfer_bytes.block_mj_seen_mean.toFixed(5)+".":"";
   const labels={
     test:[view.documents.toLocaleString("en-US")+" TinyStories passages · nats/token",
       "mHC had the lowest mean loss for both diffusion models. Autoregression with MSAR had the lowest loss overall."],
-    web:[view.transfer.toLocaleString("en-US")+" FineWeb-Edu documents · nats/token",data.pairwise.transfer],
+    web:[view.transfer.toLocaleString("en-US")+" FineWeb-Edu documents · nats/token",data.pairwise.transfer+webCaveat],
     minutes:["Active minutes per run · including validation",
-      "Plain residuals trained fastest. Adding depth attention to mHC increased training time in both diffusion models."]
+      "Plain residuals trained fastest. Adding depth attention to mHC increased training time in both diffusion models. Note: Block MSAR (T43–T45) trained with microbatch 8 × 8 instead of 16 × 4."]
   };
   const choices=byId("scores").querySelectorAll("[data-metric-view]");
   function select(key){

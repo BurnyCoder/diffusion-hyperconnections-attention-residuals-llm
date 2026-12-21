@@ -139,7 +139,10 @@ HARDWARE_COLUMNS = [
 HARDWARE_NOTE = (
     "Minutes include validation and checkpointing during active training. An asterisk marks a saved "
     "partial run. GPU use and CPU cores are time averages during updates. Memory columns are peaks "
-    "in GiB. VRAM covers allocated tensors and Device covers the whole GPU. RSS sums resident memory "
+    "in GiB. VRAM covers allocated tensors and Device covers the whole GPU. Block MSAR runs "
+    "(T43, T44, T45) trained with microbatch 8 × 8 accumulation (same 64-crop batch), whereas all "
+    "other 42 runs used 16 × 4; peak VRAM scales with microbatch size and is not equal-batch "
+    "comparable across those two settings. RSS sums resident memory "
     "for the training process and its children. The process can retain memory from earlier runs, "
     "so RSS cannot isolate the RAM required by a model. RAM covers the whole computer. "
     "GPU Wh estimates whole-device watt-hours during optimizer "

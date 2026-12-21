@@ -446,6 +446,8 @@ def markdown_summary(rows, reports="reports/", analysis=None):
             ("Evaluation amendment", "amendments"),
             ("First held-out review", "reviews/36-held-out-evidence"),
             ("Completed matrix review", "reviews/38-completed-matrix"),
+            ("Independent audit", "reviews/42-independent-audit"),
+            ("Audit sensitivity tables", "audit-sensitivity"),
         ]
     )
     return f"## Progress and key results\n\n{text}\n\n{refs}" + panel_markdown(analysis or {}, reports)

@@ -145,7 +145,7 @@ Compare the paths for [standard residuals](docs/figures/standard.svg), [mHC](doc
 | [Block MSAR](https://arxiv.org/html/2610.13630v1#S3.SS3) | Four views of summed outputs from earlier layers | Alternative without persistent stream mixing |
 | Standard | One running sum | Reference for absolute benefit |
 | [Block AttnRes](https://arxiv.org/abs/2603.15031) | A learned weighted average across earlier layer groups | Is depth selection sufficient? |
-| [mHC](https://arxiv.org/abs/2512.24880) | Four persistent streams with iterative row and column normalization. [Some column errors remain](reports/interventions.md). | Is stream routing sufficient? |
+| [mHC](https://arxiv.org/abs/2512.24880) | Four persistent streams with iterative row and column normalization. [20-cycle column errors reach 1.0000; up to 12.9% > 0.1](reports/audit-sensitivity.md#3-finite-20-cycle-sinkhorn-non-convergence-mhc-alone-vs-direct-hybrid). | Is stream routing sufficient? |
 
 The direct combination is a published autoregressive ablation. [Alimaskina et al.](https://arxiv.org/abs/2610.18407) tested a related multi-stream architecture for denoising. Our contribution is a controlled comparison with the same held-out continuations. [Literature](reports/literature-review.md) · [Existing results](reports/state-of-the-art-review.md) · [Methods](reports/standardized-methods-review.md) · [Exact architecture](reports/architecture.md).
 
@@ -178,7 +178,7 @@ This is an illustration. The scored items use balanced alternatives and equal to
 | [T05](results/T05/evaluation.json) AttnRes | Full story | 55.5% | 33.6% | 2.3% |
 | [T37](results/T37/evaluation.json) MSAR | Full story | 71.1% | 43.4% | 3.1% |
 
-The hybrid scored below the standard model on recall and slightly above it on deduction. When both locations appeared, every masked model on this seed scored below the random control. Removing the key fact gives the same prompt with opposite correct answers, so a deterministic model must miss at least one. The random row uses the recorded independent guesses. [All seeds, controls and intervals](reports/endpoints.md) · [Why the shortcut matters](reports/reviews/06-reasoning-cues.md)
+The hybrid scored below the standard model on recall and slightly above it on deduction. When both locations appeared, every masked model on this seed scored below the random control. Across all 45 checkpoints, models chose the identical location on both counterfactual prompts 84.4%–97.7% of the time (mean 91.3%), driving pair accuracy near zero; masked reasoning also scores at length prefix + 16 (~48–64 tokens) vs. 128-token training. Removing the key fact gives the same prompt with opposite correct answers, so a deterministic model must miss at least one. The random row uses the recorded independent guesses. [All seeds, controls and intervals](reports/endpoints.md) · [Why the shortcut matters](reports/reviews/06-reasoning-cues.md) · [Constant-choice audit](reports/audit-sensitivity.md#4-reasoning-probe-constant-choice-invariance-deduction_container)
 
 ### What would count as evidence?
 
@@ -189,6 +189,79 @@ On [validation for the complete first seed](reports/reviews/25-seed-17.md), the 
 For each seed we subtract hybrid loss from standard loss in each family. Then we subtract the AR improvement from the masked improvement. A positive difference supports the direction of the primary prediction. The masked improvement itself must be positive to claim a benefit there. We report all seed values and paired document intervals. With three seeds the smallest two-sided exact sign-test probability is 0.25. We also show individual-method comparisons, interactions, transfer and failures.
 
 The model size and training data are deliberately small. Matching source tokens leaves different numbers of predicted targets, additional routing parameters and different compute costs. A bidirectional reconstruction score cannot be read as left-to-right perplexity.
+
+### Independent audit highlights
+
+- **Seed heterogeneity on primary contrast `D` (`masked.G − ar.G`):** Mean `+0.01148` is dominated by Wave-1 Seed 17 (82.8% of the 3-seed sum), whereas Wave-2 continuation Seeds 29 and 43 individually span zero (`p_doc = 0.151` and `0.961`). Across 3 seeds, paired `t₂ p = 0.316` (seed 95% CI `−0.02577` to `+0.04873`) and crossed-effects `SE_total = 0.00870` is **3.67×** larger than fixed-weights `SE_doc = 0.00237`. By contrast, diffusion sub-additivity (`masked.S`, `three_way`, `block.S`) and AR `mHC − hybrid` replicate across all 3 seeds (`p_seed ≤ 0.026`).
+- **FineWeb-Edu unseen-byte confounder:** TinyStories training exposed only **74/256** byte values; `953/1024` FineWeb-Edu docs (`218/289` in ASCII) contain unseen bytes, and `905/32768` (`2.76%`) scored target tokens carry untrained output-logit drift. On seen-byte tokens (`97.24%`), `masked.M-J` is positive on **3/3** seeds (`+0.02911`; Seed 29 was flipped solely by `−0.94854` on unseen bytes), while `block.M-J` favors mHC (`−0.02011`, masked by `+0.63857` on unseen bytes).
+- **20-cycle Sinkhorn–Knopp breakdown in `mHC` alone:** Max column-sum error reaches **`0.999998`** (`T24`; up to `12,682` matrices / `12.90%` `> 0.1` in `T36`) vs. `0.488017` in hybrids (`T20`), confounding the `mHC` vs. hybrid comparison.
+- **Reasoning constant-choice invariance & length mismatch:** On both-location deduction (`deduction_container`), models pick the identical location for both counterfactual flips **`84.4%`–`97.7%`** of the time (mean `91.3%`), and masked reasoning scores at length `prefix + 16` (~48–64 tokens) vs. 128-token training.
+- **Microbatch asymmetry, optimizer sensitivity & seed overlap:** Block MSAR (`T43, T44, T45`) used microbatch `8 × 8` vs. `16 × 4` for all other 42 runs (halving peak activation VRAM); under the single fixed LR (`6e-4`), `T41` peaked at gradient norm `49.74` and seed pairs share `40.6%` of training stories. [Independent audit](reports/reviews/42-independent-audit.md) · [Full sensitivity tables](reports/audit-sensitivity.md)
+
+## Explained in three levels of detail
+
+### In layman terms
+
+Most modern AI text models write one word at a time from left to right. A **diffusion language model** works differently: you show it a story with blanks at the end, and it tries to fill in those blanks in parallel rounds, starting with the easiest guesses.
+
+Inside every neural network, text passes through a stack of layers—like passing a draft down an assembly line. Usually, each layer just adds its notes onto one single sheet of paper (a **standard residual**). Recent research proposed two richer ways to pass information forward: keeping four parallel notebooks that mix their contents at every step (**mHC**), or letting each layer look back and cherry-pick earlier drafts from previous groups of layers (**Block AttnRes**).
+
+We asked a simple question: **if you give a diffusion model both memory upgrades at once (the hybrid), does it help more than giving the same upgrade to a standard left-to-right model?** We trained 45 small story-writing models under identical story exposure across three random seeds to find out.
+
+The clear positive result is that **upgrading the memory path reliably beat plain residuals** in every family, and the hybrid beat AttnRes alone in both diffusion types. The clear negative results are just as informative: **using both upgrades together yielded less than the sum of their separate gains** (sub-additivity), **mHC alone was faster and slightly lower-loss on average in diffusion**, and none of these small models reliably followed swapped facts when both candidate answers appeared in the story.
+
+### In plainer terms
+
+To test whether multi-stream routing (mHC) and depth attention (Block AttnRes) complement each other in text diffusion, we ran a controlled 3 × 5 × 3 factorial matrix (`masked diffusion`, `block diffusion`, `autoregression` × `standard`, `mHC`, `AttnRes`, `direct hybrid`, `MSAR` × seeds `17, 29, 43`). Every checkpoint shares the same 12-layer, 256-wide Transformer backbone (6.10M–6.55M parameters), training-only 4,094-token byte-level BPE tokenizer, and `134.2M` source tokens per seed.
+
+All three objectives are evaluated on the exact same `2,048` TinyStories continuations (96 visible prefix tokens, 32 hidden targets) under a common deterministic left-to-right reveal rule, plus `1,024` FineWeb-Edu transfer passages, synthetic counterfactual fact-change pairs, and timed batch-1/batch-8 generation.
+
+Across TinyStories, the direct hybrid beat plain residuals and AttnRes alone in both diffusion objectives, while mHC alone trained faster and achieved marginally lower mean loss (differences not statistically significant after Holm multiplicity adjustment or across seeds). In autoregression, unlike diffusion, adding AttnRes to mHC (`ar.M-J`) produced a small gain that replicated across all three seeds. However, an [independent audit](reports/reviews/42-independent-audit.md) showed that the primary relative contrast (`D = masked.G − ar.G`) varies sharply across seeds—Seed 17 drives over four-fifths of the average while Seeds 29 and 43 individually span zero—and that raw FineWeb-Edu averages are heavily affected by `2.76%` unseen-byte target tokens whose output classes never appeared in TinyStories training.
+
+### In expert terms
+
+This study evaluates the direct sum of [manifold-constrained hyper-connections (mHC; Xie et al., 2025)](https://arxiv.org/abs/2512.24880) and [Block Attention Residuals (AttnRes; Kimi Team, 2026)](https://arxiv.org/abs/2603.15031), alongside [Multi-Stream Attention Residuals (MSAR; Qin et al., 2026)](https://arxiv.org/abs/2610.13630), across [MDLM masked diffusion](https://arxiv.org/abs/2406.07524), [BD3-LM block diffusion (block size 16)](https://arxiv.org/abs/2503.09573), and causal AR. Denoising objectives use the exact time-independent positive-count discrete ELBO estimator of [Zheng et al. (2024, Prop. 3.1)](https://arxiv.org/abs/2409.02908), and block diffusion enforces packed `[noisy, clean]` staircase attention and block-causal MSAR convolutions (`4, 8, 12` taps) verified by perturbation tests. Common-policy likelihood scoring follows [DUEL (2026)](https://arxiv.org/abs/2603.01367).
+
+Decomposing variance via crossed random effects (`SE_total` vs. fixed-weights `SE_doc`; [Bouthillier et al., 2021](https://arxiv.org/abs/2103.03098)) separates seed-robust mechanisms from seed-fragile contrasts: diffusion sub-additivity (`masked.S`, `three_way`, `block.S`), `block.A-J`, `ar.A-J`, and `ar.M-J` all reach 3-seed $t_2$ $p \le 0.026$, whereas primary `D` (`p_seed = 0.316`, `SE_total / SE_doc = 3.67×`) is dominated by between-seed variance. Three technical confounders further qualify interpretation: (1) 20-cycle Sinkhorn–Knopp projection exhibits severe column-sum violations in `mHC` alone (up to `0.999998`, up to `12.90%` of matrices `> 0.1` in `T36`; cf. [Yang & Gao, 2026](https://arxiv.org/abs/2601.05732)), partially relaxing the Birkhoff manifold constraint relative to hybrids; (2) `182/256` byte classes receive zero positive targets on TinyStories, so `2.76%` unseen-byte FineWeb-Edu targets confound raw transfer averages and erase Block mHC’s seen-byte lead (`−0.02011`); and (3) Block MSAR (`T43, T44, T45`) ran with `8 × 8` microbatching rather than `16 × 4`, halving peak activation VRAM. Full forensic tables appear in [reports/audit-sensitivity.md](reports/audit-sensitivity.md) and [reports/reviews/42-independent-audit.md](reports/reviews/42-independent-audit.md).
+
+### Jargon glossary (layman & expert definitions)
+
+| Term | Layman explanation | Expert definition |
+| --- | --- | --- |
+| **Masked diffusion (MDLM)** | Hides random words across a passage and trains the model to guess all blanks using surrounding context on both sides. | Bidirectional absorbing-state discrete diffusion denoiser ([Sahoo et al., 2024](https://arxiv.org/abs/2406.07524)) trained via time-agnostic positive-count ELBO ([Zheng et al., 2024](https://arxiv.org/abs/2409.02908)). |
+| **Block diffusion (BD3-LM)** | Fills blanks one 16-token chunk at a time, reading finished earlier chunks cleanly while denoising the current chunk. | Semi-autoregressive block denoiser ([Arriola et al., 2025](https://arxiv.org/abs/2503.09573)) with packed 256-token `[noisy, clean]` staircase attention and clean-block KV/history caching. |
+| **Autoregression (AR)** | Predicts each next word strictly from left to right using only earlier words. | Causal next-token factorized language model trained with shifted teacher-forced cross-entropy over all 128 positions. |
+| **mHC** | Keeps four parallel memory streams per word and mixes them with balanced weights so signals neither explode nor vanish. | Manifold-constrained hyper-connections ([Xie et al., 2025](https://arxiv.org/abs/2512.24880)): 4-stream width expansion with sigmoid pre/post gates and 20-cycle Sinkhorn–Knopp transport intended to lie on the Birkhoff doubly-stochastic polytope. |
+| **Block AttnRes** | Lets each layer score and blend summaries of earlier layer groups rather than relying only on the latest sum. | Block Attention Residuals ([Kimi Team, 2026](https://arxiv.org/abs/2603.15031)): learned per-sublayer pseudo-query softmax over RMS-normalized block-summed depth histories plus the embedding. |
+| **Direct hybrid** | Simply adds the output of mHC’s four-stream memory read and Block AttnRes’s depth lookup before each sublayer. | Additive fusion `u = Hᵀa + A` updating both persistent 4-stream state and block depth history with shared sublayer output `Δ` ([Qin et al., 2026, §4.4](https://arxiv.org/html/2610.13630v1#S4.SS4)). |
+| **MSAR** | Builds four temporary filtered views of earlier layers on demand and combines them with gates, without four persistent streams. | Multi-Stream Attention Residuals ([Qin et al., 2026, §3.3](https://arxiv.org/html/2610.13630v1#S3.SS3)): raw + causal depthwise 1D convolutions (widths `4, 8, 12`) with per-view depth softmax and sigmoid output gating. |
+| **Nats per token & perplexity** | A surprise score where lower is better; `exp(loss)` is roughly how many equally likely words the model was choosing among. | Mean negative natural log-likelihood `−(1/T) ∑ log p_θ(x_t | context)` under the fixed DUEL reveal policy; perplexity equals `exp(NLL)`. |
+| **Sub-additivity (`S`)** | Combining two improvements helps less than adding their individual gains together. | Interaction contrast `S = (B − J) − [(B − M) + (B − A)] = M + A − B − J`; `S < 0` indicates redundant/overlapping gains. |
+| **Difference-in-differences (`D`)** | Compares how much the hybrid helped diffusion versus how much the same hybrid helped a standard left-to-right model. | Primary cross-objective contrast `D = masked.G − ar.G = (B_masked − J_masked) − (B_ar − J_ar)`. |
+| **Document CI vs. seed `t`-test (`SE_total`)** | Document CIs ask if the gap holds on new stories for *these trained checkpoints*; seed tests ask if retraining from scratch reproduces it. | Fixed-weights paired whole-document bootstrap (`SE_doc`) vs. `df = 2` paired `t`-test across training seeds and crossed random-effects `SE_total` ([Bouthillier et al., 2021](https://arxiv.org/abs/2103.03098)). |
+| **Holm correction** | Tightens the bar for calling a difference statistically significant when running many tests at once. | Step-down Holm–Bonferroni familywise error-rate control across the 12 post hoc paired document $t$-tests. |
+| **Unseen-byte OOV confounder** | Web pages contain symbols/characters never seen in children’s stories, adding noisy surprise spikes unrelated to grammar. | `182/256` single-byte BPE classes receive zero positive targets on TinyStories, inflating FineWeb-Edu loss on `2.76%` of target tokens ([audit table](reports/audit-sensitivity.md#2-fineweb-edu-transfer-confounder-seen-vs-unseen-byte-tokens)). |
+
+### Execution data flow
+
+When you run the study end to end, data moves through five reproducible stages:
+
+1. **Corpus & screening (`uv run reslab data` → [`corpus.py`](src/residual_lab/corpus.py), [`overlap.py`](src/residual_lab/overlap.py)):** Downloads pinned TinyStories and FineWeb-Edu shards, screens exact duplicates, 50-word spans, and Jaccard ≥ 0.8 five-word shingle overlaps via exact prefix filtering, trains the training-only 4,094-token byte-level BPE tokenizer, and writes locked per-seed crop orders and reasoning probes (`results/data/manifest.json`).
+2. **Restartable GPU training (`uv run reslab run` / `queue` → [`train.py`](src/residual_lab/train.py), [`engine.py`](src/residual_lab/engine.py)):** Trains each scheduled checkpoint (`T01`–`T45`) in BF16 with Triton Sinkhorn/MSAR kernels and CUDA graphs, logging real-time updates, prompts, and NVML telemetry to `logs/` and `results/T*/updates.jsonl.zst`, saving recoverable checkpoints and validation snapshots.
+3. **Frozen diagnostics & held-out evaluation (`uv run reslab diagnose` / `evaluate` → [`diagnose.py`](src/residual_lab/diagnose.py), [`evaluate.py`](src/residual_lab/evaluate.py), [`score.py`](src/residual_lab/score.py)):** Verifies frozen SHA-256 weight manifests, runs post-training path ablations & Sinkhorn audits (`balance.py`), scores all held-out panels under exact DUEL left-to-right likelihood, archives per-token compressed log-probabilities (`*.jsonl.zst`), evaluates counterfactual reasoning pairs, and benchmarks generation policies.
+4. **Statistical aggregation & independent audit (`uv run reslab render` → [`analysis.py`](src/residual_lab/analysis.py), [`pairwise.py`](src/residual_lab/pairwise.py), [`audit_sensitivity.py`](src/residual_lab/audit_sensitivity.py)):** Recomputes preregistered contrasts (`results/analysis.json`), post hoc Holm-adjusted tests (`results/pairwise.json`), and hierarchical/confounder audit diagnostics (`results/audit-sensitivity.json`, `reports/audit-sensitivity.md`), then renders all SVGs, Playwright PNGs/PDFs (`paper.pdf`, `poster.pdf`), `docs/study.json`, and `README.md` with zero hand-typed numbers.
+5. **Local inspection & browser inference (`uv run reslab serve` → `docs/index.html`, `docs/chat.html`):** Serves the interactive study explorer and client-side ONNX Runtime Web chat locally on loopback without needing a GPU.
+
+### Features and technologies
+
+| Capability | Technologies & implementation |
+| --- | --- |
+| **Core modeling & custom GPU kernels** | Python 3.13, [PyTorch](https://pytorch.org/) (BF16, SDPA, CUDA graphs), [Triton](https://triton-lang.org/) custom Sinkhorn–Knopp (`kernels.py`) & MSAR depth/conv (`msar_gpu.py`) kernels, [Safetensors](https://huggingface.co/docs/safetensors). |
+| **Data screening & tokenization** | [Hugging Face Tokenizers 0.22.1](https://github.com/huggingface/tokenizers/tree/v0.22.1) (byte-level BPE), exact prefix-filtered Jaccard & 50-word span screening (`overlap.py`), [python-zstandard](https://python-zstandard.readthedocs.io/) archives. |
+| **Statistical & forensic verification** | [NumPy](https://numpy.org/), [SciPy](https://scipy.org/) (paired bootstrap, paired $t$-tests, Wilcoxon signed-rank, Holm adjustment), [mpmath](https://mpmath.org/), [pytest](https://docs.pytest.org/) (240+ automated checks). |
+| **Publication, plots & media** | Custom deterministic SVG generators (`art.py`, `seed_plot.py`, `heldout_plot.py`), [Playwright](https://playwright.dev/python/) headless Chromium for A4 PDF paper & 140 × 90 cm conference poster, [FFmpeg](https://ffmpeg.org/) & Pillow for GIF/MP4 replays, [pypdf](https://pypdf.readthedocs.io/). |
+| **Interactive web UI & browser chat** | Static HTML/CSS/JS GitHub Pages explorer (`docs/index.html`), [ONNX Runtime Web](https://onnxruntime.ai/) (`docs/chat.html`, verified by Node.js tests), real-time NVML/psutil telemetry monitor. |
+| **Environment & artifact publishing** | [uv](https://docs.astral.sh/uv/) locked environment (`uv.lock`), [GitHub CLI](https://cli.github.com/), [Hugging Face Hub](https://huggingface.co/docs/huggingface_hub/). |
 
 ## Running the study
 
@@ -251,6 +324,7 @@ Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a
 - [x] Complete the [remaining training runs](config/continuation.json) using the original schedule.
 - [x] Evaluate the second set and [reconstruct the matched comparisons](tests/test_heldout_reproduction.py).
 - [x] [Review the completed matrix](reports/reviews/38-completed-matrix.md) and report the results, limitations and costs.
+- [x] Conduct an [independent scientific audit](reports/reviews/42-independent-audit.md) and publish [script-generated sensitivity diagnostics](reports/audit-sensitivity.md).
 
 ### Future work
 
@@ -259,12 +333,13 @@ The scheduled matrix is complete. These are proposals for a new study.
 - [ ] Register the hybrid versus mHC comparison on fresh training seeds and previously unseen stories.
 - [ ] Give each design the same training time to test whether the small loss differences survive a fixed compute budget.
 - [ ] Build fact-change tests where both candidate locations always appear and balance the order of the alternatives.
+- [ ] Increase Sinkhorn–Knopp iterations (or adopt an exact doubly-stochastic parameterization such as mHC-lite), run per-architecture LR/WD sweeps across 5+ independent seeds, and evaluate transfer on clean-vocabulary domains.
 
 ## Detailed results
 
 [Models and scores](#completed-models-by-objective) · [Progress and results](#progress-and-key-results) · [Held-out comparisons](#held-out-gains-by-objective) · [Cost of completing the matrix](#cost-of-completing-the-matrix) · [Gain and cost](#what-did-the-hybrid-gain-and-cost) · [Progress by seed](#remaining-training-by-seed) · [Training hardware](#measured-training-time-hardware-and-energy) · [Generation costs](#measured-held-out-evaluation-and-generation) · [All scheduled runs](#ordered-run-matrix)
 
-**2026-12-21 16:09 UTC** · **45/45 trained** · **45/45 evaluated** · 100.00% of training updates saved
+**2026-12-21 17:02 UTC** · **45/45 trained** · **45/45 evaluated** · 100.00% of training updates saved
 
 All 45 scheduled runs are complete. No jobs or waiting time remain. The first 25 covered all of seed 17 and both diffusion objectives on seed 29. The final 20 completed autoregression on seed 29 and all of seed 43 with the same training schedule.
 
@@ -281,7 +356,7 @@ Gain is standard loss minus hybrid loss in nats per token. Positive values mean 
 
 ![Masked minus autoregressive gain on validation and test by seed, with intervals for the mean](docs/figures/seed-gains.svg)
 
-The gains were closest on seed 43. Masked minus autoregressive gain was +0.00019 on the story test and −0.01404 on validation, in nats per token. The test difference varied across training seeds (sample standard deviation 0.01500). The intervals resample stories with the models held fixed. [Checks and limitations](reports/reviews/38-completed-matrix.md)
+The gains were closest on seed 43. Masked minus autoregressive gain was +0.00019 on the story test and −0.01404 on validation, in nats per token. The test difference varied across training seeds (sample standard deviation 0.01500). The intervals resample stories with the models held fixed. Across the three seeds, a paired t-test gives p = 0.316 (seed 95% CI −0.02577 to +0.04873), two-way SE_total = 0.00870 is 3.67× larger than fixed-weights SE_doc = 0.00237, and Seed 17 accounts for 82.8% of the three-seed sum while continuation seeds 29 and 43 individually span zero. [Checks and limitations](reports/reviews/38-completed-matrix.md) · [Independent audit](reports/reviews/42-independent-audit.md)
 
 ### Completed models by objective
 
@@ -311,7 +386,7 @@ About 36.08 h elapsed from the first training start (20 Dec 2026 00:16 UTC) to t
 
 ## Progress and key results
 
-**2026-12-21 16:09 UTC** · 45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public.
+**2026-12-21 17:02 UTC** · 45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seeds 17, 29, 43, combining the two paths changed masked diffusion loss from 2.08164 to 2.04494 and autoregressive loss from 1.45639 to 1.43117 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -369,7 +444,7 @@ About 36.08 h elapsed from the first training start (20 Dec 2026 00:16 UTC) to t
 
 **Block interaction** · On seeds 17, 29, 43, the block interaction minus the autoregressive interaction was −0.01813 (−0.03516 to −0.00108) on validation. The document interval is below zero.
 
-[Progress and hardware](reports/progress.md) · [Model sizes](reports/parameters.md) · [Time assumptions](reports/compute.md) · [Paired validation scores](reports/validation-effects.md) · [All held-out results](reports/endpoints.md) · [Training overlap](reports/training-exposure.md) · [Browser verification](reports/browser-chat.md) · [Evaluation amendment](reports/amendments.md) · [First held-out review](reports/reviews/36-held-out-evidence.md) · [Completed matrix review](reports/reviews/38-completed-matrix.md)
+[Progress and hardware](reports/progress.md) · [Model sizes](reports/parameters.md) · [Time assumptions](reports/compute.md) · [Paired validation scores](reports/validation-effects.md) · [All held-out results](reports/endpoints.md) · [Training overlap](reports/training-exposure.md) · [Browser verification](reports/browser-chat.md) · [Evaluation amendment](reports/amendments.md) · [First held-out review](reports/reviews/36-held-out-evidence.md) · [Completed matrix review](reports/reviews/38-completed-matrix.md) · [Independent audit](reports/reviews/42-independent-audit.md) · [Audit sensitivity tables](reports/audit-sensitivity.md)
 
 ### Held-out gains by objective
 
@@ -497,7 +572,7 @@ The [compute report](reports/compute.md) gives remaining training time by seed, 
 
 The [first block hybrid](reports/reviews/15-T09.md) had lower validation loss than the full masked hybrid and took about twice as long to train. Removing either read also hurt prediction in this model. Comparing the two hybrids changes the training objective. To estimate what adding the residual methods did, compare each hybrid with its own standard baseline.
 
-The [first block MSAR comparison](reports/reviews/16-T43.md) shows a tradeoff. The hybrid predicted the reference continuations better, while MSAR trained faster and used less GPU memory. The ordering by loss reversed relative to the first masked comparison. Only the block comparison had a paired interval excluding zero. These observations concern the first seed. The [storage interruption and recovery](reports/amendments.md) also limit timing comparisons.
+The [first block MSAR comparison](reports/reviews/16-T43.md) shows a tradeoff. The hybrid predicted the reference continuations better, while MSAR trained faster and reported lower peak tensor memory (`0.72 GiB` vs. `2.16 GiB`)—note, however, that Block MSAR (T43, T44, T45) trained with microbatch `8 × 8` accumulation whereas all other 42 runs used `16 × 4`, so its halved peak tensor allocation is not directly equal-batch comparable (on Masked and AR at equal microbatch `16`, MSAR used `0.72 GiB` vs. `1.18–1.23 GiB` for the hybrid). The ordering by loss reversed relative to the first masked comparison. Only the block comparison had a paired interval excluding zero. These observations concern the first seed. The [storage interruption and recovery](reports/amendments.md) also limit timing comparisons.
 
 Against the [standard block baseline](reports/reviews/17-T10.md), both the hybrid and MSAR reached lower validation loss at the end of training. Each first matched the baseline’s final loss after seeing fewer tokens, yet each took more than three times as many active minutes to do so. The [recorded checkpoints](reports/trajectories.md) show how the answer changes when we measure time instead of tokens.
 
@@ -521,9 +596,11 @@ On the [first masked seed](reports/trajectories.md#time-to-the-standard-models-f
 
 ![Masked diffusion validation comparisons with matched seeds and paired document intervals](docs/figures/effects.png)
 
-[Validation loss by source tokens](docs/figures/nll-tokens.svg) · [Loss by elapsed minutes](docs/figures/nll-minutes.svg) · [Token accuracy](docs/figures/accuracy-tokens.svg)
+[Validation loss by source tokens](docs/figures/nll-tokens.svg) · [Post-warmup zoomed loss (update ≥ 2,048)](docs/figures/nll-tokens-zoom.svg) · [Loss by elapsed minutes](docs/figures/nll-minutes.svg) · [Post-warmup loss by minutes](docs/figures/nll-minutes-zoom.svg) · [Token accuracy](docs/figures/accuracy-tokens.svg)
 
 ![Validation learning curves](docs/figures/nll-tokens.svg)
+
+![Post-warmup zoomed validation loss curves (update ≥ 2,048, non-zero y-axis showing convergence separation)](docs/figures/nll-tokens-zoom.svg)
 
 [Matched validation inputs, samples and references](reports/experiments/experiments.md)
 
@@ -559,7 +636,7 @@ Arrows go from standard (B) to hybrid (J). Positive B − J means lower TinyStor
 
 ### Measured training time, hardware and energy
 
-Minutes include validation and checkpointing during active training. An asterisk marks a saved partial run. GPU use and CPU cores are time averages during updates. Memory columns are peaks in GiB. VRAM covers allocated tensors and Device covers the whole GPU. RSS sums resident memory for the training process and its children. The process can retain memory from earlier runs, so RSS cannot isolate the RAM required by a model. RAM covers the whole computer. GPU Wh estimates whole-device watt-hours during optimizer updates. It includes other GPU work and excludes CPU power, validation and idle time. A dash means no reading.
+Minutes include validation and checkpointing during active training. An asterisk marks a saved partial run. GPU use and CPU cores are time averages during updates. Memory columns are peaks in GiB. VRAM covers allocated tensors and Device covers the whole GPU. Block MSAR runs (T43, T44, T45) trained with microbatch 8 × 8 accumulation (same 64-crop batch), whereas all other 42 runs used 16 × 4; peak VRAM scales with microbatch size and is not equal-batch comparable across those two settings. RSS sums resident memory for the training process and its children. The process can retain memory from earlier runs, so RSS cannot isolate the RAM required by a model. RAM covers the whole computer. GPU Wh estimates whole-device watt-hours during optimizer updates. It includes other GPU work and excludes CPU power, validation and idle time. A dash means no reading.
 
 | Run | Seed | Family | Design | Min | GPU % | VRAM | Device | Cores | RSS | RAM | GPU Wh |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

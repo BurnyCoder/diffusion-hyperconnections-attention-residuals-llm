@@ -51,3 +51,21 @@ def test_reversal_and_no_absolute_improvement():
     stats = analyze(samples)
     assert stats["D"]["decision"] == "consistent reversal"
     assert stats["masked.G"]["mean"] < 0
+
+
+def test_primary_positive_decision_requires_absolute_masked_benefit():
+    """Preregistration forbids claiming an absolute benefit when masked.G <= 0 even if D > 0."""
+    samples = {
+        (family, style, seed): np.full(8, value)
+        for family, style, value in [
+            ("masked", "standard", 1.00),
+            ("masked", "hybrid", 1.05),  # masked.G = -0.05 (degraded!)
+            ("ar", "standard", 1.00),
+            ("ar", "hybrid", 1.20),  # ar.G = -0.20 (degraded even more)
+        ]
+        for seed in [17, 29, 43]
+    }
+    stats = analyze(samples)
+    assert stats["D"]["mean"] == pytest.approx(0.15)
+    assert stats["masked.G"]["mean"] < 0
+    assert stats["D"]["decision"] == "mixed or uncertain"

@@ -24,7 +24,7 @@ from .highlights import markdown_summary
 from .interpretation import overview
 from .pair_report import summary_table
 from .parameters import span, summary
-from .readme import guide
+from .readme import audit_summary_markdown, guide
 from .reports import COLLECTION, HUB, PAGES, REPO, generate, inventory, results_table
 from .seed_plot import seed_markdown
 from .state import commit_id
@@ -232,7 +232,13 @@ Each completed checkpoint directory includes a config, a Safetensors file and va
 
 ## Limits
 
-These research checkpoints learn from synthetic English stories and may produce inaccurate, repetitive or inappropriate text. There is no instruction tuning, safety alignment or broad capability validation. Do not rely on samples for factual or consequential decisions. Hardware costs differ across configurations. See the [design review]({REPO}/blob/{sha}/reports/reviews/01-design.md), [terms]({REPO}/blob/{sha}/NOTICE.md) and [data inventory]({REPO}/blob/{sha}/results/data/manifest.json).
+These research checkpoints learn from synthetic English stories and may produce inaccurate, repetitive or inappropriate text. There is no instruction tuning, safety alignment or broad capability validation. Do not rely on samples for factual or consequential decisions. Hardware costs differ across configurations.
+
+### Independent audit & sensitivity summary
+
+{audit_summary_markdown(data, f"{REPO}/blob/{sha}/reports/")}
+
+See the [independent scientific audit]({REPO}/blob/{sha}/reports/reviews/42-independent-audit.md), [audit sensitivity tables]({REPO}/blob/{sha}/reports/audit-sensitivity.md), [design review]({REPO}/blob/{sha}/reports/reviews/01-design.md), [terms]({REPO}/blob/{sha}/NOTICE.md) and [data inventory]({REPO}/blob/{sha}/results/data/manifest.json).
 """
 
 

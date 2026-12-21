@@ -3,7 +3,7 @@
 from datetime import datetime
 from html import escape
 
-from .art import LABELS
+from .art import FIGURES, LABELS
 from .combinations import KEY, LEAD, LIMIT, TITLE, html_combinations
 from .comparisons import STYLES, grouped, matched_story
 from .compute import HARDWARE_COLUMNS, HARDWARE_NOTE, SEED_COLUMNS, hardware_rows, seed_rows
@@ -128,16 +128,24 @@ def manuscript(data, validation=None, profiles=None):
     pairs = data.get("pairwise")
     if pairs:
         primary = data["analysis"]["test"]["D"]
+        audit = data.get("audit_sensitivity") or {}
+        audit_d = audit.get("primary_D")
+        seed_caveat = ""
+        if audit_d:
+            rp = audit["robust_p_seed"]
+            p_sub = max(rp["masked.S"], rp["block.S"])
+            seed_caveat = (
+                f" Across seeds, D varied widely (SD {primary['sd']:.5f}, t₂ p = {audit_d['p_seed']:.3f}, "
+                f"SE_total = {audit_d['se_total']:.5f}; Seeds 29, 43 span zero), whereas sub-additivity "
+                f"(p_seed ≤ {p_sub:.3f}) and AR mHC−hybrid (p_seed = {rp['ar.M-J']:.3f}) replicated."
+            )
         message = (
-            f"We trained and evaluated {data['evaluated']} Transformers with {span(sizes)} parameters. "
-            "The hybrid combines manifold-constrained hyper-connections (mHC) with Block Attention "
-            f"Residuals (AttnRes). We tested masked and block diffusion. {escape(pairs['answer'])} "
-            "Both gains over AttnRes and both losses to the autoregressive pair were significant "
-            "in post hoc tests with fixed models. No exact sign test reached significance "
-            f"across the {len(STUDY['seed_order'])} training seeds. Relative to standard residuals, "
-            f"the hybrid improved masked diffusion by {primary['mean']:.5f} nats per token more than "
-            f"autoregression (paired 95% story interval {primary['ci'][0]:.5f} to {primary['ci'][1]:.5f}). "
-            "We reused the test panels after the first results became public."
+            f"We evaluated {data['evaluated']} Transformers ({span(sizes)} parameters) combining mHC and "
+            f"Block AttnRes across masked diffusion, block diffusion, and AR. {escape(pairs['answer'])} "
+            "Fixed-model post hoc gains over AttnRes and losses to AR were significant; no 3-seed sign "
+            f"test was significant. Relative to standard residuals, masked minus AR hybrid gain D was "
+            f"{primary['mean']:.5f} nats/token (95% doc CI {primary['ci'][0]:.5f} to {primary['ci'][1]:.5f})."
+            f"{seed_caveat} Test panels were reused after Wave 1."
         )
     else:
         message = (
@@ -457,7 +465,7 @@ def manuscript(data, validation=None, profiles=None):
     <h3 id="limitations">Limitations</h3>
     {f"<p>{pairs['primary']}</p>" if pairs else ""}
     <p>Routing adds parameters. Target counts and block processing costs differ. Fixed order can confound speed with thermal drift. Synthetic fact pairs cannot establish general reasoning ability.</p>
-    <p>The original decision requires three matched seeds. The continuation uses known test panels and cannot provide independent blind confirmation. Appendix C gives the available contrasts. {link("reports/endpoints.md", "Scores and controls")} · {link("reports/amendments.md", "Amendments and timing")}</p>
+    <p>Three matched seeds are required; continuation runs reuse known test panels. Appendix C gives all contrasts; Appendix D details the independent audit (seed SE_total, web unseen bytes, Sinkhorn errors, probe invariance, microbatch-8 VRAM). {link("reports/endpoints.md", "Scores")} · {link("reports/amendments.md", "Amendments")} · {link("reports/reviews/42-independent-audit.md", "Independent audit")}</p>
     <p class="note">One local GPU, zero cloud rental. Device sensors measure power. Electricity cost is unknown. {link("reports/runs.md", "Resource assumptions")}</p>""",
     )
     if view:
@@ -649,8 +657,17 @@ def manuscript(data, validation=None, profiles=None):
         {fig(name, "Trajectories are shown through the latest saved validation checkpoint for each run. The legend lists all five planned residual paths. An absent path has no measurements yet. Axes can differ across panels.")}
         <h3>Reading these curves</h3>
         <p>Source tokens measure exposure. Updates differ in work and time. Following <a href="https://aclanthology.org/2026.babylm-main.68.pdf#page=5">Wang, Eq. 4</a>, we also subtract each alternative’s loss from standard loss at equal exposure. Our {link("reports/trajectories.md", "post hoc analysis")} records time to the first observed match of standard’s final loss. The primary comparison still requires paired test stories and three matched seeds.</p>
-        <p class="note">{link("docs/figures/nll-minutes.svg", "Loss by elapsed time")} · {link("docs/figures/accuracy-tokens.svg", "Teacher-forced accuracy")} · {link("reports/validation.md", "Matched continuations")} · {link("reports/interventions.md", "Intervention intervals")}</p>""",
+        <p class="note">{link("docs/figures/nll-tokens-zoom.svg", "Post-warmup zoomed loss curves (update ≥ 2,048)")} · {link("docs/figures/nll-minutes.svg", "Loss by elapsed time")} · {link("docs/figures/accuracy-tokens.svg", "Teacher-forced accuracy")} · {link("reports/validation.md", "Matched continuations")} · {link("reports/interventions.md", "Intervention intervals")}</p>""",
         )
+        zoom_name = "nll-tokens-zoom" if len(observed_seeds) == 1 else f"nll-tokens-zoom-{seed}"
+        if (FIGURES / f"{zoom_name}.svg").exists():
+            page(
+                f"Appendix A · Post-warmup convergence · seed {seed}",
+                f"""<h2>Post-warmup validation loss (zoom) · seed {seed}</h2>
+        <p>Because step-0 initialization (~8.35 nats/token) compresses late-training separation into under one pixel on a zero-based axis, this companion view restricts the horizontal axis to updates ≥ 2,048 (16.8M+ source tokens) on an explicitly non-zero vertical scale.</p>
+        {fig(zoom_name, "Post-warmup validation trajectories (update ≥ 2,048) with a non-zero vertical axis so architecture separation during convergence is directly legible.")}
+        <p class="note">{link("docs/figures/nll-minutes-zoom.svg", "Post-warmup loss by elapsed minutes")} · {link("reports/trajectories.md", "Equal-exposure gains and time to match")}</p>""",
+            )
     for seed in observed_seeds:
         if not any(r.get("reserved") is not None and r["seed"] == seed for r in observed):
             continue
@@ -660,7 +677,7 @@ def manuscript(data, validation=None, profiles=None):
         <h2>Training cost · seed {seed}</h2>
         <p>Source tokens per second use synchronized update time. Validation and publication are excluded. Both axes begin at zero. Each panel uses its own observed maximum. Only completed runs are shown.</p>
         {fig(f"training-efficiency-{seed}", "Source throughput counts each crop once even when block diffusion makes a second clean copy. Peak PyTorch tensor allocation differs from reserved or whole-device memory.")}
-        <p>Hardware activity, clock speeds, thermal limits, the training microbatch and implementation-specific kernels also affect these measurements. The experiment controls data exposure. It does not impose equal elapsed time or arithmetic cost.</p>
+        <p>Hardware activity, clock speeds, thermal limits, the training microbatch and implementation-specific kernels also affect these measurements. Specifically, Block MSAR runs (T43, T44, T45, marked †) trained with microbatch 8 × 8 accumulation (same 64-crop batch), whereas all other 42 runs used 16 × 4; peak tensor VRAM scales with microbatch size and is not directly comparable across microbatch settings. The experiment controls data exposure. It does not impose equal elapsed time or arithmetic cost.</p>
         <p class="note">{link("reports/progress.md", "Timing, targets and memory")} · {link("reports/endpoints.md", "Held-out outcomes and generation latency")}</p>""",
         )
     pairs = list(display_rows(validation or {}))
@@ -791,6 +808,61 @@ def manuscript(data, validation=None, profiles=None):
                 <p class="note">{link("results/analysis.json", "Full analysis including web sensitivity")} ·
                 {link("reports/endpoints.md", "Denominators, seed ranges, accuracy and speed")}</p>""",
             )
+    if (RESULTS / "audit-sensitivity.json").exists():
+        audit_full = read(RESULTS / "audit-sensitivity.json")
+        test_au = audit_full["contrasts"]["test"]
+        key_rows = []
+        for cname in ("D", "block_D", "three_way", "masked.G", "masked.M-J", "masked.A-J", "masked.S", "block.M-J", "block.S", "ar.M-J"):
+            if cname not in test_au:
+                continue
+            item = test_au[cname]
+            s17, s29, s43 = (item["per_seed"][str(s)] for s in STUDY["seed_order"])
+            key_rows.append(
+                [
+                    cname,
+                    f"{signed(s17['mean'])} ({'ns' if s17['spans_zero'] else 'sig'})",
+                    f"{signed(s29['mean'])} ({'ns' if s29['spans_zero'] else 'sig'})",
+                    f"{signed(s43['mean'])} ({'ns' if s43['spans_zero'] else 'sig'})",
+                    f"{item['se_doc']:.5f}",
+                    f"{item['se_total']:.5f} ({item['se_ratio']:.2f}×)",
+                    "<0.001" if item["p_seed"] < 0.001 else f"{item['p_seed']:.3f}",
+                    "<0.001" if item["p_wilcoxon"] < 0.001 else f"{item['p_wilcoxon']:.3f}",
+                ]
+            )
+        page(
+            "Appendix D · Independent audit · seed uncertainty",
+            f"""<h2>Post hoc hierarchical uncertainty &amp; seed sensitivity</h2>
+            <p>Preregistered intervals fix the trained weights (SE_doc). Combining seed and document variance via crossed random effects (SE_total; Bouthillier et al., 2021) separates seed-robust findings from contrasts driven by Seed 17. Per-seed tags show whether each seed’s 95% paired document CI excludes zero (sig) or spans zero (ns).</p>
+            <div class="hardware">{html_table(["Contrast", "Seed 17", "Seed 29", "Seed 43", "SE_doc", "SE_total (ratio)", "Seed p", "Wilcoxon p"], key_rows)}</div>
+            <p>On primary contrast D, Seed 17 accounts for <b>{100 * test_au['D']['per_seed']['17']['mean'] / (3 * test_au['D']['mean']):.1f}%</b> of the three-seed sum while continuation seeds 29 and 43 span zero individually (t₂ p = {test_au['D']['p_seed']:.3f}; seed 95% CI {signed(test_au['D']['seed_ci'][0])} to {signed(test_au['D']['seed_ci'][1])}). By contrast, sub-additivity (masked.S, three_way, block.S) and AR mHC−hybrid replicate across all three seeds (p_seed ≤ {max(test_au['masked.S']['p_seed'], test_au['three_way']['p_seed'], test_au['block.S']['p_seed'], test_au['ar.M-J']['p_seed']):.3f}). Wilcoxon signed-rank checks agree closely with paired t-tests across documents.</p>
+            <p class="note">{link("reports/reviews/42-independent-audit.md", "Independent NeurIPS-style audit")} · {link("reports/audit-sensitivity.md", "Full 21-contrast audit tables")} · {link("results/audit-sensitivity.json", "Machine record")}</p>""",
+        )
+        tb = audit_full["transfer_bytes"]
+        sk = audit_full["sinkhorn"]["by_design"]
+        ri = audit_full["reasoning_invariance"]
+        tp = audit_full["training_protocol"]
+        tb_rows = []
+        for cname in ("masked.M-J", "masked.A-J", "block.M-J", "block.A-J", "D", "block_D"):
+            c = tb["contrasts"][cname]
+            cw = c["clean_target_windows"]
+            tb_rows.append(
+                [
+                    cname,
+                    f"{signed(c['overall']['mean'])} ({c['overall']['positive_seeds']}/3)",
+                    f"{signed(c['seen_byte_tokens']['mean'])} ({c['seen_byte_tokens']['positive_seeds']}/3)",
+                    f"{signed(c['unseen_byte_tokens']['mean'])} ({c['unseen_byte_tokens']['positive_seeds']}/3)",
+                    f"{signed(cw['mean'])} [{signed(cw['doc_ci'][0])}, {signed(cw['doc_ci'][1])}]",
+                ]
+            )
+        page(
+            "Appendix D · Independent audit · confounders",
+            f"""<h2>Transfer unseen bytes, Sinkhorn breakdown &amp; probe invariance</h2>
+            <p><b>FineWeb-Edu unseen-byte confounder.</b> TinyStories training exposed only {tb['seen_byte_values']} of 256 bytes ({tb['unseen_byte_values']} untrained output classes). On FineWeb-Edu, {tb['documents_full_unseen_gt0']}/{tb['documents_total']} full docs ({tb['documents_ascii_with_full_unseen']}/{tb['documents_ascii']} in ASCII) contain unseen bytes; {tb['target_tokens_unseen']}/{tb['target_tokens_total']} ({100 * tb['target_tokens_unseen_fraction']:.2f}%) scored target tokens average {tb['mean_unseen_token_nll']:.2f} nats vs. {tb['mean_seen_token_nll']:.2f} on seen bytes, distorting raw web means:</p>
+            <div class="hardware">{html_table(["Transfer contrast", "Overall", "Seen bytes (97.24%)", "Unseen bytes (2.76%)", "Clean target windows (739)"], tb_rows)}</div>
+            <p><b>20-cycle Sinkhorn breakdown.</b> Column-sum errors reach <b>{sk['mhc']['max_column_error']:.6f}</b> in mHC alone ({sk['mhc']['max_column_error_run']}; up to {sk['mhc']['max_over_0_1_count']:,} matrices / {sk['mhc']['max_over_0_1_pct']:.2f}% &gt; 0.1 in {sk['mhc']['max_over_0_1_run']}) vs. {sk['hybrid']['max_column_error']:.6f} in hybrids ({sk['hybrid']['max_column_error_run']}), confounding the mHC-vs-hybrid comparison.</p>
+            <p><b>Reasoning invariance &amp; training recipe.</b> On both-location deduction (deduction_container), models emit the identical location across counterfactual flips <b>{100 * ri['overall_constant_choice_min']:.1f}%–{100 * ri['overall_constant_choice_max']:.1f}%</b> of the time (mean {100 * ri['overall_constant_choice_mean']:.1f}%), and masked reasoning evaluates at prefix + 16 (~48–64 tokens) vs. 128-token training. Under the single fixed LR (6e-4), {tp['peak_gradient_run']['id']} hit gradient norm {tp['peak_gradient_run']['max_grad_norm']:.2f}, T39 degraded to {tp['masked_msar_by_seed']['29']['test_nll']:.5f}, and seed pairs share {tp['cross_seed_shared_stories_pct']:.1f}% of training stories.</p>
+            <p class="note">{link("reports/audit-sensitivity.md", "Complete confounder tables")} · {link("reports/reviews/42-independent-audit.md", "Independent audit")} · {link("reports/amendments.md", "Overlap screen reconciliation")}</p>""",
+        )
     if view:
         reproducibility_page(page, view, link)
     refs = "".join(f'<li><a href="{url}">{escape(title)}</a></li>' for title, url in papers)
@@ -799,9 +871,9 @@ def manuscript(data, validation=None, profiles=None):
         f"""
     <h2 id="references">References and reproducibility</h2>
     <ol class="refs">{refs}</ol>
-    <p class="note">See the {link("reports/literature-review.md", "literature review")}, {link("reports/state-of-the-art-review.md", "state of the art")}, {link("reports/standardized-methods-review.md", "methods review")} and {link("docs/guide.md", "reproduction guide")} for further sources, exact software versions, model code and source data. Review the {link("NOTICE.md", "licenses and data terms")} before redistribution.</p>
+    <p class="note">See the {link("reports/literature-review.md", "literature review")}, {link("reports/state-of-the-art-review.md", "state of the art")}, {link("reports/standardized-methods-review.md", "methods review")}, {link("reports/reviews/42-independent-audit.md", "independent audit")} and {link("docs/guide.md", "reproduction guide")} for further sources, exact software versions, model code and source data. Review the {link("NOTICE.md", "licenses and data terms")} before redistribution.</p>
     <h3>AI statement</h3>
-    <p>Codex wrote this codebase and paper. A human provided the exact specification that Codex executed. Human cleanup and rewriting are in progress.</p>""",
+    <p>Codex wrote the initial codebase and paper from the human’s specification; Antigravity conducted the independent scientific audit, added sensitivity diagnostics, and applied the resulting revisions. Human cleanup and rewriting are in progress.</p>""",
     )
     css = (ROOT / "templates/paper.css").read_text(encoding="utf-8")
     script = (ROOT / "templates/paper.js").read_text(encoding="utf-8")

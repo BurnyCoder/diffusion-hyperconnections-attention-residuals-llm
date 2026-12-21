@@ -231,6 +231,10 @@ def publish_pairs(data):
         "Run `uv run reslab render` from the [project root](../README.md#running-the-study). "
         f"For numerical underflow, the [machine record](../results/pairwise.json) flags conservative "
         f"upper bounds using a raw p floor of {record['p_floor']:g}. "
+        "For per-seed intervals, 3-seed t-tests, crossed-effects SE_total, and the FineWeb-Edu "
+        "seen-byte vs. unseen-byte target decomposition (where 2.76% unseen-byte targets confound "
+        "raw web means), see [audit sensitivity diagnostics](audit-sensitivity.md) and the "
+        "[independent audit](reviews/42-independent-audit.md). "
         "[Calculation](../src/residual_lab/pairwise.py) · [Frozen roster](../config/runs.csv) · "
         "[Matched losses](endpoints.md) · [Independent checks](reviews/39-three-vs-two.md)",
     ]

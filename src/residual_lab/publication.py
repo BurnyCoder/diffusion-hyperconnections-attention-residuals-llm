@@ -2,6 +2,7 @@
 
 import os
 import threading
+from datetime import datetime
 from html import escape
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
 
 from .art import FIGURES, LABELS
+from .audit_sensitivity import publish as publish_audit
 from .combinations import KEY, LIMIT, TITLE, html_combinations
 from .comparison_views import comparison
 from .completed_models import completed_models
@@ -39,26 +41,46 @@ def poster(data, tall):
     active = len(data["runs"]) - deferred
     stage = f"{data['trained']}/{active} trained · {data['evaluated']}/{active} tested"
     caption = escape(data["conclusion"])
-    # Allow three lines for the signed primary estimate, interval and qualification.
-    chart_height = 294 if tall else 216 if data["analysis"].get("test", {}).get("D") else 243
+    # Allow comfortable vertical headroom for the completed-study decision and summary bar.
+    chart_height = 250 if tall else 178 if data["analysis"].get("test", {}).get("D") else 243
     row = next((r for r in reversed(data["runs"]) if r["validation"]), None)
-    if row:
+    view = data.get("comparison")
+    audit = data.get("audit_sensitivity") or {}
+    completed = bool(data.get("completed_models"))
+    day = datetime.now().astimezone().strftime("%d %B %Y")
+    if completed:
+        stage += f" &nbsp; · &nbsp; {day} &nbsp; · &nbsp; Completed study &amp; independent audit"
+    elif row:
         p = row["validation"][-1]
         stage += f" &nbsp; · &nbsp; Validation {row['id']} at {p['step']:,} updates &nbsp; · &nbsp; {p['nll']:.4f} nats/token"
     measurement = ""
-    if tall and row:
+    if tall and completed and audit:
+        pd = audit["primary_D"]
+        tb = audit["transfer_bytes"]
+        sk = audit["sinkhorn"]
+        rp = audit["robust_p_seed"]
+        p_rep = max(rp["masked.S"], rp["three_way"], rp["ar.M-J"])
+        measurement = (
+            f"<h2>Independent audit &amp; key caveats · {day}</h2>"
+            f"<p>Primary D = {pd['mean']:+.5f} is led by Seed 17 ({pd['seed17_share_pct']:.1f}%; "
+            f"Seeds 29 &amp; 43 span zero; 3-seed p = {pd['p_seed']:.3f}, SE_total = {pd['se_total']:.5f}); "
+            f"sub-additivity and AR mHC−hybrid replicate (p ≤ {p_rep:.3f}). FineWeb-Edu has "
+            f"{tb['target_tokens_unseen_pct']:.2f}% unseen-byte targets; 20-cycle Sinkhorn errors reach "
+            f"{sk['mhc_max_col']:.4f} in mHC alone vs. {sk['hybrid_max_col']:.4f} in hybrids.</p>"
+        )
+    elif tall and row:
+        p = row["validation"][-1]
         measurement = f"""<h2>Latest validation · {row["id"]} · {LABELS[row["family"]]} · {LABELS[row["residual"]]} · seed {row["seed"]}</h2>
         <p>With the true preceding tokens supplied, the model predicted {100 * p["accuracy"]:.2f}% of the hidden tokens correctly. At initialization its loss was {row["validation"][0]["nll"]:.4f} nats per token. This trajectory alone cannot identify a gain over another architecture.</p>"""
     updates = f"{data['updates']:,} updates per run" if data["updates"] else "Training tier pending"
-    view = data.get("comparison")
     title = (
         "The hybrid beat plain diffusion on TinyStories"
         if view
         else "Can earlier layers help fill missing words?"
     )
     decision = (
-        "<p class='decision'><b>mHC alone trained faster.</b> Its small loss advantage over the hybrid "
-        "was statistically inconclusive for both diffusion models.</p>"
+        "<p class='decision'><b>mHC alone trained faster.</b> Neither diffusion loss advantage over the hybrid "
+        "was significant after Holm correction or across training seeds.</p>"
         if view
         else ""
     )
@@ -158,6 +180,7 @@ def render(data):
     data["highlights"] = highlights(data, validation, budget)
     data["heldOut"] = held_out_comparison(data["analysis"])
     data["completed_models"] = completed_models(data)
+    data["audit_sensitivity"] = publish_audit(data)
     data["pairwise"] = publish_pairs(data) if data["completed_models"] else {}
     data["comparison"] = comparison(data)
     if plot := seed_figure(data):
@@ -374,5 +397,6 @@ def render_edition(data, validation, profiles, budget):
         site.shutdown()
         thread.join()
     pdf = PdfReader(REPORTS / "paper.pdf")
-    if len(pdf.pages) != len(lengths) or "Codex" not in pdf.pages[-1].extract_text() or failures:
+    last_text = pdf.pages[-1].extract_text()
+    if len(pdf.pages) != len(lengths) or "Codex" not in last_text or "Antigravity" not in last_text or failures:
         raise ValueError(f"Invalid rendering {len(pdf.pages)} pages, {failures}")
