@@ -1,0 +1,29 @@
+{
+  "inputs": {
+    "corpus": "e5d7e559bca4b935309eaeada3a76ea82e93ca6dd2b51eebfe09199010c10ef8",
+    "scope": "beb2f756efc3693858add5e1b41572d4cfadd324258191ec767570cd4ca936f7",
+    "checkpoint": "7e416cb9580d8530d23de09505dbd0944f2a8fe9e2a6d20e4cea9fd3dbd708b0",
+    "archives": {
+      "evaluation.json": "c888d9e1b37477a8edab18a151c35e6334b42d4097883846c6689958fd76d690",
+      "test.jsonl.zst": "4cd5f840a40e52eb691e5eb4984d1da7b22442ff24f4370396398dad07bea160",
+      "transfer.jsonl.zst": "7ae2b40de936d0e7df521a53764ff4a883250fc3c046cf5b1be61ed956c4c017",
+      "reasoning.jsonl.zst": "d9edb54a578bf5aa23a674e16c1a94a4b5c41f98ba4398856af59a3ccdee51b0",
+      "generation-left-1.jsonl.zst": "db171f0234270ff14a9ed60d98f15fa6194cbff9d5ec9b596c21f4eda8ba65f8",
+      "generation-left-8.jsonl.zst": "5585670be1d38245bfeaad325142197483722e1faa62be7ddb667047bc30a44b"
+    }
+  },
+  "panels": {
+    "test": {
+      "correct": 40895,
+      "scored": 65536,
+      "nll": 1.427970937849216
+    },
+    "transfer": {
+      "correct": 5770,
+      "scored": 32768,
+      "nll": 5.767951008681488
+    }
+  },
+  "pairs": 512,
+  "timing_jobs": 2
+}
