@@ -20,12 +20,12 @@
 <rect x="12" y="138" rx="4" width="1256" height="37" fill="#e4f2ee" stroke="none" stroke-width="1.5"/>
 <text x="28" y="164" text-anchor="start" fill="#007b73" font-size="21" font-weight="700">Masked diffusion</text>
 <text x="28" y="206" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">Standard − hybrid</text>
-<path d="M753.003521454933 199 H793.4859950051364" stroke="#007b73" fill="none" stroke-width="4"/>
-<path d="M753.003521454933 192 v14" stroke="#007b73" fill="none" stroke-width="2"/>
-<path d="M793.4859950051364 192 v14" stroke="#007b73" fill="none" stroke-width="2"/>
-<circle cx="773.289484478504" cy="199" r="7" fill="#007b73"/>
-<text x="913" y="206" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17, 29</text>
-<text x="1117" y="206" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.04101  [+0.03664, +0.04536]</text>
+<path d="M736.3906557156324 199 H770.5066614900935" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M736.3906557156324 192 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M770.5066614900935 192 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="753.3049413859292" cy="199" r="7" fill="#007b73"/>
+<text x="913" y="206" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17, 29, 43</text>
+<text x="1117" y="206" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.03670  [+0.03306, +0.04041]</text>
 <text x="28" y="241" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">mHC − hybrid</text>
 <path d="M562.7233366239943 234 H599.0828208806755" stroke="#007b73" fill="none" stroke-width="4"/>
 <path d="M562.7233366239943 227 v14" stroke="#007b73" fill="none" stroke-width="2"/>
