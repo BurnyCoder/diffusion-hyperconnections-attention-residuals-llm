@@ -90,11 +90,16 @@ def publish_trajectories(data, directory):
         directory / "results/trajectories.json",
         dict(split="validation", tokens_per_update=TOKENS, groups=groups),
     )
+    deferred = any(r["stage"] == "postponed" for r in data["runs"])
+    scope_note = (
+        "Postponed runs are excluded under the [amended scope](amendments.md#evaluation-after-t24). "
+        if deferred
+        else f"All {len(data['runs'])} completed runs across both waves are included. "
+    )
     sections = [
         "# How did the gains change during training?",
         "This [post hoc comparison](amendments.md) uses the monitored stories. It includes every finished pair "
-        "with the same training seed, objective and source windows. "
-        "Postponed runs are excluded under the [amended scope](amendments.md#evaluation-after-t24). "
+        f"with the same training seed, objective and source windows. {scope_note}"
         "See the [ordered runs](runs.md) and [held-out decision](preregistration.md).",
         "## Time to the standard model’s final loss",
         "Take the standard model’s final validation loss in nats per target token as the reference for that group. "

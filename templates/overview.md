@@ -159,7 +159,7 @@ The clear positive result is that **upgrading the memory path reliably beat plai
 
 ### In plainer terms
 
-To test whether multi-stream routing (mHC) and depth attention (Block AttnRes) complement each other in text diffusion, we ran a controlled 3 × 5 × 3 factorial matrix (`masked diffusion`, `block diffusion`, `autoregression` × `standard`, `mHC`, `AttnRes`, `direct hybrid`, `MSAR` × seeds `17, 29, 43`). Every checkpoint shares the same 12-layer, 256-wide Transformer backbone (6.10M–6.55M parameters), training-only 4,094-token byte-level BPE tokenizer, and `134.2M` source tokens per seed.
+To test whether multi-stream routing (mHC) and depth attention (Block AttnRes) complement each other in text diffusion, we ran a controlled 3 × 5 × 3 factorial matrix (`masked diffusion`, `block diffusion`, `autoregression` × `standard`, `mHC`, `AttnRes`, `direct hybrid`, `MSAR` × seeds `17, 29, 43`). Every checkpoint shares the same {{LAYERS}}-layer, {{WIDTH}}-wide Transformer backbone ({{SIZES}} parameters), training-only 4,094-token byte-level BPE tokenizer, and `134.2M` source tokens per seed.
 
 All three objectives are evaluated on the exact same `2,048` TinyStories continuations (96 visible prefix tokens, 32 hidden targets) under a common deterministic left-to-right reveal rule, plus `1,024` FineWeb-Edu transfer passages, synthetic counterfactual fact-change pairs, and timed batch-1/batch-8 generation.
 
@@ -186,8 +186,8 @@ This study evaluates the direct sum of [manifold-constrained hyper-connections (
 | **Sub-additivity (`S`)** | Combining two improvements helps less than adding their individual gains together. | Interaction contrast `S = (B − J) − [(B − M) + (B − A)] = M + A − B − J`; `S < 0` indicates redundant/overlapping gains. |
 | **Difference-in-differences (`D`)** | Compares how much the hybrid helped diffusion versus how much the same hybrid helped a standard left-to-right model. | Primary cross-objective contrast `D = masked.G − ar.G = (B_masked − J_masked) − (B_ar − J_ar)`. |
 | **Document CI vs. seed `t`-test (`SE_total`)** | Document CIs ask if the gap holds on new stories for *these trained checkpoints*; seed tests ask if retraining from scratch reproduces it. | Fixed-weights paired whole-document bootstrap (`SE_doc`) vs. `df = 2` paired `t`-test across training seeds and crossed random-effects `SE_total` ([Bouthillier et al., 2021](https://arxiv.org/abs/2103.03098)). |
-| **Holm correction** | Tightens the bar for calling a difference statistically significant when running many tests at once. | Step-down Holm–Bonferroni familywise error-rate control across the 12 post hoc paired document $t$-tests. |
-| **Unseen-byte OOV confounder** | Web pages contain symbols/characters never seen in children’s stories, adding noisy surprise spikes unrelated to grammar. | `{{UNSEEN_CLASSES}}` single-byte BPE classes receive zero positive targets on TinyStories, inflating FineWeb-Edu loss on `{{UNSEEN_PCT}}` of target tokens ([audit table](reports/audit-sensitivity.md#2-fineweb-edu-transfer-confounder-seen-vs-unseen-byte-tokens)). |
+| **Holm correction** | Tightens the bar for calling a difference statistically significant when running many tests at once. | Step-down Holm–Bonferroni familywise error-rate control across the 12 post hoc paired document t-tests. |
+| **Unseen-byte OOV confounder** | Web pages contain symbols/characters never seen in children’s stories, adding noisy surprise spikes unrelated to grammar. | `{{UNSEEN_CLASSES}}` single-byte BPE classes receive zero positive targets on TinyStories, inflating FineWeb-Edu loss on `{{UNSEEN_PCT}}` of target tokens and affecting prefix embeddings outside the `{{CLEAN128_N}}` Clean-128 windows ([audit table](reports/audit-sensitivity.md#2-fineweb-edu-transfer-confounder-seen-bytes-prefix-unseen-bytes--clean-128-windows)). |
 
 ### Execution data flow
 
@@ -205,7 +205,7 @@ When you run the study end to end, data moves through five reproducible stages:
 | --- | --- |
 | **Core modeling & custom GPU kernels** | Python 3.13, [PyTorch](https://pytorch.org/) (BF16, SDPA, CUDA graphs), [Triton](https://triton-lang.org/) custom Sinkhorn–Knopp (`kernels.py`) & MSAR depth/conv (`msar_gpu.py`) kernels, [Safetensors](https://huggingface.co/docs/safetensors). |
 | **Data screening & tokenization** | [Hugging Face Tokenizers 0.22.1](https://github.com/huggingface/tokenizers/tree/v0.22.1) (byte-level BPE), exact prefix-filtered Jaccard & 50-word span screening (`overlap.py`), [python-zstandard](https://python-zstandard.readthedocs.io/) archives. |
-| **Statistical & forensic verification** | [NumPy](https://numpy.org/), [SciPy](https://scipy.org/) (paired bootstrap, paired $t$-tests, Wilcoxon signed-rank, Holm adjustment), [mpmath](https://mpmath.org/), [pytest](https://docs.pytest.org/) (240+ automated checks). |
+| **Statistical & forensic verification** | [NumPy](https://numpy.org/), [SciPy](https://scipy.org/) (paired bootstrap, paired t-tests, Wilcoxon signed-rank, exact power quadrature, Holm/BH-FDR adjustment), [mpmath](https://mpmath.org/), [pytest](https://docs.pytest.org/) automated verification suite. |
 | **Publication, plots & media** | Custom deterministic SVG generators (`art.py`, `seed_plot.py`, `heldout_plot.py`), [Playwright](https://playwright.dev/python/) headless Chromium for A4 PDF paper & 140 × 90 cm conference poster, [FFmpeg](https://ffmpeg.org/) & Pillow for GIF/MP4 replays, [pypdf](https://pypdf.readthedocs.io/). |
 | **Interactive web UI & browser chat** | Static HTML/CSS/JS GitHub Pages explorer (`docs/index.html`), [ONNX Runtime Web](https://onnxruntime.ai/) (`docs/chat.html`, verified by Node.js tests), real-time NVML/psutil telemetry monitor. |
 | **Environment & artifact publishing** | [uv](https://docs.astral.sh/uv/) locked environment (`uv.lock`), [GitHub CLI](https://cli.github.com/), [Hugging Face Hub](https://huggingface.co/docs/huggingface_hub/). |
@@ -271,7 +271,7 @@ Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a
 - [{{TRAINED}}] Complete the [remaining training runs](config/continuation.json) using the original schedule.
 - [{{EVALUATED}}] Evaluate the second set and [reconstruct the matched comparisons](tests/test_heldout_reproduction.py).
 - [{{EVALUATED}}] [Review the completed matrix](reports/reviews/38-completed-matrix.md) and report the results, limitations and costs.
-- [x] Conduct an [independent scientific audit](reports/reviews/42-independent-audit.md) and publish [script-generated sensitivity diagnostics](reports/audit-sensitivity.md).
+- [x] Conduct two passes of [independent scientific audit](reports/reviews/42-independent-audit.md) ([deep forensic audit](reports/reviews/43-deep-scientific-audit.md)) and publish [script-generated sensitivity diagnostics](reports/audit-sensitivity.md).
 
 ### Future work
 
@@ -280,7 +280,7 @@ The scheduled matrix is complete. These are proposals for a new study.
 - [ ] Register the hybrid versus mHC comparison on fresh training seeds and previously unseen stories.
 - [ ] Give each design the same training time to test whether the small loss differences survive a fixed compute budget.
 - [ ] Build fact-change tests where both candidate locations always appear and balance the order of the alternatives.
-- [ ] Increase Sinkhorn–Knopp iterations (or adopt an exact doubly-stochastic parameterization such as mHC-lite), run per-architecture LR/WD sweeps across 5+ independent seeds, and evaluate transfer on clean-vocabulary domains.
+- [ ] Apply weight decay to `mixers.*` parameters, increase Sinkhorn–Knopp iterations (or adopt exact mHC-lite), run per-architecture LR/WD sweeps across 16+ independent seeds (to reach 80% power on `D`), and evaluate transfer on clean-vocabulary domains.
 
 ## Detailed results
 

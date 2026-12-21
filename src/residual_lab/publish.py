@@ -238,7 +238,7 @@ These research checkpoints learn from synthetic English stories and may produce 
 
 {audit_summary_markdown(data, f"{REPO}/blob/{sha}/reports/")}
 
-See the [independent scientific audit]({REPO}/blob/{sha}/reports/reviews/42-independent-audit.md), [audit sensitivity tables]({REPO}/blob/{sha}/reports/audit-sensitivity.md), [design review]({REPO}/blob/{sha}/reports/reviews/01-design.md), [terms]({REPO}/blob/{sha}/NOTICE.md) and [data inventory]({REPO}/blob/{sha}/results/data/manifest.json).
+See the [independent scientific audit]({REPO}/blob/{sha}/reports/reviews/42-independent-audit.md), [deep forensic audit]({REPO}/blob/{sha}/reports/reviews/43-deep-scientific-audit.md), [audit sensitivity tables]({REPO}/blob/{sha}/reports/audit-sensitivity.md), [design review]({REPO}/blob/{sha}/reports/reviews/01-design.md), [terms]({REPO}/blob/{sha}/NOTICE.md) and [data inventory]({REPO}/blob/{sha}/results/data/manifest.json).
 """
 
 

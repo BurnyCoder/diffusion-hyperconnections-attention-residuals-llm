@@ -118,7 +118,7 @@ def publish(data):
     embed = next(g for g in evidence["standard"]["tensors"] if g["name"] == "embed.weight")
     text = f"""# Parameter counts per model
 
-The five designs span **{span(data["sizes"])} parameters**. Each table uses the first masked checkpoint of that design. The [builder](../src/residual_lab/engine.py) selects the same network for a given residual design regardless of the objective or seed. The [run matrix](../README.md#ordered-run-matrix) lists all models and marks unfinished runs.
+The five designs span **{span(data["sizes"])} parameters**. Each table uses the first masked checkpoint of that design. The [builder](../src/residual_lab/engine.py) selects the same network for a given residual design regardless of the objective or seed. The [run matrix](../README.md#ordered-run-matrix) lists all {len(data["runs"])} runs and their recorded status.
 
 The [training code](../src/residual_lab/train.py) sums the number of elements in [PyTorch model parameters](https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module.parameters). The [optimizer](../src/residual_lab/objective.py) includes every named parameter. The [Transformer](../src/residual_lab/model.py) reuses the text rows of the input embedding to predict the next token or fill a blank. Its {total([embed]):,} entries count once, including the input-only start and mask rows. The count excludes fixed position and attention buffers, gradients, cached activations and optimizer state.
 

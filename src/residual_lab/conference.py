@@ -33,9 +33,9 @@ def layout(data):
     transfer_line = pairs["transfer"]
     if tb := audit.get("transfer_bytes"):
         transfer_line += (
-            f" ({tb['target_tokens_unseen_pct']:.2f}% unseen-byte targets; on seen bytes, "
-            f"masked mHC−hybrid {signed(tb['masked_mj_seen_mean'])} [{tb['masked_mj_seen_pos']}/3], "
-            f"block {signed(tb['block_mj_seen_mean'])})."
+            f" ({tb['target_tokens_unseen_pct']:.2f}% unseen-byte targets; Clean-128 n={tb['windows_clean_128']}: "
+            f"masked mHC−hybrid {signed(tb['masked_mj_clean128_mean'])} [{tb['masked_mj_clean128_pos']}/3], "
+            f"block {signed(tb['block_mj_clean128_mean'])})."
         )
     day = datetime.now().astimezone().strftime("%d %B %Y")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
