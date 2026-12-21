@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-21T14:36:54.506+00:00",
+  "utc": "2026-12-21T15:57:35.585+00:00",
   "runs": [
     {
       "order": "1",
@@ -23276,7 +23276,7 @@
   },
   "highlights": [
     [
-      "2026-12-21 14:36 UTC",
+      "2026-12-21 15:57 UTC",
       "45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public."
     ],
     [
@@ -23667,6 +23667,7 @@
   },
   "pairwise": {
     "title": "Did combining all three beat the pairs?",
+    "pattern": "With either diffusion objective, the hybrid beat AttnRes alone on every seed. Against mHC alone the result depended on the seed. In block diffusion, one loss outweighed two smaller wins.",
     "answer": "On TinyStories, adding mHC to diffusion + AttnRes helped. Adding AttnRes to diffusion + mHC gave no statistically significant gain. Autoregressive mHC + AttnRes beat both diffusion hybrids.",
     "columns": [
       "Two-component model",
@@ -23834,6 +23835,257 @@
         ]
       }
     ]
+  },
+  "comparison": {
+    "headline": "On TinyStories, the hybrid (diffusion + mHC + AttnRes) beat plain diffusion and diffusion + AttnRes. In both diffusion variants, mHC alone trained faster and scored slightly better than the hybrid. Neither loss difference against mHC alone was statistically significant after correcting for multiple comparisons.",
+    "seed": 17,
+    "hub": "https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm",
+    "recipe": "We trained 45 models with 6.10–6.55M parameters each. All designs for a seed read the same 134,217,728 TinyStories tokens. At test time the models read 96 tokens and predict the next 32. FineWeb-Edu was used only for evaluation.",
+    "designs": [
+      "standard",
+      "mhc",
+      "attnres",
+      "hybrid",
+      "msar"
+    ],
+    "seeds": 3,
+    "documents": 2048,
+    "transfer": 1024,
+    "test": {
+      "columns": [
+        "Path",
+        "Masked",
+        "Block",
+        "AR"
+      ],
+      "rows": [
+        [
+          "Plain",
+          "2.08164",
+          "1.87112",
+          "1.45639"
+        ],
+        [
+          "mHC",
+          "2.04100",
+          "1.83224",
+          "1.43634"
+        ],
+        [
+          "AttnRes",
+          "2.05582",
+          "1.85410",
+          "1.44541"
+        ],
+        [
+          "Hybrid",
+          "2.04494",
+          "1.83234",
+          "1.43117"
+        ],
+        [
+          "MSAR",
+          "2.05098",
+          "1.84837",
+          "1.42882"
+        ]
+      ],
+      "best": [
+        1,
+        1,
+        4
+      ]
+    },
+    "web": {
+      "columns": [
+        "Path",
+        "Masked",
+        "Block",
+        "AR"
+      ],
+      "rows": [
+        [
+          "Plain",
+          "6.44170",
+          "6.18217",
+          "5.90502"
+        ],
+        [
+          "mHC",
+          "6.31300",
+          "6.13369",
+          "5.78442"
+        ],
+        [
+          "AttnRes",
+          "6.36645",
+          "6.14766",
+          "5.84681"
+        ],
+        [
+          "Hybrid",
+          "6.27974",
+          "6.13561",
+          "5.78212"
+        ],
+        [
+          "MSAR",
+          "6.32896",
+          "6.21072",
+          "5.68549"
+        ]
+      ],
+      "best": [
+        3,
+        1,
+        4
+      ]
+    },
+    "minutes": {
+      "columns": [
+        "Path",
+        "Masked",
+        "Block",
+        "AR"
+      ],
+      "rows": [
+        [
+          "Plain",
+          "12.89",
+          "21.47",
+          "12.32"
+        ],
+        [
+          "mHC",
+          "32.07",
+          "66.15",
+          "31.19"
+        ],
+        [
+          "AttnRes",
+          "24.46",
+          "48.31",
+          "23.57"
+        ],
+        [
+          "Hybrid",
+          "46.16",
+          "94.48",
+          "44.89"
+        ],
+        [
+          "MSAR",
+          "39.27",
+          "76.78",
+          "37.84"
+        ]
+      ],
+      "best": [
+        0,
+        0,
+        0
+      ]
+    },
+    "probes": {
+      "columns": [
+        "Masked model",
+        "Condition",
+        "Recall",
+        "Deduction",
+        "Both locations present"
+      ],
+      "rows": [
+        [
+          "T01 Direct hybrid",
+          "Full story",
+          "54.7%",
+          "36.7%",
+          "3.1%"
+        ],
+        [
+          "T01 Direct hybrid",
+          "Key fact removed",
+          "0.0%",
+          "0.0%",
+          "0.0%"
+        ],
+        [
+          "T01 Direct hybrid",
+          "Random guesses",
+          "26.6%",
+          "21.1%",
+          "23.4%"
+        ],
+        [
+          "T03 Standard",
+          "Full story",
+          "57.4%",
+          "34.4%",
+          "1.6%"
+        ],
+        [
+          "T07 mHC",
+          "Full story",
+          "59.8%",
+          "39.1%",
+          "2.3%"
+        ],
+        [
+          "T05 AttnRes",
+          "Full story",
+          "55.5%",
+          "33.6%",
+          "2.3%"
+        ],
+        [
+          "T37 MSAR",
+          "Full story",
+          "71.1%",
+          "43.4%",
+          "3.1%"
+        ]
+      ]
+    },
+    "interventions": {
+      "intact": "2.00299",
+      "columns": [
+        "Change to T01",
+        "Loss",
+        "Loss increase",
+        "95% interval",
+        "First choice correct"
+      ],
+      "rows": [
+        [
+          "Remove stream read",
+          "7.15700",
+          "+5.15401",
+          "+5.04229 to +5.26859",
+          "5.3%"
+        ],
+        [
+          "Remove depth read",
+          "3.33246",
+          "+1.32947",
+          "+1.28740 to +1.37307",
+          "32.9%"
+        ],
+        [
+          "Uniform depth weights",
+          "4.42910",
+          "+2.42611",
+          "+2.35948 to +2.49447",
+          "20.9%"
+        ],
+        [
+          "Identity transport",
+          "2.06605",
+          "+0.06306",
+          "+0.05329 to +0.07307",
+          "51.4%"
+        ]
+      ]
+    }
   },
   "seed_note": "The gains were closest on seed 43. Masked minus autoregressive gain was +0.00019 on the story test and −0.01404 on validation, in nats per token. The test difference varied across training seeds (sample standard deviation 0.01500). The intervals resample stories with the models held fixed.",
   "readouts": {

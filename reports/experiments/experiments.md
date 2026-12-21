@@ -1,5 +1,19 @@
 # Experiment index
 
+On TinyStories, **the hybrid (diffusion + mHC + AttnRes) beat plain diffusion and diffusion + AttnRes.** In both diffusion variants, **mHC alone trained faster and scored slightly better than the hybrid.** Neither loss difference against mHC alone was statistically significant after correcting for multiple comparisons.
+
+Diffusion fills gaps in text. [Manifold-constrained hyper-connections (mHC)](https://arxiv.org/abs/2512.24880) keep several states. [Block Attention Residuals (AttnRes)](https://arxiv.org/abs/2603.15031) retrieve earlier layers. The hybrid adds both signals.
+
+[Mean TinyStories loss](../endpoints.md) in nats per token ([training minutes](../compute.md), including validation) across 3 seeds. Lower is better. Bold marks each column minimum. AR means autoregression. MSAR means Multi-Stream Attention Residuals.
+
+| Path | Masked loss | Block loss | AR loss |
+| --- | --- | --- | --- |
+| Plain | 2.0816 (12.89) | 1.8711 (21.47) | 1.4564 (12.32) |
+| mHC | **2.0410** (32.07) | **1.8322** (66.15) | 1.4363 (31.19) |
+| AttnRes | 2.0558 (24.46) | 1.8541 (48.31) | 1.4454 (23.57) |
+| Hybrid | 2.0449 (46.16) | 1.8323 (94.48) | 1.4312 (44.89) |
+| MSAR | 2.0510 (39.27) | 1.8484 (76.78) | **1.4288** (37.84) |
+
 All 45 scheduled runs are complete. No jobs or waiting time remain. The first 25 covered all of seed 17 and both diffusion objectives on seed 29. The final 20 completed autoregression on seed 29 and all of seed 43 with the same training schedule.
 
 The hybrid predicted unseen story endings better than standard residuals in 9 of 9 matched comparisons. Each comparison holds the training objective and seed fixed. Against mHC alone, the masked models changed rank across seeds. The masked gain exceeded the autoregressive gain on 3 of 3 matched seeds. In masked diffusion, combining the methods gave less than the sum of their separate gains on every matched seed. The autoregressive hybrid still had lower absolute loss on every matched seed. We resumed training after seeing the first test results and reused the same stories.
@@ -30,6 +44,10 @@ Relative to each model’s standard residual baseline, masked diffusion improved
 
 [Intervals, seed results and FineWeb-Edu](../pairwise.md) · [Registered comparison](../preregistration.md#main-hypothesis-and-decision)
 
+![Positive values favor the hybrid. The autoregressive pair beat both diffusion hybrids on every seed.](../../docs/figures/hybrid-by-seed.svg)
+
+With either diffusion objective, the hybrid beat AttnRes alone on every seed. Against mHC alone the result depended on the seed. In block diffusion, one loss outweighed two smaller wins.
+
 ### Completed models by objective
 
 Run IDs follow seeds 17, 29, 43. AR means autoregression. Loss is the mean ± sample standard deviation across seeds in nats per token. Lower is better. Story uses TinyStories and web uses FineWeb-Edu. Times are averages per run. Training includes validation. Evaluation starts after loading and includes generation.
@@ -58,7 +76,7 @@ About 36.08 h elapsed from the first training start (20 Dec 2026 00:16 UTC) to t
 
 ## Progress and key results
 
-**2026-12-21 14:36 UTC** · 45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public.
+**2026-12-21 15:57 UTC** · 45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seeds 17, 29, 43, combining the two paths changed masked diffusion loss from 2.08164 to 2.04494 and autoregressive loss from 1.45639 to 1.43117 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 

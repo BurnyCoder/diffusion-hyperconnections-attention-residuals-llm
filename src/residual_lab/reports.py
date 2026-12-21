@@ -292,6 +292,7 @@ def results_table(data, all_rows=False):
 
 def records(data):
     """Write individual experiment notes only for actual runs."""
+    from .comparison_views import results_opening
     from .completed_models import model_table
     from .compute import hardware, pace
     from .highlights import markdown_summary
@@ -392,12 +393,13 @@ The generated continuation is sampled without reference answers. Its tokens can 
     save(
         base / "experiments.md",
         "# Experiment index\n\n"
+        + results_opening(data, "../")
         + data.get("completed_models", {}).get("status", "")
         + "\n\n"
         + overview(data)
         + seed_markdown(data, "../../", "../")
         + "\n\n"
-        + summary_table(data, "../")
+        + summary_table(data, "../", "../../docs/figures/")
         + "\n\n"
         + model_table(data, "../")
         + "\n\n"
@@ -440,6 +442,7 @@ def generate():
     from .brief import brief, outlook
     from .browser_report import publish as publish_chat
     from .combinations import markdown, publish_table
+    from .comparison_views import results_opening
     from .comparisons import diagnostics, validation_report, validation_table
     from .completed_models import model_table
     from .compute import cost_table, hardware, pace
@@ -454,7 +457,7 @@ def generate():
     from .parameters import publish as publish_parameters
     from .probe_check import publish_structure
     from .publication import render
-    from .readme import publish_readme
+    from .readme import guide, publish_readme
     from .seed_plot import seed_markdown
 
     capture()
@@ -474,9 +477,9 @@ def generate():
     records(data)
     short = schedule_note(data)
     at_a_glance = brief(data)
-    update = "\n\n".join(
+    opening = results_opening(data) + summary_table(data, "", "../docs/figures/")
+    details = "\n\n".join(
         [
-            summary_table(data, ""),
             at_a_glance + seed_markdown(data, "../", ""),
             model_table(data, ""),
             markdown_summary(data["highlights"], "", data["analysis"]),
@@ -484,6 +487,7 @@ def generate():
             summary(data, ""),
         ]
     )
+    update = opening + "\n\n" + details
     # Keep the original allowances and ordered schedule intact below the changing summary.
     path = REPORTS / "runs.md"
     marker = "<!-- original matrix -->"
@@ -607,7 +611,12 @@ Update time covers synchronized optimizer steps. Active time includes validation
     save(
         REPORTS / "summary.md",
         "# Study summary\n\n"
-        + update
+        + opening
+        + f"\n\n[Read online with animations]({PAGES}paper.html) · [PDF](paper.pdf) · "
+        + f"[Try the models]({PAGES}chat.html) · [Checkpoints]({HUB}) · [Code](../README.md)\n\n"
+        + guide(data)
+        + "\n\n## Study progress\n\n"
+        + details
         + "\n\n"
         + short.replace("](results/", "](../results/")
         + "\n\n"

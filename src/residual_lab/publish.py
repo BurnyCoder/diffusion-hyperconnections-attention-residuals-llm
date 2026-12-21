@@ -15,6 +15,7 @@ from huggingface_hub import CommitOperationAdd, HfApi
 
 from .brief import brief
 from .combinations import markdown
+from .comparison_views import HEADLINE, overview_table
 from .comparisons import validation_table
 from .completed_models import model_table
 from .compute import hardware, pace
@@ -23,7 +24,7 @@ from .highlights import markdown_summary
 from .interpretation import overview
 from .pair_report import summary_table
 from .parameters import span, summary
-from .readme import HEADLINE, overview_table
+from .readme import guide
 from .reports import COLLECTION, HUB, PAGES, REPO, generate, inventory, results_table
 from .seed_plot import seed_markdown
 from .state import commit_id
@@ -136,6 +137,12 @@ def model_card(data, sha):
         "\n".join(links)
         or "The initial publication precedes training. Checkpoints will appear here as they finish."
     )
+    ranking = (
+        "**Lowest mean loss** · mHC in both diffusion families and AR with MSAR overall. "
+        "**Fastest to train** · Plain in every family. "
+        if data.get("completed_models")
+        else ""
+    )
     return f"""---
 language:
 - en
@@ -153,21 +160,43 @@ Libor “Burny” Burian · Hypercurious Lab
 
 {HEADLINE if data.get("completed_models") else ""}
 
-Each model has **{span(data["sizes"])} parameters**. This study compares full masked diffusion, block diffusion and causal next-token prediction. The five residual paths are standard, manifold-constrained hyper-connections (mHC), Block Attention Residuals (AttnRes), their direct sum (hybrid) and Multi-Stream Attention Residuals. TinyStories supplies all training examples. FineWeb-Edu is for evaluation only.
+The models learn to finish [TinyStories](https://huggingface.co/datasets/karpathy/tinystories-gpt4-clean) and have **{span(data["sizes"])} parameters** each. Can two ways of carrying information between layers improve the same prediction? [Manifold-constrained hyper-connections (mHC)](https://arxiv.org/abs/2512.24880) keep several states. [Block Attention Residuals (AttnRes)](https://arxiv.org/abs/2603.15031) read earlier layers. The hybrid adds the two signals.
 
-Each cell shows **loss (training minutes)** on TinyStories, averaged across seeds. Bold marks the lowest loss in nats per token. Times include validation. Plain uses standard residuals. AR means autoregression. [All scores and times]({REPO}/blob/{sha}/README.md#completed-models-by-objective)
+[Try a checkpoint]({PAGES}chat.html) · [Interactive results]({PAGES}#scores) · [Read the paper with animations]({PAGES}paper.html) · [PDF](reports/paper.pdf) · [Collection]({COLLECTION})
+
+## Which model predicted the endings best?
+
+Each cell shows **loss (training minutes)** on TinyStories, averaged across seeds. Lower loss means better predictions. Bold marks the lowest loss in nats per token. Times include validation. Plain uses standard residuals. AR means autoregression. MSAR means Multi-Stream Attention Residuals.
 
 {overview_table(data)}
 
+{ranking}[All scores and times]({REPO}/blob/{sha}/README.md#completed-models-by-objective)
+
 {summary_table(data, f"{REPO}/blob/{sha}/reports/")}
+
+## How to use these checkpoints
+
+[Chat with the trained models]({PAGES}chat.html) or complete a story on your own machine. Each model learned English story continuations from scratch. FineWeb-Edu was used only for evaluation. The models can repeat themselves or invent facts. They received no instruction tuning. [Example continuations]({REPO}/blob/{sha}/README.md#what-happens-when-the-models-choose-their-own-words) · [How to load a checkpoint]({REPO}/blob/{sha}/docs/guide.md#replay-a-published-checkpoint)
+
+To replay the first batch for the masked hybrid, install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/) on Windows x64. These commands use the code revision for this card.
+
+```powershell
+git clone {REPO}.git
+Set-Location {STUDY["github"].split("/")[-1]}
+git checkout {sha}
+uv sync --frozen
+uv run --frozen python -m residual_lab.reproduce T01 --hub
+```
+
+The default path uses CUDA. Add `--cpu` to use full precision on a CPU. Samples may differ across devices. The program writes prompts and continuations to local logs. Keep private information out of prompts.
+
+{guide(data, sha)}
 
 ## Study progress
 
 {brief(data)}
 
 {overview(data)} [Paired results]({REPO}/blob/{sha}/reports/endpoints.md#paired-effects){seed_markdown(data, reports=f"{REPO}/blob/{sha}/reports/")}
-
-**[Chat with the trained models]({PAGES}chat.html)** · Send a message or continue a story. Pick another checkpoint to retry the same prompt. The [browser interface]({REPO}/blob/{sha}/docs/chat.md) checks the selected weights and runs the model on your device. These small models learn story continuations and can invent facts.
 
 {model_table(data, f"{REPO}/blob/{sha}/reports/")}
 
@@ -177,31 +206,7 @@ Each cell shows **loss (training minutes)** on TinyStories, averaged across seed
 
 {pace(data)}
 
-[Paper](reports/paper.pdf) · [Interactive results]({PAGES}) · [Preregistration]({REPO}/blob/{sha}/reports/preregistration.md) · [Code at this revision]({REPO}/tree/{sha}) · [Collection]({COLLECTION})
-
-[![A real reply from T01 with token order and the inference log](docs/figures/chat.png)]({PAGES}chat.html)
-
-[Compare example replies and inspect browser verification]({REPO}/blob/{sha}/reports/browser-chat.md)
-
-### Predicting the original ending
-
-![First choices and probability of the original token for five masked models, one token at a time](docs/figures/next-token.gif)
-
-Each model sees the original words so far on the first shared validation story. Green marks a correct first choice and orange a miss. [Inspect any prediction]({PAGES}#stories) · [Read the full samples]({REPO}/blob/{sha}/README.md#what-happens-when-the-models-choose-their-own-words)
-
-### Masked and block diffusion, one token per step
-
-![All 32 steps of T01 masked diffusion and T09 block diffusion on the same story.](docs/figures/token-replay.svg)
-
-[Play the video]({PAGES}figures/token-replay.mp4) · [Download the MP4]({HUB}/resolve/main/docs/figures/token-replay.mp4?download=true)
-
-Both models read the same prompt. T01 can choose any blank. T09 finishes positions 1 through 16 before the second block appears. Orange shows the newest token, green shows earlier choices and purple marks positions unavailable to T09. At step 17 the masked model fills “s” and only at step 32 does it add “voice” to complete “voices”. [Choose a step]({PAGES}#token-replay) · [All decisions and probabilities]({REPO}/blob/{sha}/reports/token-replay.md)
-
-### Four masked positions per round
-
-![A real T01 sample. The model fills four blank positions per round.](docs/figures/denoising.svg)
-
-Purple shows the original ending, hidden from the model. Orange tiles are new choices and green tiles stay fixed. The first validation sample uses a confidence-based reveal order for this illustration. It starts with a plausible word before losing coherence. [Step through it]({PAGES}#denoising) · [Read each round]({REPO}/blob/{sha}/reports/denoising.md)
+[Interactive results]({PAGES}) · [Preregistration]({REPO}/blob/{sha}/reports/preregistration.md) · [Code at this revision]({REPO}/tree/{sha})
 
 {markdown()}
 
@@ -223,11 +228,11 @@ Loss is conditional negative log probability in nats per target token. Accuracy 
 
 {checkpoints}
 
-Each completed checkpoint directory includes a config, a Safetensors file and validation continuations. After cloning [the code]({REPO}/tree/{sha}) and running `uv sync --frozen`, use `uv run python -m residual_lab.reproduce T01 --hub` for a completed T01. Substitute any other published checkpoint ID. The [replay guide]({REPO}/blob/{sha}/docs/guide.md#replay-a-published-checkpoint) covers custom prompts. The code checks the weights and [training-only tokenizer](results/data/tokenizer.json) against the local record before use.
+Each completed checkpoint directory includes a config, a Safetensors file and validation continuations. Substitute any published checkpoint ID for T01 in the replay command above. The [replay guide]({REPO}/blob/{sha}/docs/guide.md#replay-a-published-checkpoint) covers custom prompts. The [code]({REPO}/tree/{sha}) checks the weights and [training-only tokenizer]({REPO}/blob/{sha}/results/data/tokenizer.json) against the local record before use.
 
 ## Limits
 
-These research checkpoints learn from synthetic English stories and may produce inaccurate, repetitive or inappropriate text. There is no instruction tuning, safety alignment or broad capability validation. Do not rely on samples for factual or consequential decisions. Hardware costs differ across configurations. See the [design review]({REPO}/blob/{sha}/reports/reviews/01-design.md), [terms]({REPO}/blob/{sha}/NOTICE.md) and [data inventory](results/data/manifest.json).
+These research checkpoints learn from synthetic English stories and may produce inaccurate, repetitive or inappropriate text. There is no instruction tuning, safety alignment or broad capability validation. Do not rely on samples for factual or consequential decisions. Hardware costs differ across configurations. See the [design review]({REPO}/blob/{sha}/reports/reviews/01-design.md), [terms]({REPO}/blob/{sha}/NOTICE.md) and [data inventory]({REPO}/blob/{sha}/results/data/manifest.json).
 """
 
 

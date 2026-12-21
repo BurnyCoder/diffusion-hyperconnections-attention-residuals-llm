@@ -1,0 +1,43 @@
+/* The web preview is 2 px per mm. Chromium prints vector tables and type at 140 × 90 cm. */
+@page{size:140cm 90cm;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{display:grid;grid-template-rows:307px 1347px 146px;width:2800px;height:1800px;
+     background:#f6f7f2;color:#132f35;font:28px/1.36 "Segoe UI",Arial,sans-serif}
+header{background:#11363b;color:white;padding:36px 68px 24px}
+.topline{display:flex;justify-content:space-between;color:#c3ede0;font-size:27px}
+.topline b{letter-spacing:3px;text-transform:uppercase;font:600 26px Consolas,monospace}
+h1{font:normal 98px/1.07 Georgia,serif;letter-spacing:-2.5px;margin:12px 0}
+header p{font-size:34px;line-height:1.32;margin:0}
+header strong{color:#a7f3d9}
+main{display:grid;grid-template-columns:1fr 1.33fr 1fr;gap:40px;padding:38px 56px}
+section{min-width:0;min-height:0;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+section>*{flex-shrink:0}
+.primary{border:2px solid #c8dcd5;border-radius:22px;background:#fff;padding:27px 38px}
+p,h2,h3{margin:0}
+h2,h3{line-height:1.16;letter-spacing:-.7px;font-size:42px}
+h2 span{font:700 29px Consolas,monospace;color:#007569;margin-right:10px;vertical-align:middle}
+h3{font-size:35px;color:#00695e;margin-top:8px}
+img{display:block;width:100%;height:auto}
+.token{width:91%;margin-inline:auto}
+.note{font-size:25px;line-height:1.33;color:#354f53}
+.stat{padding:10px 24px 16px;background:#e1f3eb;border-left:7px solid #007467;font-size:27px}
+.stat strong{color:#005a50;font-size:48px;letter-spacing:-1px}
+.stat small{font-size:24px}
+table{width:100%;text-align:right;font-size:30px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+th,td{border-bottom:2px solid #d5e0dc;padding:11px 9px}
+th:first-child{text-align:left}
+thead{background:#153a3e;color:white}
+tbody th{font-weight:550}
+td strong{color:#006256}
+td span{font-size:24px;color:#496269}
+tr:nth-child(4){background:#e8f4ef}
+footer{padding:21px 68px;background:#e1ebe6;font-size:27px}
+footer b{color:#005d54}
+footer div{display:flex;gap:48px;font-weight:600;margin-top:14px}
+a{color:#005d57;text-underline-offset:5px}
+footer a:last-child{margin-left:auto;font-family:Consolas,monospace}
+@media print{
+  html{width:140cm;height:90cm;overflow:hidden}
+  body{transform-origin:top left;transform:scale(1.889);print-color-adjust:exact}
+}

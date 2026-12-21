@@ -1,5 +1,11 @@
 # Reproducing the study
 
+**On TinyStories, the hybrid improved on plain diffusion and diffusion with AttnRes. With mHC alone, both diffusion models trained faster and achieved slightly lower mean loss.** The loss differences against mHC alone were inconclusive after correction for multiple comparisons. [Scores and timings](../README.md#which-model-predicted-the-endings-best) · [Uncertainty and individual seeds](../reports/pairwise.md)
+
+The [web paper](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/paper.html) includes a [worked example](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/paper.html#examples). Play the GIF to see each model guess the next original token. Watch the video to see the masked and block models choose their own words. [Four-token rounds](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/paper.html#parallel) and [one-token decisions](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/paper.html#steps) have both animations and text transcripts. The [PDF](../reports/paper.pdf) includes recorded frames and links to the replays.
+
+The [printable poster](../reports/poster.pdf) uses the 140 × 90 cm landscape format in the [NeurIPS 2026 main conference instructions](https://neurips.cc/Conferences/2026/PosterInstructions). The dimensions describe the print format. The [original portrait layout](figures/poster.png) focuses on prior work and study design. The [landscape preview](figures/conference.png) places the test comparisons beside the evaluation procedure and a validation example.
+
 The scheduled study is complete. Start with the [run ledger](../reports/progress.md), [paired test estimates](../reports/endpoints.md#paired-effects) and [review of the complete matrix](../reports/reviews/38-completed-matrix.md). The [seed comparison](figures/seed-gains.svg) contrasts monitored validation with the story test. The [cost breakdown](../reports/compute.md#cost-of-completing-the-matrix) separates the first release from the runs completed after those scores became public. You can check the numbers from the saved evidence without retraining.
 
 To try a checkpoint directly, [open chat in your browser](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html). The same page is available at [local chat](http://127.0.0.1:8765/chat.html) during `uv run reslab serve`. See [model selection, generation and browser verification](chat.md).
@@ -23,7 +29,7 @@ The duplicate screen orders five-word hashes globally by approximate frequency a
 
 ## Replay a published checkpoint
 
-After cloning the project and running `uv sync --frozen`, a completed run can be checked without downloading either training or evaluation corpora. Pick an ID marked trained or evaluated. The following example becomes available with the first published T01 checkpoint.
+After cloning the project and running `uv sync --frozen`, a completed run can be checked without downloading either training or evaluation corpora. The following commands replay [the published T01 checkpoint](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T01) and try a custom prompt. Substitute another run ID from the [matrix](../README.md#ordered-run-matrix) to compare checkpoints.
 
 ```powershell
 uv run python -m residual_lab.reproduce T01 --hub
@@ -70,7 +76,11 @@ uv run --frozen python -m pytest -q tests/test_readme.py tests/test_paired_anima
 
 The [media exporter](../src/residual_lab/readme_media.py) uses [Playwright screenshots](https://playwright.dev/python/docs/screenshots) of the recorded states. The [GIF](figures/next-token.gif) shows the first-choice token and the probability of the original token for each masked model on the first shared validation prompt. Every model sees the original preceding tokens. The [MP4](figures/token-replay.mp4) reproduces the timed stages of the [two-model SVG](figures/token-replay.svg), including the starting masks and every sampled token. In that replay the models see only their own previous choices. The two displays answer different questions.
 
-Use `uv run reslab render` for the whole publication. It also regenerates the source figures, dashboard data, paper and run reports. That command refreshes the reporting timestamp. To check the original evidence without changing the saved snapshot, use the test commands instead.
+Use `uv run --frozen reslab render` for the whole publication. It also regenerates the source figures, dashboard data, paper and run reports. That command refreshes the reporting timestamp. To check the original evidence without changing the saved snapshot, use the test commands instead.
+
+The [comparison code](../src/residual_lab/comparison_views.py) averages unrounded values, then identifies the lowest loss for each objective. GitHub and the Hub round the summary to four decimal places. The [interactive table](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#scores) and the paper show five places. The [seed figure](figures/hybrid-by-seed.svg) uses paired differences before rounding. Choose **Web loss** for transfer or **Train time** for active minutes per model, including validation. The [full score table](../reports/endpoints.md) and [time measurements](../reports/compute.md) give the underlying values.
+
+Run `uv run --frozen python -m pytest -q tests/test_research_views.py` to compare each cell with the run records and check the paper and model card. The [publication builder](../src/residual_lab/publication.py) also checks the website controls in a browser and checks the printed pages for overflow. Open [the local web paper](http://127.0.0.1:8765/paper.html) after starting the server below. The [publication review](../reports/reviews/41-publication.md) explains the checks, limitations and changes made after reviewing the first proofs.
 
 ## Run locally
 

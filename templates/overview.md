@@ -6,7 +6,7 @@ Diffusion fills gaps in a story. Can two ways of reusing earlier layers help it 
 
 We trained [{{RUNS}} small Transformers](#completed-models-by-objective) in PyTorch with [{{SIZES}} parameters each](#model-sizes). We compared [masked diffusion](https://arxiv.org/abs/2406.07524), [block diffusion](https://arxiv.org/abs/2503.09573) and autoregressive next-token prediction (AR). We included [Multi-Stream Attention Residuals (MSAR)](https://arxiv.org/html/2610.13630v1#S3.SS3) as an alternative.
 
-[Paper](reports/paper.pdf) · [Interactive results]({{PAGES}}) · [Video]({{PAGES}}figures/token-replay.mp4) · [Chat]({{PAGES}}chat.html) · [Checkpoints](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) · [Run locally](#running-the-study) · [All runs](#ordered-run-matrix)
+[Paper](reports/paper.pdf) · [Read with animations]({{PAGES}}paper.html) · [Interactive results]({{PAGES}}) · [Video]({{PAGES}}figures/token-replay.mp4) · [Chat]({{PAGES}}chat.html) · [Checkpoints](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) · [Run locally](#running-the-study) · [All runs](#ordered-run-matrix)
 
 ## Which model predicted the endings best?
 
@@ -82,7 +82,11 @@ The summary graphic and conference poster show the **gain over standard residual
 
 ![Study summary and evidence](docs/figures/social.png)
 
-![Conference poster with the model design, study protocol, validation curves and test results](docs/figures/poster.png)
+![Study design, prior evidence for all eight combinations, matched evaluation and validation results](docs/figures/poster.png)
+
+The [landscape poster for printing](reports/poster.pdf) brings the baseline scores, paired seed differences, training time and a missed prediction together. [Open the full-resolution image](docs/figures/conference.png)
+
+![Landscape poster with matched model scores, all training seeds, the registered comparison and an example where the plain model was correct](docs/figures/conference.png)
 
 ## How the experiment works
 
