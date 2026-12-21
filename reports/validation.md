@@ -16,7 +16,7 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | 29<br>AR | T14<br>1.41470 | T18<br>1.38678 | T16<br>1.40689 | T20<br>1.39418 | T40<br>1.39488 | +0.02052 | -0.00071 |
 | 43<br>Masked | T27<br>2.04644 | T31<br>2.00322 | T29<br>2.03358 | T25<br>2.02161 | T41<br>2.01446 | +0.02482 | +0.00715 |
 | 43<br>Block | T34<br>1.81624 | T36<br>1.80123 | T35<br>1.81435 | T33<br>1.80608 | T45<br>1.83330 | +0.01016 | -0.02723 |
-| 43<br>AR | T26<br>1.42192 | T30<br>Planned | T28<br>Planned | T32<br>1.38306 | T42<br>1.39697 | +0.03886 | -0.01391 |
+| 43<br>AR | T26<br>1.42192 | T30<br>Planned | T28<br>1.41666 | T32<br>1.38306 | T42<br>1.39697 | +0.03886 | -0.01391 |
 
 ## Masked · seed 17
 
@@ -171,11 +171,12 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | Model | Residuals | Parameters | Panel loss | Panel accuracy | Sampled continuation |
 | --- | --- | --- | --- | --- | --- |
 | T26 | Standard | 6,099,648 | 1.42192 | 62.9% | <code> drum even louder. The bird and the drum became friends. They liked to play together, and they were always happy when they heard the music. And they lived</code> |
+| T28 | AttnRes | 6,104,448 | 1.41666 | 62.8% | <code> drum again. From that day on, Tim and the bird played together, and they both had fun. They were not scared, and they lived happily ever after</code> |
 | T32 | Direct hybrid | 6,547,464 | 1.38306 | 63.3% | <code> drum again. He saw a girl named Sue playing with some toys too. Tim liked the drum and the bird. They became friends and relaxed together in the</code> |
 | T42 | MSAR | 6,298,675 | 1.39697 | 63.7% | <code> drum again. He said &quot;hello&quot; to the bird, and the bird liked his drum too. They became friends and played together every day, making everyone</code> |
 
 [Loss by source tokens](../docs/figures/nll-tokens-43.svg) · [Loss by time](../docs/figures/nll-minutes-43.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-43.svg)
 
-[T32 samples](../results/T32/validation/16384.json) · [T42 samples](../results/T42/validation/16384.json) · [T26 samples](../results/T26/validation/16384.json)
+[T32 samples](../results/T32/validation/16384.json) · [T42 samples](../results/T42/validation/16384.json) · [T26 samples](../results/T26/validation/16384.json) · [T28 samples](../results/T28/validation/16384.json)
 
 [Validation controls](interventions.md) · [Data and outcomes](preregistration.md) · [All training curves](../docs/figures/nll-tokens.svg)
