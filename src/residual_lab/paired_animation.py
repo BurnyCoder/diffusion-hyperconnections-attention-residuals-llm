@@ -130,7 +130,6 @@ def comparison(records):
     frames = states(records)
     codec = Tokenizer.from_file(str(TOKENIZER))
     doc = SVG(WIDTH, HEIGHT, "Two diffusion models fill the same story one token at a time")
-    doc.items[0] = doc.items[0].replace("<svg ", f'<svg width="{WIDTH}" height="{HEIGHT}" ', 1)
     doc.items.append(
         "<desc>"
         + escape(" ".join(f"{LABELS[r]} generated{v['output']}" for r, v in records.items()))
