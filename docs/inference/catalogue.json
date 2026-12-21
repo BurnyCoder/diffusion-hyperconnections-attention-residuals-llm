@@ -340,6 +340,17 @@
       "sha256": "036ecd2596239de83e0ef389fca828121f05754ba7e8a3e10afcdff11d7ae057",
       "bytes": 26202720,
       "parameters": 6547464
+    },
+    {
+      "id": "T41",
+      "family": "masked",
+      "residual": "msar",
+      "seed": "43",
+      "steps": 16384,
+      "revision": "5f4e22b1f1da1df3c775354ec06a8acd9a51e405",
+      "sha256": "bc3905c19ec25f442042879c6ca11c844e9a674c96d0f39ae97cc78f37f033fc",
+      "bytes": 25215876,
+      "parameters": 6298675
     }
   ],
   "graphs": {
