@@ -373,6 +373,17 @@
       "sha256": "53b28bd88bd43b125c348a10dd5ede8db318f2b7fbdfd445d860a24b6aa524e7",
       "bytes": 24424728,
       "parameters": 6104448
+    },
+    {
+      "id": "T31",
+      "family": "masked",
+      "residual": "mhc",
+      "seed": "43",
+      "steps": 16384,
+      "revision": "4340b713438a2ee615f32a428aaca3400c9136e6",
+      "sha256": "e021da76ae4e80ab1884efe9680cbf735cb117045d7f388a2f74082b5182fbab",
+      "bytes": 26183432,
+      "parameters": 6542664
     }
   ],
   "graphs": {
