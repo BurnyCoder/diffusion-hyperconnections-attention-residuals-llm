@@ -472,6 +472,17 @@
       "sha256": "36fca99c77edfa175587676ccb776daabebfebfe29b8ae7cf3459b358d8cc1ba",
       "bytes": 24405448,
       "parameters": 6099648
+    },
+    {
+      "id": "T28",
+      "family": "ar",
+      "residual": "attnres",
+      "seed": "43",
+      "steps": 16384,
+      "revision": "b6a7ed699985bad94ee6e9c77cf6544ecccbc02b",
+      "sha256": "88cf750b752055b2f42874f3148f07404298c901e566dddf641034f1a51653f0",
+      "bytes": 24424728,
+      "parameters": 6104448
     }
   ],
   "graphs": {
