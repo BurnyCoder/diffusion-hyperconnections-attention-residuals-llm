@@ -1,21 +1,21 @@
 # Study summary
 
-**2026-12-21 12:12 UTC** · **45/45 trained** · **40/45 evaluated** · 100.00% of training updates saved
+**2026-12-21 12:14 UTC** · **45/45 trained** · **41/45 evaluated** · 100.00% of training updates saved
 
-Training is complete. First outstanding held-out evaluation is **T32**. Estimated time remaining with typical gaps is **0.12 h** (0.00 h training and 7 min evaluation). This excludes new interruptions and final review.
+Training is complete. First outstanding held-out evaluation is **T42**. Estimated time remaining with typical gaps is **0.09 h** (0.00 h training and 6 min evaluation). This excludes new interruptions and final review.
 
 | Objective | Trained | Tested | Validation gain | Story test gain |
 | --- | --- | --- | --- | --- |
 | Masked diffusion | 15/15 | 15/15 | +0.03598 (3) | +0.03670 (3) |
 | Block diffusion | 15/15 | 15/15 | +0.02357 (3) | +0.03878 (3) |
-| Autoregression | 15/15 | 10/15 | +0.02562 (3) | +0.02389 (2) |
+| Autoregression | 15/15 | 11/15 | +0.02562 (3) | +0.02389 (2) |
 | Masked minus autoregressive gain | — | — | +0.01036 (3) | +0.01712 (2) |
 
 Gain is standard loss minus hybrid loss in nats per token. Positive values mean the hybrid predicted better. Parentheses count paired seeds. The last row compares the two gains on matching seeds only. Validation tracks training. The decision uses the story test.
 
 ## Progress and key results
 
-**2026-12-21 12:12 UTC** · 45 of 45 active runs trained, 45 checked, 40 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The continuation reuses the first test panels after scores became public.
+**2026-12-21 12:14 UTC** · 45 of 45 active runs trained, 45 checked, 41 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seeds 17, 29, combining the two paths changed masked diffusion loss from 2.08233 to 2.04132 and autoregressive loss from 1.45529 to 1.43140 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -35,11 +35,11 @@ Gain is standard loss minus hybrid loss in nats per token. Positive values mean 
 
 **Test · FineWeb-Edu** · Positive favors the second design. Masked diffusion (seeds 17, 29, 43), standard − hybrid +0.16196, mHC − hybrid +0.03327 (mean ranking reversed from stories) (ranking changed across seeds), AttnRes − hybrid +0.08671, hybrid − MSAR −0.04922 (ranking changed across seeds). Block diffusion (seeds 17, 29, 43), standard − hybrid +0.04656, mHC − hybrid −0.00192 (ranking changed across seeds), AttnRes − hybrid +0.01205 (ranking changed across seeds), hybrid − MSAR −0.07511. Autoregression (seeds 17, 29), standard − hybrid +0.12912, mHC − hybrid −0.02608 (mean ranking reversed from stories), AttnRes − hybrid +0.06282, hybrid − MSAR +0.07087.
 
-**Test · Fact changes** · Across 40 evaluated models, both answers were correct for 48.4% to 82.8% of recall pairs. On two-fact questions, models scored 57.8% to 91.4% when just one candidate location appeared and 0.8% to 7.8% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability.
+**Test · Fact changes** · Across 41 evaluated models, both answers were correct for 48.4% to 82.8% of recall pairs. On two-fact questions, models scored 57.8% to 91.4% when just one candidate location appeared and 0.8% to 7.8% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability.
 
 **Test · Faster generation** · At batch size one, revealing four high-confidence positions per pass produced 3.13× to 3.99× as many tokens per second as revealing one. Reference loss rose for 30 of 30 diffusion models (change +0.78848 to +0.93979 nats per token on the fixed timing subset). The main score always reveals one position at a time from left to right.
 
-**Latest held-out scores** · T36 (block diffusion, mHC, seed 43) reached 1.82928 nats per token on TinyStories and 6.19225 on FineWeb-Edu. Both answers were correct for 66.0% of recall pairs and 33.2% of deduction pairs.
+**Latest held-out scores** · T32 (autoregression, Direct hybrid, seed 43) reached 1.43071 nats per token on TinyStories and 5.80179 on FineWeb-Edu. Both answers were correct for 60.5% of recall pairs and 35.9% of deduction pairs.
 
 **What we see on validation** · On seeds 17, 29, 43, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
@@ -47,15 +47,15 @@ Gain is standard loss minus hybrid loss in nats per token. Positive values mean 
 
 **Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
 
-**First pending evaluation** · T32 (autoregression, Direct hybrid, seed 43). 5 evaluations left.
+**First pending evaluation** · T42 (autoregression, MSAR, seed 43). 4 evaluations left.
 
 **Last completed training** · T30 (autoregression, mHC, seed 43) reached 1.39396 validation loss and 62.92% token accuracy in 31.6 active minutes. Updates averaged 92.3% GPU use and 0.87 CPU cores. Peaks in GiB were 0.87 for GPU tensors, 4.14 for the whole GPU, 0.93 for process RAM and 22.12 for system RAM.
 
-**Time and cost** · 30.59 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.638 kWh. Timed generation took 32.55 min within the evaluations and used an estimated 19.49 GPU Wh. This excludes scoring and warmups.
+**Time and cost** · 30.59 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.638 kWh. Timed generation took 32.96 min within the evaluations and used an estimated 19.70 GPU Wh. This excludes scoring and warmups.
 
-**Held-out timing** · Completed evaluations took 60.6 min excluding gaps. About 2.7 min of evaluation remain using matched times for 5 of 5 jobs and planned minutes for the rest. With typical gaps this is 0.12 h from the next evaluation start.
+**Held-out timing** · Completed evaluations took 61.3 min excluding gaps. About 2.0 min of evaluation remain using matched times for 4 of 4 jobs and planned minutes for the rest. With typical gaps this is 0.09 h from the next evaluation start.
 
-**Time remaining** · The original evaluation allowance is 1.7 h. Do not add it to the matched forecast. Final review takes additional time.
+**Time remaining** · The original evaluation allowance is 1.3 h. Do not add it to the matched forecast. Final review takes additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -107,7 +107,7 @@ Values are mean held-out loss differences in nats per token. Parentheses count m
 | --- | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
 | 29 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
-| 43 | 15/15 | 10/15 | 0 | 245,760 | 0.0 | 0.00 |
+| 43 | 15/15 | 11/15 | 0 | 245,760 | 0.0 | 0.00 |
 
 ## Model sizes
 
@@ -275,6 +275,7 @@ Eval min covers evaluation after loading weights. Gen s counts only synchronized
 | T34 | 1.12 | 41.38 | 73.5 | 0.041 | 0.232 | 3.08 | 0.97 | 0.96 | 21.27 | 0.3386 |
 | T35 | 1.40 | 50.95 | 79.8 | 0.041 | 0.240 | 3.09 | 0.97 | 0.96 | 21.32 | 0.4363 |
 | T36 | 1.88 | 69.73 | 81.5 | 0.042 | 0.227 | 3.08 | 0.95 | 0.99 | 21.85 | 0.6019 |
+| T32 | 0.68 | 24.52 | 90.7 | 0.037 | 0.191 | 3.04 | 0.95 | 0.97 | 21.36 | 0.2033 |
 
 [Matched examples](validation.md) · [Validation control intervals](interventions.md) · [All held-out outcomes](endpoints.md)
 
@@ -322,7 +323,7 @@ Eval min covers evaluation after loading weights. Gen s counts only synchronized
 | [T34](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T34) | 43 | Block | Standard | 6,099,648 | 16384 | 1.8162 | 56.0% | 1.8718 | 6.2638 | 67.6% | 34.4% | 116789 | 0.60 |
 | [T35](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T35) | 43 | Block | AttnRes | 6,104,448 | 16384 | 1.8144 | 55.5% | 1.8596 | 6.1987 | 72.3% | 36.7% | 49368 | 1.25 |
 | [T36](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T36) | 43 | Block | mHC | 6,542,664 | 16384 | 1.8012 | 56.2% | 1.8293 | 6.1922 | 66.0% | 33.2% | 35768 | 1.50 |
-| [T32](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T32) | 43 | AR | Direct hybrid | 6,547,464 | 16384 | 1.3831 | 63.3% | — | — | — | — | 53916 | 1.18 |
+| [T32](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T32) | 43 | AR | Direct hybrid | 6,547,464 | 16384 | 1.3831 | 63.3% | 1.4307 | 5.8018 | 60.5% | 35.9% | 53916 | 1.18 |
 | [T42](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T42) | 43 | AR | MSAR | 6,298,675 | 16384 | 1.3970 | 63.7% | — | — | — | — | 63229 | 0.72 |
 | [T26](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T26) | 43 | AR | Standard | 6,099,648 | 16384 | 1.4219 | 62.9% | — | — | — | — | 202113 | 0.40 |
 | [T28](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T28) | 43 | AR | AttnRes | 6,104,448 | 16384 | 1.4167 | 62.8% | — | — | — | — | 104224 | 0.72 |
