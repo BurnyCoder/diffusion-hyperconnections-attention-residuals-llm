@@ -7,7 +7,7 @@ from statistics import mean
 from .art import LABELS, figures
 from .context import RESULTS, ROOT, RUNS, STUDY, now, read
 from .monitoring import exact_replay, matching_status
-from .parameters import counts, span, summary
+from .parameters import counts, summary
 from .scope import included
 
 REPORTS = ROOT / "reports"
@@ -448,13 +448,13 @@ def generate():
     from .exposure import publish_exposure
     from .highlights import markdown_summary
     from .inference_resources import summary as inference_summary
-    from .interpretation import overview as answer
     from .monitoring import capture
     from .pair_report import summary_table
     from .paired_animation import draw_pair
     from .parameters import publish as publish_parameters
     from .probe_check import publish_structure
     from .publication import render
+    from .readme import publish_readme
     from .seed_plot import seed_markdown
 
     capture()
@@ -489,88 +489,7 @@ def generate():
     marker = "<!-- original matrix -->"
     _, original = path.read_text(encoding="utf-8").split(marker, 1)
     save(path, f"# Single run matrix\n\n{update}\n\n{hardware(data)}\n\n{marker}{original}")
-    intro = (ROOT / "templates/overview.md").read_text(encoding="utf-8")
-    top = f"""## Evidence and figures
-
-{short}
-
-[Interactive explorer]({PAGES}) · [Paper](reports/paper.pdf) · [All experiments](reports/experiments/experiments.md) · [Data inventory](results/data/manifest.json)
-
-[Plot the paired differences]({PAGES}#effects) · [Seed estimates and 95% document intervals](reports/validation-effects.md) · [First matched review](reports/reviews/10-T37.md)
-
-![Masked diffusion validation comparisons with matched seeds and paired document intervals](docs/figures/effects.png)
-
-[Same prompt across checkpoints](reports/validation.md) · [Intervention effects and intervals](reports/interventions.md) · [Held-out scores, paired effects, reasoning and generation](reports/endpoints.md)
-
-{results_table(data)}
-
-![Study summary and evidence](docs/figures/social.png)
-
-[Full-size conference poster](docs/figures/poster.png) · [Interactive residual paths]({PAGES}#design)
-
-![The study from screening through paired scoring](docs/figures/pipeline.svg)
-
-![Dashboard screenshot](docs/figures/dashboard.png)
-
-[Validation loss by source tokens](docs/figures/nll-tokens.svg) · [Loss by elapsed minutes](docs/figures/nll-minutes.svg) · [Token accuracy](docs/figures/accuracy-tokens.svg)
-
-"""
-    if any(row["validation"] for row in data["runs"]):
-        top += "![Validation learning curves](docs/figures/nll-tokens.svg)\n\n"
-        top += "[Matched validation inputs, samples and references](reports/experiments/experiments.md)\n"
-    if data["trained"]:
-        top += "\n![Measured training throughput and peak tensor allocation](docs/figures/training-efficiency.svg)\n\n"
-    time_note = (
-        "Train h left uses observed rates for unfinished runs. The other estimates retain the original "
-        "timing scenario. Completed runs have a dash in the remaining-time column. "
-        "¹ The last two columns give measured minutes and hours. Training includes validation and "
-        "checkpointing. Evaluation includes scoring, controls and generation after model loading. "
-        "Both exclude publication gaps and discarded work. The estimates use the planned allowances "
-        "and locked training tier. See [measurements](reports/progress.md) for GPU, CPU and RAM. "
-        "A dash indicates missing evidence. See [evaluation codes](reports/runs.md#extra-checks)."
-    )
-    lead = "\n\n".join(
-        [
-            model_table(data),
-            markdown_summary(data["highlights"], analysis=data["analysis"]),
-            validation_table(data),
-            pace(data),
-            summary(data),
-        ]
-    )
-    headline = answer(data)
-    overview = (
-        intro.replace("{{SIZES}}", span(data["sizes"]))
-        .replace("{{PAIRWISE}}", summary_table(data))
-        .replace("{{TRAINED}}", "x" if data["trained"] == len(included(data["runs"])) else " ")
-        .replace("{{EVALUATED}}", "x" if data["evaluated"] == len(included(data["runs"])) else " ")
-        .replace(
-            "{{OVERVIEW}}",
-            at_a_glance
-            + (
-                f"\n\n**[What we found](reports/endpoints.md#paired-effects)** · {headline}"
-                + seed_markdown(data)
-                if headline
-                else ""
-            ),
-        )
-        .replace("{{HARDWARE}}", hardware(data))
-        .replace("{{STATUS}}", top)
-        .replace("<!-- combinations -->", lead + "\n\n<!-- combinations -->")
-    )
-    overview += (
-        """\n## Running the study
-
-Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, local monitoring, testing and publication. Use `uv run reslab render` to rebuild all evidence views. Running the dashboard locally with `uv run reslab serve` shows live examples and telemetry on [localhost](http://127.0.0.1:8765/). The public website uses the latest published snapshot.
-
-## Ordered run matrix
-
-"""
-        + time_note
-        + "\n\n"
-        + matrix(data)
-    )
-    save(ROOT / "README.md", overview)
+    publish_readme(data)
     resources = table(
         [
             [

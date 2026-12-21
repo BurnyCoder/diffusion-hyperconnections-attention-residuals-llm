@@ -57,6 +57,21 @@ The [saved trajectory](../results/examples/T01-confidence4.json) includes the in
 
 The [interactive version](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) supports pausing, moving by a single round and replaying. The README uses a [relative image path](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#images) and [CSS keyframes](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes). With [reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion), the standalone image shows the completed sample and the interactive version waits for input.
 
+## Rebuild the README and media
+
+The [README](../README.md) is assembled from the [template](../templates/overview.md), the [study snapshot](study.json), [validation examples](examples.json) and each run’s evaluation record. Edit the template or the [table generator](../src/residual_lab/readme.py) to preserve changes on subsequent builds. Regeneration reads saved outputs and needs neither model weights nor training data.
+
+Use the locked environment above. Install [FFmpeg](https://ffmpeg.org/download.html) with the [libx264 encoder](https://ffmpeg.org/ffmpeg-codecs.html#libx264_002c-libx264rgb) on your PATH. Use Microsoft Edge or install Chromium with `uv run playwright install chromium`. From the checkout root, run
+
+```powershell
+uv run --frozen python -m residual_lab.readme
+uv run --frozen python -m pytest -q tests/test_readme.py tests/test_paired_animation.py tests/test_denoising_art.py
+```
+
+The [media exporter](../src/residual_lab/readme_media.py) uses [Playwright screenshots](https://playwright.dev/python/docs/screenshots) of the recorded states. The [GIF](figures/next-token.gif) shows the first-choice token and the probability of the original token for each masked model on the first shared validation prompt. Every model sees the original preceding tokens. The [MP4](figures/token-replay.mp4) reproduces the timed stages of the [two-model SVG](figures/token-replay.svg), including the starting masks and every sampled token. In that replay the models see only their own previous choices. The two displays answer different questions.
+
+Use `uv run reslab render` for the whole publication. It also regenerates the source figures, dashboard data, paper and run reports. That command refreshes the reporting timestamp. To check the original evidence without changing the saved snapshot, use the test commands instead.
+
 ## Run locally
 
 ```powershell

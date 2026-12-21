@@ -23,11 +23,13 @@ from .highlights import markdown_summary
 from .interpretation import overview
 from .pair_report import summary_table
 from .parameters import span, summary
+from .readme import HEADLINE, overview_table
 from .reports import COLLECTION, HUB, PAGES, REPO, generate, inventory, results_table
 from .seed_plot import seed_markdown
 from .state import commit_id
 
 PUBLISH_ROOTS = ["README.md", "reports", "results", "docs"]
+README_MEDIA = {"docs/figures/next-token.gif", "docs/figures/token-replay.mp4"}
 
 
 def command(*args):
@@ -69,10 +71,11 @@ def check_paths(files):
                 ".example",
             }
             and name != "docs/.nojekyll"
+            and name not in README_MEDIA
             and not re.fullmatch(r"docs/inference/(standard|hybrid|msar|mhc|attnres)\.onnx", name)
         ):
             raise ValueError(f"Unexpected study artifact {name}")
-        if p.suffix not in (".pdf", ".png", ".zst"):
+        if p.suffix not in (".pdf", ".png", ".zst") and name not in README_MEDIA:
             if re.search(
                 rb"\b(?:hf_[A-Za-z0-9]{28,}|gh[pousr]_[A-Za-z0-9]{28,}|github_pat_[A-Za-z0-9_]{40,}|sk-[A-Za-z0-9_-]{32,})\b",
                 p.read_bytes(),
@@ -148,7 +151,13 @@ datasets:
 
 Libor “Burny” Burian · Hypercurious Lab
 
+{HEADLINE if data.get("completed_models") else ""}
+
 Each model has **{span(data["sizes"])} parameters**. This study compares full masked diffusion, block diffusion and causal next-token prediction. The five residual paths are standard, manifold-constrained hyper-connections (mHC), Block Attention Residuals (AttnRes), their direct sum (hybrid) and Multi-Stream Attention Residuals. TinyStories supplies all training examples. FineWeb-Edu is for evaluation only.
+
+Lower loss means better prediction of the original TinyStories ending. Bold marks the lowest mean loss in nats per token. Times are mean active training minutes per run, including validation. AR means autoregression. [All scores and times]({REPO}/blob/{sha}/README.md#completed-models-by-objective)
+
+{overview_table(data)}
 
 {summary_table(data, f"{REPO}/blob/{sha}/reports/")}
 
@@ -174,9 +183,17 @@ Each model has **{span(data["sizes"])} parameters**. This study compares full ma
 
 [Compare example replies and inspect browser verification]({REPO}/blob/{sha}/reports/browser-chat.md)
 
+### Predicting the original ending
+
+![First choices and probability of the original token for five masked models, one token at a time](docs/figures/next-token.gif)
+
+Each model sees the original words so far on the first shared validation story. Green marks a correct first choice and orange a miss. [Inspect any prediction]({PAGES}#stories) · [Read the full samples]({REPO}/blob/{sha}/README.md#what-happens-when-the-models-choose-their-own-words)
+
 ### Masked and block diffusion, one token per step
 
 ![All 32 steps of T01 masked diffusion and T09 block diffusion on the same story.](docs/figures/token-replay.svg)
+
+[Play the video]({PAGES}figures/token-replay.mp4) · [Download the MP4]({HUB}/resolve/main/docs/figures/token-replay.mp4?download=true)
 
 Both models read the same prompt. T01 can choose any blank. T09 finishes positions 1 through 16 before the second block appears. Orange shows the newest token, green shows earlier choices and purple marks positions unavailable to T09. At step 17 the masked model fills “s” and only at step 32 does it add “voice” to complete “voices”. [Choose a step]({PAGES}#token-replay) · [All decisions and probabilities]({REPO}/blob/{sha}/reports/token-replay.md)
 
