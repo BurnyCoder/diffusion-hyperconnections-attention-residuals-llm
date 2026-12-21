@@ -10,6 +10,7 @@ from pypdf import PdfReader
 
 from .art import FIGURES, LABELS
 from .combinations import KEY, LIMIT, TITLE, html_combinations
+from .completed_models import completed_models
 from .compute import publish_resources
 from .context import STUDY, write
 from .examples import snapshot
@@ -107,6 +108,7 @@ def render(data):
     budget = publish_resources(data, REPORTS.parent)
     data["highlights"] = highlights(data, validation, budget)
     data["heldOut"] = comparison(data["analysis"])
+    data["completed_models"] = completed_models(data)
     if plot := seed_figure(data):
         plot.save("seed-gains")
         data["seed_note"] = seed_note(data)
@@ -167,6 +169,7 @@ def render(data):
             page.select_option("#choose", data["current"])
         for key, target in [
             ("hardware", "hardwareRows"),
+            ("completed_models", "completedRows"),
             ("wave_costs", "waveRows"),
             ("matched_costs", "costRows"),
             ("inference", "generationRows"),
@@ -257,6 +260,10 @@ def render(data):
             page.screenshot(path=FIGURES / f"{name}.png")
         page.goto((REPORTS / "paper.html").as_uri())
         page.emulate_media(media="print")
+        if page.locator(".models").count() and page.locator(".models").evaluate(
+            "el => el.scrollWidth > el.clientWidth + 1"
+        ):
+            raise ValueError("Completed model columns exceed the paper margins")
         page.wait_for_function("() => Array.from(document.images).every(i=>i.complete && i.naturalWidth)")
         lengths = page.locator(".content").evaluate_all("els=>els.map(el=>el.scrollHeight-el.clientHeight)")
         if max(lengths) > 1:

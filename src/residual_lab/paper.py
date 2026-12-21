@@ -124,7 +124,9 @@ def manuscript(data, validation=None, profiles=None):
     external = read(RESULTS / "literature/pairings.json")
     pile = external["qin"]["values"]
     page(
-        "Research report · rolling edition",
+        "Research report · completed study"
+        if data.get("completed_models")
+        else "Research report · rolling edition",
         f"""
     <h1>Do residual streams and depth attention help text diffusion more than autoregression?</h1>
     <div class="authors"><b>Libor “Burny” Burian</b> &nbsp;·&nbsp; Hypercurious Lab<br>burian.lib@gmail.com &nbsp;·&nbsp; {day} &nbsp;·&nbsp; {link("reports/preregistration.md", "Preregistration")}</div>
@@ -152,8 +154,8 @@ def manuscript(data, validation=None, profiles=None):
         status, comparisons, tested, costs, secondary = [], [], [], [], []
         section = status
         for label, statement in data["highlights"]:
-            if label == "Training overlap":
-                # This post hoc diagnostic belongs with the endpoint checks below.
+            if label in ("Training overlap", "Browser verification"):
+                # These diagnostics appear alongside the endpoint and implementation checks.
                 continue
             if label == "How to read validation":
                 section = comparisons
@@ -207,6 +209,24 @@ def manuscript(data, validation=None, profiles=None):
                 {link("reports/endpoints.md#paired-effects", "Held-out estimates")} ·
                 {link("reports/reviews/38-completed-matrix.md", "Checks and limitations")}</p>""",
             )
+        if report := data.get("completed_models"):
+            page(
+                "Held-out results · model comparison",
+                f"""<h2>{escape(report["title"])}</h2>
+                <p>{escape(report["status"])}</p>
+                <p class="note">{escape(report["note"])}</p>
+                <div class="models">{html_table(report["columns"], report["rows"])}</div>
+                <p>{escape(report["elapsed"])}</p>
+                <h3>How to read the comparison</h3>
+                <p>Each row describes one model design trained separately for each seed.
+                The spread summarizes variation across training runs. The paired intervals elsewhere
+                in this report resample documents while holding weights fixed.
+                The registered decision uses the difference in gains over standard residuals.</p>
+                <p class="note">{link("reports/endpoints.md#language-modeling", "Individual scores")} ·
+                {link("reports/compute.md#cost-of-completing-the-matrix", "Measured costs")} ·
+                {link("reports/reviews/38-completed-matrix.md", "Evidence review")} ·
+                <a href="https://docs.python.org/3/library/statistics.html#statistics.stdev">Sample standard deviation</a></p>""",
+            )
         if tested:
             page(
                 "Held-out results · matched comparisons",
@@ -249,6 +269,13 @@ def manuscript(data, validation=None, profiles=None):
                 <div class="hardware">{html_table(data["matched_costs"]["columns"], paired)}</div>
                 <p>{escape(data["matched_costs"]["note"])}</p>""",
             )
+            browser_checks = ""
+            if verification := data.get("browser_checks"):
+                browser_checks = f"""<h3>Can the published models reproduce the reference output?</h3>
+                <p>{escape(verification)}</p>
+                <p class="note">{link("reports/browser-chat.md", "Prompt and answers for each checkpoint")} ·
+                {link("results/browser-chat.json", "Token records")} ·
+                {link("docs/chat.md", "Browser implementation")}</p>"""
             page(
                 "Held-out results · training exposure",
                 f"""<h2>Equal training text leaves unequal supervision</h2>
@@ -260,7 +287,8 @@ def manuscript(data, validation=None, profiles=None):
                 <p class="note">{link("reports/progress.md", "Counts and costs")} ·
                 {link("reports/training-exposure.md", "Overlap across seeds")} ·
                 {link("reports/endpoints.md", "Effects and timings")} ·
-                <a href="{PAGES}chat.html">Chat with the models</a></p>""",
+                <a href="{PAGES}chat.html">Chat with the models</a></p>
+                {browser_checks}""",
             )
         for index, seed in enumerate(
             dict.fromkeys(r["seed"] for r in data["runs"] if r["stage"] == "evaluated")
@@ -365,7 +393,7 @@ def manuscript(data, validation=None, profiles=None):
     page(
         "Results and interpretation",
         f"""
-    <h2>5 &nbsp; Results to date</h2>
+    <h2>5 &nbsp; Results</h2>
     <p class="callout"><b>{stage}</b> {conclusion}</p>
     <p>{tests} {prior} {link("reports/progress.md", "Resource ledger")}</p>
     {findings}
