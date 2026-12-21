@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-21T17:02:39.946+00:00",
+  "utc": "2026-12-21T17:27:27.573+00:00",
   "runs": [
     {
       "order": "1",
@@ -23276,7 +23276,7 @@
   },
   "highlights": [
     [
-      "2026-12-21 17:02 UTC",
+      "2026-12-21 17:27 UTC",
       "45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public."
     ],
     [
@@ -23673,6 +23673,9 @@
       "se_ratio": 3.667118618354994,
       "p_seed": 0.3160882331314589,
       "t_seed": 1.3257182762688873,
+      "bh_q_seed": 0.4148658059850398,
+      "power_at_3": 0.12800608264083482,
+      "seeds_for_80pct_power": 16,
       "seed_ci": [
         -0.02577442508782262,
         0.04873067550798172
@@ -23703,6 +23706,9 @@
       },
       "seed17_share_pct": 82.75120695356277
     },
+    "min_bh_q_seed": 0.05095392495130003,
+    "masked_mj_power_at_3": 0.06900299299591295,
+    "masked_mj_n80": 59,
     "seed_robust_contrasts": [
       "masked.S",
       "three_way",
@@ -23728,11 +23734,18 @@
       "target_tokens_unseen": 905,
       "target_tokens_total": 32768,
       "target_tokens_unseen_pct": 2.7618408203125,
+      "windows_clean_target": 739,
+      "windows_prefix_unseen_only": 317,
+      "windows_clean_128": 422,
       "masked_mj_seen_mean": 0.029105933631965047,
       "masked_mj_seen_pos": 3,
+      "masked_mj_clean128_mean": 0.014635034035243471,
+      "masked_mj_clean128_pos": 2,
       "masked_mj_s29_unseen": -0.948536997210255,
       "block_mj_seen_mean": -0.0201128695851088,
-      "block_mj_unseen_mean": 0.6385733637800972
+      "block_mj_clean128_mean": -0.01746300113534465,
+      "block_mj_unseen_mean": 0.6385733637800972,
+      "d_clean128_mean": 0.0037719120572823964
     },
     "sinkhorn": {
       "mhc_max_col": 0.9999983310699463,
@@ -23740,10 +23753,16 @@
       "mhc_max_over_0_1_count": 12682,
       "mhc_max_over_0_1_pct": 12.900797526041666,
       "mhc_max_over_0_1_run": "T36",
+      "mhc_max_score_range": 73.24117660522461,
+      "mhc_max_score_range_run": "T24",
       "hybrid_max_col": 0.48801738023757935,
-      "hybrid_max_col_run": "T20"
+      "hybrid_max_col_run": "T20",
+      "hybrid_max_score_range": 39.89333534240723,
+      "hybrid_max_score_range_run": "T21"
     },
     "reasoning": {
+      "prompt_tokens": 32,
+      "masked_eval_tokens": 48,
       "constant_choice_min_pct": 84.375,
       "constant_choice_max_pct": 97.65625,
       "constant_choice_mean_pct": 91.26736111111111
