@@ -395,6 +395,17 @@
       "sha256": "6515a91917ece8ed198a6749d96863c2451fb51961bc3cc8c77f76329ec44a91",
       "bytes": 26202712,
       "parameters": 6547464
+    },
+    {
+      "id": "T45",
+      "family": "block",
+      "residual": "msar",
+      "seed": "43",
+      "steps": 16384,
+      "revision": "bfed7ca5439498ef8207e5f3afa962c123947759",
+      "sha256": "3bc5eed5628a4cfb5cd328e4500dc8d00c2dedce840081b6993a1b9950d905c6",
+      "bytes": 25215876,
+      "parameters": 6298675
     }
   ],
   "graphs": {
