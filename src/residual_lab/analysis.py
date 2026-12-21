@@ -86,30 +86,33 @@ def analyze(cells):
     return {name: contrast(x) for name, x in effects.items()}
 
 
+def frozen_cells(split):
+    """Share the original checkpoint and panel checks with retrospective comparisons."""
+    cells = {}
+    panel = "transfer" if split == "transfer_ascii" else split
+    for row in RUNS:
+        path = RESULTS / row["id"] / "evaluation.json"
+        if not path.exists():
+            continue
+        data = read(path)
+        if read(RESULTS / manifest(row["id"]))["checkpoints"][row["id"]] != data["checkpoint"]:
+            raise ValueError("Unfrozen checkpoint")
+        observed = data[panel]
+        meta = read(RESULTS / "data/manifest.json")["panels"][panel]
+        if observed["manifest"] != meta["manifest"] or len(observed["per_document"]) != meta["windows"]:
+            raise ValueError("Unpaired panel")
+        if read(path.with_name("train.json"))["weights"]["sha256"] != data["checkpoint"]:
+            raise ValueError("Mismatched weights")
+        vector = np.asarray(observed["per_document"])
+        if split == "transfer_ascii":
+            vector = vector[[x["ascii"] for x in read(RESULTS / "data/transfer.json")]]
+        if len(vector):
+            cells[row["family"], row["residual"], int(row["seed"])] = vector
+    return cells
+
+
 def aggregate():
-    """Only score files attached to the same frozen panel and model may enter the comparison."""
-    all_results = {}
-    for split in ("test", "transfer", "transfer_ascii"):
-        cells = {}
-        for row in RUNS:
-            path = RESULTS / row["id"] / "evaluation.json"
-            if not path.exists():
-                continue
-            data = read(path)
-            if read(RESULTS / manifest(row["id"]))["checkpoints"][row["id"]] != data["checkpoint"]:
-                raise ValueError("Unfrozen checkpoint")
-            panel = "transfer" if split == "transfer_ascii" else split
-            observed = data[panel]
-            meta = read(RESULTS / "data/manifest.json")["panels"][panel]
-            if observed["manifest"] != meta["manifest"] or len(observed["per_document"]) != meta["windows"]:
-                raise ValueError("Unpaired panel")
-            if read(path.with_name("train.json"))["weights"]["sha256"] != data["checkpoint"]:
-                raise ValueError("Mismatched weights")
-            vector = np.asarray(observed["per_document"])
-            if split == "transfer_ascii":
-                vector = vector[[x["ascii"] for x in read(RESULTS / "data/transfer.json")]]
-            if len(vector):
-                cells[row["family"], row["residual"], int(row["seed"])] = vector
-        all_results[split] = analyze(cells)
+    """Keep the original registered results separate from any later tests."""
+    all_results = {s: analyze(frozen_cells(s)) for s in ("test", "transfer", "transfer_ascii")}
     write(RESULTS / "analysis.json", all_results)
     return all_results
