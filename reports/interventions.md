@@ -88,6 +88,7 @@ Loss is in nats per token of a hidden continuation. Accuracy is teacher-forced t
 | [T42](../results/T42/diagnostics.json) | Copy the raw view | 1.39697 | 6.13553 | +4.73856 | +4.66554 to +4.81031 | 9.8% | 256 |
 | [T42](../results/T42/diagnostics.json) | Average the views | 1.39697 | 3.49532 | +2.09836 | +2.04218 to +2.15667 | 30.9% | 256 |
 | [T28](../results/T28/diagnostics.json) | Uniform depth weights | 1.41666 | 5.88078 | +4.46412 | +4.38055 to +4.54844 | 12.6% | 256 |
+| [T30](../results/T30/diagnostics.json) | Identity transport | 1.39396 | 1.65131 | +0.25735 | +0.23716 to +0.27783 | 58.2% | 256 |
 
 ## Visible and masked read gates
 
@@ -143,6 +144,7 @@ An [exploratory numerical audit](amendments.md) followed the first recorded colu
 | [T33](../results/T33/balance.json) | 98,304 | 0.00395 | 0.047 | 0.13 | 36,972 | 94 | 2.36e-07 | 0.13 | 0.0155 | 0.00352 | 0.000281 |
 | [T36](../results/T36/balance.json) | 98,304 | 0.00839 | 0.231 | 0.994 | 47,811 | 12,682 | 4.37e-07 | 0.994 | 0.0196 | 0.00391 | 0.021 |
 | [T32](../results/T32/balance.json) | 49,152 | 0.000434 | 0.025 | 0.0631 | 10,383 | 0 | 2.13e-07 | 0.0631 | 0.0109 | 0.00268 | 0.000375 |
+| [T30](../results/T30/balance.json) | 49,152 | 0.0028 | 0.0328 | 0.105 | 15,116 | 3 | 1.95e-07 | 0.105 | 0.0145 | 0.00294 | 0.00159 |
 
 ## Residual routing by sublayer
 
@@ -567,5 +569,29 @@ The first fixed instrumented batch supplies the largest row and column deviation
 | [T32](../results/T32/diagnostics.json) | 23 | 1.19e-07 | 3.21e-02 | 0.08187 | 10.9769 | 4.3411 | 0.4414 |
 | [T32](../results/T32/diagnostics.json) | 24 | 1.19e-07 | 1.19e-07 | 0.12540 | 18.0544 | 3.6645 | 0.6937 |
 | [T32](../results/T32/diagnostics.json) | Head | — | — | — | 16.0999 | 3.6757 | 0.7453 |
+| [T30](../results/T30/diagnostics.json) | 1 | 1.19e-07 | 1.19e-07 | 0.00000 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 2 | 1.19e-07 | 8.18e-02 | 0.02249 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 3 | 1.79e-07 | 7.04e-02 | 0.08401 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 4 | 1.19e-07 | 3.30e-02 | 0.06981 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 5 | 1.19e-07 | 3.86e-02 | 0.06358 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 6 | 1.79e-07 | 7.32e-02 | 0.07636 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 7 | 1.19e-07 | 8.22e-02 | 0.07269 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 8 | 1.79e-07 | 6.15e-02 | 0.07853 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 9 | 1.19e-07 | 6.78e-02 | 0.08033 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 10 | 1.79e-07 | 6.39e-02 | 0.08557 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 11 | 1.79e-07 | 3.84e-02 | 0.08509 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 12 | 1.79e-07 | 4.54e-02 | 0.10819 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 13 | 1.19e-07 | 3.49e-02 | 0.10939 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 14 | 1.19e-07 | 4.49e-02 | 0.11616 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 15 | 1.19e-07 | 4.90e-02 | 0.11249 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 16 | 1.19e-07 | 4.18e-02 | 0.13030 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 17 | 1.79e-07 | 6.00e-02 | 0.12719 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 18 | 1.19e-07 | 5.81e-02 | 0.13325 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 19 | 1.19e-07 | 4.34e-02 | 0.13828 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 20 | 1.19e-07 | 6.27e-02 | 0.16229 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 21 | 1.79e-07 | 1.00e-01 | 0.17534 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 22 | 1.19e-07 | 1.05e-01 | 0.18837 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 23 | 1.19e-07 | 7.40e-04 | 0.21096 | — | — | — |
+| [T30](../results/T30/diagnostics.json) | 24 | 1.19e-07 | 1.19e-07 | 0.11480 | — | — | — |
 
 [All validation examples](validation.md) · [Results and controls by model](experiments/experiments.md)
