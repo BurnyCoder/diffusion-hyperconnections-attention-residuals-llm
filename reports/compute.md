@@ -1,6 +1,6 @@
 # Time and GPU energy
 
-Snapshot 2026-12-21T11:54:46.515+00:00. The [ordered matrix](../README.md#ordered-run-matrix) includes the [continuation](amendments.md#completing-the-registered-matrix-after-seeing-test-scores) after the first held-out analysis. Forecasts include all unfinished jobs. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
+Snapshot 2026-12-21T11:58:19.293+00:00. The [ordered matrix](../README.md#ordered-run-matrix) includes the [continuation](amendments.md#completing-the-registered-matrix-after-seeing-test-scores) after the first held-out analysis. Forecasts include all unfinished jobs. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
 
 ### Remaining training by seed
 
@@ -8,19 +8,19 @@ Snapshot 2026-12-21T11:54:46.515+00:00. The [ordered matrix](../README.md#ordere
 | --- | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
 | 29 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
-| 43 | 15/15 | 4/15 | 0 | 245,760 | 0.0 | 0.00 |
+| 43 | 15/15 | 5/15 | 0 | 245,760 | 0.0 | 0.00 |
 
 Completed models used **30.59 active training hours**. The first estimate below gives the seed breakdown above. Include the evaluation allowance only once. Publication, restarts and review take additional time.
 
 * **0.00 training hours remaining using observed rates.** Use the mean active time of completed runs with the same objective and design. With no such run, use the pace of a partial run once it reaches a quarter of its updates. For an unseen autoregressive design, use its masked training time. For unseen block designs, multiply that time by the mean block-to-masked ratio of matching designs (1.94× from 5 pairs of design means, using the planned multiplier if none are available). Otherwise fall back to the pilot projection.
 * **0.00 training hours remaining using the pilot for unmeasured designs.** The [progress ledger](progress.md) substitutes only fully measured runs of the same objective and residual design. Both projections scale partial training by the fraction left and assume comparable load. They are scenarios, not confidence bounds.
-* **10.67 hours of held-out evaluation allowance left.** This is the sum of the [planned evaluation times](../config/runs.csv) of models without completed evaluations. It includes a full allowance for any evaluation in progress. The test clock is separate from training.
+* **9.58 hours of held-out evaluation allowance left.** This is the sum of the [planned evaluation times](../config/runs.csv) of models without completed evaluations. It includes a full allowance for any evaluation in progress. The test clock is separate from training.
 
 The median gap between a weight export and the next training start was **2.84 minutes** over 44 consecutive pairs of completed runs (range 1.48–114.93 min). These intervals can include validation controls, publication, setup, review and other delays. We subtract the two UTC timestamps in adjacent [training records](../results/) and use the [median](https://docs.python.org/3/library/statistics.html#statistics.median) as a typical gap. 
 
 ## Measured evaluation time
 
-Completed evaluations took 50.1 min excluding gaps. About 13.2 min of evaluation remain using matched times for 11 of 11 jobs and planned minutes for the rest. With typical gaps this is 0.40 h from the next evaluation start.
+Completed evaluations took 52.3 min excluding gaps. About 11.0 min of evaluation remain using matched times for 10 of 10 jobs and planned minutes for the rest. With typical gaps this is 0.35 h from the next evaluation start.
 
 Each [evaluation](../src/residual_lab/evaluate.py) records elapsed [seconds](https://docs.python.org/3/library/time.html#time.monotonic) after loading weights. The [projection](../src/residual_lab/evaluation_time.py) averages observed times for the same objective and residual design over completed seeds. For each missing match it retains the original allowance. Count any current job in full. The median time between evaluation starts after subtracting the earlier evaluation's duration estimates the gap for publication, verification and setup. We include gaps only between pending jobs and exclude final release.
 
@@ -138,6 +138,7 @@ Eval min covers evaluation after loading weights. Gen s counts only synchronized
 | T41 | 2.18 | 58.79 | 84.5 | 0.035 | 0.137 | 2.99 | 0.97 | 0.96 | 21.43 | 0.7254 |
 | T27 | 1.12 | 33.35 | 76.0 | 0.034 | 0.109 | 2.97 | 0.96 | 0.96 | 21.44 | 0.3753 |
 | T29 | 1.72 | 47.75 | 83.9 | 0.034 | 0.111 | 2.97 | 0.95 | 0.96 | 21.21 | 0.5931 |
+| T31 | 2.26 | 67.37 | 83.8 | 0.036 | 0.111 | 2.98 | 0.96 | 0.96 | 21.38 | 0.8337 |
 
 ### Generation by policy and batch size
 
@@ -309,6 +310,12 @@ Readings counts distinct sensor timestamps within each job. Several batches can 
 | T29 | confidence1 | 8 | 6 | 5.10 | 88.3 | 0.034 | 0.107 | 2.97 | 0.97 | 0.96 | 21.21 | 0.0769 |
 | T29 | confidence4 | 1 | 6 | 4.66 | 77.9 | 0.027 | 0.111 | 2.96 | 0.96 | 0.96 | 21.21 | 0.0495 |
 | T29 | confidence4 | 8 | 3 | 1.21 | 81.2 | 0.034 | 0.109 | 2.97 | 0.99 | 0.96 | 21.20 | 0.0131 |
+| T31 | left | 1 | 22 | 20.31 | 90.9 | 0.028 | 0.111 | 2.97 | 0.95 | 0.96 | 21.26 | 0.2431 |
+| T31 | left | 8 | 8 | 6.62 | 95.7 | 0.033 | 0.105 | 2.95 | 0.99 | 0.96 | 21.26 | 0.1042 |
+| T31 | confidence1 | 1 | 27 | 25.19 | 77.6 | 0.029 | 0.111 | 2.98 | 0.96 | 0.96 | 21.36 | 0.2839 |
+| T31 | confidence1 | 8 | 8 | 7.10 | 87.8 | 0.036 | 0.105 | 2.96 | 0.97 | 0.96 | 21.35 | 0.1126 |
+| T31 | confidence4 | 1 | 8 | 6.40 | 69.1 | 0.029 | 0.111 | 2.97 | 0.94 | 0.96 | 21.38 | 0.0680 |
+| T31 | confidence4 | 8 | 3 | 1.75 | 83.1 | 0.036 | 0.107 | 2.96 | 0.97 | 0.96 | 21.37 | 0.0219 |
 
 The [sampler](../src/residual_lab/state.py) reads [process memory](https://psutil.io/faq/) for the running queue. Summing resident set sizes can count shared pages more than once. Between models, [cleanup](../src/residual_lab/engine.py) releases unused [CUDA cache](https://docs.pytorch.org/docs/stable/notes/cuda.html#memory-management). The Python process continues across runs unless restarted. Memory measurements describe the actual run order and machine state. To estimate each design’s standalone memory requirement, a separate measurement in a fresh process would be needed.
 
