@@ -292,6 +292,7 @@ def results_table(data, all_rows=False):
 
 def records(data):
     """Write individual experiment notes only for actual runs."""
+    from .completed_models import model_table
     from .compute import hardware, pace
     from .highlights import markdown_summary
     from .interpretation import overview
@@ -390,8 +391,12 @@ The generated continuation is sampled without reference answers. Its tokens can 
     save(
         base / "experiments.md",
         "# Experiment index\n\n"
+        + data.get("completed_models", {}).get("status", "")
+        + "\n\n"
         + overview(data)
         + seed_markdown(data, "../../", "../")
+        + "\n\n"
+        + model_table(data, "../")
         + "\n\n"
         + markdown_summary(data["highlights"], "../", data["analysis"])
         + "\n\n"
@@ -433,6 +438,7 @@ def generate():
     from .browser_report import publish as publish_chat
     from .combinations import markdown, publish_table
     from .comparisons import diagnostics, validation_report, validation_table
+    from .completed_models import model_table
     from .compute import cost_table, hardware, pace
     from .denoising_art import draw
     from .endpoints import publish_endpoints
@@ -450,7 +456,7 @@ def generate():
     capture()
     data = inventory()
     publish_parameters(data)
-    publish_chat()
+    data["browser_checks"] = publish_chat()
     publish_table(ROOT)
     validation_report(data)
     diagnostics(data)
@@ -467,6 +473,7 @@ def generate():
     update = "\n\n".join(
         [
             at_a_glance + seed_markdown(data, "../", ""),
+            model_table(data, ""),
             markdown_summary(data["highlights"], "", data["analysis"]),
             pace(data),
             summary(data, ""),
@@ -519,6 +526,7 @@ def generate():
     )
     lead = "\n\n".join(
         [
+            model_table(data),
             markdown_summary(data["highlights"], analysis=data["analysis"]),
             validation_table(data),
             pace(data),

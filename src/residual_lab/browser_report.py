@@ -68,3 +68,9 @@ def publish():
         table(details, ["Run", "Objective", "Residuals", "Seed", "Top", "Max error", "Exact", "Output"]),
     ]
     save(ROOT / "reports/browser-chat.md", "\n\n".join(text))
+    return (
+        f"Chromium and CPU PyTorch agreed on {top} of {total} top-token choices at the inspected "
+        f"positions. The generated tokens and reveal order matched in {replies} of {len(rows)} "
+        "greedy replies. This checks implementation agreement on a fixed prompt. It does not "
+        "measure dialogue quality."
+    )

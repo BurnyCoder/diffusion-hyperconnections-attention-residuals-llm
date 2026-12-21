@@ -33,6 +33,8 @@ def brief(data):
     elif data["evaluated"] < total:
         first = next(r for r in data["runs"] if r["stage"] != "evaluated")
         progress += f"\n\nTraining is complete. First outstanding held-out evaluation is **{first['id']}**."
+    elif report := data.get("completed_models"):
+        progress += "\n\n" + report["status"]
     timing = budget.get("evaluation_timing", {})
     hours, minutes = budget.get("queue_hours"), timing.get("queue_min")
     if hours is not None and minutes is not None and (pending or timing.get("pending")):

@@ -16,6 +16,7 @@ from huggingface_hub import CommitOperationAdd, HfApi
 from .brief import brief
 from .combinations import markdown
 from .comparisons import validation_table
+from .completed_models import model_table
 from .compute import hardware, pace
 from .context import HOME, RESULTS, ROOT, RUNS, STUDY, digest, now, read, write
 from .highlights import markdown_summary
@@ -153,6 +154,8 @@ Each model has **{span(data["sizes"])} parameters**. This study compares full ma
 {overview(data)} [Paired results]({REPO}/blob/{sha}/reports/endpoints.md#paired-effects){seed_markdown(data, reports=f"{REPO}/blob/{sha}/reports/")}
 
 **[Chat with the trained models]({PAGES}chat.html)** · Send a message or continue a story. Pick another checkpoint to retry the same prompt. The [browser interface]({REPO}/blob/{sha}/docs/chat.md) checks the selected weights and runs the model on your device. These small models learn story continuations and can invent facts.
+
+{model_table(data, f"{REPO}/blob/{sha}/reports/")}
 
 {summary(data, f"{REPO}/blob/{sha}/reports/")}
 

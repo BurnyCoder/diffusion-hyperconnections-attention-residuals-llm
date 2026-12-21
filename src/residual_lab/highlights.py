@@ -341,6 +341,8 @@ def highlights(data, effects, budget):
                 f"{sum(replays)} of {len(replays)} replays.",
             ]
         )
+    if note := data.get("browser_checks"):
+        rows.append(["Browser verification", note])
     if note := data.get("target_overlap"):
         rows.append(["Training overlap", note])
     pending = [r for r in active if r["stage"] not in ("trained", "evaluated")]
@@ -440,6 +442,7 @@ def markdown_summary(rows, reports="reports/", analysis=None):
             ("Paired validation scores", "validation-effects"),
             ("All held-out results", "endpoints"),
             ("Training overlap", "training-exposure"),
+            ("Browser verification", "browser-chat"),
             ("Evaluation amendment", "amendments"),
             ("First held-out review", "reviews/36-held-out-evidence"),
             ("Completed matrix review", "reviews/38-completed-matrix"),

@@ -251,6 +251,15 @@ function showTable(id, table){
 }
 // The published comparisons include only finished runs. Live partial updates stay in the monitor.
 function showHighlights(){
+  const completed=data.completed_models;
+  byId("completedModels").hidden=!completed?.rows?.length;
+  byId("completionStatus").textContent=completed?.status||"";
+  if(completed?.rows?.length){
+    byId("completedTitle").textContent=completed.title;
+    byId("completedNote").textContent=completed.note;
+    byId("completedElapsed").textContent=completed.elapsed;
+    showTable("completedRows",completed);
+  }
   byId("heldGains").hidden=!data.heldOut?.rows?.length;
   showTable("heldRows",data.heldOut);
   byId("heldNote").textContent=data.heldOut?.note||"";
