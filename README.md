@@ -4,15 +4,15 @@ When a model fills gaps in a story, it must keep the words it can see and use th
 
 We train models with [**6.10–6.55M parameters each**](#model-sizes) on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
 
-**2026-12-21 10:57 UTC** · **44/45 trained** · **25/45 evaluated** · 97.78% of training updates saved
+**2026-12-21 11:30 UTC** · **45/45 trained** · **25/45 evaluated** · 100.00% of training updates saved
 
-First unfinished model is **T30**, autoregression with mHC (seed 43). Estimated time remaining with typical gaps is **1.24 h** (0.52 h training and 44 min evaluation). This excludes new interruptions and final review.
+Training is complete. First outstanding held-out evaluation is **T20**. Estimated time remaining with typical gaps is **0.73 h** (0.00 h training and 44 min evaluation). This excludes new interruptions and final review.
 
 | Objective | Trained | Tested | Validation gain | Story test gain |
 | --- | --- | --- | --- | --- |
 | Masked diffusion | 15/15 | 10/15 | +0.03598 (3) | +0.04101 (2) |
 | Block diffusion | 15/15 | 10/15 | +0.02357 (3) | +0.04205 (2) |
-| Autoregression | 14/15 | 5/15 | +0.02562 (3) | +0.02221 (1) |
+| Autoregression | 15/15 | 5/15 | +0.02562 (3) | +0.02221 (1) |
 | Masked minus autoregressive gain | — | — | +0.01036 (3) | +0.02849 (1) |
 
 Gain is standard loss minus hybrid loss in nats per token. Positive values mean the hybrid predicted better. Parentheses count paired seeds. The last row compares the two gains on matching seeds only. Validation tracks training. The decision uses the story test.
@@ -35,7 +35,7 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 ## Progress and key results
 
-**2026-12-21 10:57 UTC** · 44 of 45 active runs trained, 44 checked, 25 of 45 held-out evaluations complete. Saved 720,896 of 737,280 updates (97.78%). The continuation reuses the first test panels after scores became public.
+**2026-12-21 11:30 UTC** · 45 of 45 active runs trained, 44 checked, 25 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -63,19 +63,19 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 **What we see on validation** · On seeds 17, 29, 43, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
-**Published weights** · Replayed 44 of 44 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 44 of 44 replays.
+**Published weights** · Replayed 44 of 45 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 44 of 44 replays.
 
 **Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
 
-**First unfinished training run** · T30 (autoregression, mHC, seed 43). Estimated training left for this run is 31.0 minutes.
+**First pending evaluation** · T20 (autoregression, Direct hybrid, seed 29). 20 evaluations left.
 
-**Last completed training** · T28 (autoregression, AttnRes, seed 43) reached 1.41666 validation loss and 62.83% token accuracy in 23.4 active minutes. Updates averaged 92.0% GPU use and 0.89 CPU cores. Peaks in GiB were 0.72 for GPU tensors, 4.02 for the whole GPU, 0.94 for process RAM and 22.00 for system RAM.
+**Last completed training** · T30 (autoregression, mHC, seed 43) reached 1.39396 validation loss and 62.92% token accuracy in 31.6 active minutes. Updates averaged 92.3% GPU use and 0.87 CPU cores. Peaks in GiB were 0.87 for GPU tensors, 4.14 for the whole GPU, 0.93 for process RAM and 22.12 for system RAM.
 
-**Time and cost** · 30.07 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.610 kWh. Matched runs suggest about 0.028 kWh for remaining updates. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups.
+**Time and cost** · 30.59 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.638 kWh. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups.
 
 **Held-out timing** · Completed evaluations took 39.6 min excluding gaps. About 24.1 min of evaluation remain using matched times for 20 of 20 jobs and planned minutes for the rest. With typical gaps this is 0.73 h from the next evaluation start.
 
-**Time remaining** · About 0.5 h of active training remain. The original evaluation allowance is 16.7 h. Do not add it to the matched forecast. Final review takes additional time.
+**Time remaining** · The original evaluation allowance is 16.7 h. Do not add it to the matched forecast. Final review takes additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -83,7 +83,7 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 **Block diffusion** · For seeds 17, 29, 43, mean hybrid loss was 0.02357 (+0.01413 to +0.03302) lower than standard residuals, 0.00611 (−0.00122 to +0.01356) higher than mHC alone (ranking changed across seeds), 0.01019 (+0.00141 to +0.01910) lower than AttnRes alone and 0.01532 (+0.00611 to +0.02444) lower than MSAR (ranking changed across seeds). The joint gain fell short of the sum of the separate gains by 0.01948 (+0.00740 to +0.03160).
 
-**Autoregression** · For seeds 17, 29, 43, mean hybrid loss was 0.02562 (+0.01769 to +0.03362) lower than standard residuals, 0.02187 (+0.01324 to +0.03073) lower than AttnRes alone and 0.00286 (−0.00617 to +0.01190) lower than MSAR (ranking changed across seeds). For seeds 17, 29, mean hybrid loss was 0.00185 (−0.00741 to +0.01112) higher than mHC alone (ranking changed across seeds). The joint gain fell short of the sum of the separate gains by 0.00485 (−0.00921 to +0.01884). The interaction changed sign across seeds.
+**Autoregression** · For seeds 17, 29, 43, mean hybrid loss was 0.02562 (+0.01769 to +0.03362) lower than standard residuals, 0.00240 (−0.00531 to +0.01007) lower than mHC alone (ranking changed across seeds), 0.02187 (+0.01324 to +0.03073) lower than AttnRes alone and 0.00286 (−0.00617 to +0.01190) lower than MSAR (ranking changed across seeds). The joint gain fell short of the sum of the separate gains by 0.00135 (−0.01022 to +0.01283). The interaction changed sign across seeds.
 
 **AttnRes alone** · Standard loss minus AttnRes loss on validation. Positive favors AttnRes. Masked diffusion (seeds 17, 29, 43) +0.02168 (+0.01089 to +0.03237). Block diffusion (seeds 17, 29, 43) +0.01337 (+0.00283 to +0.02395). Autoregression (seeds 17, 29, 43) +0.00375 (−0.00521 to +0.01262) (changed sign across seeds).
 
@@ -91,9 +91,9 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 **Block comparison** · On seeds 17, 29, 43, the block gain minus the autoregressive gain was −0.00206 (−0.01462 to +0.01023) on validation. The direction is uncertain. The difference changed sign across seeds.
 
-**Three-way interaction** · On seeds 17, 29, the masked interaction minus the autoregressive interaction was −0.01962 (−0.04041 to +0.00140) on validation. The direction is uncertain.
+**Three-way interaction** · On seeds 17, 29, 43, the masked interaction minus the autoregressive interaction was −0.02538 (−0.04329 to −0.00745) on validation. The document interval is below zero.
 
-**Block interaction** · On seeds 17, 29, the block interaction minus the autoregressive interaction was −0.02102 (−0.04154 to −0.00095) on validation. The document interval is below zero.
+**Block interaction** · On seeds 17, 29, 43, the block interaction minus the autoregressive interaction was −0.01813 (−0.03516 to −0.00108) on validation. The document interval is below zero.
 
 [Progress and hardware](reports/progress.md) · [Model sizes](reports/parameters.md) · [Time assumptions](reports/compute.md) · [Paired validation scores](reports/validation-effects.md) · [All held-out results](reports/endpoints.md) · [Training overlap](reports/training-exposure.md) · [Evaluation amendment](reports/amendments.md) · [Held-out review](reports/reviews/36-held-out-evidence.md)
 
@@ -135,7 +135,7 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | 29<br>AR | T14<br>1.41470 | T18<br>1.38678 | T16<br>1.40689 | T20<br>1.39418 | T40<br>1.39488 | +0.02052 | -0.00071 |
 | 43<br>Masked | T27<br>2.04644 | T31<br>2.00322 | T29<br>2.03358 | T25<br>2.02161 | T41<br>2.01446 | +0.02482 | +0.00715 |
 | 43<br>Block | T34<br>1.81624 | T36<br>1.80123 | T35<br>1.81435 | T33<br>1.80608 | T45<br>1.83330 | +0.01016 | -0.02723 |
-| 43<br>AR | T26<br>1.42192 | T30<br>Planned | T28<br>1.41666 | T32<br>1.38306 | T42<br>1.39697 | +0.03886 | -0.01391 |
+| 43<br>AR | T26<br>1.42192 | T30<br>1.39396 | T28<br>1.41666 | T32<br>1.38306 | T42<br>1.39697 | +0.03886 | -0.01391 |
 
 ### Remaining training by seed
 
@@ -143,7 +143,7 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | --- | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
 | 29 | 15/15 | 10/15 | 0 | 245,760 | 0.0 | 0.00 |
-| 43 | 14/15 | 0/15 | 0 | 229,376 | 31.0 | 0.52 |
+| 43 | 15/15 | 0/15 | 0 | 245,760 | 0.0 | 0.00 |
 
 ## Model sizes
 
@@ -248,14 +248,6 @@ Arrows go from standard (B) to hybrid (J). Positive B − J means lower TinyStor
 | Block | 29 | T22 → T21 | 1.87079 | 1.83451 | +0.03628 | 21.5 → 94.1 | 804.2 → 455.1 | 5643.5 → 2937.1 |
 | AR | 17 | T02 → T08 | 1.45703 | 1.43482 | +0.02221 | 12.5 → 46.6 | 972.5 → 598.9 | 6300.2 → 3705.2 |
 
-### Estimates for unfinished training runs
-
-The table uses completed runs of the same objective and design as a guide. Training minutes cover remaining updates. Evaluation minutes cover the whole model. Hardware columns give mean GPU utilization and CPU cores, and the highest observed memory use in GiB among the listed runs. The device and system columns include other processes. These are historical readings. A dash means no matching measurement.
-
-| Run | Seed | Family | Design | Earlier runs | Train min left | Eval min | GPU % | Tensor VRAM | Device VRAM | CPU cores | Process RAM | System RAM |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T30 | 43 | AR | mHC | T06, T18 | 31.0 | 0.6 | 90.8 | 0.87 | 4.68 | 0.93 | 2.18 | 27.04 |
-
 ### Measured training time, hardware and energy
 
 Minutes include validation and checkpointing during active training. An asterisk marks a saved partial run. GPU use and CPU cores are time averages during updates. Memory columns are peaks in GiB. VRAM covers allocated tensors and Device covers the whole GPU. RSS sums resident memory for the training process and its children. The process can retain memory from earlier runs, so RSS cannot isolate the RAM required by a model. RAM covers the whole computer. GPU Wh estimates whole-device watt-hours during optimizer updates. It includes other GPU work and excludes CPU power, validation and idle time. A dash means no reading.
@@ -306,6 +298,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T42 | 43 | AR | MSAR | 38.0 | 93.0 | 0.72 | 4.05 | 0.91 | 0.92 | 23.37 | 34.44 |
 | T26 | 43 | AR | Standard | 12.4 | 85.7 | 0.40 | 3.65 | 0.89 | 0.94 | 21.77 | 10.62 |
 | T28 | 43 | AR | AttnRes | 23.4 | 92.0 | 0.72 | 4.02 | 0.89 | 0.94 | 22.00 | 20.78 |
+| T30 | 43 | AR | mHC | 31.6 | 92.3 | 0.87 | 4.14 | 0.87 | 0.93 | 22.12 | 28.24 |
 
 ### Measured held-out evaluation and generation
 
@@ -405,6 +398,7 @@ The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percent
 | [T42](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T42) | 43 | AR | MSAR | 6,298,675 | 16384 | 1.3970 | 63.7% | — | — | — | — | 63229 | 0.72 |
 | [T26](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T26) | 43 | AR | Standard | 6,099,648 | 16384 | 1.4219 | 62.9% | — | — | — | — | 202113 | 0.40 |
 | [T28](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T28) | 43 | AR | AttnRes | 6,104,448 | 16384 | 1.4167 | 62.8% | — | — | — | — | 104224 | 0.72 |
+| T30 | 43 | AR | mHC | 6,542,664 | 16384 | 1.3940 | 62.9% | — | — | — | — | 76591 | 0.87 |
 
 ![Study summary and evidence](docs/figures/social.png)
 
@@ -488,7 +482,7 @@ Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a
 - [x] [Check](results/verification.json) losses, gradients, masks, direct and cached execution, recovery and resource estimates.
 - [x] Lock the tier, train through T24 and publish validation checkpoints. Freeze the [included models](results/frozen-checkpoints.json) before testing.
 - [x] Score the first set and [check the results from saved predictions](reports/reviews/36-held-out-evidence.md).
-- [ ] Complete the [remaining training runs](config/continuation.json) using the original schedule.
+- [x] Complete the [remaining training runs](config/continuation.json) using the original schedule.
 - [ ] Evaluate the second set and [reconstruct the matched comparisons](tests/test_heldout_reproduction.py).
 ## Running the study
 
@@ -544,4 +538,4 @@ Train h left uses observed rates for unfinished runs. The other estimates retain
 | 42 | T42 | 43 | AR | MSAR | 6,298,675 | trained | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 4.50 | U X | 38.03 / 0.634 | — |
 | 43 | T26 | 43 | AR | Standard | 6,099,648 | trained | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 1.75 | — | 12.36 / 0.206 | — |
 | 44 | T28 | 43 | AR | AttnRes | 6,104,448 | trained | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.50 | U | 23.38 / 0.390 | — |
-| 45 | T30 | 43 | AR | mHC | 6,542,664 | planned | 0.52 | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | — | — |
+| 45 | T30 | 43 | AR | mHC | 6,542,664 | trained | — | 45.4 | 20 | 65.4 / 1.09 | 16 × 4 | 2.25 | I | 31.58 / 0.526 | — |
