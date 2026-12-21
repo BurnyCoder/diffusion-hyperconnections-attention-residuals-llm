@@ -2,7 +2,7 @@
 
 [Chat with a checkpoint](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html) · [Guide](../docs/chat.md) · [Raw outputs and token IDs](../results/browser-chat.json) · [Verifier](../src/residual_lab/browser_verify.py)
 
-Across checks recorded through 2026-12-21T05:01:42.061+00:00, Chromium 159.0.4402.72 and CPU PyTorch 2.16.0+cu132 agreed on 113 of 113 top-token choices at the inspected positions. The maximum absolute difference between vocabulary scores before softmax was 1.62125e-05 against a tolerance of 0.002. Generated tokens and reveal order agreed on 36 of 36 greedy replies.
+Across checks recorded through 2026-12-21T06:23:06.137+00:00, Chromium 159.0.4402.72 and CPU PyTorch 2.16.0+cu132 agreed on 116 of 116 top-token choices at the inspected positions. The maximum absolute difference between vocabulary scores before softmax was 1.62125e-05 against a tolerance of 0.002. Generated tokens and reveal order agreed on 37 of 37 greedy replies.
 
 The comparison uses a short prompt and a full context for vocabulary scores. It also checks a complete greedy reply to the short prompt. The browser uses its own tokenizer, attention mask and ONNX runtime. The CPU reference uses the original PyTorch network. These checks cover one dialogue prompt and do not establish parity for arbitrary text or estimate model quality.
 
@@ -53,3 +53,4 @@ The output column keeps the model's continuation, including stray punctuation an
 | [T29](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T29) | Masked | AttnRes | 43 | 4/4 | 1.34e-05 | Yes | I lost my red ball. I can&#x27;t find it.&quot; Lily looked and looked |
 | [T31](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T31) | Masked | mHC | 43 | 4/4 | 1.17e-05 | Yes | I lost my red ball.&quot; They looked everywhere in the park, but they could |
 | [T33](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T33) | Block | Direct hybrid | 43 | 3/3 | 1.1e-05 | Yes | I don&#x27;t know, but I will find it.&quot; They looked and looked, |
+| [T45](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T45) | Block | MSAR | 43 | 3/3 | 1.05e-05 | Yes | I don&#x27;t know, but let&#x27;s find it.&quot; They looked and looked, |

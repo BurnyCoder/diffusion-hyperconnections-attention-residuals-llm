@@ -1,10 +1,10 @@
 # Research progress
 
-Snapshot 2026-12-21T06:21:24.045+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-21T06:23:07.772+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 The [first analysis](../results/first-wave/analysis.json) was available before the researcher requested [all remaining runs](amendments.md#completing-the-registered-matrix-after-seeing-test-scores). The same panels are reused. The joint estimate is conditional on the trained checkpoints.
 
-**2026-12-21 06:21 UTC** · **37/45 trained** · **25/45 evaluated** · 82.22% of training updates saved
+**2026-12-21 06:23 UTC** · **37/45 trained** · **25/45 evaluated** · 82.22% of training updates saved
 
 First unfinished model is **T34**, block diffusion with Standard (seed 43). Estimated time remaining with typical gaps is **5.82 h** (5.09 h training and 44 min evaluation). This excludes new interruptions and final review.
 
@@ -19,7 +19,7 @@ Gain is standard loss minus hybrid loss in nats per token. Positive values mean 
 
 ## Progress and key results
 
-**2026-12-21 06:21 UTC** · 37 of 45 active runs trained, 36 checked, 25 of 45 held-out evaluations complete. Saved 606,208 of 737,280 updates (82.22%). The continuation reuses the first test panels after scores became public.
+**2026-12-21 06:23 UTC** · 37 of 45 active runs trained, 37 checked, 25 of 45 held-out evaluations complete. Saved 606,208 of 737,280 updates (82.22%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -47,7 +47,7 @@ Gain is standard loss minus hybrid loss in nats per token. Positive values mean 
 
 **What we see on validation** · On seeds 17, 29, 43, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
-**Published weights** · Replayed 36 of 37 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 36 of 36 replays.
+**Published weights** · Replayed 37 of 37 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 37 of 37 replays.
 
 **Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
 
@@ -250,7 +250,7 @@ System RAM covers all processes. GPU Wh estimates whole-device energy during syn
 | T29 | trained | 0.402 | 0.402 | 103999 | 91.0 | 0.72 | 0.97 | 5.05 | 0.95 | 0.56 | 24.28 | 20.92 | 75 | 58.4 | 2.5 | — |
 | T31 | trained | 0.530 | 0.530 | 78687 | 90.1 | 0.87 | 1.09 | 4.98 | 0.87 | 0.56 | 25.48 | 27.45 | 75 | 57.9 | 7.0 | — |
 | T33 | trained | 1.555 | 1.555 | 25684 | 97.2 | 2.16 | 2.55 | 6.33 | 0.76 | 0.62 | 27.42 | 85.28 | 75 | 58.7 | 10.9 | — |
-| T45 | trained | 1.283 | 1.281 | 31145 | 96.6 | 0.68 | 1.07 | 4.71 | 0.78 | 2.14 | 27.56 | 70.15 | 74 | 58.6 | — | — |
+| T45 | trained | 1.283 | 1.281 | 31145 | 96.6 | 0.68 | 1.07 | 4.71 | 0.78 | 2.14 | 27.56 | 70.15 | 74 | 58.6 | 6.0 | — |
 | T34 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T35 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | T36 | planned | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
