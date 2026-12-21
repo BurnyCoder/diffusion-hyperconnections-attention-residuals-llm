@@ -1,8 +1,21 @@
 # Single run matrix
 
+**2026-12-21 05:02 UTC** · **36/45 trained** · **25/45 evaluated** · 80.00% of training updates saved
+
+First unfinished model is **T45**, block diffusion with MSAR (seed 43). Estimated time remaining with typical gaps is **7.14 h** (6.41 h training and 44 min evaluation). This excludes new interruptions and final review.
+
+| Objective | Trained | Tested | Validation gain | Story test gain |
+| --- | --- | --- | --- | --- |
+| Masked diffusion | 15/15 | 10/15 | +0.03598 (3) | +0.04101 (2) |
+| Block diffusion | 11/15 | 10/15 | +0.03027 (2) | +0.04205 (2) |
+| Autoregression | 10/15 | 5/15 | +0.01900 (2) | +0.02221 (1) |
+| Masked minus autoregressive gain | — | — | +0.02256 (2) | +0.02849 (1) |
+
+Gain is standard loss minus hybrid loss in nats per token. Positive values mean the hybrid predicted better. Parentheses count paired seeds. The last row compares the two gains on matching seeds only. Validation tracks training. The decision uses the story test.
+
 ## Progress and key results
 
-**2026-12-21 05:01 UTC** · 36 of 45 active runs trained, 36 checked, 25 of 45 held-out evaluations complete. Saved 589,824 of 737,280 updates (80.00%). The continuation reuses the first test panels after scores became public.
+**2026-12-21 05:02 UTC** · 36 of 45 active runs trained, 36 checked, 25 of 45 held-out evaluations complete. Saved 589,824 of 737,280 updates (80.00%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -40,9 +53,9 @@
 
 **Time and cost** · 24.54 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.309 kWh. Matched runs suggest about 0.325 kWh for remaining updates. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups.
 
-**Held-out timing** · Completed evaluations took 39.6 min excluding gaps. About 24.1 min of evaluation remain using matched times for 20 of 20 jobs and planned minutes for the rest. Including typical gaps gives 0.73 h from the next start.
+**Held-out timing** · Completed evaluations took 39.6 min excluding gaps. About 24.1 min of evaluation remain using matched times for 20 of 20 jobs and planned minutes for the rest. With typical gaps this is 0.73 h from the next evaluation start.
 
-**Time remaining** · About 6.0 h of active training remain. Including the median 2.8 min between runs gives about 6.4 h to the last training export. Held-out evaluation has a separate 16.7 h allowance. Final review and publication take additional time.
+**Time remaining** · About 6.0 h of active training remain. Including the median 2.8 min between runs gives about 6.4 h to the last training export. The original evaluation allowance is 16.7 h. Do not add it to the matched forecast. Final review takes additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -121,6 +134,22 @@ Arrows go from standard (B) to hybrid (J). Positive B − J means lower TinyStor
 | Block | 17 | T10 → T09 | 1.87074 | 1.82291 | +0.04783 | 22.1 → 96.0 | 771.6 → 445.5 | 5465.6 → 2925.3 |
 | Block | 29 | T22 → T21 | 1.87079 | 1.83451 | +0.03628 | 21.5 → 94.1 | 804.2 → 455.1 | 5643.5 → 2937.1 |
 | AR | 17 | T02 → T08 | 1.45703 | 1.43482 | +0.02221 | 12.5 → 46.6 | 972.5 → 598.9 | 6300.2 → 3705.2 |
+
+### Estimates for unfinished training runs
+
+The table uses completed runs of the same objective and design as a guide. Training minutes cover remaining updates. Evaluation minutes cover the whole model. Hardware columns give mean GPU utilization and CPU cores, and the highest observed memory use in GiB among the listed runs. The device and system columns include other processes. These are historical readings. A dash means no matching measurement.
+
+| Run | Seed | Family | Design | Earlier runs | Train min left | Eval min | GPU % | Tensor VRAM | Device VRAM | CPU cores | Process RAM | System RAM |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T45 | 43 | Block | MSAR | T43, T44 | 76.7 | 1.8 | 95.8 | 0.72 | 4.90 | 0.79 | 2.58 | 25.94 |
+| T34 | 43 | Block | Standard | T10, T22 | 21.8 | 1.2 | 88.5 | 0.60 | 4.87 | 0.95 | 2.61 | 27.01 |
+| T35 | 43 | Block | AttnRes | T11, T23 | 48.1 | 1.4 | 94.7 | 1.25 | 6.05 | 0.94 | 2.61 | 27.70 |
+| T36 | 43 | Block | mHC | T12, T24 | 65.8 | 1.8 | 94.6 | 1.50 | 5.95 | 0.83 | 2.62 | 27.31 |
+| T32 | 43 | AR | Direct hybrid | T08, T20 | 45.1 | 0.7 | 90.5 | 1.18 | 5.42 | 0.78 | 2.03 | 26.66 |
+| T42 | 43 | AR | MSAR | T38, T40 | 37.7 | 0.7 | 92.7 | 0.72 | 4.36 | 0.96 | 2.54 | 25.21 |
+| T26 | 43 | AR | Standard | T02, T14 | 12.3 | 0.4 | 83.2 | 0.40 | 4.06 | 0.95 | 2.17 | 24.99 |
+| T28 | 43 | AR | AttnRes | T04, T16 | 23.7 | 0.5 | 89.2 | 0.72 | 4.48 | 0.95 | 2.19 | 25.15 |
+| T30 | 43 | AR | mHC | T06, T18 | 31.0 | 0.6 | 90.8 | 0.87 | 4.68 | 0.93 | 2.18 | 27.04 |
 
 ### Measured training time, hardware and energy
 
