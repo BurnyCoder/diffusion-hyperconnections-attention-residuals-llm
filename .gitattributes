@@ -4,3 +4,5 @@
 *.gz binary
 *.zst binary
 *.onnx binary
+*.gif binary
+*.mp4 binary

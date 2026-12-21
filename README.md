@@ -1,6 +1,28 @@
 # How should diffusion language models reuse earlier layers?
 
-We tested **diffusion + manifold-constrained hyper-connections (mHC) + Block Attention Residuals (AttnRes)**. Diffusion fills gaps in a story. mHC keeps four running representations of the text. AttnRes lets each layer look back at earlier layers. We call a model with both residual paths a **hybrid**.
+On TinyStories, **the hybrid (diffusion + mHC + AttnRes) beat plain diffusion and diffusion + AttnRes.** In both diffusion variants, **mHC alone trained faster and scored slightly better than the hybrid.** Neither loss difference against mHC alone was statistically significant after correcting for multiple comparisons.
+
+Diffusion fills gaps in a story. Can two ways of reusing earlier layers help it predict the ending? [Manifold-constrained hyper-connections (mHC)](https://arxiv.org/abs/2512.24880) keep four versions of the text in memory. [Block Attention Residuals (AttnRes)](https://arxiv.org/abs/2603.15031) select information from earlier layers. The [hybrid](https://arxiv.org/html/2610.13630v1#S4.SS4) adds both signals.
+
+We trained [45 small Transformers](#completed-models-by-objective) in PyTorch with [6.10–6.55M parameters each](#model-sizes). We compared [masked diffusion](https://arxiv.org/abs/2406.07524), [block diffusion](https://arxiv.org/abs/2503.09573) and autoregressive next-token prediction (AR). We included [Multi-Stream Attention Residuals (MSAR)](https://arxiv.org/html/2610.13630v1#S3.SS3) as an alternative.
+
+[Paper](reports/paper.pdf) · [Interactive results](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/) · [Video](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/figures/token-replay.mp4) · [Chat](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html) · [Checkpoints](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) · [Run locally](#running-the-study) · [All runs](#ordered-run-matrix)
+
+## Which model predicted the endings best?
+
+**Lower loss means better predictions.** Each cell shows **loss (training minutes)** averaged over 3 seeds on the same 2,048 held-out stories. Bold marks the lowest loss in nats per token. Plain uses standard residuals. Hybrid combines mHC and AttnRes.
+
+| Path | Masked loss | Block loss | AR loss |
+| --- | --- | --- | --- |
+| Plain | 2.0816 (12.89) | 1.8711 (21.47) | 1.4564 (12.32) |
+| mHC | **2.0410** (32.07) | **1.8322** (66.15) | 1.4363 (31.19) |
+| AttnRes | 2.0558 (24.46) | 1.8541 (48.31) | 1.4454 (23.57) |
+| Hybrid | 2.0449 (46.16) | 1.8323 (94.48) | 1.4312 (44.89) |
+| MSAR | 2.0510 (39.27) | 1.8484 (76.78) | **1.4288** (37.84) |
+
+**Fastest to train** · Plain in every family. **Lowest average loss** · mHC for both diffusion models, AR with MSAR overall. Times include validation. Each seed changes the starting weights and training examples.
+
+[Loss and time by model, with variation across seeds](#completed-models-by-objective) · [How we measured time](reports/compute.md) · [Held-out scores](reports/endpoints.md)
 
 ## Did combining all three beat the pairs?
 
@@ -26,7 +48,213 @@ Relative to each model’s standard residual baseline, masked diffusion improved
 
 ## What did we measure?
 
-We trained models with [**6.10–6.55M parameters each**](#model-sizes) on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We also tested Multi-Stream Attention Residuals (MSAR), educational web text, simple context changes and the cost of producing a continuation.
+We show the first 96 tokens of a story and hide the next 32. A **token** can be a word, part of a word or punctuation. Before revealing each hidden token, we record the probability the model gave it. The score is the average negative log probability, in nats per token. A model can earn a better score even if its first choice stays the same.
+
+We also checked whether the results carried over to [educational web text](#held-out-gains-by-objective), whether predictions changed when we [changed a fact](#a-paired-example), and [how long a continuation took](#measured-held-out-evaluation-and-generation). The test stories were reused [after the first results became public](#run-order-and-data), which limits independent confirmation.
+
+### See the predictions one token at a time
+
+![Five masked models score the same reference ending. Green marks a correct first choice, orange a miss. Each bar shows the probability assigned to the original token.](docs/figures/next-token.gif)
+
+All five models chose “drum” first. None guessed “more” next. Later, the hybrid correctly guessed “a” where the standard model chose “Tim”. One token later, the standard model got “great” right and the hybrid guessed “loud”. Every model sees the **original** words up to that point. This is the first validation example, separate from the held-out test.
+
+[Inspect any token](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#stories) · [Recorded predictions and probabilities](docs/examples.json) · [How to rebuild the GIF and video](docs/guide.md#rebuild-the-readme-and-media)
+
+### What happens when the models choose their own words?
+
+Here is the last line of the same prompt and the complete continuations for seed 17. These samples run left to right. Each model sees the words it generated. The fixed length can cut a sentence short.
+
+> In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his
+
+| Source | Next 32 tokens |
+| --- | --- |
+| Original ending | drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played |
+| [T01](results/T01/validation/16384.json) Masked · Direct hybrid | drum again. From that day on, Tim and the bird played together, and they both laughed and had fun. And from that day on, Tim and the |
+| [T03](results/T03/validation/16384.json) Masked · Standard | drum again. From that day on, Tim could listen to the bird, and he couldn't listen to his friends. The bird learned that even if the same |
+| [T07](results/T07/validation/16384.json) Masked · mHC | drum again. From that day on, Tim and the bird played together, and they both laughed and had fun. And not that it was a big magic drum |
+| [T05](results/T05/validation/16384.json) Masked · AttnRes | drum again. He saw a bird singing and Sue clapped his hands. But then, something unexpected happened. The bird flew out, it landed on Tim's back |
+| [T37](results/T37/validation/16384.json) Masked · MSAR | drum again. He saw a bird flying around and laughing. Tim liked the bird's music and how the bird gave him a big hug.<br>From the bird |
+| [T09](results/T09/validation/16384.json) Block · Direct hybrid | drum again. From that day on, Tim and the bird played together, and they both laughed and had fun. And Tim, his film was not fun anymore |
+| [T08](results/T08/validation/16384.json) AR · Direct hybrid | drum again. From that day on, Tim and the bird played together, and they both had fun. The unknown land was now a happy day for the little |
+
+The masked hybrid repeats “From that day on”, the block hybrid introduces a film, and the original story stays with the bird. A single sample can illustrate errors. The test averages above measure how well the models predicted the text that was actually written.
+
+### Watch the model fill the gaps
+
+Now the two hybrids choose the blank they are most confident about before sampling a token. They read the same story about Tim and a singing bird. Each fills **one token per step**. **Masked diffusion** can choose any of the 32 blanks. **Block diffusion** finishes the first 16 before it sees the next 16.
+
+![All 32 generation steps for masked diffusion on the left and block diffusion on the right. In step two, one fills “all” and the other skips a blank to fill “day”.](docs/figures/token-replay.svg)
+
+**Orange** marks the new choice. **Green** marks earlier choices. A **purple** tile belongs to a future block. Both models open with “drum all day long.” The masked model fills the “s” in “voices” on step 17 and waits until step 32 to add “voice”. Neither model saw the original ending. These are unedited samples from the first validation prompt.
+
+**[Play the side-by-side video](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/figures/token-replay.mp4)** · [Download the MP4](docs/figures/token-replay.mp4) · [Pause or choose any step](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#token-replay) · [All choices, probabilities and sentences](reports/token-replay.md) · [Masked trace](results/examples/T01-confidence1.json) · [Block trace](results/examples/T09-confidence1.json) · [Reproduce both samples](docs/guide.md#trace-a-masked-continuation)
+
+### What if the model fills four blanks at once?
+
+![T01 starts with a masked ending to a story about Tim and a singing bird. It fills four positions at a time, sometimes skipping over blanks.](docs/figures/denoising.svg)
+
+The purple tiles show the original ending for comparison. The model sees only the prompt and 32 blanks. Each round it picks the four positions where it is most confident, then samples a token for each. **Orange** marks the new tokens. **Green** marks earlier choices.
+
+This is the same validation prompt and a separate unedited sample from the masked hybrid. The model starts with “drum” but soon loses the thread of the story. Both illustrations use a different reveal order from the main scoring run.
+
+[Pause or step through the animation](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) · [Read each round as text](reports/denoising.md) · [Recorded inputs and output](results/examples/T01-confidence4.json) · [How to reproduce it](docs/guide.md#trace-a-masked-continuation) · [Progress and results](#progress-and-key-results)
+
+### How does the story end?
+
+**[Chat with the trained models](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html)** · Send a message or start a story, watch each token appear, then retry the same prompt with another checkpoint. These are story-completion models. Dialogue gives them two characters to write about. The [browser implementation](docs/chat.md) loads the selected weights from Hugging Face and processes your text locally.
+
+Try the same prompt with the [masked hybrid](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T01), [block hybrid](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T09) or [autoregressive hybrid](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T08). Switch checkpoints in the chat and press **Retry** to compare continuations. [Browser checks and example replies for every model](reports/browser-chat.md)
+
+[![A real reply from T01, showing the token order and inference log](docs/figures/chat.png)](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html)
+
+The [interactive reader](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#stories) shows the first 16 validation stories in their original order for every completed checkpoint. Select a model and a token to compare its prediction with the original. The free continuation shows what the model wrote on its own. The colored squares show a separate test where the model sees the real continuation one token at a time. [Raw examples and scores](reports/validation.md)
+
+![Sampled continuations and teacher-forced predictions on the first shared story](docs/figures/stories.png)
+
+## Evidence and figures
+
+The summary graphic and conference poster show the **gain over standard residuals**. They compare how much each family improved. The [absolute scores](#which-model-predicted-the-endings-best) answer which model predicted best.
+
+[Share the summary graphic](docs/figures/social.png) · [Full-size conference poster](docs/figures/poster.png) · [Interactive residual paths](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#design)
+
+![Study summary and evidence](docs/figures/social.png)
+
+![Conference poster with the model design, study protocol, validation curves and test results](docs/figures/poster.png)
+
+## How the experiment works
+
+In a standard Transformer, each layer adds its changes to a running representation of the text. A later layer reads that sum. In the hybrid, one path mixes several running representations and another selects earlier groups of layers. Their sum becomes the input to the next computation.
+
+![The hybrid reads four parallel streams and earlier layer outputs, adds the two signals and updates the streams](docs/figures/hybrid.svg)
+
+Compare the paths for [standard residuals](docs/figures/standard.svg), [mHC](docs/figures/mhc.svg), [AttnRes](docs/figures/attnres.svg) and [MSAR](docs/figures/msar.svg). [Explore each layer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#design)
+
+[MDLM](https://arxiv.org/abs/2406.07524) denoises missing tokens with a bidirectional Transformer. [Block diffusion](https://arxiv.org/abs/2503.09573) works through neighboring groups of 16 tokens, conditioning each group on earlier clean groups. The autoregressive (AR) control predicts the next token from a causal prefix. We train all three from scratch. [The discrete mask objective](https://arxiv.org/pdf/2409.02908v6#page=4) averages within each positive mask count. [DUEL](https://arxiv.org/abs/2603.01367) justifies the common likelihood under the stated left-to-right reveal rule. Parallel decoding gets a separate score.
+
+| Residual design | What a sublayer can read | Why test it? |
+| --- | --- | --- |
+| [Direct hybrid](https://arxiv.org/html/2610.13630v1#S4.SS4) | Sum of the stream read and the depth read | Main intervention |
+| [Block MSAR](https://arxiv.org/html/2610.13630v1#S3.SS3) | Four views of summed outputs from earlier layers | Alternative without persistent stream mixing |
+| Standard | One running sum | Reference for absolute benefit |
+| [Block AttnRes](https://arxiv.org/abs/2603.15031) | A learned weighted average across earlier layer groups | Is depth selection sufficient? |
+| [mHC](https://arxiv.org/abs/2512.24880) | Four persistent streams with iterative row and column normalization. [Some column errors remain](reports/interventions.md). | Is stream routing sufficient? |
+
+The direct combination is a published autoregressive ablation. [Alimaskina et al.](https://arxiv.org/abs/2610.18407) tested a related multi-stream architecture for denoising. Our contribution is a controlled comparison with the same held-out continuations. [Literature](reports/literature-review.md) · [Existing results](reports/state-of-the-art-review.md) · [Methods](reports/standardized-methods-review.md) · [Exact architecture](reports/architecture.md).
+
+### From stories to test scores
+
+![The study from screening through paired scoring](docs/figures/pipeline.svg)
+
+The [data pipeline](src/residual_lab/corpus.py) screens overlapping stories and builds a tokenizer on training text. For a given seed, every architecture gets the same story windows. [Training](reports/preregistration.md) saves intermediate weights and validation predictions. We freeze the final weights before testing, then compare models on the same passages and archive their token probabilities. The [reproduction tests](tests/test_heldout_reproduction.py) rebuild scores from those records.
+
+The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. The initial projection including overhead was 108.05 hours.
+
+### A paired example
+
+| Context | Candidate to score | Correct answer |
+| --- | --- | --- |
+| The bag was in the hall. The box was in the shed. Jo left the key in the **bag**. | The key was in the … | hall |
+| The bag was in the hall. The box was in the shed. Jo left the key in the **box**. | The key was in the … | shed |
+
+This is an illustration. The scored items use balanced alternatives and equal token lengths. Both answers must change correctly within a pair to get credit for that pair. The evaluation also removes the decisive fact and compares with random choices. [A prompt audit](reports/reviews/06-reasoning-cues.md) found that some items can be answered by preferring the only candidate location in the story. We report the original combined score alongside the subset where both locations appear. These probes cannot establish broad reasoning ability.
+
+**How often did both answers change correctly?** Higher is better here. These are the masked models on seed 17. Recall asks for a stated location. Deduction connects an object to its container and then to a location. The last column isolates the deduction pairs where both possible locations appear.
+
+| Masked model | Condition | Recall | Deduction | Both locations present |
+| --- | --- | --- | --- | --- |
+| [T01](results/T01/evaluation.json) Direct hybrid | Full story | 54.7% | 36.7% | 3.1% |
+| [T01](results/T01/evaluation.json) Direct hybrid | Key fact removed | 0.0% | 0.0% | 0.0% |
+| [T01](results/T01/evaluation.json) Direct hybrid | Random guesses | 26.6% | 21.1% | 23.4% |
+| [T03](results/T03/evaluation.json) Standard | Full story | 57.4% | 34.4% | 1.6% |
+| [T07](results/T07/evaluation.json) mHC | Full story | 59.8% | 39.1% | 2.3% |
+| [T05](results/T05/evaluation.json) AttnRes | Full story | 55.5% | 33.6% | 2.3% |
+| [T37](results/T37/evaluation.json) MSAR | Full story | 71.1% | 43.4% | 3.1% |
+
+The hybrid scored below the standard model on recall and slightly above it on deduction. When both locations appeared, every masked model on this seed scored below the random control. Removing the key fact gives the same prompt with opposite correct answers, so a deterministic model must miss at least one. The random row uses the recorded independent guesses. [All seeds, controls and intervals](reports/endpoints.md) · [Why the shortcut matters](reports/reviews/06-reasoning-cues.md)
+
+### What would count as evidence?
+
+On the [first matched validation seed](reports/reviews/22-first-objective-contrast.md), the hybrid helped both masked diffusion and autoregression. The improvement was larger for masked diffusion, but the paired interval for the difference included zero. Block diffusion showed a clearer advantage over the autoregressive gain on these stories. It is a secondary comparison. [See the estimates and intervals](reports/validation-effects.md).
+
+On [validation for the complete first seed](reports/reviews/25-seed-17.md), the answer depended on the baseline. The hybrid improved on standard residuals and AttnRes alone in all three objectives. Its advantage over mHC alone was uncertain in every objective. In block diffusion, the gain from using both methods was smaller than the sum of their separate gains. The [timing records](reports/trajectories.md) show that the standard models reached their own final loss faster than the hybrids matched it.
+
+For each seed we subtract hybrid loss from standard loss in each family. Then we subtract the AR improvement from the masked improvement. A positive difference supports the direction of the primary prediction. The masked improvement itself must be positive to claim a benefit there. We report all seed values and paired document intervals. With three seeds the smallest two-sided exact sign-test probability is 0.25. We also show individual-method comparisons, interactions, transfer and failures.
+
+The model size and training data are deliberately small. Matching source tokens leaves different numbers of predicted targets, additional routing parameters and different compute costs. A bidirectional reconstruction score cannot be read as left-to-right perplexity.
+
+## Running the study
+
+To try the models without installing anything, open [browser chat](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html). To explore the saved results locally, install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/). The locked environment uses Python 3.13 on Windows x64.
+
+```powershell
+git clone https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm.git
+Set-Location hyperconnections-attention-residuals-diffusion-llm
+uv sync --frozen
+uv run reslab serve
+```
+
+Open [the local dashboard](http://127.0.0.1:8765/). The read-only server shows the saved curves, prompts, outputs and system measurements without a GPU. During local training the monitor shows live examples and telemetry. The [public explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/) uses the published snapshot.
+
+![Dashboard screenshot](docs/figures/dashboard.png)
+
+| What you can do | How it works |
+| --- | --- |
+| [Compare checkpoints](docs/chat.md) | The browser loads the selected weights from Hugging Face and uses ONNX Runtime Web to run the model locally. |
+| [Check the reported scores](reports/pairwise.md) | Python and pytest reconstruct the comparisons from saved predictions. |
+| [Train and resume](docs/guide.md#run-locally) | PyTorch uses a BF16-capable CUDA GPU. The training loop saves model and optimizer state for recovery. |
+| [Rebuild the publication](docs/guide.md#rebuild-the-readme-and-media) | Python builds the tables and SVGs. Playwright renders the paper and screenshots. FFmpeg encodes the GIF and video. |
+
+From a second terminal in the checkout, the first command verifies the results without inference. The second downloads the masked hybrid and samples a new ending on the CPU. Prompts are logged locally.
+
+```powershell
+uv run --frozen python -m pytest -q tests/test_heldout_reproduction.py tests/test_pairwise.py tests/test_readme.py
+uv run --frozen python -m residual_lab.reproduce T01 --hub --cpu --prompt "Tim heard a bird singing in the old tree. He picked up his drum and"
+```
+
+Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, local monitoring, testing and publication. Use `uv run --frozen python -m residual_lab.readme` for the README and media, or `uv run reslab render` to rebuild all evidence views.
+
+## Reproduce the corpus
+
+The [training exposure audit](reports/training-exposure.md) counts how many stories, identical windows and individual token positions are shared across seeds. All models for one seed receive the same ordered story windows. Across seeds, the training text changes along with initialization and diffusion corruption.
+
+From the repository root, copy `.env.example` to `.env` with local storage paths. Use `uv run python -m residual_lab.corpus` for the pinned files, screening, tokenizer and per-seed crop manifests. Raw text and arrays stay local. The [data protocol](reports/preregistration.md#data-boundaries) explains the protected splits. Run `uv run pytest tests/test_data.py` for offline fixtures.
+
+To try a completed checkpoint without rebuilding the corpus, use `uv run python -m residual_lab.reproduce T01 --hub`. The [replay guide](docs/guide.md#replay-a-published-checkpoint) also covers custom story prompts and the CPU reference.
+
+## Run order and data
+
+The [registered order](config/runs.csv) covers seeds 17, 29 and 43. Each seed starts with masked diffusion, then block diffusion, then AR. Each family tests the hybrid, MSAR, standard, AttnRes and mHC, in that order. Stable IDs identify models, even when their order differs.
+
+**Completed scope.** The [first evaluation](reports/amendments.md#evaluation-after-t24) covered every model through T24. After seeing [those scores](results/first-wave/analysis.json), the researcher requested [all remaining runs](reports/amendments.md#completing-the-registered-matrix-after-seeing-test-scores). The [fixed continuation](config/continuation.json) completed seed 29 autoregression and then seed 43. We [froze all additional models together](results/continuation-checkpoints.json) before scoring them. Comparisons use only matched seeds. Reusing the same test stories limits independent confirmation.
+
+Only [TinyStories GPT-4 Clean](https://huggingface.co/datasets/karpathy/tinystories-gpt4-clean/tree/0397e27157956705a0260709da3095bb9c43d6a7) supplies training stories and the tokenizer fit. [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT) is a transfer set. Keep the two corpora separate. See [data terms and software notices](NOTICE.md).
+
+## Reproducibility
+
+Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a CUDA-capable PyTorch installation. Store credentials outside the checkout. The [Hub study repository](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) contains the publication snapshots, checkpoint weights, configurations and example outputs. Follow [protocol amendments](reports/amendments.md) and [reviews](reports/reviews/) alongside the results.
+
+### Execution checklist
+
+- [x] Publish the [design](reports/preregistration.md) and review it against the [primary sources](reports/standardized-methods-review.md).
+- [x] Build the data screen, models, scoring tools, restartable training and visual reporting.
+- [x] [Check](results/verification.json) losses, gradients, masks, direct and cached execution, recovery and resource estimates.
+- [x] Lock the tier, train through T24 and publish validation checkpoints. Freeze the [included models](results/frozen-checkpoints.json) before testing.
+- [x] Score the first set and [check the results from saved predictions](reports/reviews/36-held-out-evidence.md).
+- [x] Complete the [remaining training runs](config/continuation.json) using the original schedule.
+- [x] Evaluate the second set and [reconstruct the matched comparisons](tests/test_heldout_reproduction.py).
+- [x] [Review the completed matrix](reports/reviews/38-completed-matrix.md) and report the results, limitations and costs.
+
+### Future work
+
+The scheduled matrix is complete. These are proposals for a new study.
+
+- [ ] Register the hybrid versus mHC comparison on fresh training seeds and previously unseen stories.
+- [ ] Give each design the same training time to test whether the small loss differences survive a fixed compute budget.
+- [ ] Build fact-change tests where both candidate locations always appear and balance the order of the alternatives.
+
+## Detailed results
+
+[Models and scores](#completed-models-by-objective) · [Progress and results](#progress-and-key-results) · [Held-out comparisons](#held-out-gains-by-objective) · [Cost of completing the matrix](#cost-of-completing-the-matrix) · [Gain and cost](#what-did-the-hybrid-gain-and-cost) · [Progress by seed](#remaining-training-by-seed) · [Training hardware](#measured-training-time-hardware-and-energy) · [Generation costs](#measured-held-out-evaluation-and-generation) · [All scheduled runs](#ordered-run-matrix)
 
 **2026-12-21 14:36 UTC** · **45/45 trained** · **45/45 evaluated** · 100.00% of training updates saved
 
@@ -46,20 +274,6 @@ Gain is standard loss minus hybrid loss in nats per token. Positive values mean 
 ![Masked minus autoregressive gain on validation and test by seed, with intervals for the mean](docs/figures/seed-gains.svg)
 
 The gains were closest on seed 43. Masked minus autoregressive gain was +0.00019 on the story test and −0.01404 on validation, in nats per token. The test difference varied across training seeds (sample standard deviation 0.01500). The intervals resample stories with the models held fixed. [Checks and limitations](reports/reviews/38-completed-matrix.md)
-
-[Models and scores](#completed-models-by-objective) · [Progress and results](#progress-and-key-results) · [Held-out comparisons](#held-out-gains-by-objective) · [Cost of completing the matrix](#cost-of-completing-the-matrix) · [Gain and cost](#what-did-the-hybrid-gain-and-cost) · [Progress by seed](#remaining-training-by-seed) · [Training hardware](#measured-training-time-hardware-and-energy) · [Generation costs](#measured-held-out-evaluation-and-generation) · [All scheduled runs](#ordered-run-matrix)
-
-**[Chat with the trained models](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html)** · Send a message or start a story, watch each token appear, then retry the same prompt with another checkpoint. These are story-completion models. Dialogue gives them two characters to write about. The [browser implementation](docs/chat.md) loads the selected weights from Hugging Face and processes your text locally.
-
-### Watch the model fill the gaps
-
-Two models read the same story about Tim and a singing bird. Each fills **one token per step**. A token can be a word, part of a word or punctuation. **Masked diffusion** can choose any of the 32 blanks. **Block diffusion** finishes the first 16 before it sees the next 16.
-
-![All 32 generation steps for masked diffusion on the left and block diffusion on the right. In step two, one fills “all” and the other skips a blank to fill “day”.](docs/figures/token-replay.svg)
-
-**Orange** marks the new choice. **Green** marks earlier choices. A **purple** tile belongs to a future block. Both models open with “drum all day long.” The masked model fills the “s” in “voices” on step 17 and waits until step 32 to add “voice”. Neither model saw the original ending. These are unedited samples from the first validation prompt.
-
-[Pause or choose any step](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#token-replay) · [All choices, probabilities and sentences](reports/token-replay.md) · [Masked trace](results/examples/T01-confidence1.json) · [Block trace](results/examples/T09-confidence1.json) · [Reproduce both samples](docs/guide.md#trace-a-masked-continuation)
 
 ### Completed models by objective
 
@@ -234,21 +448,26 @@ Compare numbers only within a source and metric. The earlier losses come from di
 **What we test.** Does adding both residual methods lower continuation loss more in masked diffusion than in autoregression? We also test whether the joint gain exceeds the sum of the individual gains.
 <!-- /combinations -->
 
-### What if the model fills four blanks at once?
-
-![T01 starts with a masked ending to a story about Tim and a singing bird. It fills four positions at a time, sometimes skipping over blanks.](docs/figures/denoising.svg)
-
-The purple tiles show the original ending for comparison. The model sees only the prompt and 32 blanks. Each round it picks the four positions where it is most confident, then samples a token for each. **Orange** marks the new tokens. **Green** marks earlier choices.
-
-This is the same validation prompt and a separate unedited sample from the masked hybrid. The model starts with “drum” but soon loses the thread of the story. Both illustrations use a different reveal order from the main scoring run.
-
-[Pause or step through the animation](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#denoising) · [Read each round as text](reports/denoising.md) · [Recorded inputs and output](results/examples/T01-confidence4.json) · [How to reproduce it](docs/guide.md#trace-a-masked-continuation) · [Progress and results](#progress-and-key-results)
-
 [Evidence and caveats](reports/combinations.md) · [Explore all eight combinations](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#combinations) · [Preregistration](reports/preregistration.md) · [Run matrix](reports/runs.md) · [Progress](reports/progress.md) · [Research plan](reports/plan.md) · [Hub collection](https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2)
+
+## What the validation runs showed
+
+These comparisons follow individual checkpoints during training. The [held-out story test](#which-model-predicted-the-endings-best) above uses the final models across all seeds.
 
 ### First three-way checkpoint on validation
 
 The [first masked hybrid](reports/reviews/07-T01.md) learned to continue stories. With its weights frozen, removing either the stream read or the depth read made the original continuations less likely. Replacing the learned depth weights with an equal average hurt more than removing the depth read. In a separate task, matching the average read weights to visible and masked tokens gave lower reconstruction loss than swapping them.
+
+With both paths intact, the masked hybrid scored **2.00299** nats per token on validation. Here we change one operation after training. Positive changes mean worse predictions. The intervals resample the same stories with the model weights fixed.
+
+| Change to T01 | Loss | Loss increase | 95% interval | First choice correct |
+| --- | --- | --- | --- | --- |
+| Remove stream read | 7.15700 | +5.15401 | +5.04229 to +5.26859 | 5.3% |
+| Remove depth read | 3.33246 | +1.32947 | +1.28740 to +1.37307 | 32.9% |
+| Uniform depth weights | 4.42910 | +2.42611 | +2.35948 to +2.49447 | 20.9% |
+| Identity transport | 2.06605 | +0.06306 | +0.05329 to +0.07307 | 51.4% |
+
+The trained hybrid relied on both paths. When we [trained mHC from scratch](#which-model-predicted-the-endings-best) without the depth path, its mean test loss was slightly lower than the hybrid’s. [T01 measurements](results/T01/diagnostics.json) · [All interventions](reports/interventions.md)
 
 These are interventions on one trained network. The [numerical audit](reports/reviews/09-finite-normalization.md) also found that the registered mixing procedure leaves measurable column-sum errors.
 
@@ -287,6 +506,22 @@ An architecture may need fewer stories and still take longer to train. We compar
 On the [first masked seed](reports/trajectories.md#time-to-the-standard-models-final-loss), every alternative reached that loss after seeing fewer tokens. All took longer on this GPU. The curves below show loss reduction relative to standard residuals. Above zero favors the alternative. The initial dip for MSAR and AttnRes reversed as training continued.
 
 ![Change in validation loss relative to standard residuals at equal training exposure](docs/figures/validation-gains.svg)
+
+### Learning curves and training cost
+
+[Plot the paired differences](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#effects) · [Seed estimates and 95% document intervals](reports/validation-effects.md) · [First matched review](reports/reviews/10-T37.md)
+
+![Masked diffusion validation comparisons with matched seeds and paired document intervals](docs/figures/effects.png)
+
+[Validation loss by source tokens](docs/figures/nll-tokens.svg) · [Loss by elapsed minutes](docs/figures/nll-minutes.svg) · [Token accuracy](docs/figures/accuracy-tokens.svg)
+
+![Validation learning curves](docs/figures/nll-tokens.svg)
+
+[Matched validation inputs, samples and references](reports/experiments/experiments.md)
+
+![Measured training throughput and peak tensor allocation](docs/figures/training-efficiency.svg)
+
+## Time, hardware and energy
 
 ### Cost of completing the matrix
 
@@ -418,23 +653,9 @@ Eval min covers evaluation after loading weights. Gen s counts only synchronized
 | T28 | 0.45 | 15.67 | 80.4 | 0.036 | 0.201 | 3.13 | 0.96 | 0.96 | 21.53 | 0.1236 |
 | T30 | 0.59 | 20.75 | 85.7 | 0.037 | 0.188 | 3.03 | 0.96 | 0.97 | 21.37 | 0.1661 |
 
-## Reproduce the corpus
-
-The [training exposure audit](reports/training-exposure.md) counts how many stories, identical windows and individual token positions are shared across seeds. All models for one seed receive the same ordered story windows. Across seeds, the training text changes along with initialization and diffusion corruption.
-
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), run `uv sync` from the repository root and copy `.env.example` to `.env` with local storage paths. Use `uv run python -m residual_lab.corpus` for the pinned files, screening, tokenizer and per-seed crop manifests. Raw text and arrays stay local. The [data protocol](reports/preregistration.md#data-boundaries) explains the protected splits. Run `uv run pytest tests/test_data.py` for offline fixtures.
-
-To try a completed checkpoint without rebuilding the corpus, use `uv run python -m residual_lab.reproduce T01 --hub`. The [replay guide](docs/guide.md#replay-a-published-checkpoint) also covers custom story prompts and the CPU reference.
-
-## Evidence and figures
-
-The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. The initial projection including overhead was 108.05 hours.
+## Measurements for every run
 
 [Interactive explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/) · [Paper](reports/paper.pdf) · [All experiments](reports/experiments/experiments.md) · [Data inventory](results/data/manifest.json)
-
-[Plot the paired differences](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#effects) · [Seed estimates and 95% document intervals](reports/validation-effects.md) · [First matched review](reports/reviews/10-T37.md)
-
-![Masked diffusion validation comparisons with matched seeds and paired document intervals](docs/figures/effects.png)
 
 [Same prompt across checkpoints](reports/validation.md) · [Intervention effects and intervals](reports/interventions.md) · [Held-out scores, paired effects, reasoning and generation](reports/endpoints.md)
 
@@ -486,95 +707,7 @@ The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percent
 | [T28](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T28) | 43 | AR | AttnRes | 6,104,448 | 16384 | 1.4167 | 62.8% | 1.4493 | 5.8702 | 69.5% | 40.6% | 104224 | 0.72 |
 | [T30](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T30) | 43 | AR | mHC | 6,542,664 | 16384 | 1.3940 | 62.9% | 1.4349 | 5.8608 | 67.6% | 37.9% | 76591 | 0.87 |
 
-![Study summary and evidence](docs/figures/social.png)
-
-[Full-size conference poster](docs/figures/poster.png) · [Interactive residual paths](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#design)
-
-![The study from screening through paired scoring](docs/figures/pipeline.svg)
-
-![Dashboard screenshot](docs/figures/dashboard.png)
-
-[Validation loss by source tokens](docs/figures/nll-tokens.svg) · [Loss by elapsed minutes](docs/figures/nll-minutes.svg) · [Token accuracy](docs/figures/accuracy-tokens.svg)
-
-![Validation learning curves](docs/figures/nll-tokens.svg)
-
-[Matched validation inputs, samples and references](reports/experiments/experiments.md)
-
-![Measured training throughput and peak tensor allocation](docs/figures/training-efficiency.svg)
-
-
-
 [Paired validation differences and intervals](reports/validation-effects.md) · [First masked hybrid review](reports/reviews/07-T01.md) · [Public checkpoint replay](results/T01/hub-replay.json) · [Download T01](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T01)
-
-### How does the story end?
-
-Try the same prompt with the [masked hybrid](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T01), [block hybrid](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T09) or [autoregressive hybrid](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T08). Switch checkpoints in the chat and press **Retry** to compare continuations. [Browser checks and example replies for every model](reports/browser-chat.md)
-
-[![A real reply from T01, showing the token order and inference log](docs/figures/chat.png)](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html)
-
-The [interactive reader](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/#stories) shows the first 16 validation stories in their original order for every completed checkpoint. Select a model and a token to compare its prediction with the original. The free continuation shows what the model wrote on its own. The colored squares show a separate test where the model sees the real continuation one token at a time. [Raw examples and scores](reports/validation.md)
-
-![Sampled continuations and teacher-forced predictions on the first shared story](docs/figures/stories.png)
-
-## How the experiment works
-
-[MDLM](https://arxiv.org/abs/2406.07524) denoises missing tokens with a bidirectional Transformer. [Block diffusion](https://arxiv.org/abs/2503.09573) works through neighboring groups of 16 tokens, conditioning each group on earlier clean groups. The autoregressive (AR) control predicts the next token from a causal prefix. We train all three from scratch. [The discrete mask objective](https://arxiv.org/pdf/2409.02908v6#page=4) averages within each positive mask count. [DUEL](https://arxiv.org/abs/2603.01367) justifies the common likelihood under the stated left-to-right reveal rule. Parallel decoding gets a separate score.
-
-| Residual design | What a sublayer can read | Why test it? |
-| --- | --- | --- |
-| [Direct hybrid](https://arxiv.org/html/2610.13630v1#S4.SS4) | Sum of the stream read and the depth read | Main intervention |
-| [Block MSAR](https://arxiv.org/html/2610.13630v1#S3.SS3) | Four views of summed outputs from earlier layers | Alternative without persistent stream mixing |
-| Standard | One running sum | Reference for absolute benefit |
-| [Block AttnRes](https://arxiv.org/abs/2603.15031) | A learned weighted average across earlier layer groups | Is depth selection sufficient? |
-| [mHC](https://arxiv.org/abs/2512.24880) | Four persistent streams with iterative row and column normalization. [Some column errors remain](reports/interventions.md). | Is stream routing sufficient? |
-
-The direct combination is a published autoregressive ablation. [Alimaskina et al.](https://arxiv.org/abs/2610.18407) tested a related multi-stream architecture for denoising. Our contribution is a controlled comparison with the same held-out continuations. [Literature](reports/literature-review.md) · [Existing results](reports/state-of-the-art-review.md) · [Methods](reports/standardized-methods-review.md) · [Exact architecture](reports/architecture.md).
-
-### A paired example
-
-| Context | Candidate to score | Correct answer |
-| --- | --- | --- |
-| The bag was in the hall. The box was in the shed. Jo left the key in the **bag**. | The key was in the … | hall |
-| The bag was in the hall. The box was in the shed. Jo left the key in the **box**. | The key was in the … | shed |
-
-This is an illustration. The scored items use balanced alternatives and equal token lengths. Both answers must change correctly within a pair to get credit for that pair. The evaluation also removes the decisive fact and compares with random choices. [A prompt audit](reports/reviews/06-reasoning-cues.md) found that some items can be answered by preferring the only candidate location in the story. We report the original combined score alongside the subset where both locations appear. These probes cannot establish broad reasoning ability.
-
-### What would count as evidence?
-
-On the [first matched validation seed](reports/reviews/22-first-objective-contrast.md), the hybrid helped both masked diffusion and autoregression. The improvement was larger for masked diffusion, but the paired interval for the difference included zero. Block diffusion showed a clearer advantage over the autoregressive gain on these stories. It is a secondary comparison. [See the estimates and intervals](reports/validation-effects.md).
-
-On [validation for the complete first seed](reports/reviews/25-seed-17.md), the answer depended on the baseline. The hybrid improved on standard residuals and AttnRes alone in all three objectives. Its advantage over mHC alone was uncertain in every objective. In block diffusion, the gain from using both methods was smaller than the sum of their separate gains. The [timing records](reports/trajectories.md) show that the standard models reached their own final loss faster than the hybrids matched it.
-
-For each seed we subtract hybrid loss from standard loss in each family. Then we subtract the AR improvement from the masked improvement. A positive difference supports the direction of the primary prediction. The masked improvement itself must be positive to claim a benefit there. We report all seed values and paired document intervals. With three seeds the smallest two-sided exact sign-test probability is 0.25. We also show individual-method comparisons, interactions, transfer and failures.
-
-The model size and training data are deliberately small. Matching source tokens leaves different numbers of predicted targets, additional routing parameters and different compute costs. A bidirectional reconstruction score cannot be read as left-to-right perplexity.
-
-## Run order and data
-
-The [registered order](config/runs.csv) covers seeds 17, 29 and 43. Each seed starts with masked diffusion, then block diffusion, then AR. Each family tests the hybrid, MSAR, standard, AttnRes and mHC, in that order. Stable IDs identify models, even when their order differs.
-
-**Completed scope.** The [first evaluation](reports/amendments.md#evaluation-after-t24) covered every model through T24. After seeing [those scores](results/first-wave/analysis.json), the researcher requested [all remaining runs](reports/amendments.md#completing-the-registered-matrix-after-seeing-test-scores). The [fixed continuation](config/continuation.json) completed seed 29 autoregression and then seed 43. We [froze all additional models together](results/continuation-checkpoints.json) before scoring them. Comparisons use only matched seeds. Reusing the same test stories limits independent confirmation.
-
-Only [TinyStories GPT-4 Clean](https://huggingface.co/datasets/karpathy/tinystories-gpt4-clean/tree/0397e27157956705a0260709da3095bb9c43d6a7) supplies training stories and the tokenizer fit. [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT) is a transfer set. Keep the two corpora separate. See [data terms and software notices](NOTICE.md).
-
-## Reproducibility
-
-Use Python 3.13, [uv](https://docs.astral.sh/uv/), the committed lock file and a CUDA-capable PyTorch installation. Store credentials outside the checkout. The [Hub study repository](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) contains the publication snapshots, checkpoint weights, configurations and example outputs. Follow [protocol amendments](reports/amendments.md) and [reviews](reports/reviews/) alongside the results.
-
-### Execution checklist
-
-- [x] Publish the [design](reports/preregistration.md) and review it against the [primary sources](reports/standardized-methods-review.md).
-- [x] Build the data screen, models, scoring tools, restartable training and visual reporting.
-- [x] [Check](results/verification.json) losses, gradients, masks, direct and cached execution, recovery and resource estimates.
-- [x] Lock the tier, train through T24 and publish validation checkpoints. Freeze the [included models](results/frozen-checkpoints.json) before testing.
-- [x] Score the first set and [check the results from saved predictions](reports/reviews/36-held-out-evidence.md).
-- [x] Complete the [remaining training runs](config/continuation.json) using the original schedule.
-- [x] Evaluate the second set and [reconstruct the matched comparisons](tests/test_heldout_reproduction.py).
-- [x] [Review the completed matrix](reports/reviews/38-completed-matrix.md) and report the results, limitations and costs.
-
-## Running the study
-
-Follow the [reproduction guide](docs/guide.md) for setup, checkpoint recovery, local monitoring, testing and publication. Use `uv run reslab render` to rebuild all evidence views. Running the dashboard locally with `uv run reslab serve` shows live examples and telemetry on [localhost](http://127.0.0.1:8765/). The public website uses the latest published snapshot.
 
 ## Ordered run matrix
 
