@@ -297,6 +297,7 @@ def records(data):
     from .highlights import markdown_summary
     from .interpretation import overview
     from .outcomes import experiment
+    from .pair_report import summary_table
     from .seed_plot import seed_markdown
 
     base = REPORTS / "experiments"
@@ -396,6 +397,8 @@ The generated continuation is sampled without reference answers. Its tokens can 
         + overview(data)
         + seed_markdown(data, "../../", "../")
         + "\n\n"
+        + summary_table(data, "../")
+        + "\n\n"
         + model_table(data, "../")
         + "\n\n"
         + markdown_summary(data["highlights"], "../", data["analysis"])
@@ -447,6 +450,7 @@ def generate():
     from .inference_resources import summary as inference_summary
     from .interpretation import overview as answer
     from .monitoring import capture
+    from .pair_report import summary_table
     from .paired_animation import draw_pair
     from .parameters import publish as publish_parameters
     from .probe_check import publish_structure
@@ -472,6 +476,7 @@ def generate():
     at_a_glance = brief(data)
     update = "\n\n".join(
         [
+            summary_table(data, ""),
             at_a_glance + seed_markdown(data, "../", ""),
             model_table(data, ""),
             markdown_summary(data["highlights"], "", data["analysis"]),
@@ -536,6 +541,7 @@ def generate():
     headline = answer(data)
     overview = (
         intro.replace("{{SIZES}}", span(data["sizes"]))
+        .replace("{{PAIRWISE}}", summary_table(data))
         .replace("{{TRAINED}}", "x" if data["trained"] == len(included(data["runs"])) else " ")
         .replace("{{EVALUATED}}", "x" if data["evaluated"] == len(included(data["runs"])) else " ")
         .replace(

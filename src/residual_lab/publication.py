@@ -18,6 +18,7 @@ from .heldout_plot import forest
 from .highlights import highlights
 from .interpretation import control_figure
 from .outcomes import comparison
+from .pair_report import publish_pairs
 from .paper import manuscript
 from .parameters import span
 from .profiles import publish as publish_profiles
@@ -109,6 +110,7 @@ def render(data):
     data["highlights"] = highlights(data, validation, budget)
     data["heldOut"] = comparison(data["analysis"])
     data["completed_models"] = completed_models(data)
+    data["pairwise"] = publish_pairs(data) if data["completed_models"] else {}
     if plot := seed_figure(data):
         plot.save("seed-gains")
         data["seed_note"] = seed_note(data)
@@ -169,6 +171,7 @@ def render(data):
             page.select_option("#choose", data["current"])
         for key, target in [
             ("hardware", "hardwareRows"),
+            ("pairwise", "pairRows"),
             ("completed_models", "completedRows"),
             ("wave_costs", "waveRows"),
             ("matched_costs", "costRows"),

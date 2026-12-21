@@ -1,11 +1,12 @@
 """Reproduce the three-versus-two comparisons without using rendered summary scores."""
 
 import itertools
-from math import fsum
+from math import fsum, sqrt
+from statistics import stdev
 
+import mpmath as mp
 import numpy as np
 import pytest
-from scipy import stats
 
 from residual_lab.context import RESULTS, ROOT, STUDY, read
 
@@ -62,14 +63,23 @@ def test_reproduction_and_multiplicity_from_paired_vectors():
         assert list(row["by_seed"]) == seeds
         assert row["mean"] == pytest.approx(fsum(docs) / len(docs), abs=1e-12)
         assert row["documents"] == len(docs) == STUDY[panel]
-        t, p = stats.ttest_1samp(docs, 0)
+        # Check both tails without using the study's SciPy routine, even below float64 range.
+        # https://stat.ethz.ch/R-manual/R-patched/library/stats/html/TDist.html
+        nu = len(docs) - 1
+        t = fsum(docs) / (sqrt(len(docs)) * stdev(docs))
+        with mp.workdps(50):
+            x = nu / (nu + mp.mpf(t) ** 2)
+            p = mp.betainc(nu / 2, 0.5, 0, x, regularized=True)
+        assert row["df"] == nu
         assert row["t"] == pytest.approx(t)
-        assert row["raw_p"] == pytest.approx(max(p, 1e-300), rel=1e-9, abs=0)
+        assert row["upper_bound"] == (p < record["p_floor"])
+        assert row["raw_p"] == pytest.approx(float(max(p, record["p_floor"])), rel=1e-9, abs=0)
         probabilities.append(row["raw_p"])
         wins = sum(delta.mean(1) > 0)
         counts = [sum(bits) for bits in itertools.product([0, 1], repeat=len(seeds))]
         assert row["wins"] == wins
-        assert row["seed_p"] == sum(abs(c - 1.5) >= abs(wins - 1.5) for c in counts) / len(counts)
+        center = len(seeds) / 2
+        assert row["seed_p"] == sum(abs(c - center) >= abs(wins - center) for c in counts) / len(counts)
         if pair == "ar":
             # This contrast has no entry in the original registered results.
             from residual_lab.numeric_checks import check_interval
@@ -83,6 +93,12 @@ def test_reproduction_and_multiplicity_from_paired_vectors():
     assert keys == list(
         itertools.product(("test", "transfer"), ("masked", "block"), ("mhc", "attnres", "ar"))
     )
+    saved = read(RESULTS / "pairwise.json")
+    for row, published in zip(record["rows"], saved["rows"], strict=True):
+        for field in ("panel", "family", "pair", "wins", "non_ties", "documents", "upper_bound"):
+            assert row[field] == published[field]
+        for field in ("mean", "ci", "by_seed", "t", "seed_p", "raw_p", "holm_p"):
+            assert row[field] == pytest.approx(published[field], rel=1e-9, abs=0)
     # Holm is the maximum of the Bonferroni products up to each row in sorted order.
     for row in record["rows"]:
         expected = max(p * sum(q >= p for q in probabilities) for p in probabilities if p <= row["raw_p"])
@@ -100,3 +116,38 @@ def test_incomplete_or_conflicting_analysis_cannot_receive_a_final_verdict():
     data["analysis"]["test"]["masked.M-J"]["mean"] += 0.01
     with pytest.raises(ValueError, match="registered"):
         compare(data)
+
+
+def test_direct_comparisons_are_prominent_and_consistent():
+    """Keep the original baseline result distinct from comparisons with the pairs."""
+    from residual_lab.pair_report import presentation
+    from residual_lab.paper import html_table
+    from residual_lab.publish import model_card
+    from residual_lab.reports import table
+
+    data = read(ROOT / "docs/study.json")
+    record = read(RESULTS / "pairwise.json")
+    info = presentation(record, data["analysis"]["test"])
+    assert data["pairwise"] == info
+    grid = table(info["rows"], info["columns"])
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert readme.index(grid) < readme.index("Validation gain")
+    for text in [
+        readme,
+        model_card(data, "example"),
+        (ROOT / "reports/summary.md").read_text(encoding="utf-8"),
+    ]:
+        assert text.count(grid) == 1
+        assert info["answer"] in text and info["seeds"] in text
+    html = (ROOT / "reports/paper.html").read_text(encoding="utf-8")
+    pages = html.split("</section>")
+    assert info["answer"] in pages[0] and "significant" in pages[0]
+    for panel in info["panels"]:
+        assert html_table(info["headings"], panel["rows"]) in pages[1]
+    assert info["seeds"] in pages[1]
+    for r in record["rows"]:
+        assert r["holm_p"] > 0 and r["seed_p"] >= 0.25
+        assert (r["holm_p"] < 0.05) == (
+            r["pair"] == "ar"
+            or (r["pair"] == "attnres" if r["panel"] == "test" else r["family"] == "masked")
+        )

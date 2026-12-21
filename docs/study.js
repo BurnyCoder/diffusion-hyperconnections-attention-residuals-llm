@@ -251,7 +251,7 @@ function showTable(id, table){
     row.append(...values.map((v,i)=>{
       const cell=node("td",v);
       // Reuse the published headings on narrow screens. https://designsystem.digital.gov/components/table/
-      if(id==="completedRows")cell.dataset.label=table.columns[i];
+      if(id==="completedRows"||id==="pairRows")cell.dataset.label=table.columns[i];
       return cell;
     }));
     body.append(row);
@@ -260,6 +260,15 @@ function showTable(id, table){
 }
 // The published comparisons include only finished runs. Live partial updates stay in the monitor.
 function showHighlights(){
+  const pairs=data.pairwise;
+  byId("pairs").hidden=!pairs?.rows?.length;
+  if(pairs?.rows?.length){
+    for(const field of ["Title","Answer","Key","Docs","Seeds"]){
+      byId("pair"+field).textContent=pairs[field.toLowerCase()];
+    }
+    showTable("pairRows",pairs);
+    byId("pairReport").href=data.repo+"/blob/main/reports/pairwise.md";
+  }
   const completed=data.completed_models;
   byId("completedModels").hidden=!completed?.rows?.length;
   byId("completionStatus").textContent=completed?.status||"";

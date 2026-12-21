@@ -50,7 +50,11 @@ def _row(cells, panel, family, pair, registered):
         # Reproduce each secondary estimate without treating the new tests as registered.
         original = registered[f"{family}.{key}"]
         same(mean, original["mean"], "registered gain")
-        require(by_seed == original["by_seed"] and ci == original["ci"], "Changed registered contrast")
+        require(by_seed.keys() == original["by_seed"].keys(), "Changed registered seeds")
+        for seed, value in by_seed.items():
+            same(value, original["by_seed"][seed], "registered seed effect")
+        for value, limit in zip(ci, original["ci"], strict=True):
+            same(value, limit, "registered interval")
     wins, n, seed_p = sign_test(list(by_seed.values()))
     # https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_rel.html
     test = ttest_rel(baseline.mean(0), triple.mean(0), alternative="two-sided", nan_policy="raise")
