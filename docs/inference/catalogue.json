@@ -439,6 +439,17 @@
       "sha256": "60a4def6d9e2587ca4dd732c6f2823518978f59c75843a6537338c559d0b7cc9",
       "bytes": 26183432,
       "parameters": 6542664
+    },
+    {
+      "id": "T32",
+      "family": "ar",
+      "residual": "hybrid",
+      "seed": "43",
+      "steps": 16384,
+      "revision": "e1eb2ccf407b39370a3ece8648ab1531d7ecb32b",
+      "sha256": "4b3ec4cf9ecef14e491e0b08b63c5c8a24ff42e66bda77c79a18a25dc360003a",
+      "bytes": 26202712,
+      "parameters": 6547464
     }
   ],
   "graphs": {
