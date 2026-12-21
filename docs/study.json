@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-21T11:40:10.784+00:00",
+  "utc": "2026-12-21T11:41:56.979+00:00",
   "runs": [
     {
       "order": "1",
@@ -11950,7 +11950,7 @@
       "accumulation": "4",
       "vram_gib": "2.25",
       "extras": "I",
-      "stage": "trained",
+      "stage": "evaluated",
       "step": 16384,
       "parameters": 6542664,
       "projected_min": 45.37472887441516,
@@ -12322,10 +12322,10 @@
           "elapsed": 1850.7395642000047
         }
       ],
-      "test": null,
-      "web": null,
-      "recall": null,
-      "deduction": null,
+      "test": 1.4331392192985877,
+      "web": 5.726554074563596,
+      "recall": 0.68359375,
+      "deduction": 0.453125,
       "tps": 78318.86561847881,
       "gpu": 92.06191715804746,
       "cpu": 0.9002078118380148,
@@ -12345,7 +12345,8 @@
       },
       "swap": null,
       "intervention_seconds": 1.1355210000037914,
-      "eval_seconds": null,
+      "eval_seconds": 33.62167799999588,
+      "eval_started": "2026-12-21T11:41:11.174+00:00",
       "replay_exact": true
     },
     {
@@ -18516,7 +18517,7 @@
     "mhc": 6542664
   },
   "trained": 45,
-  "evaluated": 29,
+  "evaluated": 30,
   "updates": 16384,
   "repo": "https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm",
   "collection": "https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2",
@@ -18650,18 +18651,19 @@
         "documents": 2048
       },
       "ar.M-J": {
-        "mean": 0.006112580061500948,
+        "mean": 0.0056404307554363846,
         "ci": [
-          0.0013114398638180205,
-          0.010775311110715188
+          0.0021663981348300507,
+          0.009043333247516763
         ],
         "decision": "incomplete",
         "by_seed": {
-          "17": 0.006112580061500948
+          "17": 0.006112580061500948,
+          "29": 0.005168281449371821
         },
-        "sd": null,
+        "sd": 0.0006677199521015508,
         "range": [
-          0.006112580061500948,
+          0.005168281449371821,
           0.006112580061500948
         ],
         "documents": 2048
@@ -18685,18 +18687,19 @@
         "documents": 2048
       },
       "ar.S": {
-        "mean": -0.0050043307723715074,
+        "mean": -0.0061664380811997915,
         "ci": [
-          -0.012227159736923862,
-          0.0021313975744941065
+          -0.011226995043414487,
+          -0.0012227716349616253
         ],
         "decision": "incomplete",
         "by_seed": {
-          "17": -0.0050043307723715074
+          "17": -0.0050043307723715074,
+          "29": -0.007328545390028075
         },
-        "sd": null,
+        "sd": 0.0016434679170778575,
         "range": [
-          -0.0050043307723715074,
+          -0.007328545390028075,
           -0.0050043307723715074
         ],
         "documents": 2048
@@ -18864,18 +18867,19 @@
         "documents": 2048
       },
       "three_way": {
-        "mean": -0.018292647232158864,
+        "mean": -0.021302028823495897,
         "ci": [
-          -0.02865927484547608,
-          -0.007894762385678367
+          -0.028770030243587246,
+          -0.013920736649615843
         ],
         "decision": "incomplete",
         "by_seed": {
-          "17": -0.018292647232158864
+          "17": -0.018292647232158864,
+          "29": -0.024311410414832934
         },
-        "sd": null,
+        "sd": 0.004255908260824762,
         "range": [
-          -0.018292647232158864,
+          -0.024311410414832934,
           -0.018292647232158864
         ],
         "documents": 2048
@@ -18917,19 +18921,20 @@
         "documents": 2048
       },
       "block_three_way": {
-        "mean": -0.008273189551892747,
+        "mean": -0.008245609678269187,
         "ci": [
-          -0.01824397345598637,
-          0.001763147835589367
+          -0.0156685768637475,
+          -0.000998189987541369
         ],
         "decision": "incomplete",
         "by_seed": {
-          "17": -0.008273189551892747
+          "17": -0.008273189551892747,
+          "29": -0.008218029804645626
         },
-        "sd": null,
+        "sd": 3.900383132697518e-05,
         "range": [
           -0.008273189551892747,
-          -0.008273189551892747
+          -0.008218029804645626
         ],
         "documents": 2048
       },
@@ -19080,18 +19085,19 @@
         "documents": 1024
       },
       "ar.M-J": {
-        "mean": -0.010760902476456169,
+        "mean": -0.02607891829717371,
         "ci": [
-          -0.028706292547551936,
-          0.007215390484389724
+          -0.039645814906717744,
+          -0.012525934097266744
         ],
         "decision": "incomplete",
         "by_seed": {
-          "17": -0.010760902476456169
+          "17": -0.010760902476456169,
+          "29": -0.04139693411789125
         },
-        "sd": null,
+        "sd": 0.021662945722304382,
         "range": [
-          -0.010760902476456169,
+          -0.04139693411789125,
           -0.010760902476456169
         ],
         "documents": 1024
@@ -19115,18 +19121,19 @@
         "documents": 1024
       },
       "ar.S": {
-        "mean": -0.041228313594513566,
+        "mean": -0.09237168935425347,
         "ci": [
-          -0.06841875375593874,
-          -0.014564972255436603
+          -0.11293440492649891,
+          -0.07205435885438242
         ],
         "decision": "incomplete",
         "by_seed": {
-          "17": -0.041228313594513566
+          "17": -0.041228313594513566,
+          "29": -0.14351506511399337
         },
-        "sd": null,
+        "sd": 0.07232765562496755,
         "range": [
-          -0.041228313594513566,
+          -0.14351506511399337,
           -0.041228313594513566
         ],
         "documents": 1024
@@ -19294,19 +19301,20 @@
         "documents": 1024
       },
       "three_way": {
-        "mean": -0.014919803803915499,
+        "mean": -0.003663831643841514,
         "ci": [
-          -0.05025716958390384,
-          0.019790807900638138
+          -0.02991180642540282,
+          0.022016550322984562
         ],
         "decision": "incomplete",
         "by_seed": {
-          "17": -0.014919803803915499
+          "17": -0.014919803803915499,
+          "29": 0.007592140516232471
         },
-        "sd": null,
+        "sd": 0.015918348486470613,
         "range": [
           -0.014919803803915499,
-          -0.014919803803915499
+          0.007592140516232471
         ],
         "documents": 1024
       },
@@ -19347,19 +19355,20 @@
         "documents": 1024
       },
       "block_three_way": {
-        "mean": 0.007942642070695005,
+        "mean": 0.04463182403471325,
         "ci": [
-          -0.026352930819221795,
-          0.04197244829829773
+          0.019511255840871267,
+          0.07017216236718447
         ],
         "decision": "incomplete",
         "by_seed": {
-          "17": 0.007942642070695005
+          "17": 0.007942642070695005,
+          "29": 0.08132100599873149
         },
-        "sd": null,
+        "sd": 0.05188633872588894,
         "range": [
           0.007942642070695005,
-          0.007942642070695005
+          0.08132100599873149
         ],
         "documents": 1024
       },
@@ -19510,18 +19519,19 @@
         "documents": 289
       },
       "ar.M-J": {
-        "mean": -0.025552300134653358,
+        "mean": -0.028360335115165516,
         "ci": [
-          -0.059940941565768735,
-          0.00839107069692251
+          -0.05308506843171629,
+          -0.0034220456567527683
         ],
         "decision": "incomplete",
         "by_seed": {
-          "17": -0.025552300134653358
+          "17": -0.025552300134653358,
+          "29": -0.03116837009567767
         },
-        "sd": null,
+        "sd": 0.003971161153058362,
         "range": [
-          -0.025552300134653358,
+          -0.03116837009567767,
           -0.025552300134653358
         ],
         "documents": 289
@@ -19545,18 +19555,19 @@
         "documents": 289
       },
       "ar.S": {
-        "mean": -0.11129473100147276,
+        "mean": -0.1317177875990009,
         "ci": [
-          -0.1634127725549399,
-          -0.058817199450278024
+          -0.17083084152871617,
+          -0.09309940309316335
         ],
         "decision": "incomplete",
         "by_seed": {
-          "17": -0.11129473100147276
+          "17": -0.11129473100147276,
+          "29": -0.15214084419652907
         },
-        "sd": null,
+        "sd": 0.028882563625337632,
         "range": [
-          -0.11129473100147276,
+          -0.15214084419652907,
           -0.11129473100147276
         ],
         "documents": 289
@@ -19724,19 +19735,20 @@
         "documents": 289
       },
       "three_way": {
-        "mean": 0.02693536375395595,
+        "mean": 0.03752063469800251,
         "ci": [
-          -0.04198404317079883,
-          0.09625528086459727
+          -0.0102391169660356,
+          0.08480090199897396
         ],
         "decision": "incomplete",
         "by_seed": {
-          "17": 0.02693536375395595
+          "17": 0.02693536375395595,
+          "29": 0.048105905642049064
         },
-        "sd": null,
+        "sd": 0.014969833730464496,
         "range": [
           0.02693536375395595,
-          0.02693536375395595
+          0.048105905642049064
         ],
         "documents": 289
       },
@@ -19777,18 +19789,19 @@
         "documents": 289
       },
       "block_three_way": {
-        "mean": 0.07610758719217253,
+        "mean": 0.06535270243493865,
         "ci": [
-          0.013208986117954591,
-          0.13867832036245084
+          0.016815363690242932,
+          0.11488830208232478
         ],
         "decision": "incomplete",
         "by_seed": {
-          "17": 0.07610758719217253
+          "17": 0.07610758719217253,
+          "29": 0.05459781767770478
         },
-        "sd": null,
+        "sd": 0.015209703885439818,
         "range": [
-          0.07610758719217253,
+          0.05459781767770478,
           0.07610758719217253
         ],
         "documents": 289
@@ -20772,6 +20785,18 @@
       "container": 0.046875,
       "coin": 0.2109375,
       "removed": 0.0
+    },
+    {
+      "id": "T18",
+      "left_tps": {
+        "1": 703.211144333844,
+        "8": 4327.749850644091
+      },
+      "recall": 0.68359375,
+      "location": 0.890625,
+      "container": 0.015625,
+      "coin": 0.2109375,
+      "removed": 0.0
     }
   ],
   "target_overlap": "A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.",
@@ -21386,7 +21411,7 @@
     "block_multiplier": 1.9410185586603026,
     "matched_designs": 5,
     "pilot_fallback": 0.0,
-    "evaluation": 15.333333333333334,
+    "evaluation": 15.0,
     "observed": 45,
     "watt_hours": {
       "T01": 40.12351918415948,
@@ -21487,10 +21512,9 @@
     "median_gap": 2.84445,
     "queue_hours": 0,
     "evaluation_timing": {
-      "measured_min": 41.57558333333315,
-      "pending": 16,
+      "measured_min": 42.13594463333308,
+      "pending": 15,
       "matched_min": {
-        "T18": 0.5861670183335567,
         "T25": 2.915217719166685,
         "T41": 2.159599813333383,
         "T27": 1.1056020633333294,
@@ -21505,11 +21529,11 @@
         "T42": 0.6181958283332885,
         "T26": 0.37644062583325044,
         "T28": 0.44149055416673944,
-        "T30": 0.5861670183335567
+        "T30": 0.573264159166744
       },
       "fallback_min": 0.0,
-      "median_gap_min": 1.068480919999969,
-      "queue_min": 37.69425599416644
+      "median_gap_min": 1.075185146666586,
+      "queue_min": 36.120564369998746
     }
   },
   "coverage": {
@@ -21535,7 +21559,7 @@
       [
         "29",
         "15/15",
-        "14/15",
+        "15/15",
         "0",
         "245,760",
         "0.0",
@@ -22592,11 +22616,24 @@
         "0.95",
         "21.48",
         "0.1227"
+      ],
+      [
+        "T18",
+        "0.56",
+        "20.31",
+        "83.8",
+        "0.037",
+        "0.188",
+        "3.04",
+        "0.98",
+        "0.96",
+        "21.75",
+        "0.1637"
       ]
     ],
     "note": "Eval min covers evaluation after loading weights. Gen s counts only synchronized generation batches, excluding warmups. GPU use and CPU cores are batch-duration-weighted sensor readings. Memory is in GiB. VRAM and Reserved are PyTorch peaks since the start of warmups. Device, process RSS and system RAM are sampled maxima. GPU Wh estimates whole-device energy during timed generation only. The estimates exclude scoring and setup times. The sensors can also reflect other processes and activity immediately before each batch. Diffusion runs time three reveal rules and AR times only one. Compare speeds at the same rule and batch size.",
-    "wh": 13.13705469354319,
-    "seconds": 1341.1120420994848
+    "wh": 13.300795707668893,
+    "seconds": 1361.4255186992668
   },
   "matched_costs": {
     "columns": [
@@ -22682,8 +22719,8 @@
   },
   "highlights": [
     [
-      "2026-12-21 11:40 UTC",
-      "45 of 45 active runs trained, 45 checked, 29 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The continuation reuses the first test panels after scores became public."
+      "2026-12-21 11:41 UTC",
+      "45 of 45 active runs trained, 45 checked, 30 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The continuation reuses the first test panels after scores became public."
     ],
     [
       "Test · In plain language",
@@ -22711,19 +22748,19 @@
     ],
     [
       "Test · Autoregression",
-      "For seeds 17, 29, mean hybrid loss was 0.02389 (+0.02012 to +0.02770) lower than standard residuals, 0.01208 (+0.00834 to +0.01580) lower than AttnRes alone and 0.00389 (−0.00014 to +0.00790) higher than MSAR (ranking changed across seeds). For seed 17, mean hybrid loss was 0.00611 (+0.00131 to +0.01078) lower than mHC alone. The joint gain fell short of the sum of the separate gains by 0.00500 (−0.00213 to +0.01223)."
+      "For seeds 17, 29, mean hybrid loss was 0.02389 (+0.02012 to +0.02770) lower than standard residuals, 0.00564 (+0.00217 to +0.00904) lower than mHC alone, 0.01208 (+0.00834 to +0.01580) lower than AttnRes alone and 0.00389 (−0.00014 to +0.00790) higher than MSAR (ranking changed across seeds). The joint gain fell short of the sum of the separate gains by 0.00617 (+0.00122 to +0.01123)."
     ],
     [
       "Test · Interaction",
-      "Subtract the separate gains from the joint gain in each family, then compare these differences. A negative value means less gain beyond addition for diffusion. On seed 17, masked diffusion minus autoregression was −0.01829 (−0.02866 to −0.00789). On seed 17, block diffusion minus autoregression was −0.00827 (−0.01824 to +0.00176). The direction is uncertain."
+      "Subtract the separate gains from the joint gain in each family, then compare these differences. A negative value means less gain beyond addition for diffusion. On seeds 17, 29, masked diffusion minus autoregression was −0.02130 (−0.02877 to −0.01392). On seeds 17, 29, block diffusion minus autoregression was −0.00825 (−0.01567 to −0.00100)."
     ],
     [
       "Test · FineWeb-Edu",
-      "Positive favors the second design. Masked diffusion (seeds 17, 29), standard − hybrid +0.18030, mHC − hybrid +0.02245 (mean ranking reversed from stories) (ranking changed across seeds), AttnRes − hybrid +0.06182, hybrid − MSAR −0.09029. Block diffusion (seeds 17, 29), standard − hybrid +0.00843, mHC − hybrid −0.02853 (mean ranking reversed from stories), AttnRes − hybrid −0.01078 (mean ranking reversed from stories) (ranking changed across seeds), hybrid − MSAR −0.05364. Autoregression (seeds 17, 29), standard − hybrid +0.12912, AttnRes − hybrid +0.06282, hybrid − MSAR +0.07087. Autoregression (seed 17), mHC − hybrid −0.01076 (mean ranking reversed from stories)."
+      "Positive favors the second design. Masked diffusion (seeds 17, 29), standard − hybrid +0.18030, mHC − hybrid +0.02245 (mean ranking reversed from stories) (ranking changed across seeds), AttnRes − hybrid +0.06182, hybrid − MSAR −0.09029. Block diffusion (seeds 17, 29), standard − hybrid +0.00843, mHC − hybrid −0.02853 (mean ranking reversed from stories), AttnRes − hybrid −0.01078 (mean ranking reversed from stories) (ranking changed across seeds), hybrid − MSAR −0.05364. Autoregression (seeds 17, 29), standard − hybrid +0.12912, mHC − hybrid −0.02608 (mean ranking reversed from stories), AttnRes − hybrid +0.06282, hybrid − MSAR +0.07087."
     ],
     [
       "Test · Fact changes",
-      "Across 29 evaluated models, both answers were correct for 48.4% to 81.6% of recall pairs. On two-fact questions, models scored 57.8% to 91.4% when just one candidate location appeared and 0.8% to 7.8% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability."
+      "Across 30 evaluated models, both answers were correct for 48.4% to 81.6% of recall pairs. On two-fact questions, models scored 57.8% to 91.4% when just one candidate location appeared and 0.8% to 7.8% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability."
     ],
     [
       "Test · Faster generation",
@@ -22731,7 +22768,7 @@
     ],
     [
       "Latest held-out scores",
-      "T16 (autoregression, AttnRes, seed 29) reached 1.44105 nats per token on TinyStories and 5.85912 on FineWeb-Edu. Both answers were correct for 71.9% of recall pairs and 43.8% of deduction pairs."
+      "T18 (autoregression, mHC, seed 29) reached 1.43314 nats per token on TinyStories and 5.72655 on FineWeb-Edu. Both answers were correct for 68.4% of recall pairs and 45.3% of deduction pairs."
     ],
     [
       "What we see on validation",
@@ -22747,7 +22784,7 @@
     ],
     [
       "First pending evaluation",
-      "T18 (autoregression, mHC, seed 29). 16 evaluations left."
+      "T25 (masked diffusion, Direct hybrid, seed 43). 15 evaluations left."
     ],
     [
       "Last completed training",
@@ -22755,15 +22792,15 @@
     ],
     [
       "Time and cost",
-      "30.59 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.638 kWh. Timed generation took 22.35 min within the evaluations and used an estimated 13.14 GPU Wh. This excludes scoring and warmups."
+      "30.59 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.638 kWh. Timed generation took 22.69 min within the evaluations and used an estimated 13.30 GPU Wh. This excludes scoring and warmups."
     ],
     [
       "Held-out timing",
-      "Completed evaluations took 41.6 min excluding gaps. About 21.7 min of evaluation remain using matched times for 16 of 16 jobs and planned minutes for the rest. With typical gaps this is 0.63 h from the next evaluation start."
+      "Completed evaluations took 42.1 min excluding gaps. About 21.1 min of evaluation remain using matched times for 15 of 15 jobs and planned minutes for the rest. With typical gaps this is 0.60 h from the next evaluation start."
     ],
     [
       "Time remaining",
-      "The original evaluation allowance is 15.3 h. Do not add it to the matched forecast. Final review takes additional time."
+      "The original evaluation allowance is 15.0 h. Do not add it to the matched forecast. Final review takes additional time."
     ],
     [
       "How to read validation",
@@ -22838,9 +22875,9 @@
         "TinyStories",
         "AR",
         "+0.02389 (2)",
-        "+0.00611 (1)",
+        "+0.00564 (2)",
         "+0.01208 (2)",
-        "−0.00500 (1)",
+        "−0.00617 (2)",
         "+0.00389 (2)",
         "+0.01597 (2)"
       ],
@@ -22868,9 +22905,9 @@
         "FineWeb-Edu",
         "AR",
         "+0.12912 (2)",
-        "−0.01076 (1)",
+        "−0.02608 (2)",
         "+0.06282 (2)",
-        "−0.04123 (1)",
+        "−0.09237 (2)",
         "+0.07087 (2)",
         "+0.13370 (2)"
       ],
@@ -22898,9 +22935,9 @@
         "FineWeb-Edu · ASCII",
         "AR",
         "+0.12886 (2)",
-        "−0.02555 (1)",
+        "−0.02836 (2)",
         "+0.02550 (2)",
-        "−0.11129 (1)",
+        "−0.13172 (2)",
         "+0.08826 (2)",
         "+0.11376 (2)"
       ]
