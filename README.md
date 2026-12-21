@@ -6,7 +6,7 @@ Diffusion fills gaps in a story. Can two ways of reusing earlier layers help it 
 
 We trained [45 small Transformers](#completed-models-by-objective) in PyTorch with [6.10–6.55M parameters each](#model-sizes). We compared [masked diffusion](https://arxiv.org/abs/2406.07524), [block diffusion](https://arxiv.org/abs/2503.09573) and autoregressive next-token prediction (AR). We included [Multi-Stream Attention Residuals (MSAR)](https://arxiv.org/html/2610.13630v1#S3.SS3) as an alternative.
 
-[Paper](reports/paper.pdf) · [Interactive results](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/) · [Video](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/figures/token-replay.mp4) · [Chat](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html) · [Checkpoints](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) · [Run locally](#running-the-study) · [All runs](#ordered-run-matrix)
+[Paper](reports/paper.pdf) · [Read with animations](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/paper.html) · [Interactive results](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/) · [Video](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/figures/token-replay.mp4) · [Chat](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html) · [Checkpoints](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) · [Run locally](#running-the-study) · [All runs](#ordered-run-matrix)
 
 ## Which model predicted the endings best?
 
@@ -45,6 +45,10 @@ Gain is pair loss minus hybrid loss in nats per token. Positive favors all three
 Relative to each model’s standard residual baseline, masked diffusion improved by +0.01148 nats per token more than autoregression. This registered comparison measures the size of the improvement. The AR hybrid still had lower final loss.
 
 [Intervals, seed results and FineWeb-Edu](reports/pairwise.md) · [Registered comparison](reports/preregistration.md#main-hypothesis-and-decision)
+
+![Positive values favor the hybrid. The autoregressive pair beat both diffusion hybrids on every seed.](docs/figures/hybrid-by-seed.svg)
+
+With either diffusion objective, the hybrid beat AttnRes alone on every seed. Against mHC alone the result depended on the seed. In block diffusion, one loss outweighed two smaller wins.
 
 ## What did we measure?
 
@@ -119,7 +123,11 @@ The summary graphic and conference poster show the **gain over standard residual
 
 ![Study summary and evidence](docs/figures/social.png)
 
-![Conference poster with the model design, study protocol, validation curves and test results](docs/figures/poster.png)
+![Study design, prior evidence for all eight combinations, matched evaluation and validation results](docs/figures/poster.png)
+
+The [landscape poster for printing](reports/poster.pdf) brings the baseline scores, paired seed differences, training time and a missed prediction together. [Open the full-resolution image](docs/figures/conference.png)
+
+![Landscape poster with matched model scores, all training seeds, the registered comparison and an example where the plain model was correct](docs/figures/conference.png)
 
 ## How the experiment works
 
@@ -256,7 +264,7 @@ The scheduled matrix is complete. These are proposals for a new study.
 
 [Models and scores](#completed-models-by-objective) · [Progress and results](#progress-and-key-results) · [Held-out comparisons](#held-out-gains-by-objective) · [Cost of completing the matrix](#cost-of-completing-the-matrix) · [Gain and cost](#what-did-the-hybrid-gain-and-cost) · [Progress by seed](#remaining-training-by-seed) · [Training hardware](#measured-training-time-hardware-and-energy) · [Generation costs](#measured-held-out-evaluation-and-generation) · [All scheduled runs](#ordered-run-matrix)
 
-**2026-12-21 14:36 UTC** · **45/45 trained** · **45/45 evaluated** · 100.00% of training updates saved
+**2026-12-21 15:57 UTC** · **45/45 trained** · **45/45 evaluated** · 100.00% of training updates saved
 
 All 45 scheduled runs are complete. No jobs or waiting time remain. The first 25 covered all of seed 17 and both diffusion objectives on seed 29. The final 20 completed autoregression on seed 29 and all of seed 43 with the same training schedule.
 
@@ -303,7 +311,7 @@ About 36.08 h elapsed from the first training start (20 Dec 2026 00:16 UTC) to t
 
 ## Progress and key results
 
-**2026-12-21 14:36 UTC** · 45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public.
+**2026-12-21 15:57 UTC** · 45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seeds 17, 29, 43, combining the two paths changed masked diffusion loss from 2.08164 to 2.04494 and autoregressive loss from 1.45639 to 1.43117 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 

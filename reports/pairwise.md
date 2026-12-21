@@ -48,6 +48,10 @@ Relative to each model’s standard residual baseline, masked diffusion improved
 
 ## Differences by training seed
 
+![Positive values favor the hybrid. The autoregressive pair beat both diffusion hybrids on every seed.](../docs/figures/hybrid-by-seed.svg)
+
+With either diffusion objective, the hybrid beat AttnRes alone on every seed. Against mHC alone the result depended on the seed. In block diffusion, one loss outweighed two smaller wins.
+
 | Panel | Hybrid | Pair | 17 | 29 | 43 | Raw document p | Holm p |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | TinyStories | Masked | Diffusion + mHC | +0.00823 | −0.00904 | −0.01099 | 0.015 | 0.061 |
