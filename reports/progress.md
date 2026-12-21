@@ -1,10 +1,10 @@
 # Research progress
 
-Snapshot 2026-12-21T11:32:33.214+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-21T11:33:29.800+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 The [first analysis](../results/first-wave/analysis.json) was available before the researcher requested [all remaining runs](amendments.md#completing-the-registered-matrix-after-seeing-test-scores). The same panels are reused. The joint estimate is conditional on the trained checkpoints.
 
-**2026-12-21 11:32 UTC** · **45/45 trained** · **25/45 evaluated** · 100.00% of training updates saved
+**2026-12-21 11:33 UTC** · **45/45 trained** · **25/45 evaluated** · 100.00% of training updates saved
 
 Training is complete. First outstanding held-out evaluation is **T20**. Estimated time remaining with typical gaps is **0.73 h** (0.00 h training and 44 min evaluation). This excludes new interruptions and final review.
 
@@ -19,7 +19,7 @@ Gain is standard loss minus hybrid loss in nats per token. Positive values mean 
 
 ## Progress and key results
 
-**2026-12-21 11:32 UTC** · 45 of 45 active runs trained, 45 checked, 25 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The continuation reuses the first test panels after scores became public.
+**2026-12-21 11:33 UTC** · 45 of 45 active runs trained, 45 checked, 25 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
