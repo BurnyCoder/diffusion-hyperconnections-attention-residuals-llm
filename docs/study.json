@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-21T02:48:27.002+00:00",
+  "utc": "2026-12-21T02:50:06.618+00:00",
   "runs": [
     {
       "order": "1",
@@ -13979,10 +13979,13 @@
       "targets": 67609047,
       "processed": 134217728,
       "micro": 16,
-      "controls": {},
+      "controls": {
+        "uniform": 3.6968652584826955
+      },
       "swap": null,
-      "intervention_seconds": null,
-      "eval_seconds": null
+      "intervention_seconds": 2.546008300007088,
+      "eval_seconds": null,
+      "replay_exact": true
     },
     {
       "order": "35",
@@ -17752,8 +17755,8 @@
   },
   "highlights": [
     [
-      "2026-12-21 02:48 UTC",
-      "34 of 45 active runs trained, 33 checked, 25 of 45 held-out evaluations complete. Saved 557,056 of 737,280 updates (75.56%). The continuation reuses the first test panels after scores became public."
+      "2026-12-21 02:50 UTC",
+      "34 of 45 active runs trained, 34 checked, 25 of 45 held-out evaluations complete. Saved 557,056 of 737,280 updates (75.56%). The continuation reuses the first test panels after scores became public."
     ],
     [
       "Test · In plain language",
@@ -17809,7 +17812,7 @@
     ],
     [
       "Published weights",
-      "Replayed 33 of 34 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 33 of 33 replays."
+      "Replayed 34 of 34 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 34 of 34 replays."
     ],
     [
       "Training overlap",

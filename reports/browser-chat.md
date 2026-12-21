@@ -2,7 +2,7 @@
 
 [Chat with a checkpoint](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html) · [Guide](../docs/chat.md) · [Raw outputs and token IDs](../results/browser-chat.json) · [Verifier](../src/residual_lab/browser_verify.py)
 
-Across checks recorded through 2026-12-21T02:23:29.435+00:00, Chromium 159.0.4402.72 and CPU PyTorch 2.16.0+cu132 agreed on 102 of 102 top-token choices at the inspected positions. The maximum absolute difference between vocabulary scores before softmax was 1.62125e-05 against a tolerance of 0.002. Generated tokens and reveal order agreed on 33 of 33 greedy replies.
+Across checks recorded through 2026-12-21T02:50:04.442+00:00, Chromium 159.0.4402.72 and CPU PyTorch 2.16.0+cu132 agreed on 106 of 106 top-token choices at the inspected positions. The maximum absolute difference between vocabulary scores before softmax was 1.62125e-05 against a tolerance of 0.002. Generated tokens and reveal order agreed on 34 of 34 greedy replies.
 
 The comparison uses a short prompt and a full context for vocabulary scores. It also checks a complete greedy reply to the short prompt. The browser uses its own tokenizer, attention mask and ONNX runtime. The CPU reference uses the original PyTorch network. These checks cover one dialogue prompt and do not establish parity for arbitrary text or estimate model quality.
 
@@ -50,3 +50,4 @@ The output column keeps the model's continuation, including stray punctuation an
 | [T25](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T25) | Masked | Direct hybrid | 43 | 4/4 | 8.76e-06 | Yes | I lost my red ball. I lost my ball.&quot; Lily looked and looked, |
 | [T41](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T41) | Masked | MSAR | 43 | 4/4 | 8.58e-06 | Yes | I lost my red ball. I can&#x27;t find it.&quot; Lily was sad and |
 | [T27](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T27) | Masked | Standard | 43 | 4/4 | 9.54e-06 | Yes | I lost my ball. I can&#x27;t find it.&quot; Lily was sad. Tom |
+| [T29](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T29) | Masked | AttnRes | 43 | 4/4 | 1.34e-05 | Yes | I lost my red ball. I can&#x27;t find it.&quot; Lily looked and looked |

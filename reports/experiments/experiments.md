@@ -2,7 +2,7 @@
 
 ## Progress and key results
 
-**2026-12-21 02:48 UTC** · 34 of 45 active runs trained, 33 checked, 25 of 45 held-out evaluations complete. Saved 557,056 of 737,280 updates (75.56%). The continuation reuses the first test panels after scores became public.
+**2026-12-21 02:50 UTC** · 34 of 45 active runs trained, 34 checked, 25 of 45 held-out evaluations complete. Saved 557,056 of 737,280 updates (75.56%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -30,7 +30,7 @@
 
 **What we see on validation** · On seeds 17, 29, 43, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear.
 
-**Published weights** · Replayed 33 of 34 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 33 of 33 replays.
+**Published weights** · Replayed 34 of 34 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 34 of 34 replays.
 
 **Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
 
@@ -218,7 +218,7 @@ Loss is the mean negative log probability of the hidden reference tokens. A pair
 | [T25](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T25) | 43 | Masked | Direct hybrid | 6,547,464 | 16384 | 2.0216 | 51.7% | — | — | — | — | 55040 | 1.18 |
 | [T41](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T41) | 43 | Masked | MSAR | 6,298,675 | 16384 | 2.0145 | 51.8% | — | — | — | — | 64416 | 0.72 |
 | [T27](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T27) | 43 | Masked | Standard | 6,099,648 | 16384 | 2.0464 | 51.3% | — | — | — | — | 205719 | 0.40 |
-| T29 | 43 | Masked | AttnRes | 6,104,448 | 16384 | 2.0336 | 51.5% | — | — | — | — | 103999 | 0.72 |
+| [T29](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T29) | 43 | Masked | AttnRes | 6,104,448 | 16384 | 2.0336 | 51.5% | — | — | — | — | 103999 | 0.72 |
 
 - [T01 · Masked · Direct hybrid · seed 17](T01/experiment.md) · [Observations](T01/learnings.md)
 - [T37 · Masked · MSAR · seed 17](T37/experiment.md) · [Observations](T37/learnings.md)
