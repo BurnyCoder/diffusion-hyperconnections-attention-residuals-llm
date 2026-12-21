@@ -2,7 +2,7 @@
 
 [Chat with a checkpoint](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html) · [Guide](../docs/chat.md) · [Raw outputs and token IDs](../results/browser-chat.json) · [Verifier](../src/residual_lab/browser_verify.py)
 
-Across checks recorded through 2026-12-21T00:39:25.546+00:00, Chromium 159.0.4402.72 and CPU PyTorch 2.16.0+cu132 agreed on 90 of 90 top-token choices at the inspected positions. The maximum absolute difference between vocabulary scores before softmax was 1.62125e-05 against a tolerance of 0.002. Generated tokens and reveal order agreed on 30 of 30 greedy replies.
+Across checks recorded through 2026-12-21T01:27:21.301+00:00, Chromium 159.0.4402.72 and CPU PyTorch 2.16.0+cu132 agreed on 94 of 94 top-token choices at the inspected positions. The maximum absolute difference between vocabulary scores before softmax was 1.62125e-05 against a tolerance of 0.002. Generated tokens and reveal order agreed on 31 of 31 greedy replies.
 
 The comparison uses a short prompt and a full context for vocabulary scores. It also checks a complete greedy reply to the short prompt. The browser uses its own tokenizer, attention mask and ONNX runtime. The CPU reference uses the original PyTorch network. These checks cover one dialogue prompt and do not establish parity for arbitrary text or estimate model quality.
 
@@ -47,3 +47,4 @@ The output column keeps the model's continuation, including stray punctuation an
 | [T14](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T14) | AR | Standard | 29 | 2/2 | 9.54e-06 | Yes | I don&#x27;t know, but I can help you find it.&quot; They looked and |
 | [T16](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T16) | AR | AttnRes | 29 | 2/2 | 6.2e-06 | Yes | I don&#x27;t know, but let&#x27;s look for it together.&quot; They looked under |
 | [T18](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T18) | AR | mHC | 29 | 2/2 | 9.54e-06 | Yes | I don&#x27;t know. Let&#x27;s look for it together.&quot;<br>They looked and |
+| [T25](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T25) | Masked | Direct hybrid | 43 | 4/4 | 8.76e-06 | Yes | I lost my red ball. I lost my ball.&quot; Lily looked and looked, |

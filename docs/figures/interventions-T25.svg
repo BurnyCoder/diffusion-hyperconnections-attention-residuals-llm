@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 562" role="img">
+<title>T25 validation loss changes with paired document bootstrap intervals</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
+<rect x="1" y="1" rx="14" width="968" height="560" fill="#ffffff" stroke="#d2dfdb" stroke-width="1.5"/>
+<text x="26" y="38" text-anchor="start" fill="#172e35" font-size="23" font-weight="700">T25   /   Masked diffusion with mHC and AttnRes   ·   Seed 43</text>
+<text x="26" y="69" text-anchor="start" fill="#172e35" font-size="17" font-weight="500">Higher values mean greater loss. Whiskers show paired 95% intervals. Each panel has its own scale.</text>
+<text x="26" y="111" text-anchor="start" fill="#007b73" font-size="20" font-weight="700">Continuation loss change   ·   nats per target token</text>
+<text x="942" y="111" text-anchor="end" fill="#007b73" font-size="17" font-weight="650">256 stories</text>
+<path d="M277.0 129 v138" stroke="#dce4e1" fill="none" stroke-width="1"/>
+<text x="277.0" y="289" text-anchor="middle" fill="#172e35" font-size="15" font-weight="500">0</text>
+<path d="M365.5 129 v138" stroke="#dce4e1" fill="none" stroke-width="1"/>
+<text x="365.5" y="289" text-anchor="middle" fill="#172e35" font-size="15" font-weight="500">1</text>
+<path d="M454.0 129 v138" stroke="#dce4e1" fill="none" stroke-width="1"/>
+<text x="454.0" y="289" text-anchor="middle" fill="#172e35" font-size="15" font-weight="500">2</text>
+<path d="M542.5 129 v138" stroke="#dce4e1" fill="none" stroke-width="1"/>
+<text x="542.5" y="289" text-anchor="middle" fill="#172e35" font-size="15" font-weight="500">3</text>
+<path d="M631.0 129 v138" stroke="#dce4e1" fill="none" stroke-width="1"/>
+<text x="631.0" y="289" text-anchor="middle" fill="#172e35" font-size="15" font-weight="500">4</text>
+<path d="M277.0 129 v138" stroke="#70868a" fill="none" stroke-width="1.5"/>
+<text x="26" y="153" text-anchor="start" fill="#172e35" font-size="17" font-weight="600">Remove stream read</text>
+<path d="M601.3446144545751 147 H616.9676753992055 M601.3446144545751 141 v12 M616.9676753992055 141 v12" stroke="#007b73" fill="none" stroke-width="2.5"/>
+<circle cx="609.1563873167272" cy="147" r="4.5" fill="#007b73"/>
+<text x="655" y="153" text-anchor="start" fill="#172e35" font-size="17" font-weight="650">+3.7532</text>
+<text x="942" y="153" text-anchor="end" fill="#172e35" font-size="16" font-weight="450">[+3.6649, +3.8414]</text>
+<text x="26" y="188" text-anchor="start" fill="#172e35" font-size="17" font-weight="600">Remove depth read</text>
+<path d="M402.89703813229625 182 H411.0336464309392 M402.89703813229625 176 v12 M411.0336464309392 176 v12" stroke="#007b73" fill="none" stroke-width="2.5"/>
+<circle cx="406.90948227335207" cy="182" r="4.5" fill="#007b73"/>
+<text x="655" y="188" text-anchor="start" fill="#172e35" font-size="17" font-weight="650">+1.4679</text>
+<text x="942" y="188" text-anchor="end" fill="#172e35" font-size="16" font-weight="450">[+1.4226, +1.5145]</text>
+<text x="26" y="223" text-anchor="start" fill="#172e35" font-size="17" font-weight="600">Uniform depth weights</text>
+<path d="M469.3690046619578 217 H478.86994245611135 M469.3690046619578 211 v12 M478.86994245611135 211 v12" stroke="#007b73" fill="none" stroke-width="2.5"/>
+<circle cx="474.0803992896323" cy="217" r="4.5" fill="#007b73"/>
+<text x="655" y="223" text-anchor="start" fill="#172e35" font-size="17" font-weight="650">+2.2269</text>
+<text x="942" y="223" text-anchor="end" fill="#172e35" font-size="16" font-weight="450">[+2.1737, +2.2810]</text>
+<text x="26" y="258" text-anchor="start" fill="#172e35" font-size="17" font-weight="600">Identity transport</text>
+<path d="M286.57345730023997 252 H288.9860731100822 M286.57345730023997 246 v12 M288.9860731100822 246 v12" stroke="#007b73" fill="none" stroke-width="2.5"/>
+<circle cx="287.757903870638" cy="252" r="4.5" fill="#007b73"/>
+<text x="655" y="258" text-anchor="start" fill="#172e35" font-size="17" font-weight="650">+0.1216</text>
+<text x="942" y="258" text-anchor="end" fill="#172e35" font-size="16" font-weight="450">[+0.1082, +0.1354]</text>
+<path d="M26 313 H943" stroke="#d2dfdb" fill="none" stroke-width="1"/>
+<text x="26" y="354" text-anchor="start" fill="#6751ae" font-size="20" font-weight="700">Reconstruction loss change   ·   nats per masked token</text>
+<text x="942" y="354" text-anchor="end" fill="#6751ae" font-size="17" font-weight="650">128 stories</text>
+<path d="M277.0 372 v138" stroke="#dce4e1" fill="none" stroke-width="1"/>
+<text x="277.0" y="532" text-anchor="middle" fill="#172e35" font-size="15" font-weight="500">0</text>
+<path d="M365.5 372 v138" stroke="#dce4e1" fill="none" stroke-width="1"/>
+<text x="365.5" y="532" text-anchor="middle" fill="#172e35" font-size="15" font-weight="500">0.1</text>
+<path d="M454.0 372 v138" stroke="#dce4e1" fill="none" stroke-width="1"/>
+<text x="454.0" y="532" text-anchor="middle" fill="#172e35" font-size="15" font-weight="500">0.2</text>
+<path d="M542.5 372 v138" stroke="#dce4e1" fill="none" stroke-width="1"/>
+<text x="542.5" y="532" text-anchor="middle" fill="#172e35" font-size="15" font-weight="500">0.3</text>
+<path d="M631.0 372 v138" stroke="#dce4e1" fill="none" stroke-width="1"/>
+<text x="631.0" y="532" text-anchor="middle" fill="#172e35" font-size="15" font-weight="500">0.4</text>
+<path d="M277.0 372 v138" stroke="#70868a" fill="none" stroke-width="1.5"/>
+<text x="26" y="396" text-anchor="start" fill="#172e35" font-size="17" font-weight="600">Global − intact</text>
+<path d="M458.7019626775873 390 H502.11087954440154 M458.7019626775873 384 v12 M502.11087954440154 384 v12" stroke="#6751ae" fill="none" stroke-width="2.5"/>
+<circle cx="480.3523729303852" cy="390" r="4.5" fill="#6751ae"/>
+<text x="655" y="396" text-anchor="start" fill="#172e35" font-size="17" font-weight="650">+0.2298</text>
+<text x="942" y="396" text-anchor="end" fill="#172e35" font-size="16" font-weight="450">[+0.2053, +0.2544]</text>
+<text x="26" y="431" text-anchor="start" fill="#172e35" font-size="17" font-weight="600">Matched − intact</text>
+<path d="M322.8108413622249 425 H340.6870247288607 M322.8108413622249 419 v12 M340.6870247288607 419 v12" stroke="#6751ae" fill="none" stroke-width="2.5"/>
+<circle cx="331.63900884147733" cy="425" r="4.5" fill="#6751ae"/>
+<text x="655" y="431" text-anchor="start" fill="#172e35" font-size="17" font-weight="650">+0.0617</text>
+<text x="942" y="431" text-anchor="end" fill="#172e35" font-size="16" font-weight="450">[+0.0518, +0.0720]</text>
+<text x="26" y="466" text-anchor="start" fill="#172e35" font-size="17" font-weight="600">Swapped − intact</text>
+<path d="M565.4619882822153 460 H624.0096042160876 M565.4619882822153 454 v12 M624.0096042160876 454 v12" stroke="#6751ae" fill="none" stroke-width="2.5"/>
+<circle cx="595.1298768869601" cy="460" r="4.5" fill="#6751ae"/>
+<text x="655" y="466" text-anchor="start" fill="#172e35" font-size="17" font-weight="650">+0.3595</text>
+<text x="942" y="466" text-anchor="end" fill="#172e35" font-size="16" font-weight="450">[+0.3259, +0.3921]</text>
+<text x="26" y="501" text-anchor="start" fill="#172e35" font-size="17" font-weight="600">Swapped − matched</text>
+<path d="M516.9433174859732 495 H563.8429969598074 M516.9433174859732 489 v12 M563.8429969598074 489 v12" stroke="#6751ae" fill="none" stroke-width="2.5"/>
+<circle cx="540.4908680454828" cy="495" r="4.5" fill="#6751ae"/>
+<text x="655" y="501" text-anchor="start" fill="#172e35" font-size="17" font-weight="650">+0.2977</text>
+<text x="942" y="501" text-anchor="end" fill="#172e35" font-size="16" font-weight="450">[+0.2711, +0.3241]</text>
+</svg>
