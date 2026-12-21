@@ -318,6 +318,17 @@
       "sha256": "04e461064eedf68375263abcafc78e6d019276f8a14840409d5d476f00d102ae",
       "bytes": 24424728,
       "parameters": 6104448
+    },
+    {
+      "id": "T18",
+      "family": "ar",
+      "residual": "mhc",
+      "seed": "29",
+      "steps": 16384,
+      "revision": "82a2247bb003cc9b6ab6f4222f75577b001feda8",
+      "sha256": "a64da039167baeb4a3e02ac4e0ebfc5f9dce90cc6fe28b85893dedcc98bf54b5",
+      "bytes": 26183432,
+      "parameters": 6542664
     }
   ],
   "graphs": {
