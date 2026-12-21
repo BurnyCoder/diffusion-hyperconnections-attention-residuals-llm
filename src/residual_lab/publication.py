@@ -101,6 +101,7 @@ def render(data):
     """Reject overflowing pages, missing local images, browser errors and omitted disclosures."""
     vectors = snapshot(data, FIGURES.parent / "examples.json")
     validation = publish_validation(data, vectors, REPORTS.parent)
+    data["validation_effects"] = validation
     publish_trajectories(data, REPORTS.parent)
     budget = publish_resources(data, REPORTS.parent)
     data["highlights"] = highlights(data, validation, budget)
@@ -116,7 +117,7 @@ def render(data):
     profiles = publish_profiles(data)
     write(
         FIGURES.parent / "study.json",
-        dict(data, validation_effects=validation, readouts=profiles, budget=budget),
+        dict(data, readouts=profiles, budget=budget),
     )
     manuscript(data, validation, profiles)
     with server(0) as site, sync_playwright() as pw:
