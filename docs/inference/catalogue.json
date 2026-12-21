@@ -406,6 +406,17 @@
       "sha256": "3bc5eed5628a4cfb5cd328e4500dc8d00c2dedce840081b6993a1b9950d905c6",
       "bytes": 25215876,
       "parameters": 6298675
+    },
+    {
+      "id": "T34",
+      "family": "block",
+      "residual": "standard",
+      "seed": "43",
+      "steps": 16384,
+      "revision": "4ad78e40640e530f9a731e3812c588d0a7bdd6bf",
+      "sha256": "ff1bcfd9d0b69c144eaaefd88975c7f11cd4e51f5fbf433eaf9236248972ec97",
+      "bytes": 24405456,
+      "parameters": 6099648
     }
   ],
   "graphs": {
