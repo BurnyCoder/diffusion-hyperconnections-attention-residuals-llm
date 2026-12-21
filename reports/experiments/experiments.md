@@ -2,7 +2,7 @@
 
 ## Progress and key results
 
-**2026-12-21 08:47 UTC** · 40 of 45 active runs trained, 40 checked, 25 of 45 held-out evaluations complete. Saved 655,360 of 737,280 updates (88.89%). The continuation reuses the first test panels after scores became public.
+**2026-12-21 09:33 UTC** · 41 of 45 active runs trained, 40 checked, 25 of 45 held-out evaluations complete. Saved 671,744 of 737,280 updates (91.11%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -30,19 +30,19 @@
 
 **What we see on validation** · On seeds 17, 29, 43, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
-**Published weights** · Replayed 40 of 40 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 40 of 40 replays.
+**Published weights** · Replayed 40 of 41 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 40 of 40 replays.
 
 **Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
 
-**First unfinished training run** · T32 (autoregression, Direct hybrid, seed 43). Estimated training left for this run is 45.1 minutes. Next in order is T42 (autoregression, MSAR, seed 43).
+**First unfinished training run** · T42 (autoregression, MSAR, seed 43). Estimated training left for this run is 37.7 minutes. Next in order is T26 (autoregression, Standard, seed 43).
 
-**Last completed training** · T36 (block diffusion, mHC, seed 43) reached 1.80123 validation loss and 56.21% token accuracy in 66.8 active minutes. Updates averaged 95.8% GPU use and 0.81 CPU cores. Peaks in GiB were 1.50 for GPU tensors, 4.79 for the whole GPU, 0.64 for process RAM and 20.36 for system RAM.
+**Last completed training** · T32 (autoregression, Direct hybrid, seed 43) reached 1.38306 validation loss and 63.32% token accuracy in 44.4 active minutes. Updates averaged 94.3% GPU use and 0.75 CPU cores. Peaks in GiB were 1.18 for GPU tensors, 4.56 for the whole GPU, 0.89 for process RAM and 21.23 for system RAM.
 
-**Time and cost** · 28.10 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.504 kWh. Matched runs suggest about 0.134 kWh for remaining updates. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups.
+**Time and cost** · 28.84 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.544 kWh. Matched runs suggest about 0.094 kWh for remaining updates. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups.
 
 **Held-out timing** · Completed evaluations took 39.6 min excluding gaps. About 24.1 min of evaluation remain using matched times for 20 of 20 jobs and planned minutes for the rest. With typical gaps this is 0.73 h from the next evaluation start.
 
-**Time remaining** · About 2.5 h of active training remain. Including the median 2.8 min between runs gives about 2.7 h to the last training export. The original evaluation allowance is 16.7 h. Do not add it to the matched forecast. Final review takes additional time.
+**Time remaining** · About 1.7 h of active training remain. Including the median 2.8 min between runs gives about 1.9 h to the last training export. The original evaluation allowance is 16.7 h. Do not add it to the matched forecast. Final review takes additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -94,7 +94,7 @@ Values are mean held-out loss differences in nats per token. Parentheses count m
 | --- | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
 | 29 | 15/15 | 10/15 | 0 | 245,760 | 0.0 | 0.00 |
-| 43 | 10/15 | 0/15 | 0 | 163,840 | 149.8 | 2.50 |
+| 43 | 11/15 | 0/15 | 0 | 180,224 | 104.7 | 1.75 |
 
 ### What did the hybrid gain and cost?
 
@@ -114,7 +114,6 @@ The table uses completed runs of the same objective and design as a guide. Train
 
 | Run | Seed | Family | Design | Earlier runs | Train min left | Eval min | GPU % | Tensor VRAM | Device VRAM | CPU cores | Process RAM | System RAM |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T32 | 43 | AR | Direct hybrid | T08, T20 | 45.1 | 0.7 | 90.5 | 1.18 | 5.42 | 0.78 | 2.03 | 26.66 |
 | T42 | 43 | AR | MSAR | T38, T40 | 37.7 | 0.7 | 92.7 | 0.72 | 4.36 | 0.96 | 2.54 | 25.21 |
 | T26 | 43 | AR | Standard | T02, T14 | 12.3 | 0.4 | 83.2 | 0.40 | 4.06 | 0.95 | 2.17 | 24.99 |
 | T28 | 43 | AR | AttnRes | T04, T16 | 23.7 | 0.5 | 89.2 | 0.72 | 4.48 | 0.95 | 2.19 | 25.15 |
@@ -166,6 +165,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T34 | 43 | Block | Standard | 20.8 | 91.8 | 0.60 | 4.48 | 0.95 | 0.64 | 21.89 | 18.58 |
 | T35 | 43 | Block | AttnRes | 48.8 | 95.2 | 1.25 | 4.60 | 0.91 | 0.65 | 20.03 | 44.18 |
 | T36 | 43 | Block | mHC | 66.8 | 95.8 | 1.50 | 4.79 | 0.81 | 0.64 | 20.36 | 61.47 |
+| T32 | 43 | AR | Direct hybrid | 44.4 | 94.3 | 1.18 | 4.56 | 0.75 | 0.89 | 21.23 | 40.35 |
 
 ### Measured held-out evaluation and generation
 
@@ -243,6 +243,7 @@ Loss is the mean negative log probability of the hidden reference tokens. A pair
 | [T34](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T34) | 43 | Block | Standard | 6,099,648 | 16384 | 1.8162 | 56.0% | — | — | — | — | 116789 | 0.60 |
 | [T35](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T35) | 43 | Block | AttnRes | 6,104,448 | 16384 | 1.8144 | 55.5% | — | — | — | — | 49368 | 1.25 |
 | [T36](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T36) | 43 | Block | mHC | 6,542,664 | 16384 | 1.8012 | 56.2% | — | — | — | — | 35768 | 1.50 |
+| T32 | 43 | AR | Direct hybrid | 6,547,464 | 16384 | 1.3831 | 63.3% | — | — | — | — | 53916 | 1.18 |
 
 - [T01 · Masked · Direct hybrid · seed 17](T01/experiment.md) · [Observations](T01/learnings.md)
 - [T37 · Masked · MSAR · seed 17](T37/experiment.md) · [Observations](T37/learnings.md)
@@ -284,5 +285,6 @@ Loss is the mean negative log probability of the hidden reference tokens. A pair
 - [T34 · Block · Standard · seed 43](T34/experiment.md) · [Observations](T34/learnings.md)
 - [T35 · Block · AttnRes · seed 43](T35/experiment.md) · [Observations](T35/learnings.md)
 - [T36 · Block · mHC · seed 43](T36/experiment.md) · [Observations](T36/learnings.md)
+- [T32 · AR · Direct hybrid · seed 43](T32/experiment.md) · [Observations](T32/learnings.md)
 
 [Eight core combinations](../combinations.md) · [Schedule](../runs.md) · [Hyperparameters and objectives](../architecture.md) · [Data](../../results/data/manifest.json)
