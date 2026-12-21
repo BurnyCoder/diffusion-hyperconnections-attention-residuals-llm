@@ -417,6 +417,17 @@
       "sha256": "ff1bcfd9d0b69c144eaaefd88975c7f11cd4e51f5fbf433eaf9236248972ec97",
       "bytes": 24405456,
       "parameters": 6099648
+    },
+    {
+      "id": "T35",
+      "family": "block",
+      "residual": "attnres",
+      "seed": "43",
+      "steps": 16384,
+      "revision": "9bd894271aad6bf4e709fe0cec2b88152eb46161",
+      "sha256": "d49dad1f285f8d4b0561d130203fe0bb49bfbb234b4a3dae85af7500d90f016d",
+      "bytes": 24424728,
+      "parameters": 6104448
     }
   ],
   "graphs": {
