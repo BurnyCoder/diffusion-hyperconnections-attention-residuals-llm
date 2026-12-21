@@ -23,8 +23,12 @@ class SVG:
     """Small reusable subset of SVG for diagrams that remain legible as vector art."""
 
     def __init__(self, width, height, description):
+        # A shrink-to-fit image link on the Hub needs intrinsic dimensions. Keep the
+        # matching viewBox so the same drawing can scale to a phone or a printed page.
+        # https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/svg
         self.items = [
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">',
+            f'<svg width="{width}" height="{height}" xmlns="http://www.w3.org/2000/svg" '
+            f'viewBox="0 0 {width} {height}" role="img">',
             f"<title>{escape(description)}</title>",
             "<style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}"
             ".flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}"

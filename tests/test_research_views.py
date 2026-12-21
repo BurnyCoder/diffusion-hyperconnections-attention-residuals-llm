@@ -20,6 +20,15 @@ def text(doc):
     return " ".join(unescape(re.sub(r"<[^>]*>", " ", doc)).split())
 
 
+def test_model_card_vectors_have_intrinsic_dimensions():
+    """A viewBox by itself can collapse to zero inside a shrink-to-fit Hub link."""
+    for path in (WEB / "figures").glob("*.svg"):
+        root = ET.parse(path).getroot()
+        width, height = root.attrib["viewBox"].split()[-2:]
+        assert root.get("width") == width and root.get("height") == height, path.name
+        assert float(width) > 0 and float(height) > 0
+
+
 def test_hidden_targets_and_minutes_are_recomputed_for_every_design():
     """Compute each cell separately from raw run records and check what the website highlights."""
     data = read(SNAPSHOT)
