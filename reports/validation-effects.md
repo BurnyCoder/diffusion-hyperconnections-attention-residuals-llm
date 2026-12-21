@@ -24,10 +24,10 @@ D subtracts the autoregressive gain G from the masked diffusion gain. The three-
 | masked.A-MSAR | +0.02532 | −0.01804 | — | +0.00364 | 0.03066 | −0.00842 to +0.01569 |
 | ar.G | +0.01749 | +0.02052 | — | +0.01900 | 0.00215 | +0.00971 to +0.02811 |
 | ar.M-J | +0.00370 | — | — | +0.00370 | — | −0.00973 to +0.01711 |
-| ar.A-J | +0.01930 | — | — | +0.01930 | — | +0.00565 to +0.03318 |
+| ar.A-J | +0.01930 | +0.01271 | — | +0.01600 | 0.00466 | +0.00593 to +0.02653 |
 | ar.S | +0.00551 | — | — | +0.00551 | — | −0.01355 to +0.02445 |
 | ar.J-MSAR | +0.00603 | −0.00071 | — | +0.00266 | 0.00476 | −0.00811 to +0.01351 |
-| ar.A-MSAR | +0.02532 | — | — | +0.02532 | — | +0.01100 to +0.03957 |
+| ar.A-MSAR | +0.02532 | +0.01200 | — | +0.01866 | 0.00942 | +0.00789 to +0.02958 |
 | block.G | +0.04417 | +0.01637 | — | +0.03027 | 0.01966 | +0.01922 to +0.04149 |
 | block.M-J | +0.00315 | −0.01664 | — | −0.00674 | 0.01399 | −0.01599 to +0.00253 |
 | block.A-J | +0.01487 | +0.00743 | — | +0.01115 | 0.00526 | +0.00103 to +0.02110 |
@@ -47,7 +47,7 @@ D subtracts the autoregressive gain G from the masked diffusion gain. The three-
 | block.B-A | +0.02930 | +0.00894 | — | +0.01912 | 0.01440 | +0.00721 to +0.03115 |
 | block.B-MSAR | +0.02477 | +0.01702 | — | +0.02090 | 0.00548 | +0.00880 to +0.03307 |
 | ar.B-M | +0.01379 | — | — | +0.01379 | — | +0.00124 to +0.02640 |
-| ar.B-A | −0.00181 | — | — | −0.00181 | — | −0.01615 to +0.01239 |
+| ar.B-A | −0.00181 | +0.00781 | — | +0.00300 | 0.00680 | −0.00739 to +0.01362 |
 | ar.B-MSAR | +0.02351 | +0.01981 | — | +0.02166 | 0.00262 | +0.01156 to +0.03203 |
 
 [Absolute scores and samples](validation.md) · [Numeric record](../results/validation-effects.json) · [Registered contrasts](../src/residual_lab/analysis.py) · [Extra comparisons](../src/residual_lab/validation_effects.py) · [Held-out results](endpoints.md)

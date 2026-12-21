@@ -2,7 +2,7 @@
 
 ## Progress and key results
 
-**2026-12-20 23:40 UTC** · 28 of 45 active runs trained, 28 checked, 25 of 45 held-out evaluations complete. Saved 458,752 of 737,280 updates (62.22%). The continuation reuses the first test panels after scores became public.
+**2026-12-21 00:04 UTC** · 29 of 45 active runs trained, 28 checked, 25 of 45 held-out evaluations complete. Saved 475,136 of 737,280 updates (64.44%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -30,19 +30,19 @@
 
 **What we see on validation** · On seeds 17, 29, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
-**Published weights** · Replayed 28 of 28 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 28 of 28 replays.
+**Published weights** · Replayed 28 of 29 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 28 of 28 replays.
 
 **Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
 
-**First unfinished training run** · T16 (autoregression, AttnRes, seed 29). Estimated training left for this run is 24.1 minutes. Next in order is T18 (autoregression, mHC, seed 29).
+**First unfinished training run** · T18 (autoregression, mHC, seed 29). Estimated training left for this run is 31.2 minutes. Next in order is T25 (masked diffusion, Direct hybrid, seed 43).
 
-**Last completed training** · T14 (autoregression, Standard, seed 29) reached 1.41470 validation loss and 62.83% token accuracy in 12.1 active minutes. Updates averaged 85.8% GPU use and 0.93 CPU cores. Peaks in GiB were 0.40 for GPU tensors, 3.38 for the whole GPU, 2.17 for process RAM and 24.99 for system RAM.
+**Last completed training** · T16 (autoregression, AttnRes, seed 29) reached 1.40689 validation loss and 62.62% token accuracy in 23.2 active minutes. Updates averaged 92.5% GPU use and 0.93 CPU cores. Peaks in GiB were 0.72 for GPU tensors, 3.75 for the whole GPU, 2.19 for process RAM and 25.15 for system RAM.
 
-**Time and cost** · 19.55 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.043 kWh. Matched runs suggest about 0.597 kWh for remaining updates. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups.
+**Time and cost** · 19.94 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.064 kWh. Matched runs suggest about 0.574 kWh for remaining updates. Timed generation took 21.14 min within the evaluations and used an estimated 12.55 GPU Wh. This excludes scoring and warmups.
 
 **Held-out timing** · Completed evaluations took 39.6 min excluding gaps. About 24.1 min of evaluation remain using matched times for 20 of 20 jobs and planned minutes for the rest. Including typical gaps gives 0.73 h from the next start.
 
-**Time remaining** · About 11.2 h of active training remain. Including the median 2.9 min between runs gives about 11.9 h to the last training export. Held-out evaluation has a separate 16.7 h allowance. Final review and publication take additional time.
+**Time remaining** · About 10.7 h of active training remain. Including the median 2.9 min between runs gives about 11.5 h to the last training export. Held-out evaluation has a separate 16.7 h allowance. Final review and publication take additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -50,9 +50,9 @@
 
 **Block diffusion** · For seeds 17, 29, mean hybrid loss was 0.03027 (+0.01922 to +0.04149) lower than standard residuals, 0.00674 (−0.00253 to +0.01599) higher than mHC alone (ranking changed across seeds), 0.01115 (+0.00103 to +0.02110) lower than AttnRes alone and 0.00937 (−0.00138 to +0.01992) lower than MSAR (ranking changed across seeds). The joint gain fell short of the sum of the separate gains by 0.02587 (+0.01156 to +0.04054).
 
-**Autoregression** · For seeds 17, 29, mean hybrid loss was 0.01900 (+0.00971 to +0.02811) lower than standard residuals and 0.00266 (−0.00811 to +0.01351) higher than MSAR (ranking changed across seeds). For seed 17, mean hybrid loss was 0.00370 (−0.00973 to +0.01711) lower than mHC alone and 0.01930 (+0.00565 to +0.03318) lower than AttnRes alone. The joint gain exceeded the sum of the separate gains by 0.00551 (−0.01355 to +0.02445).
+**Autoregression** · For seeds 17, 29, mean hybrid loss was 0.01900 (+0.00971 to +0.02811) lower than standard residuals, 0.01600 (+0.00593 to +0.02653) lower than AttnRes alone and 0.00266 (−0.00811 to +0.01351) higher than MSAR (ranking changed across seeds). For seed 17, mean hybrid loss was 0.00370 (−0.00973 to +0.01711) lower than mHC alone. The joint gain exceeded the sum of the separate gains by 0.00551 (−0.01355 to +0.02445).
 
-**AttnRes alone** · Standard loss minus AttnRes loss on validation. Positive favors AttnRes. Masked diffusion (seeds 17, 29) +0.02610 (+0.01388 to +0.03816). Block diffusion (seeds 17, 29) +0.01912 (+0.00721 to +0.03115). Autoregression (seed 17) −0.00181 (−0.01615 to +0.01239).
+**AttnRes alone** · Standard loss minus AttnRes loss on validation. Positive favors AttnRes. Masked diffusion (seeds 17, 29) +0.02610 (+0.01388 to +0.03816). Block diffusion (seeds 17, 29) +0.01912 (+0.00721 to +0.03115). Autoregression (seeds 17, 29) +0.00300 (−0.00739 to +0.01362) (changed sign across seeds).
 
 **Gain by objective** · On seeds 17, 29, the masked gain minus the autoregressive gain was +0.02256 (+0.00687 to +0.03841) on validation. The document interval is above zero.
 
@@ -93,8 +93,8 @@ Values are mean held-out loss differences in nats per token. Parentheses count m
 | Seed | Trained | Tested | Postponed | Saved updates | Train min left | Training h left |
 | --- | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
-| 29 | 13/15 | 10/15 | 0 | 212,992 | 55.3 | 0.92 |
-| 43 | 0/15 | 0/15 | 0 | 0 | 614.3 | 10.24 |
+| 29 | 14/15 | 10/15 | 0 | 229,376 | 31.2 | 0.52 |
+| 43 | 0/15 | 0/15 | 0 | 0 | 613.8 | 10.23 |
 
 ## Model sizes
 
@@ -156,6 +156,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T20 | 29 | AR | Direct hybrid | 43.6 | 94.4 | 1.18 | 4.22 | 0.78 | 2.03 | 24.85 | 39.67 |
 | T40 | 29 | AR | MSAR | 38.0 | 93.5 | 0.72 | 3.79 | 0.94 | 2.16 | 25.21 | 34.44 |
 | T14 | 29 | AR | Standard | 12.1 | 85.8 | 0.40 | 3.38 | 0.93 | 2.17 | 24.99 | 10.44 |
+| T16 | 29 | AR | AttnRes | 23.2 | 92.5 | 0.72 | 3.75 | 0.93 | 2.19 | 25.15 | 20.75 |
 
 ### Measured held-out evaluation and generation
 
