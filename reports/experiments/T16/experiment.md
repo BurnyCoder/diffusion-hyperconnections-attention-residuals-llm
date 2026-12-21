@@ -4,6 +4,8 @@ Status **trained** · [6,104,448 parameters](../../parameters.md) · [Machine re
 
 Validation loss changed by -6.93541 nats per token from initialization to update 16,384. This describes one checkpoint trajectory. A difference between residual designs needs the matched comparator.
 
+Frozen validation loss changes after intervention include uniform +3.88943.
+
 The microbatch contains 16 windows, accumulated 4 times. A shared learning rate and backbone isolate the assigned residual design as far as the different parameter counts allow. This is a fixed recipe, with no search over these scores. The [methods review](../../standardized-methods-review.md) explains the objectives.
 
 | Update | Loss | Perplexity | Token accuracy | Elapsed min |
@@ -42,4 +44,4 @@ In the tree, he saw a little bird. The bird was not shouting at Tim. The bird wa
 
 **Reference**  drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played
 
-[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T16) · [Recomputed validation and update counts](../../../results/T16/integrity.json) · [Experiment index](../experiments.md).
+[Full checkpoint artifacts](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/main/checkpoints/T16) · [Recomputed validation and update counts](../../../results/T16/integrity.json) · [First-batch replay, exact match](../../../results/T16/hub-replay.json) · [Chat with T16](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T16) · [Experiment index](../experiments.md).
