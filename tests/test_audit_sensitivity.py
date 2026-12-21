@@ -13,6 +13,8 @@ from residual_lab.audit_sensitivity import (
     AUDIT_MD,
     MASK_PATH,
     batch_intervals,
+    exact_t_power,
+    required_seeds_for_power,
     two_way_stats,
 )
 from residual_lab.analysis import interval
@@ -64,25 +66,49 @@ def test_saved_audit_sensitivity_matches_frozen_archives():
     assert d_au["per_seed"]["29"]["spans_zero"] is True
     assert d_au["per_seed"]["43"]["spans_zero"] is True
     assert d_au["p_seed"] > 0.25
+    assert 0.10 < d_au["power_at_n"] < 0.16
+    assert d_au["seeds_for_80pct_power"] == 16
+    assert math.isfinite(audit["contrasts"]["test"]["block.G"]["power_at_n"])
+    assert audit["contrasts"]["test"]["block.G"]["power_at_n"] > 0.95
+    assert audit["contrasts"]["test"]["masked.M-J"]["seeds_for_80pct_power"] == 59
+    assert min(v["bh_q_seed"] for v in audit["contrasts"]["test"].values()) > 0.05
 
-    # FineWeb-Edu seen/unseen reconstruction is exact.
+    # FineWeb-Edu seen/unseen & Clean-128 reconstruction is exact.
     tb = audit["transfer_bytes"]
     assert tb["max_reconstruction_error"] < 1e-11
     assert tb["target_tokens_seen"] + tb["target_tokens_unseen"] == tb["target_tokens_total"]
+    assert tb["windows_clean_128"] + tb["windows_prefix_unseen_only"] == tb["windows_clean_target"]
+    assert tb["windows_clean_128"] == 422
     assert tb["contrasts"]["masked.M-J"]["seen_byte_tokens"]["positive_seeds"] == 3
+    assert tb["contrasts"]["masked.M-J"]["clean_128_windows"]["positive_seeds"] == 2
     assert tb["contrasts"]["block.M-J"]["seen_byte_tokens"]["mean"] < -0.01
+    assert tb["contrasts"]["block.M-J"]["clean_128_windows"]["mean"] < -0.01
 
-    # Sinkhorn mHC breakdown and reasoning invariance are recorded.
+    # Sinkhorn mHC breakdown (including score_range_max) and reasoning invariance are recorded.
     assert audit["sinkhorn"]["by_design"]["mhc"]["max_column_error"] > 0.99
+    assert audit["sinkhorn"]["by_design"]["mhc"]["max_score_range"] > 70.0
+    assert audit["reasoning_invariance"]["prompt_tokens_min"] == 32
+    assert audit["reasoning_invariance"]["masked_eval_tokens"] == 48
     assert audit["reasoning_invariance"]["overall_constant_choice_mean"] > 0.90
     assert audit["training_protocol"]["microbatch_8_runs"] == ["T43", "T44", "T45"]
 
     # Snapshot embeds audit summary consistently.
     snap = study["audit_sensitivity"]
     assert snap["primary_D"]["p_seed"] == pytest.approx(d_au["p_seed"], abs=1e-12)
+    assert snap["primary_D"]["seeds_for_80pct_power"] == 16
+    assert snap["transfer_bytes"]["windows_clean_128"] == 422
     assert snap["sinkhorn"]["mhc_max_col"] == pytest.approx(
         audit["sinkhorn"]["by_design"]["mhc"]["max_column_error"], abs=1e-12
     )
+
+
+def test_exact_t_power_handles_small_and_large_effects_without_nan():
+    """Quadrature t-power matches exact expectations across both tiny and large effect sizes."""
+    assert exact_t_power(0.765, 3) == pytest.approx(0.128, abs=0.002)
+    assert exact_t_power(4.80, 3) > 0.95
+    assert required_seeds_for_power(0.765) == 16
+    assert required_seeds_for_power(4.80) == 3
+    assert required_seeds_for_power(0.01) is None
 
 
 def test_graph_fixes_zoomed_curves_microbatch_annotation_and_completed_posters():
@@ -121,12 +147,19 @@ def test_provenance_rules_and_local_links_across_markdown():
     last_page = pdf.pages[-1].extract_text()
     assert "Codex" in last_page and "Antigravity" in last_page
 
-    # Check all relative local markdown links in README.md, audit report, review, and AGENTS.md.
+    # No stale mid-study wording or factual typos in README/trajectories.
+    assert "256-wide" not in readme
+    assert "12-layer, 192-wide" in readme
+    traj = (ROOT / "reports/trajectories.md").read_text(encoding="utf-8")
+    assert "Postponed runs are excluded" not in traj
+
+    # Check all relative local markdown links in README.md, audit report, reviews, and AGENTS.md.
     link_re = re.compile(r"\]\(([^)#\s]+)")
     for md_path in [
         ROOT / "README.md",
         AUDIT_MD,
         ROOT / "reports/reviews/42-independent-audit.md",
+        ROOT / "reports/reviews/43-deep-scientific-audit.md",
         ROOT / "reports/amendments.md",
         ROOT / "reports/standardized-methods-review.md",
         ROOT / "docs/guide.md",
