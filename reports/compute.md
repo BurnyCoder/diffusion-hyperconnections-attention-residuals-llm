@@ -1,6 +1,6 @@
 # Time and GPU energy
 
-Snapshot 2026-12-21T05:02:49.872+00:00. The [ordered matrix](../README.md#ordered-run-matrix) includes the [continuation](amendments.md#completing-the-registered-matrix-after-seeing-test-scores) after the first held-out analysis. Forecasts include all unfinished jobs. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
+Snapshot 2026-12-21T06:21:24.045+00:00. The [ordered matrix](../README.md#ordered-run-matrix) includes the [continuation](amendments.md#completing-the-registered-matrix-after-seeing-test-scores) after the first held-out analysis. Forecasts include all unfinished jobs. The [live monitor](http://127.0.0.1:8765/#monitor) may be ahead of this record.
 
 ### Remaining training by seed
 
@@ -8,15 +8,15 @@ Snapshot 2026-12-21T05:02:49.872+00:00. The [ordered matrix](../README.md#ordere
 | --- | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
 | 29 | 15/15 | 10/15 | 0 | 245,760 | 0.0 | 0.00 |
-| 43 | 6/15 | 0/15 | 0 | 98,304 | 362.3 | 6.04 |
+| 43 | 7/15 | 0/15 | 0 | 114,688 | 285.5 | 4.76 |
 
-Completed models used **24.54 active training hours**. The first estimate below gives the seed breakdown above. Include the evaluation allowance only once. Publication, restarts and review take additional time.
+Completed models used **25.82 active training hours**. The first estimate below gives the seed breakdown above. Include the evaluation allowance only once. Publication, restarts and review take additional time.
 
-* **6.04 training hours remaining using observed rates.** Use the mean active time of completed runs with the same objective and design. With no such run, use the pace of a partial run once it reaches a quarter of its updates. For an unseen autoregressive design, use its masked training time. For unseen block designs, multiply that time by the mean block-to-masked ratio of matching designs (1.94× from 5 pairs of design means, using the planned multiplier if none are available). Otherwise fall back to the pilot projection.
-* **6.04 training hours remaining using the pilot for unmeasured designs.** The [progress ledger](progress.md) substitutes only fully measured runs of the same objective and residual design. Both projections scale partial training by the fraction left and assume comparable load. They are scenarios, not confidence bounds.
+* **4.76 training hours remaining using observed rates.** Use the mean active time of completed runs with the same objective and design. With no such run, use the pace of a partial run once it reaches a quarter of its updates. For an unseen autoregressive design, use its masked training time. For unseen block designs, multiply that time by the mean block-to-masked ratio of matching designs (1.94× from 5 pairs of design means, using the planned multiplier if none are available). Otherwise fall back to the pilot projection.
+* **4.76 training hours remaining using the pilot for unmeasured designs.** The [progress ledger](progress.md) substitutes only fully measured runs of the same objective and residual design. Both projections scale partial training by the fraction left and assume comparable load. They are scenarios, not confidence bounds.
 * **16.67 hours of held-out evaluation allowance left.** This is the sum of the [planned evaluation times](../config/runs.csv) of models without completed evaluations. It includes a full allowance for any evaluation in progress. The test clock is separate from training.
 
-The median gap between a weight export and the next training start was **2.82 minutes** over 35 consecutive pairs of completed runs (range 1.48–114.93 min). These intervals can include validation controls, publication, setup, review and other delays. We subtract the two UTC timestamps in adjacent [training records](../results/) and use the [median](https://docs.python.org/3/library/statistics.html#statistics.median) as a typical gap. Adding 8 such gaps to remaining active training gives **6.41 hours to the last export** assuming immediate work on the first unfinished run. This scenario excludes new interruptions, final release and held-out work.
+The median gap between a weight export and the next training start was **2.84 minutes** over 36 consecutive pairs of completed runs (range 1.48–114.93 min). These intervals can include validation controls, publication, setup, review and other delays. We subtract the two UTC timestamps in adjacent [training records](../results/) and use the [median](https://docs.python.org/3/library/statistics.html#statistics.median) as a typical gap. Adding 7 such gaps to remaining active training gives **5.09 hours to the last export** assuming immediate work on the first unfinished run. This scenario excludes new interruptions, final release and held-out work.
 
 ## Measured evaluation time
 
@@ -26,9 +26,9 @@ Each [evaluation](../src/residual_lab/evaluate.py) records elapsed [seconds](htt
 
 ## What does it cost?
 
-The remaining optimizer updates project to **0.325 kWh** of GPU activity. For each remaining run, multiply mean completed GPU energy for its objective and residual design by the fraction of updates left. This projection assumes comparable load, cooling and clock speeds. It is withheld until every pending design has at least one completed match.
+The remaining optimizer updates project to **0.256 kWh** of GPU activity. For each remaining run, multiply mean completed GPU energy for its objective and residual design by the fraction of updates left. This projection assumes comparable load, cooling and clock speeds. It is withheld until every pending design has at least one completed match.
 
-Local GPU, no cloud rental. Estimated whole-device energy during synchronized optimizer updates is **1.3092 kWh**, covering 36 of 36 completed models. No electricity tariff is assumed. The estimate can include unrelated GPU activity. It excludes CPU and other system power, validation, idle time, discarded updates, checkpoint I/O and publication. It cannot determine a household electricity bill or the energy attributable solely to this project.
+Local GPU, no cloud rental. Estimated whole-device energy during synchronized optimizer updates is **1.3794 kWh**, covering 37 of 37 completed models. No electricity tariff is assumed. The estimate can include unrelated GPU activity. It excludes CPU and other system power, validation, idle time, discarded updates, checkpoint I/O and publication. It cannot determine a household electricity bill or the energy attributable solely to this project.
 
 We multiply the [duration-weighted mean power](../src/residual_lab/train.py) in watts by each completed run’s synchronized update seconds, sum, and divide by 3,600,000 to convert to [kWh](https://www.eia.gov/energyexplained/electricity/measuring-electricity.php). The [sensor](../src/residual_lab/state.py) uses [NVML device power](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html), sampled at most once per second during ordinary training and reused across intervening updates. This is a sampled approximation. Missing readings do not enter the mean. Jobs without power data contribute no estimate.
 
@@ -50,7 +50,6 @@ The table uses completed runs of the same objective and design as a guide. Train
 
 | Run | Seed | Family | Design | Earlier runs | Train min left | Eval min | GPU % | Tensor VRAM | Device VRAM | CPU cores | Process RAM | System RAM |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T45 | 43 | Block | MSAR | T43, T44 | 76.7 | 1.8 | 95.8 | 0.72 | 4.90 | 0.79 | 2.58 | 25.94 |
 | T34 | 43 | Block | Standard | T10, T22 | 21.8 | 1.2 | 88.5 | 0.60 | 4.87 | 0.95 | 2.61 | 27.01 |
 | T35 | 43 | Block | AttnRes | T11, T23 | 48.1 | 1.4 | 94.7 | 1.25 | 6.05 | 0.94 | 2.61 | 27.70 |
 | T36 | 43 | Block | mHC | T12, T24 | 65.8 | 1.8 | 94.6 | 1.50 | 5.95 | 0.83 | 2.62 | 27.31 |
@@ -102,6 +101,7 @@ Minutes include validation and checkpointing during active training. An asterisk
 | T29 | 43 | Masked | AttnRes | 24.1 | 91.0 | 0.72 | 5.05 | 0.95 | 0.56 | 24.28 | 20.92 |
 | T31 | 43 | Masked | mHC | 31.8 | 90.1 | 0.87 | 4.98 | 0.87 | 0.56 | 25.48 | 27.45 |
 | T33 | 43 | Block | Direct hybrid | 93.3 | 97.2 | 2.16 | 6.33 | 0.76 | 0.62 | 27.42 | 85.28 |
+| T45 | 43 | Block | MSAR | 76.9 | 96.6 | 0.68 | 4.71 | 0.78 | 2.14 | 27.56 | 70.15 |
 
 ### Measured held-out evaluation and generation
 
