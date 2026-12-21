@@ -1,25 +1,25 @@
 # Research progress
 
-Snapshot 2026-12-21T12:18:12.739+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
+Snapshot 2026-12-21T12:19:54.808+00:00. [Local monitor](http://127.0.0.1:8765/) · [Published explorer](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/)
 
 The [first analysis](../results/first-wave/analysis.json) was available before the researcher requested [all remaining runs](amendments.md#completing-the-registered-matrix-after-seeing-test-scores). The same panels are reused. The joint estimate is conditional on the trained checkpoints.
 
-**2026-12-21 12:18 UTC** · **45/45 trained** · **43/45 evaluated** · 100.00% of training updates saved
+**2026-12-21 12:19 UTC** · **45/45 trained** · **44/45 evaluated** · 100.00% of training updates saved
 
-Training is complete. First outstanding held-out evaluation is **T28**. Estimated time remaining with typical gaps is **0.04 h** (0.00 h training and 2 min evaluation). This excludes new interruptions and final review.
+Training is complete. First outstanding held-out evaluation is **T30**. Estimated time remaining with typical gaps is **0.01 h** (0.00 h training and 1 min evaluation). This excludes new interruptions and final review.
 
 | Objective | Trained | Tested | Validation gain | Story test gain |
 | --- | --- | --- | --- | --- |
 | Masked diffusion | 15/15 | 15/15 | +0.03598 (3) | +0.03670 (3) |
 | Block diffusion | 15/15 | 15/15 | +0.02357 (3) | +0.03878 (3) |
-| Autoregression | 15/15 | 13/15 | +0.02562 (3) | +0.02523 (3) |
+| Autoregression | 15/15 | 14/15 | +0.02562 (3) | +0.02523 (3) |
 | Masked minus autoregressive gain | — | — | +0.01036 (3) | +0.01148 (3) |
 
 Gain is standard loss minus hybrid loss in nats per token. Positive values mean the hybrid predicted better. Parentheses count paired seeds. The last row compares the two gains on matching seeds only. Validation tracks training. The decision uses the story test.
 
 ## Progress and key results
 
-**2026-12-21 12:18 UTC** · 45 of 45 active runs trained, 45 checked, 43 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The continuation reuses the first test panels after scores became public.
+**2026-12-21 12:19 UTC** · 45 of 45 active runs trained, 45 checked, 44 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seeds 17, 29, 43, combining the two paths changed masked diffusion loss from 2.08164 to 2.04494 and autoregressive loss from 1.45639 to 1.43117 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -33,17 +33,17 @@ Gain is standard loss minus hybrid loss in nats per token. Positive values mean 
 
 **Test · Block diffusion** · For seeds 17, 29, 43, mean hybrid loss was 0.03878 (+0.03557 to +0.04206) lower than standard residuals, 0.00010 (−0.00283 to +0.00291) higher than mHC alone (ranking changed across seeds), 0.02176 (+0.01836 to +0.02514) lower than AttnRes alone and 0.01604 (+0.01257 to +0.01950) lower than MSAR. The joint gain fell short of the sum of the separate gains by 0.01712 (+0.01261 to +0.02158).
 
-**Test · Autoregression** · For seeds 17, 29, 43, mean hybrid loss was 0.02523 (+0.02214 to +0.02844) lower than standard residuals and 0.00234 (−0.00095 to +0.00571) higher than MSAR (ranking changed across seeds). For seeds 17, 29, mean hybrid loss was 0.00564 (+0.00217 to +0.00904) lower than mHC alone and 0.01208 (+0.00834 to +0.01580) lower than AttnRes alone. The joint gain fell short of the sum of the separate gains by 0.00617 (+0.00122 to +0.01123).
+**Test · Autoregression** · For seeds 17, 29, 43, mean hybrid loss was 0.02523 (+0.02214 to +0.02844) lower than standard residuals, 0.01424 (+0.01115 to +0.01735) lower than AttnRes alone and 0.00234 (−0.00095 to +0.00571) higher than MSAR (ranking changed across seeds). For seeds 17, 29, mean hybrid loss was 0.00564 (+0.00217 to +0.00904) lower than mHC alone. The joint gain fell short of the sum of the separate gains by 0.00617 (+0.00122 to +0.01123).
 
 **Test · Interaction** · Subtract the separate gains from the joint gain in each family, then compare these differences. A negative value means less gain beyond addition for diffusion. On seeds 17, 29, masked diffusion minus autoregression was −0.02130 (−0.02877 to −0.01392). On seeds 17, 29, block diffusion minus autoregression was −0.00825 (−0.01567 to −0.00100).
 
-**Test · FineWeb-Edu** · Positive favors the second design. Masked diffusion (seeds 17, 29, 43), standard − hybrid +0.16196, mHC − hybrid +0.03327 (mean ranking reversed from stories) (ranking changed across seeds), AttnRes − hybrid +0.08671, hybrid − MSAR −0.04922 (ranking changed across seeds). Block diffusion (seeds 17, 29, 43), standard − hybrid +0.04656, mHC − hybrid −0.00192 (ranking changed across seeds), AttnRes − hybrid +0.01205 (ranking changed across seeds), hybrid − MSAR −0.07511. Autoregression (seeds 17, 29, 43), standard − hybrid +0.12290, hybrid − MSAR +0.09663. Autoregression (seeds 17, 29), mHC − hybrid −0.02608 (mean ranking reversed from stories), AttnRes − hybrid +0.06282.
+**Test · FineWeb-Edu** · Positive favors the second design. Masked diffusion (seeds 17, 29, 43), standard − hybrid +0.16196, mHC − hybrid +0.03327 (mean ranking reversed from stories) (ranking changed across seeds), AttnRes − hybrid +0.08671, hybrid − MSAR −0.04922 (ranking changed across seeds). Block diffusion (seeds 17, 29, 43), standard − hybrid +0.04656, mHC − hybrid −0.00192 (ranking changed across seeds), AttnRes − hybrid +0.01205 (ranking changed across seeds), hybrid − MSAR −0.07511. Autoregression (seeds 17, 29, 43), standard − hybrid +0.12290, AttnRes − hybrid +0.06469, hybrid − MSAR +0.09663. Autoregression (seeds 17, 29), mHC − hybrid −0.02608 (mean ranking reversed from stories).
 
-**Test · Fact changes** · Across 43 evaluated models, both answers were correct for 48.4% to 82.8% of recall pairs. On two-fact questions, models scored 57.8% to 91.4% when just one candidate location appeared and 0.8% to 7.8% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability.
+**Test · Fact changes** · Across 44 evaluated models, both answers were correct for 48.4% to 82.8% of recall pairs. On two-fact questions, models scored 57.8% to 91.4% when just one candidate location appeared and 0.8% to 7.8% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability.
 
 **Test · Faster generation** · At batch size one, revealing four high-confidence positions per pass produced 3.13× to 3.99× as many tokens per second as revealing one. Reference loss rose for 30 of 30 diffusion models (change +0.78848 to +0.93979 nats per token on the fixed timing subset). The main score always reveals one position at a time from left to right.
 
-**Latest held-out scores** · T26 (autoregression, Standard, seed 43) reached 1.45861 nats per token on TinyStories and 5.91226 on FineWeb-Edu. Both answers were correct for 58.2% of recall pairs and 40.6% of deduction pairs.
+**Latest held-out scores** · T28 (autoregression, AttnRes, seed 43) reached 1.44927 nats per token on TinyStories and 5.87020 on FineWeb-Edu. Both answers were correct for 69.5% of recall pairs and 40.6% of deduction pairs.
 
 **What we see on validation** · On seeds 17, 29, 43, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
@@ -51,15 +51,15 @@ Gain is standard loss minus hybrid loss in nats per token. Positive values mean 
 
 **Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
 
-**First pending evaluation** · T28 (autoregression, AttnRes, seed 43). 2 evaluations left.
+**First pending evaluation** · T30 (autoregression, mHC, seed 43). 1 evaluations left.
 
 **Last completed training** · T30 (autoregression, mHC, seed 43) reached 1.39396 validation loss and 62.92% token accuracy in 31.6 active minutes. Updates averaged 92.3% GPU use and 0.87 CPU cores. Peaks in GiB were 0.87 for GPU tensors, 4.14 for the whole GPU, 0.93 for process RAM and 22.12 for system RAM.
 
-**Time and cost** · 30.59 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.638 kWh. Timed generation took 33.52 min within the evaluations and used an estimated 19.96 GPU Wh. This excludes scoring and warmups.
+**Time and cost** · 30.59 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.638 kWh. Timed generation took 33.78 min within the evaluations and used an estimated 20.08 GPU Wh. This excludes scoring and warmups.
 
-**Held-out timing** · Completed evaluations took 62.2 min excluding gaps. About 1.0 min of evaluation remain using matched times for 2 of 2 jobs and planned minutes for the rest. With typical gaps this is 0.04 h from the next evaluation start.
+**Held-out timing** · Completed evaluations took 62.7 min excluding gaps. About 0.6 min of evaluation remain using matched times for 1 of 1 jobs and planned minutes for the rest.
 
-**Time remaining** · The original evaluation allowance is 0.7 h. Do not add it to the matched forecast. Final review takes additional time.
+**Time remaining** · The original evaluation allowance is 0.3 h. Do not add it to the matched forecast. Final review takes additional time.
 
 **How to read validation** · Lower loss in nats per token is better. Parentheses give paired 95% intervals across repeatedly monitored stories. An interval spanning zero leaves the direction uncertain. These intervals exclude retraining uncertainty.
 
@@ -89,13 +89,13 @@ Values are mean held-out loss differences in nats per token. Parentheses count m
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | TinyStories | Masked | +0.03670 (3) | −0.00393 (3) | +0.01088 (3) | −0.02976 (3) | −0.00604 (3) | +0.00484 (3) |
 | TinyStories | Block | +0.03878 (3) | −0.00010 (3) | +0.02176 (3) | −0.01712 (3) | −0.01604 (3) | +0.00573 (3) |
-| TinyStories | AR | +0.02523 (3) | +0.00564 (2) | +0.01208 (2) | −0.00617 (2) | +0.00234 (3) | +0.01597 (2) |
+| TinyStories | AR | +0.02523 (3) | +0.00564 (2) | +0.01424 (3) | −0.00617 (2) | +0.00234 (3) | +0.01658 (3) |
 | FineWeb-Edu | Masked | +0.16196 (3) | +0.03327 (3) | +0.08671 (3) | −0.04199 (3) | −0.04922 (3) | +0.03749 (3) |
 | FineWeb-Edu | Block | +0.04656 (3) | −0.00192 (3) | +0.01205 (3) | −0.03643 (3) | −0.07511 (3) | −0.06306 (3) |
-| FineWeb-Edu | AR | +0.12290 (3) | −0.02608 (2) | +0.06282 (2) | −0.09237 (2) | +0.09663 (3) | +0.13370 (2) |
+| FineWeb-Edu | AR | +0.12290 (3) | −0.02608 (2) | +0.06469 (3) | −0.09237 (2) | +0.09663 (3) | +0.16131 (3) |
 | FineWeb-Edu · ASCII | Masked | +0.13122 (3) | +0.01513 (3) | +0.06213 (3) | −0.05396 (3) | −0.03663 (3) | +0.02550 (3) |
 | FineWeb-Edu · ASCII | Block | +0.01781 (3) | −0.02506 (3) | −0.01178 (3) | −0.05466 (3) | −0.04589 (3) | −0.05767 (3) |
-| FineWeb-Edu · ASCII | AR | +0.12915 (3) | −0.02836 (2) | +0.02550 (2) | −0.13172 (2) | +0.10332 (3) | +0.11376 (2) |
+| FineWeb-Edu · ASCII | AR | +0.12915 (3) | −0.02836 (2) | +0.03911 (3) | −0.13172 (2) | +0.10332 (3) | +0.14243 (3) |
 
 ![Held-out TinyStories differences by matched seed set with paired 95% document intervals](../docs/figures/held-out.svg)
 
@@ -111,7 +111,7 @@ Values are mean held-out loss differences in nats per token. Parentheses count m
 | --- | --- | --- | --- | --- | --- | --- |
 | 17 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
 | 29 | 15/15 | 15/15 | 0 | 245,760 | 0.0 | 0.00 |
-| 43 | 15/15 | 13/15 | 0 | 245,760 | 0.0 | 0.00 |
+| 43 | 15/15 | 14/15 | 0 | 245,760 | 0.0 | 0.00 |
 
 ## Model sizes
 
@@ -131,9 +131,9 @@ The hybrid has more parameters than the standard model, so a gain could reflect 
 
 The [pilot](../results/pilot/P01/timing.json) measured 166.2 ms at the 90th percentile. The [locked schedule](../results/schedule.json) uses 16,384 updates and 134,217,728 source tokens per run. The initial projection including overhead was 108.05 hours.
 
-Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **0.0 minutes (0.00 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 40.0 minutes (0.67 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
+Using observed active time for completed runs of the same family and residual design when available, the remaining training estimate is **0.0 minutes (0.00 h)**. Other rows retain the pilot estimate. This scales partial rows by their remaining update fraction. Add a separate allowance of 20.0 minutes (0.33 h) for evaluations still pending. Publication, restarts and review take additional time. No run count or token budget is changed by this estimate.
 
-The sum of planning allowances for unfinished training and evaluations is 40.0 minutes (0.67 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds after checkpoint and publication checks. The local dashboard refreshes every four seconds.
+The sum of planning allowances for unfinished training and evaluations is 20.0 minutes (0.33 hours), excluding shared work. This is a scenario, with complete allowances retained for partially finished rows. The runner proceeds after checkpoint and publication checks. The local dashboard refreshes every four seconds.
 
 One local GPU. Cloud rental is $0. Electricity and network costs are unmeasured. Device activity, memory, temperature and power include other processes. Allocation measures live tensors and reservation includes the PyTorch cache. Memory columns are measured peaks. CPU reports process-tree logical cores. RSS is resident system memory. See [method notes](standardized-methods-review.md) and [raw records](../results/).
 
@@ -254,7 +254,7 @@ System RAM covers all processes. GPU Wh estimates whole-device energy during syn
 | T32 | evaluated | 0.741 | 0.741 | 53916 | 94.3 | 1.18 | 1.59 | 4.56 | 0.75 | 0.89 | 21.23 | 40.35 | 75 | 58.3 | 3.6 | 41.0 |
 | T42 | evaluated | 0.634 | 0.634 | 63229 | 93.0 | 0.72 | 1.17 | 4.05 | 0.91 | 0.92 | 23.37 | 34.44 | 75 | 58.4 | 2.3 | 33.8 |
 | T26 | evaluated | 0.206 | 0.206 | 202113 | 85.7 | 0.40 | 0.75 | 3.65 | 0.89 | 0.94 | 21.77 | 10.62 | 74 | 57.6 | 0.3 | 22.7 |
-| T28 | trained | 0.390 | 0.390 | 104224 | 92.0 | 0.72 | 1.12 | 4.02 | 0.89 | 0.94 | 22.00 | 20.78 | 74 | 58.1 | 0.9 | — |
+| T28 | evaluated | 0.390 | 0.390 | 104224 | 92.0 | 0.72 | 1.12 | 4.02 | 0.89 | 0.94 | 22.00 | 20.78 | 74 | 58.1 | 0.9 | 26.8 |
 | T30 | trained | 0.527 | 0.526 | 76591 | 92.3 | 0.87 | 1.28 | 4.14 | 0.87 | 0.93 | 22.12 | 28.24 | 75 | 58.0 | 1.1 | — |
 
 ### Measured held-out evaluation and generation
@@ -306,6 +306,7 @@ Eval min covers evaluation after loading weights. Gen s counts only synchronized
 | T32 | 0.68 | 24.52 | 90.7 | 0.037 | 0.191 | 3.04 | 0.95 | 0.97 | 21.36 | 0.2033 |
 | T42 | 0.56 | 19.76 | 88.5 | 0.038 | 0.217 | 3.08 | 0.95 | 0.96 | 21.41 | 0.1597 |
 | T26 | 0.38 | 13.76 | 72.6 | 0.036 | 0.197 | 3.04 | 0.97 | 0.96 | 21.38 | 0.1054 |
+| T28 | 0.45 | 15.67 | 80.4 | 0.036 | 0.201 | 3.13 | 0.96 | 0.96 | 21.53 | 0.1236 |
 
 [Timings and hardware for each reveal rule and batch size](compute.md#generation-by-policy-and-batch-size)
 
