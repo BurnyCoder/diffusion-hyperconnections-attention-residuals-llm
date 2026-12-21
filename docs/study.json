@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-21T11:58:19.293+00:00",
+  "utc": "2026-12-21T12:01:41.097+00:00",
   "runs": [
     {
       "order": "1",
@@ -14419,7 +14419,7 @@
       "accumulation": "4",
       "vram_gib": "4.75",
       "extras": "C U I D",
-      "stage": "trained",
+      "stage": "evaluated",
       "step": 16384,
       "parameters": 6547464,
       "projected_min": 113.4368221860379,
@@ -14791,10 +14791,10 @@
           "elapsed": 5597.162949300007
         }
       ],
-      "test": null,
-      "web": null,
-      "recall": null,
-      "deduction": null,
+      "test": 1.8395901561783758,
+      "web": 6.140956446541384,
+      "recall": 0.828125,
+      "deduction": 0.4140625,
       "tps": 25683.89463405759,
       "gpu": 97.16949842489575,
       "cpu": 0.7562870168552572,
@@ -14817,7 +14817,8 @@
       },
       "swap": null,
       "intervention_seconds": 10.936374299999443,
-      "eval_seconds": null,
+      "eval_seconds": 125.57327419999638,
+      "eval_started": "2026-12-21T11:59:23.628+00:00",
       "replay_exact": true
     },
     {
@@ -18522,7 +18523,7 @@
     "mhc": 6542664
   },
   "trained": 45,
-  "evaluated": 35,
+  "evaluated": 36,
   "updates": 16384,
   "repo": "https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm",
   "collection": "https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2",
@@ -20890,6 +20891,20 @@
       "removed": 0.0,
       "speed": 3.9382250491400197,
       "penalty": 0.8239800230550092
+    },
+    {
+      "id": "T33",
+      "left_tps": {
+        "1": 445.14456501139165,
+        "8": 2969.9393700331157
+      },
+      "recall": 0.828125,
+      "location": 0.8125,
+      "container": 0.015625,
+      "coin": 0.2109375,
+      "removed": 0.0,
+      "speed": 3.2892096871091225,
+      "penalty": 0.9242586815655445
     }
   ],
   "target_overlap": "A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.",
@@ -21504,7 +21519,7 @@
     "block_multiplier": 1.9410185586603026,
     "matched_designs": 5,
     "pilot_fallback": 0.0,
-    "evaluation": 9.583333333333334,
+    "evaluation": 8.0,
     "observed": 45,
     "watt_hours": {
       "T01": 40.12351918415948,
@@ -21605,10 +21620,9 @@
     "median_gap": 2.84445,
     "queue_hours": 0,
     "evaluation_timing": {
-      "measured_min": 52.32413093166664,
-      "pending": 10,
+      "measured_min": 54.41701883499991,
+      "pending": 9,
       "matched_min": {
-        "T33": 2.0903648641666224,
         "T45": 1.8026642958332864,
         "T34": 1.204825083333344,
         "T35": 1.3986414499999227,
@@ -21620,8 +21634,8 @@
         "T30": 0.573264159166744
       },
       "fallback_min": 0.0,
-      "median_gap_min": 1.1040701883332718,
-      "queue_min": 20.946922422499334
+      "median_gap_min": 1.10644964833311,
+      "queue_min": 17.771523049998144
     }
   },
   "coverage": {
@@ -21656,7 +21670,7 @@
       [
         "43",
         "15/15",
-        "5/15",
+        "6/15",
         "0",
         "245,760",
         "0.0",
@@ -22782,11 +22796,24 @@
         "0.96",
         "21.38",
         "0.8337"
+      ],
+      [
+        "T33",
+        "2.09",
+        "77.72",
+        "85.4",
+        "0.042",
+        "0.234",
+        "3.08",
+        "0.90",
+        "0.96",
+        "21.42",
+        "0.6905"
       ]
     ],
     "note": "Eval min covers evaluation after loading weights. Gen s counts only synchronized generation batches, excluding warmups. GPU use and CPU cores are batch-duration-weighted sensor readings. Memory is in GiB. VRAM and Reserved are PyTorch peaks since the start of warmups. Device, process RSS and system RAM are sampled maxima. GPU Wh estimates whole-device energy during timed generation only. The estimates exclude scoring and setup times. The sensors can also reflect other processes and activity immediately before each batch. Diffusion runs time three reveal rules and AR times only one. Compare speeds at the same rule and batch size.",
-    "wh": 16.868923125409136,
-    "seconds": 1648.1269578014762
+    "wh": 17.5594579436692,
+    "seconds": 1725.8493110013223
   },
   "matched_costs": {
     "columns": [
@@ -22883,8 +22910,8 @@
   },
   "highlights": [
     [
-      "2026-12-21 11:58 UTC",
-      "45 of 45 active runs trained, 45 checked, 35 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The continuation reuses the first test panels after scores became public."
+      "2026-12-21 12:01 UTC",
+      "45 of 45 active runs trained, 45 checked, 36 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The continuation reuses the first test panels after scores became public."
     ],
     [
       "Test · In plain language",
@@ -22924,15 +22951,15 @@
     ],
     [
       "Test · Fact changes",
-      "Across 35 evaluated models, both answers were correct for 48.4% to 81.6% of recall pairs. On two-fact questions, models scored 57.8% to 91.4% when just one candidate location appeared and 0.8% to 7.8% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability."
+      "Across 36 evaluated models, both answers were correct for 48.4% to 82.8% of recall pairs. On two-fact questions, models scored 57.8% to 91.4% when just one candidate location appeared and 0.8% to 7.8% when both appeared. The pooled deduction controls scored 21.1% with independent guesses and 0.0% with the decisive fact hidden. Mentioning only the correct candidate allows a shortcut. These prompts cannot establish general reasoning ability."
     ],
     [
       "Test · Faster generation",
-      "At batch size one, revealing four high-confidence positions per pass produced 3.13× to 3.99× as many tokens per second as revealing one. Reference loss rose for 25 of 25 diffusion models (change +0.78848 to +0.93336 nats per token on the fixed timing subset). The main score always reveals one position at a time from left to right."
+      "At batch size one, revealing four high-confidence positions per pass produced 3.13× to 3.99× as many tokens per second as revealing one. Reference loss rose for 26 of 26 diffusion models (change +0.78848 to +0.93336 nats per token on the fixed timing subset). The main score always reveals one position at a time from left to right."
     ],
     [
       "Latest held-out scores",
-      "T31 (masked diffusion, mHC, seed 43) reached 2.04118 nats per token on TinyStories and 6.37943 on FineWeb-Edu. Both answers were correct for 72.7% of recall pairs and 42.6% of deduction pairs."
+      "T33 (block diffusion, Direct hybrid, seed 43) reached 1.83959 nats per token on TinyStories and 6.14096 on FineWeb-Edu. Both answers were correct for 82.8% of recall pairs and 41.4% of deduction pairs."
     ],
     [
       "What we see on validation",
@@ -22948,7 +22975,7 @@
     ],
     [
       "First pending evaluation",
-      "T33 (block diffusion, Direct hybrid, seed 43). 10 evaluations left."
+      "T45 (block diffusion, MSAR, seed 43). 9 evaluations left."
     ],
     [
       "Last completed training",
@@ -22956,15 +22983,15 @@
     ],
     [
       "Time and cost",
-      "30.59 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.638 kWh. Timed generation took 27.47 min within the evaluations and used an estimated 16.87 GPU Wh. This excludes scoring and warmups."
+      "30.59 active hours across completed runs. Local GPU, $0 cloud rental. GPU energy during completed runs’ updates was about 1.638 kWh. Timed generation took 28.76 min within the evaluations and used an estimated 17.56 GPU Wh. This excludes scoring and warmups."
     ],
     [
       "Held-out timing",
-      "Completed evaluations took 52.3 min excluding gaps. About 11.0 min of evaluation remain using matched times for 10 of 10 jobs and planned minutes for the rest. With typical gaps this is 0.35 h from the next evaluation start."
+      "Completed evaluations took 54.4 min excluding gaps. About 8.9 min of evaluation remain using matched times for 9 of 9 jobs and planned minutes for the rest. With typical gaps this is 0.30 h from the next evaluation start."
     ],
     [
       "Time remaining",
-      "The original evaluation allowance is 9.6 h. Do not add it to the matched forecast. Final review takes additional time."
+      "The original evaluation allowance is 8.0 h. Do not add it to the matched forecast. Final review takes additional time."
     ],
     [
       "How to read validation",
