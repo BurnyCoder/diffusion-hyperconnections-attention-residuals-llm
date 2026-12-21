@@ -17,6 +17,23 @@ def test_precommitted_roster_and_original_results():
         manifest("T99")
 
 
+def test_preflight_lineage():
+    """Compare the archived source manifests to the actual training records in execution order."""
+    original = read(RESULTS / "checks/before-msar.json")["source"]
+    later = read(RESULTS / "verification.json")["source"]
+    assert original == read(RESULTS / "schedule.json")["source"]
+    assert {k for k in original.keys() | later.keys() if original.get(k) != later.get(k)} == {
+        "state",
+        "model",
+        "residuals",
+        "msar_gpu",
+    }
+    for row in RUNS:
+        trained = read(RESULTS / row["id"] / "train.json")
+        assert trained["row"] == row
+        assert trained["source"] == (original if row["id"] == "T01" else later)
+
+
 def test_protected_origin_requires_every_digest(tmp_path):
     """Missing or edited historical evidence must stop training."""
     with pytest.raises(ValueError, match="protected"):

@@ -98,6 +98,17 @@ def check_panel(groups, expected, config):
     intervals = np.quantile(draws, (0.025, 0.975), axis=0).T
     for name, bounds in zip(actual, intervals, strict=True):
         np.testing.assert_allclose(bounds, expected[name]["ci"], rtol=0, atol=1e-12, err_msg=name)
+        # Check the decision against independently reconstructed effects, including mixed signs.
+        values = [float(scores.mean()) for scores in actual[name].values()]
+        if set(actual[name]) != set(map(str, config["seed_order"])):
+            decision = "incomplete"
+        elif min(values) > 0 and bounds[0] > 0:
+            decision = "consistent positive"
+        elif max(values) < 0 and bounds[1] < 0:
+            decision = "consistent reversal"
+        else:
+            decision = "mixed or uncertain"
+        assert expected[name]["decision"] == decision, name
 
 
 def test_archived_effects_from_log_probabilities():
