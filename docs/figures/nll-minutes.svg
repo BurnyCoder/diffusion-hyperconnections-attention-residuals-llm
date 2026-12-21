@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1528" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1764" role="img">
 <title>Validation loss · nats/token</title>
 <style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
-<rect x="0" y="0" rx="10" width="1080" height="1528" fill="#fff" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" rx="10" width="1080" height="1764" fill="#fff" stroke="none" stroke-width="1.5"/>
 <text x="28" y="39" text-anchor="start" fill="#172e35" font-size="23" font-weight="650">Validation loss · nats/token</text>
 <circle cx="425" cy="33" r="6" fill="#b94d2c"/>
 <text x="437" y="39" text-anchor="start" fill="#b94d2c" font-size="15" font-weight="600">Direct hybrid</text>
@@ -781,4 +781,44 @@
 <circle cx="726.024940292377" cy="1401.4784950252483" r="3.8" fill="#007b73"/>
 <circle cx="757.376052211472" cy="1401.6392504745636" r="3.8" fill="#007b73"/>
 <circle cx="788.0327122846883" cy="1401.7934762475745" r="3.8" fill="#007b73"/>
+<text x="28" y="1515" text-anchor="start" fill="#172e35" font-size="19" font-weight="650">Masked</text>
+<text x="28" y="1539" text-anchor="start" fill="#172e35" font-size="16" font-weight="500">Seed 43</text>
+<path d="M177 1662 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1667" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">0.00</text>
+<text x="177" y="1685" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">0.0</text>
+<path d="M177 1623 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1628" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">2.24</text>
+<text x="393" y="1685" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">11.3</text>
+<path d="M177 1584 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1589" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">4.48</text>
+<text x="609" y="1685" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">22.5</text>
+<path d="M177 1545 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1550" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">6.71</text>
+<text x="825" y="1685" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">33.8</text>
+<path d="M177 1506 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1511" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">8.95</text>
+<text x="1041" y="1685" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">45.1</text>
+<text x="610" y="1712" text-anchor="middle" fill="#172e35" font-size="16" font-weight="500">Elapsed minutes</text>
+<path d="M178.84 1516.21 L220.12 1595.28 L261.52 1607.04 L303.11 1612.40 L345.92 1615.42 L389.67 1617.59 L433.33 1619.26 L477.01 1620.02 L519.54 1620.65 L560.99 1621.98 L603.06 1622.70 L645.45 1623.28 L689.71 1624.05 L732.51 1624.34 L777.84 1624.78 L823.61 1625.39 L867.08 1625.96 L909.93 1626.32 L953.41 1626.49 L996.94 1626.76 L1041.00 1626.76" stroke="#b94d2c" fill="none" stroke-width="2.5"/>
+<circle cx="178.8388853827817" cy="1516.2056074766356" r="3.8" fill="#b94d2c"/>
+<circle cx="220.12428306397106" cy="1595.2826855327448" r="3.8" fill="#b94d2c"/>
+<circle cx="261.51649011332097" cy="1607.0431671380964" r="3.8" fill="#b94d2c"/>
+<circle cx="303.1135290996037" cy="1612.3962865135602" r="3.8" fill="#b94d2c"/>
+<circle cx="345.91623245307267" cy="1615.420052607768" r="3.8" fill="#b94d2c"/>
+<circle cx="389.66715689833626" cy="1617.5937003374468" r="3.8" fill="#b94d2c"/>
+<circle cx="433.3290503446066" cy="1619.2556787697665" r="3.8" fill="#b94d2c"/>
+<circle cx="477.01227794243107" cy="1620.0228594003695" r="3.8" fill="#b94d2c"/>
+<circle cx="519.537794296092" cy="1620.6485451668323" r="3.8" fill="#b94d2c"/>
+<circle cx="560.9917369249665" cy="1621.984801166785" r="3.8" fill="#b94d2c"/>
+<circle cx="603.0554068931478" cy="1622.6954411247739" r="3.8" fill="#b94d2c"/>
+<circle cx="645.4452745867467" cy="1623.2759109714093" r="3.8" fill="#b94d2c"/>
+<circle cx="689.7053809404389" cy="1624.050597042667" r="3.8" fill="#b94d2c"/>
+<circle cx="732.5062118245156" cy="1624.3355941588804" r="3.8" fill="#b94d2c"/>
+<circle cx="777.8412595188507" cy="1624.779442071451" r="3.8" fill="#b94d2c"/>
+<circle cx="823.610727423723" cy="1625.3884190301656" r="3.8" fill="#b94d2c"/>
+<circle cx="867.0778872145687" cy="1625.96184927792" r="3.8" fill="#b94d2c"/>
+<circle cx="909.9258061920191" cy="1626.3218819744684" r="3.8" fill="#b94d2c"/>
+<circle cx="953.4068002306744" cy="1626.494954168505" r="3.8" fill="#b94d2c"/>
+<circle cx="996.9403852361122" cy="1626.763777353188" r="3.8" fill="#b94d2c"/>
+<circle cx="1041.0" cy="1626.76367752715" r="3.8" fill="#b94d2c"/>
 </svg>

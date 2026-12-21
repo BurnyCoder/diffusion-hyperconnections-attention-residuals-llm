@@ -14,7 +14,7 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | 29<br>Masked | T15<br>2.05337 | T19<br>2.00800 | T17<br>2.02212 | T13<br>2.00614 | T39<br>2.04016 | +0.04724 | -0.03402 |
 | 29<br>Block | T22<br>1.83315 | T24<br>1.80014 | T23<br>1.82421 | T21<br>1.81678 | T44<br>1.81613 | +0.01637 | +0.00065 |
 | 29<br>AR | T14<br>1.41470 | T18<br>1.38678 | T16<br>1.40689 | T20<br>1.39418 | T40<br>1.39488 | +0.02052 | -0.00071 |
-| 43<br>Masked | T27<br>Planned | T31<br>Planned | T29<br>Planned | T25<br>Planned | T41<br>Planned | — | — |
+| 43<br>Masked | T27<br>Planned | T31<br>Planned | T29<br>Planned | T25<br>2.02161 | T41<br>Planned | — | — |
 | 43<br>Block | T34<br>Planned | T36<br>Planned | T35<br>Planned | T33<br>Planned | T45<br>Planned | — | — |
 | 43<br>AR | T26<br>Planned | T30<br>Planned | T28<br>Planned | T32<br>Planned | T42<br>Planned | — | — |
 
@@ -125,5 +125,19 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 [Loss by source tokens](../docs/figures/nll-tokens-29.svg) · [Loss by time](../docs/figures/nll-minutes-29.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-29.svg)
 
 [T20 samples](../results/T20/validation/16384.json) · [T40 samples](../results/T40/validation/16384.json) · [T14 samples](../results/T14/validation/16384.json) · [T16 samples](../results/T16/validation/16384.json) · [T18 samples](../results/T18/validation/16384.json)
+
+## Masked · seed 43
+
+**Same prefix** <code> the drum. He played it every day, and everyone liked to listen.</code><br><code>One day, Tim was playing his drum when he heard a shout. The shout came from a big tree. Tim was scared, but he wanted to know who shouted. He walked to the tree and looked up.</code><br><code>In the tree, he saw a little bird. The bird was not shouting at Tim. The bird was singing along with the drum. Tim was happy, and he played his</code>
+
+**Reference** <code> drum more. The bird sang louder, and they made a great song together. From that day on, Tim and the bird were best friends, and they played</code>
+
+| Model | Residuals | Parameters | Panel loss | Panel accuracy | Sampled continuation |
+| --- | --- | --- | --- | --- | --- |
+| T25 | Direct hybrid | 6,547,464 | 2.02161 | 51.7% | <code> drum again. He became the best of friends. And from that day, Tim was always playing with the drum, not not to hurt his friends. And they</code> |
+
+[Loss by source tokens](../docs/figures/nll-tokens-43.svg) · [Loss by time](../docs/figures/nll-minutes-43.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-43.svg)
+
+[T25 samples](../results/T25/validation/16384.json)
 
 [Validation controls](interventions.md) · [Data and outcomes](preregistration.md) · [All training curves](../docs/figures/nll-tokens.svg)
