@@ -450,6 +450,17 @@
       "sha256": "4b3ec4cf9ecef14e491e0b08b63c5c8a24ff42e66bda77c79a18a25dc360003a",
       "bytes": 26202712,
       "parameters": 6547464
+    },
+    {
+      "id": "T42",
+      "family": "ar",
+      "residual": "msar",
+      "seed": "43",
+      "steps": 16384,
+      "revision": "a46f7a052145a7c918d33f829ad480a10ad64cd5",
+      "sha256": "0e6ca992fa0bbdc7885b80dfc410e340ef6215300e8c799e95294c9cb82d3d9f",
+      "bytes": 25215876,
+      "parameters": 6298675
     }
   ],
   "graphs": {
