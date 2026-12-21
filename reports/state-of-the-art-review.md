@@ -46,7 +46,7 @@ A distinct mechanism in [Depth Memory](https://arxiv.org/html/2610.18809v1) repr
 
 **Initialization and numerics.** Follow [the reference operations](https://github.com/Interactive-Active-AI/NextTransformer/blob/92e6f1c08b0f2a747b7de2a5886671bef685f438/nexttransformer/methods/msar/ops.py#L17-L73). Zero the convolution weights, depth queries and fusion biases. Initialize the fusion projection from a zero-mean normal distribution with standard deviation 0.006 and its learned scale at 0.01. Use the non-affine depth key normalization with epsilon 10⁻⁶ and handle a zero fusion vector before computing the reciprocal square root. Preserve the shared backbone’s normalization.
 
-**Count the implemented model.** [Appendix C](https://arxiv.org/html/2610.13630v1#A3) counts a reader at each sublayer. The executable reference skips the first. With L residual sublayers and width d, use 24dL convolution parameters plus (20d + 5)(L − 1) reader parameters. For L = 24 and d = 192 this adds 199,027 to 6,099,648, giving **6,298,675 parameters**. Verify that count before training. The eight-layer fallback with width 128 and feed-forward width 384 gives 2,318,027.
+**Count the implemented model.** [Appendix C](https://arxiv.org/html/2610.13630v1#A3) counts a reader at each sublayer. The executable reference skips the first. With N = 2L residual sublayers (two per Transformer layer) and width d, use 24dN convolution parameters plus (20d + 5)(N − 1) reader parameters. For L = 12 layers (N = 24 sublayers) and d = 192 this adds 199,027 to 6,099,648, giving **6,298,675 parameters**. Verify that count before training. The eight-layer fallback (N = 16 sublayers) with width 128 and feed-forward width 384 gives 2,318,027.
 
 ### Keep diffusion inputs separate
 

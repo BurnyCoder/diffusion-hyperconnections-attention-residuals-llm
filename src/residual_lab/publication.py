@@ -63,10 +63,11 @@ def poster(data, tall):
         measurement = (
             f"<h2>Independent audit &amp; key caveats · {day}</h2>"
             f"<p>Primary D = {pd['mean']:+.5f} is led by Seed 17 ({pd['seed17_share_pct']:.1f}%; "
-            f"Seeds 29 &amp; 43 span zero; 3-seed p = {pd['p_seed']:.3f}, SE_total = {pd['se_total']:.5f}); "
-            f"sub-additivity and AR mHC−hybrid replicate (p ≤ {p_rep:.3f}). FineWeb-Edu has "
-            f"{tb['target_tokens_unseen_pct']:.2f}% unseen-byte targets; 20-cycle Sinkhorn errors reach "
-            f"{sk['mhc_max_col']:.4f} in mHC alone vs. {sk['hybrid_max_col']:.4f} in hybrids.</p>"
+            f"Seeds 29 &amp; 43 span zero; 3-seed p = {pd['p_seed']:.3f}, SE_total = {pd['se_total']:.5f}, "
+            f"3-seed power {100 * pd['power_at_3']:.1f}% / N80 = {pd['seeds_for_80pct_power']}); "
+            f"sub-additivity &amp; AR mHC−hybrid hold across 3/3 seeds (p ≤ {p_rep:.3f}). FineWeb-Edu Clean-128 "
+            f"(n = {tb['windows_clean_128']}) halves masked mHC−hybrid to {tb['masked_mj_clean128_mean']:+.5f}; "
+            f"zero-WD Sinkhorn errors reach {sk['mhc_max_col']:.4f} in mHC alone vs. {sk['hybrid_max_col']:.4f} in hybrids.</p>"
         )
     elif tall and row:
         p = row["validation"][-1]

@@ -12,10 +12,11 @@ function showComparison(){
     "% of FineWeb-Edu targets are bytes unseen in TinyStories training ("+
     data.audit_sensitivity.transfer_bytes.documents_full_unseen_gt0+"/"+
     data.audit_sensitivity.transfer_bytes.documents_total+
-    " docs); on seen-byte tokens, masked mHC−hybrid is +"+
-    data.audit_sensitivity.transfer_bytes.masked_mj_seen_mean.toFixed(5)+
-    " ("+data.audit_sensitivity.transfer_bytes.masked_mj_seen_pos+"/3 seeds) and block mHC−hybrid is "+
-    data.audit_sensitivity.transfer_bytes.block_mj_seen_mean.toFixed(5)+".":"";
+    " docs); on the "+data.audit_sensitivity.transfer_bytes.windows_clean_128+
+    " Clean-128 windows (zero unseen bytes in prefix or target), masked mHC−hybrid drops to +"+
+    data.audit_sensitivity.transfer_bytes.masked_mj_clean128_mean.toFixed(5)+
+    " ("+data.audit_sensitivity.transfer_bytes.masked_mj_clean128_pos+"/3 seeds) and block mHC−hybrid is "+
+    data.audit_sensitivity.transfer_bytes.block_mj_clean128_mean.toFixed(5)+".":"";
   const labels={
     test:[view.documents.toLocaleString("en-US")+" TinyStories passages · nats/token",
       "mHC had the lowest mean loss for both diffusion models. Autoregression with MSAR had the lowest loss overall."],

@@ -34,36 +34,43 @@ def audit_summary_markdown(data, reports="reports/"):
     rp = audit["robust_p_seed"]
     p_rep = max(rp["masked.S"], rp["three_way"], rp["block.S"], rp["ar.M-J"])
     return (
-        f"- **Seed heterogeneity on primary contrast `D` (`masked.G − ar.G`):** Mean `{signed(pd['mean'])}` "
-        f"is dominated by Wave-1 Seed 17 ({pd['seed17_share_pct']:.1f}% of the 3-seed sum), whereas Wave-2 "
-        f"continuation Seeds 29 and 43 individually span zero (`p_doc = {pd['per_seed_p']['29']:.3f}` and "
+        f"- **Seed heterogeneity, statistical power & multiplicity on primary contrast `D` (`masked.G − ar.G`):** "
+        f"Mean `{signed(pd['mean'])}` is dominated by Wave-1 Seed 17 ({pd['seed17_share_pct']:.1f}% of the 3-seed sum), "
+        f"whereas Wave-2 continuation Seeds 29 and 43 individually span zero (`p_doc = {pd['per_seed_p']['29']:.3f}` and "
         f"`{pd['per_seed_p']['43']:.3f}`). Across 3 seeds, paired `t₂ p = {pd['p_seed']:.3f}` (seed 95% CI "
-        f"`{signed(pd['seed_ci'][0])}` to `{signed(pd['seed_ci'][1])}`) and crossed-effects "
-        f"`SE_total = {pd['se_total']:.5f}` is **{pd['se_ratio']:.2f}×** larger than fixed-weights "
-        f"`SE_doc = {pd['se_doc']:.5f}`. By contrast, diffusion sub-additivity (`masked.S`, `three_way`, "
-        f"`block.S`) and AR `mHC − hybrid` replicate across all 3 seeds (`p_seed ≤ {p_rep:.3f}`).\n"
-        f"- **FineWeb-Edu unseen-byte confounder:** TinyStories training exposed only **{tb['seen_byte_values']}/256** "
+        f"`{signed(pd['seed_ci'][0])}` to `{signed(pd['seed_ci'][1])}`), crossed-effects `SE_total = {pd['se_total']:.5f}` "
+        f"is **{pd['se_ratio']:.2f}×** `SE_doc = {pd['se_doc']:.5f}`, observed 3-seed power is **{100 * pd['power_at_3']:.1f}%** "
+        f"(requiring **`{pd['seeds_for_80pct_power']}` seeds** for 80% power; `masked.M-J` has "
+        f"`{100 * audit['masked_mj_power_at_3']:.1f}%` power / `{audit['masked_mj_n80']}` seeds), and 0/21 core contrasts "
+        f"survive seed-level BH-FDR (`min q = {audit['min_bh_q_seed']:.4f}`). Diffusion sub-additivity (`masked.S`, "
+        f"`three_way`, `block.S`) and AR `mHC − hybrid` show unadjusted `p_seed ≤ {p_rep:.3f}` with consistent signs across all 3 seeds.\n"
+        f"- **FineWeb-Edu unseen-byte & prefix confounder (`Clean-128`):** TinyStories training exposed only **{tb['seen_byte_values']}/256** "
         f"byte values; `{tb['documents_full_unseen_gt0']}/{tb['documents_total']}` FineWeb-Edu docs "
         f"(`{tb['documents_ascii_with_full_unseen']}/{tb['documents_ascii']}` in ASCII) contain unseen bytes, "
         f"and `{tb['target_tokens_unseen']}/{tb['target_tokens_total']}` (`{tb['target_tokens_unseen_pct']:.2f}%`) "
-        f"scored target tokens carry untrained output-logit drift. On seen-byte tokens (`{100 - tb['target_tokens_unseen_pct']:.2f}%`), "
-        f"`masked.M-J` is positive on **{tb['masked_mj_seen_pos']}/3** seeds (`{signed(tb['masked_mj_seen_mean'])}`; "
-        f"Seed 29 was flipped solely by `{signed(tb['masked_mj_s29_unseen'])}` on unseen bytes), while "
-        f"`block.M-J` favors mHC (`{signed(tb['block_mj_seen_mean'])}`, masked by `{signed(tb['block_mj_unseen_mean'])}` on unseen bytes).\n"
-        f"- **20-cycle Sinkhorn–Knopp breakdown in `mHC` alone:** Max column-sum error reaches "
-        f"**`{sk['mhc_max_col']:.6f}`** (`{sk['mhc_max_col_run']}`; up to `{sk['mhc_max_over_0_1_count']:,}` matrices / "
-        f"`{sk['mhc_max_over_0_1_pct']:.2f}%` `> 0.1` in `{sk['mhc_max_over_0_1_run']}`) vs. `{sk['hybrid_max_col']:.6f}` "
-        f"in hybrids (`{sk['hybrid_max_col_run']}`), confounding the `mHC` vs. hybrid comparison.\n"
-        f"- **Reasoning constant-choice invariance & length mismatch:** On both-location deduction "
+        f"scored target tokens carry untrained output-logit drift. On seen-byte targets (`{100 - tb['target_tokens_unseen_pct']:.2f}%`), "
+        f"`masked.M-J` is `{signed(tb['masked_mj_seen_mean'])}` ({tb['masked_mj_seen_pos']}/3 seeds), yet `{tb['windows_prefix_unseen_only']}` "
+        f"of the `{tb['windows_clean_target']}` clean-target windows still carry unseen prefix bytes; on the **`{tb['windows_clean_128']}` "
+        f"Clean-128 windows** (zero unseen bytes in prefix or target), `masked.M-J` shrinks to **`{signed(tb['masked_mj_clean128_mean'])}`** "
+        f"({tb['masked_mj_clean128_pos']}/3 seeds), transfer `D` collapses to **`{signed(tb['d_clean128_mean'])}`**, and "
+        f"`block.M-J` favors mHC (`{signed(tb['block_mj_clean128_mean'])}`).\n"
+        f"- **20-cycle Sinkhorn–Knopp breakdown & zero weight decay on `mixers.*`:** Max column-sum error reaches "
+        f"**`{sk['mhc_max_col']:.6f}`** in `mHC` alone (`{sk['mhc_max_col_run']}`; up to `{sk['mhc_max_over_0_1_count']:,}` matrices / "
+        f"`{sk['mhc_max_over_0_1_pct']:.2f}%` `> 0.1` in `{sk['mhc_max_over_0_1_run']}`; max logit range `{sk['mhc_max_score_range']:.2f}` "
+        f"in `{sk['mhc_max_score_range_run']}`) vs. `{sk['hybrid_max_col']:.6f}` in hybrids (`{sk['hybrid_max_col_run']}`, "
+        f"max logit range `{sk['hybrid_max_score_range']:.2f}`), driven by `weight_decay = 0.0` on `mixers.*` in `objective.py`.\n"
+        f"- **Reasoning constant-choice invariance & causal padding check:** On both-location deduction "
         f"(`deduction_container`), models pick the identical location for both counterfactual flips "
         f"**`{ri['constant_choice_min_pct']:.1f}%`–`{ri['constant_choice_max_pct']:.1f}%`** of the time "
-        f"(mean `{ri['constant_choice_mean_pct']:.1f}%`), and masked reasoning scores at length `prefix + 16` "
-        f"(~48–64 tokens) vs. 128-token training.\n"
+        f"(mean `{ri['constant_choice_mean_pct']:.1f}%`). All prompts tokenize to `{ri['prompt_tokens']}` tokens "
+        f"(masked eval length `{ri['masked_eval_tokens']}` vs. 128 training); causal GPU checks on T01/T03/T07/T09 confirm "
+        f"padding to 128 does not rescue `deduction_container` (`0.0%–3.9%`) while shifting masked recall by `4–13` pp.\n"
         f"- **Microbatch asymmetry, optimizer sensitivity & seed overlap:** Block MSAR (`{', '.join(audit['microbatch_8_runs'])}`) "
         f"used microbatch `8 × 8` vs. `16 × 4` for all other 42 runs (halving peak activation VRAM); under the single "
         f"fixed LR (`6e-4`), `{audit['peak_grad_run']}` peaked at gradient norm `{audit['peak_grad_norm']:.2f}` and "
         f"seed pairs share `{audit['cross_seed_shared_stories_pct']:.1f}%` of training stories. "
         f"[Independent audit]({reports}reviews/42-independent-audit.md) · "
+        f"[Deep forensic audit]({reports}reviews/43-deep-scientific-audit.md) · "
         f"[Full sensitivity tables]({reports}audit-sensitivity.md)"
     )
 
@@ -99,8 +106,9 @@ def render_markdown(data):
     reasoning_note = (
         f" Across all {len(data['runs'])} checkpoints, models chose the identical location on both counterfactual "
         f"prompts {ri['constant_choice_min_pct']:.1f}%–{ri['constant_choice_max_pct']:.1f}% of the time "
-        f"(mean {ri['constant_choice_mean_pct']:.1f}%), driving pair accuracy near zero; masked reasoning also "
-        "scores at length prefix + 16 (~48–64 tokens) vs. 128-token training."
+        f"(mean {ri['constant_choice_mean_pct']:.1f}%), driving pair accuracy near zero; all prompts tokenize to "
+        f"exactly {ri['prompt_tokens']} tokens (masked eval length {ri['masked_eval_tokens']} vs. 128 training; "
+        "causal GPU checks confirm padding to 128 does not rescue deduction_container)."
         if ri
         else ""
     )
@@ -121,30 +129,40 @@ def render_markdown(data):
     )
     expert_audit_para = (
         f"Decomposing variance via crossed random effects (`SE_total` vs. fixed-weights `SE_doc`; "
-        f"[Bouthillier et al., 2021](https://arxiv.org/abs/2103.03098)) separates seed-robust mechanisms from "
-        f"seed-fragile contrasts: diffusion sub-additivity (`masked.S`, `three_way`, `block.S`), `block.A-J`, "
-        f"`ar.A-J`, and `ar.M-J` all reach 3-seed $t_2$ $p \\le {max(rp.values()):.3f}$, whereas primary `D` "
-        f"(`p_seed = {pd['p_seed']:.3f}`, `SE_total / SE_doc = {pd['se_ratio']:.2f}×`) is dominated by "
-        f"between-seed variance. Three technical confounders further qualify interpretation: (1) 20-cycle "
-        f"Sinkhorn–Knopp projection exhibits severe column-sum violations in `mHC` alone (up to "
-        f"`{sk['mhc_max_col']:.6f}`, up to `{sk['mhc_max_over_0_1_pct']:.2f}%` of matrices `> 0.1` in "
-        f"`{sk['mhc_max_over_0_1_run']}`; cf. [Yang & Gao, 2026](https://arxiv.org/abs/2601.05732)), "
-        f"partially relaxing the Birkhoff manifold constraint relative to hybrids; (2) `{256 - tb['seen_byte_values']}/256` "
-        f"byte classes receive zero positive targets on TinyStories, so `{tb['target_tokens_unseen_pct']:.2f}%` "
-        f"unseen-byte FineWeb-Edu targets confound raw transfer averages and erase Block mHC’s seen-byte lead "
-        f"(`{signed(tb['block_mj_seen_mean'])}`); and (3) Block MSAR (`{', '.join(audit['microbatch_8_runs'])}`) "
+        f"[Bouthillier et al., 2021](https://arxiv.org/abs/2103.03098)) separates seed-consistent mechanisms from "
+        f"underpowered contrasts: diffusion sub-additivity (`masked.S`, `three_way`, `block.S`), `block.A-J`, "
+        f"`ar.A-J`, and `ar.M-J` all reach unadjusted 3-seed `t₂ p ≤ {max(rp.values()):.3f}` (though 0/21 core "
+        f"contrasts clear seed-level BH-FDR at `n = 3`, `min q = {audit['min_bh_q_seed']:.4f}`), whereas primary "
+        f"`D` (`p_seed = {pd['p_seed']:.3f}`, `SE_total / SE_doc = {pd['se_ratio']:.2f}×`, 3-seed power "
+        f"`{100 * pd['power_at_3']:.1f}%`, needing `{pd['seeds_for_80pct_power']}` seeds for 80% power) is "
+        f"dominated by between-seed variance. Three technical confounders further qualify interpretation: (1) "
+        f"zero weight decay on `mixers.*` (`objective.py`) allows Sinkhorn pre-exponential logit ranges up to "
+        f"`{sk['mhc_max_score_range']:.2f}` (`{sk['mhc_max_score_range_run']}`) in `mHC` alone, driving 20-cycle "
+        f"column-sum violations up to `{sk['mhc_max_col']:.6f}` (up to `{sk['mhc_max_over_0_1_pct']:.2f}%` of "
+        f"matrices `> 0.1` in `{sk['mhc_max_over_0_1_run']}`; cf. [Yang & Gao, 2026](https://arxiv.org/abs/2601.05732)); "
+        f"(2) `{256 - tb['seen_byte_values']}/256` byte classes receive zero positive targets on TinyStories, so "
+        f"`{tb['target_tokens_unseen_pct']:.2f}%` unseen-byte targets plus `{tb['windows_prefix_unseen_only']}` "
+        f"unseen-prefix windows confound raw FineWeb-Edu transfer—on the `{tb['windows_clean_128']}` Clean-128 "
+        f"windows, `masked.M-J` shrinks to `{signed(tb['masked_mj_clean128_mean'])}` ({tb['masked_mj_clean128_pos']}/3 "
+        f"seeds), transfer `D` collapses to `{signed(tb['d_clean128_mean'])}`, and Block mHC leads "
+        f"(`{signed(tb['block_mj_clean128_mean'])}`); and (3) Block MSAR (`{', '.join(audit['microbatch_8_runs'])}`) "
         f"ran with `8 × 8` microbatching rather than `16 × 4`, halving peak activation VRAM. Full forensic "
-        "tables appear in [reports/audit-sensitivity.md](reports/audit-sensitivity.md) and "
-        "[reports/reviews/42-independent-audit.md](reports/reviews/42-independent-audit.md)."
+        "tables appear in [reports/audit-sensitivity.md](reports/audit-sensitivity.md), "
+        "[reports/reviews/42-independent-audit.md](reports/reviews/42-independent-audit.md), and "
+        "[reports/reviews/43-deep-scientific-audit.md](reports/reviews/43-deep-scientific-audit.md)."
         if audit
         else ""
     )
     unseen_pct_str = f"{tb['target_tokens_unseen_pct']:.2f}%" if tb else "unseen-byte"
     unseen_classes_str = f"{256 - tb['seen_byte_values']}/256" if tb else "unseen"
+    clean128_n_str = str(tb["windows_clean_128"]) if tb else "422"
+    model_cfg = STUDY["models"][data.get("plan", {}).get("size", "default")]
     fields = {
         "HEADLINE": HEADLINE if complete else "",
         "PAGES": PAGES,
         "SIZES": span(data["sizes"]),
+        "LAYERS": str(model_cfg["layers"]),
+        "WIDTH": str(model_cfg["width"]),
         "SEEDS": str(len(STUDY["seed_order"])),
         "SEED": str(SEED),
         "PREFIX": str(STUDY["prefix"]),
@@ -160,6 +178,7 @@ def render_markdown(data):
         "EXPERT_AUDIT_PARA": expert_audit_para,
         "UNSEEN_PCT": unseen_pct_str,
         "UNSEEN_CLASSES": unseen_classes_str,
+        "CLEAN128_N": clean128_n_str,
         "SAMPLES": story_table(data) if complete else "",
         "PROBES": probe_table() if complete else "",
         "INTERVENTIONS": intervention_table() if complete else "",
