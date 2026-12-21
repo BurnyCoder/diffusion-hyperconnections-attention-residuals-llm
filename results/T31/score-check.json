@@ -1,0 +1,45 @@
+{
+  "inputs": {
+    "corpus": "e5d7e559bca4b935309eaeada3a76ea82e93ca6dd2b51eebfe09199010c10ef8",
+    "scope": "beb2f756efc3693858add5e1b41572d4cfadd324258191ec767570cd4ca936f7",
+    "checkpoint": "e021da76ae4e80ab1884efe9680cbf735cb117045d7f388a2f74082b5182fbab",
+    "archives": {
+      "evaluation.json": "6cb5502f29013a463515c5108a6aeaee37a3b35bd0f732e4c23cbda0d4b75130",
+      "test.jsonl.zst": "42e8ac0d1114c9d11a3802b50eeb4e131c4b20ecc9306a9029623e6e2e7a07f7",
+      "transfer.jsonl.zst": "7ba58e385d20fad28913efd790843ff3ae5feb66e26802f3b0777cabc66c794d",
+      "reasoning.jsonl.zst": "d6f163e5fc04accd091aa843ed8b5cd984ec280c56694a496d3d2e935e36176f",
+      "confidence1.jsonl.zst": "3c7f2bfd134c63535f316e5eaeadf4c635cfa3b48696bcfb78f64cfbe46fcb86",
+      "confidence4.jsonl.zst": "886f5a25d4cdca5c92ae406971e6d5648d7f594ca2dd7f24976c9702c1c2980f",
+      "generation-left-1.jsonl.zst": "780517a84aadb48f0a20d12db389715d397dc16f5ffe6c3d11931a25b10354bd",
+      "generation-left-8.jsonl.zst": "d45311672b50dace718239fa2dd87f02e16b38a35274b78be396e77bad67107f",
+      "generation-confidence1-1.jsonl.zst": "cbfdf022a6c8e78ab4c5e759936ecf0a2872c4dba27c42466745f85b56282d1f",
+      "generation-confidence1-8.jsonl.zst": "ef910a62562f9ef97970805ffc507783719a1100602f824bacb6b4e92cdf28a9",
+      "generation-confidence4-1.jsonl.zst": "f838fff825cec36d25ae3fde0f2c2a1083f8c1cae76211658f9ec08ecb9202e7",
+      "generation-confidence4-8.jsonl.zst": "b3099d8a19a760a6802a1a9a02a0fff2464c555b90288814d470802df8dba8cd"
+    }
+  },
+  "panels": {
+    "test": {
+      "correct": 33581,
+      "scored": 65536,
+      "nll": 2.0411784858646778
+    },
+    "transfer": {
+      "correct": 3284,
+      "scored": 32768,
+      "nll": 6.379431838100487
+    },
+    "confidence1": {
+      "correct": 2241,
+      "scored": 4096,
+      "nll": 2.0221993763870802
+    },
+    "confidence4": {
+      "correct": 1676,
+      "scored": 4096,
+      "nll": 2.8461793994420894
+    }
+  },
+  "pairs": 512,
+  "timing_jobs": 6
+}

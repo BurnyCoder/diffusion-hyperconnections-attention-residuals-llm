@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 424" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 458" role="img">
 <title>Two-fact pair accuracy by question type and confidence-group speed and loss</title>
 <style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
-<rect x="0" y="0" rx="10" width="1280" height="424" fill="#fbfcfa" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" rx="10" width="1280" height="458" fill="#fbfcfa" stroke="none" stroke-width="1.5"/>
 <text x="25" y="45" text-anchor="start" fill="#172e35" font-size="31" font-weight="700">When do the models answer both questions correctly?</text>
 <text x="25" y="83" text-anchor="start" fill="#007b73" font-size="20" font-weight="700">Change the location</text>
 <text x="258" y="83" text-anchor="start" fill="#172e35" font-size="20" font-weight="450">One candidate appears.</text>
@@ -11,15 +11,15 @@
 <text x="1248" y="114" text-anchor="end" fill="#172e35" font-size="20" font-weight="450">Confidence order, batch size one</text>
 <text x="25" y="164" text-anchor="start" fill="#172e35" font-size="19" font-weight="650">Checkpoint</text>
 <text x="294" y="164" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">0%</text>
-<path d="M294 174 V352" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
+<path d="M294 174 V386" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
 <text x="408.5" y="164" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">25%</text>
-<path d="M408.5 174 V352" stroke="#859190" fill="none" stroke-width="1.5"/>
+<path d="M408.5 174 V386" stroke="#859190" fill="none" stroke-width="1.5"/>
 <text x="523.0" y="164" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">50%</text>
-<path d="M523.0 174 V352" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
+<path d="M523.0 174 V386" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
 <text x="637.5" y="164" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">75%</text>
-<path d="M637.5 174 V352" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
+<path d="M637.5 174 V386" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
 <text x="752" y="164" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">100%</text>
-<path d="M752 174 V352" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
+<path d="M752 174 V386" stroke="#d7e4df" fill="none" stroke-width="1.5"/>
 <text x="839" y="164" text-anchor="middle" fill="#007b73" font-size="19" font-weight="650">Location</text>
 <text x="956" y="164" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="650">Container</text>
 <text x="1083" y="164" text-anchor="middle" fill="#172e35" font-size="19" font-weight="650">Speed</text>
@@ -58,6 +58,14 @@
 <text x="956" y="341" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">2.3%</text>
 <text x="1083" y="341" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.78×</text>
 <text x="1200" y="341" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.8890</text>
-<text x="25" y="382" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">Independent guesses have 25% expected pair accuracy. The two subsets differ in more than word overlap.</text>
-<text x="25" y="409" text-anchor="start" fill="#172e35" font-size="18" font-weight="500">Speed is a tokens-per-second ratio. Positive Δ loss means worse reference likelihood in nats per token. Dashes mark inapplicable rules.</text>
+<text x="25" y="375" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">T31  ·  mHC</text>
+<path d="M676.859375 368 H301.15625" stroke="#afc0bb" fill="none" stroke-width="3"/>
+<circle cx="676.859375" cy="368" r="7" fill="#007b73"/>
+<text x="839" y="375" text-anchor="middle" fill="#007b73" font-size="19" font-weight="600">83.6%</text>
+<circle cx="301.15625" cy="368" r="7" fill="#6751ae"/>
+<text x="956" y="375" text-anchor="middle" fill="#6751ae" font-size="19" font-weight="600">1.6%</text>
+<text x="1083" y="375" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">3.94×</text>
+<text x="1200" y="375" text-anchor="middle" fill="#172e35" font-size="19" font-weight="500">+0.8240</text>
+<text x="25" y="416" text-anchor="start" fill="#172e35" font-size="19" font-weight="500">Independent guesses have 25% expected pair accuracy. The two subsets differ in more than word overlap.</text>
+<text x="25" y="443" text-anchor="start" fill="#172e35" font-size="18" font-weight="500">Speed is a tokens-per-second ratio. Positive Δ loss means worse reference likelihood in nats per token. Dashes mark inapplicable rules.</text>
 </svg>
