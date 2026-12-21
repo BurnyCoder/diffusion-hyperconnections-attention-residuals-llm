@@ -166,28 +166,50 @@ def pipeline(data):
     doc.save("pipeline")
 
 
-def curves(data, metric="nll", axis="tokens", seed=None):
-    """Facet by family and seed to prevent crossing unrelated learning curves."""
-    yname = {"nll": "Validation loss · nats/token", "accuracy": "Token accuracy · %"}[metric]
-    rows = [r for r in data["runs"] if r["validation"] and (seed is None or r["seed"] == seed)]
+def curves(data, metric="nll", axis="tokens", seed=None, zoom=False):
+    """Facet by family and seed to prevent crossing unrelated learning curves.
+
+    Local explanation:
+        Full-range curves (zoom=False) include step-0 initialization (~8.35 nats)
+        on a zero-based axis, which compresses post-warmup convergence differences
+        (0.01-0.05 nats) into <1 px. Passing zoom=True renders a clearly labeled
+        companion post-warmup view (update >= 2,048) with a non-zero y-axis range
+        so architecture separation during convergence is directly legible.
+    """
+    yname = {
+        "nll": (
+            "Validation loss (post-warmup zoom, update ≥ 2,048 · non-zero axis)"
+            if zoom
+            else "Validation loss · nats/token"
+        ),
+        "accuracy": "Token accuracy · %",
+    }[metric]
+    min_step = 2048 if zoom else 0
+    rows = [
+        r
+        for r in data["runs"]
+        if any(p["step"] >= min_step for p in r["validation"]) and (seed is None or r["seed"] == seed)
+    ]
     groups = list(dict.fromkeys((r["family"], r["seed"]) for r in rows))
     groups = groups or [(None, None)]
-    height = 112 + 236 * len(groups)
+    height = (132 if zoom else 112) + 236 * len(groups)
     doc = SVG(1080, height, yname)
     doc.box(0, 0, 1080, height, "#fff")
-    doc.label(28, 39, yname, 23, INK, 650, "start")
+    doc.label(28, 39, yname, 20 if zoom else 23, INK, 650, "start")
+    legend_y = 64 if zoom else 33
+    legend_x = 28 if zoom else 425
     for i, (style, color) in enumerate(COLORS.items()):
-        doc.dot(425 + i * 128, 33, 6, color)
-        doc.label(437 + i * 128, 39, LABELS[style], 15, color, 600, "start")
+        doc.dot(legend_x + i * 128, legend_y, 6, color)
+        doc.label(legend_x + 12 + i * 128, legend_y + 6, LABELS[style], 15, color, 600, "start")
     for n, (family, panel_seed) in enumerate(groups):
-        top = 78 + 236 * n
+        top = (98 if zoom else 78) + 236 * n
         if not family:
             doc.box(28, top, 1024, 180, "#f3f6f1")
             doc.label(540, top + 88, "No validation measurements yet", 24, INK, 600)
             doc.label(540, top + 124, "The first curve appears with the initial checkpoint.", 18)
             continue
         members = [r for r in rows if r["family"] == family and r["seed"] == panel_seed]
-        points = [p for r in members for p in r["validation"]]
+        points = [p for r in members for p in r["validation"] if p["step"] >= min_step]
         doc.label(28, top + 21, LABELS[family], 19, INK, 650, "start")
         doc.label(28, top + 45, "Seed " + str(panel_seed), 16, INK, 500, "start")
 
@@ -197,29 +219,56 @@ def curves(data, metric="nll", axis="tokens", seed=None):
         def yval(p):
             return p[metric] * (100 if metric == "accuracy" else 1)
 
-        high = max(1, max(map(xval, points)))
-        ceil = max(1, max(map(yval, points)) * 1.07)
+        xs = list(map(xval, points))
+        ys = list(map(yval, points))
+        xlo = min(xs) if zoom else 0.0
+        high = max(xlo + 1.0, max(xs))
+        if zoom:
+            span_y = max(0.05, max(ys) - min(ys))
+            floor = max(0.0, min(ys) - 0.12 * span_y)
+            ceil = max(ys) + 0.12 * span_y
+        else:
+            floor = 0.0
+            ceil = max(1.0, max(ys) * 1.07)
         for k in range(5):
             y = top + 168 - 39 * k
             doc.line(f"M177 {y} H1044", "#e0e8e4", thick=1)
-            doc.label(165, y + 5, f"{ceil * k / 4:.2f}", 14, INK, 500, "end")
-            doc.label(177 + k * 216, top + 191, f"{high * k / 4:.1f}", 14)
+            tick_y = floor + (ceil - floor) * k / 4
+            tick_x = xlo + (high - xlo) * k / 4
+            doc.label(165, y + 5, f"{tick_y:.2f}", 14, INK, 500, "end")
+            doc.label(177 + k * 216, top + 191, f"{tick_x:.1f}", 14)
         doc.label(610, top + 218, "Million source tokens" if axis == "tokens" else "Elapsed minutes", 16)
         for r in members:
-            pts = [(177 + xval(p) * 864 / high, top + 168 - yval(p) * 156 / ceil) for p in r["validation"]]
+            pts = [
+                (
+                    177 + (xval(p) - xlo) * 864 / (high - xlo),
+                    top + 168 - (yval(p) - floor) * 156 / (ceil - floor),
+                )
+                for p in r["validation"]
+                if p["step"] >= min_step
+            ]
             color = COLORS[r["residual"]]
             doc.line("M" + " L".join(f"{x:.2f} {y:.2f}" for x, y in pts), color, thick=2.5)
             for x, y in pts:
-                doc.dot(x, y, 3.8, color)
-    doc.save(f"{metric}-{axis}" + (f"-{seed}" if seed else ""))
+                doc.dot(x, y, 2.8 if zoom else 3.8, color)
+    suffix = "-zoom" if zoom else ""
+    doc.save(f"{metric}-{axis}{suffix}" + (f"-{seed}" if seed else ""))
 
 
 def efficiency(data, seed=None):
-    """Zero-based axes for update throughput and maximum tensor allocation on completed runs."""
+    """Zero-based axes for update throughput and maximum tensor allocation on completed runs.
+
+    Local explanation:
+        Marks any checkpoint whose microbatch differs from the standard 16 x 4
+        schedule (specifically Block MSAR T43-T45 at 8 x 8) with a dagger (†) and
+        bottom footnote so halved activation VRAM is never misread as equal-batch
+        memory efficiency.
+    """
     rows = [r for r in data["runs"] if r["tps"] is not None and (seed is None or r["seed"] == seed)]
     if not rows:
         return
-    height = 112 + len(rows) * 40
+    has_micro_diff = any(r.get("micro", 16) != 16 for r in rows)
+    height = 112 + len(rows) * 40 + (36 if has_micro_diff else 0)
     doc = SVG(1080, height, "Measured training throughput and peak tensor allocation")
     doc.box(0, 0, 1080, height, "white")
     doc.label(22, 34, "Model · seed · objective", 19, INK, 600, "start")
@@ -233,10 +282,12 @@ def efficiency(data, seed=None):
     for i, r in enumerate(rows):
         y = 86 + i * 40
         shade = COLORS[r["residual"]]
+        micro = r.get("micro", 16)
+        tag = f"  †μ={micro}" if micro != 16 else ""
         doc.label(
             22,
             y + 5,
-            f"{r['id']}  ·  {r['seed']}  ·  {LABELS[r['family']]}  ·  {LABELS[r['residual']]}",
+            f"{r['id']}  ·  {r['seed']}  ·  {LABELS[r['family']]}  ·  {LABELS[r['residual']]}{tag}",
             16,
             shade,
             600,
@@ -246,7 +297,18 @@ def efficiency(data, seed=None):
             maximum = max(row[metric] for row in rows)
             doc.box(x, y - 8, width, 16, "#edf1ee", radius=3)
             doc.box(x, y - 8, width * r[metric] / maximum, 16, shade, radius=3)
-            doc.label(x + width + 14, y + 5, f"{r[metric]:,.{digits}f}", 15, INK, 600, "start")
+            val_tag = "†" if metric == "vram" and micro != 16 else ""
+            doc.label(x + width + 14, y + 5, f"{r[metric]:,.{digits}f}{val_tag}", 15, INK, 600, "start")
+    if has_micro_diff:
+        doc.label(
+            22,
+            height - 16,
+            "† Microbatch 8 × 8 accumulation (same 64-crop batch); all other runs used 16 × 4. Peak VRAM is not equal-batch comparable.",
+            13,
+            INK,
+            500,
+            "start",
+        )
     doc.save("training-efficiency" + (f"-{seed}" if seed else ""))
 
 
@@ -263,3 +325,7 @@ def figures(data):
         curves(data, metric, axis)
         for seed in sorted({r["seed"] for r in data["runs"] if r["validation"]}):
             curves(data, metric, axis, seed=seed)
+    for axis in ("tokens", "minutes"):
+        curves(data, "nll", axis, zoom=True)
+        for seed in sorted({r["seed"] for r in data["runs"] if r["validation"]}):
+            curves(data, "nll", axis, seed=seed, zoom=True)

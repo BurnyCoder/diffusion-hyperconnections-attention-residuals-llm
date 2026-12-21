@@ -19,11 +19,22 @@ def seed_note(data):
     validation = data["validation_effects"]["D"]["by_seed"]
     seed, value = min(test["by_seed"].items(), key=lambda pair: abs(pair[1]))
     earlier = {str(k): v for k, v in validation.items()}[str(seed)]
+    extra = ""
+    if audit := data.get("audit_sensitivity", {}).get("primary_D"):
+        extra = (
+            f" Across the three seeds, a paired t-test gives p = {audit['p_seed']:.3f} "
+            f"(seed 95% CI {signed(audit['seed_ci'][0])} to {signed(audit['seed_ci'][1])}), "
+            f"two-way SE_total = {audit['se_total']:.5f} is {audit['se_ratio']:.2f}× larger than "
+            f"fixed-weights SE_doc = {audit['se_doc']:.5f}, and Seed 17 accounts for "
+            f"{audit['seed17_share_pct']:.1f}% of the three-seed sum while continuation seeds "
+            "29 and 43 individually span zero."
+        )
     return (
         f"The gains were closest on seed {seed}. Masked minus autoregressive gain was "
         f"{signed(value)} on the story test and {signed(earlier)} on validation, in nats per token. "
         f"The test difference varied across training seeds (sample standard deviation {test['sd']:.5f}). "
         "The intervals resample stories with the models held fixed."
+        + extra
     )
 
 
@@ -34,12 +45,20 @@ def seed_markdown(data, root="", reports="reports/"):
     return (
         f"\n\n![Masked minus autoregressive gain on validation and test by seed, with intervals "
         f"for the mean]({root}docs/figures/seed-gains.svg)\n\n{note} "
-        f"[Checks and limitations]({reports}reviews/38-completed-matrix.md)"
+        f"[Checks and limitations]({reports}reviews/38-completed-matrix.md) · "
+        f"[Independent audit]({reports}reviews/42-independent-audit.md)"
     )
 
 
 def seed_figure(data):
-    """Use one zero-centered axis, separate rows for paired seeds and a mean with intervals."""
+    """Use one zero-centered axis, separate rows for paired seeds and a mean with intervals.
+
+    Local explanation:
+        When audit_sensitivity.primary_D.per_seed_ci is present in data, each
+        individual Story test seed row also renders its paired 95% document CI
+        so readers can directly see that Seeds 29 and 43 individually cross zero,
+        and the footer reports the 3-seed t-test p-value and two-way SE_total.
+    """
     validation = data.get("validation_effects", {}).get("D")
     test = data.get("analysis", {}).get("test", {}).get("D")
     seeds = STUDY["seed_order"]
@@ -54,8 +73,12 @@ def seed_figure(data):
             raise ValueError("The plotted contrast differs from its paired seed mean")
         panels.append(([values[s] for s in seeds] + [effect["mean"]], effect["ci"]))
 
+    audit_d = data.get("audit_sensitivity", {}).get("primary_D", {})
+    per_seed_ci = audit_d.get("per_seed_ci", {})
+    extra_bounds = [b for s in seeds if str(s) in per_seed_ci for b in per_seed_ci[str(s)]]
+
     # Include every point and interval, rounding the two extremes away from zero.
-    largest = max(abs(v) for points, limits in panels for v in points + limits)
+    largest = max([abs(v) for points, limits in panels for v in points + limits] + [abs(v) for v in extra_bounds])
     half = max(1, ceil(100 * largest)) / 100
     center, radius = 514, 340
 
@@ -63,9 +86,10 @@ def seed_figure(data):
         return round(center + radius * value / half, 3)
 
     bottom = 194 + 62 * len(seeds)
+    extra_h = 34 if audit_d else 0
     title = "Did the hybrid help masked diffusion more than autoregression?"
-    fig = SVG(1200, bottom + 120, title)
-    fig.box(0, 0, 1200, bottom + 120, "#f9fbfa")
+    fig = SVG(1200, bottom + 120 + extra_h, title)
+    fig.box(0, 0, 1200, bottom + 120 + extra_h, "#f9fbfa")
     fig.label(30, 48, title, 32, INK, 700, "start")
     fig.label(
         30, 84, "Difference in gains over standard residuals  ·  nats per token", 22, INK, 450, "start"
@@ -90,9 +114,13 @@ def seed_figure(data):
         fig.line(f"M{lo} {y} H{hi} M{lo} {y - 6} v12 M{hi} {y - 6} v12", color, thick=3)
         for i, point in enumerate(points):
             row = 194 + 62 * i
+            if label == "Story test" and i < len(seeds) and str(seeds[i]) in per_seed_ci:
+                s_lo, s_hi = map(axis, per_seed_ci[str(seeds[i])])
+                sy = row + offset
+                fig.line(f"M{s_lo} {sy} H{s_hi} M{s_lo} {sy - 5} v10 M{s_hi} {sy - 5} v10", color, thick=2)
             fig.dot(axis(point), row + offset, 7, color)
             fig.label(x, row + 8, signed(point), 22, color, 650)
-    fig.label(30, bottom + 100, "95% document intervals for the mean", 19, INK, 600, "start")
+    fig.label(30, bottom + 100, "95% document intervals (mean & seeds)", 18, INK, 600, "start")
     for (_, bounds), label, x, color in zip(
         panels, ("Validation", "Story test"), (403, 803), (VIOLET, GREEN), strict=True
     ):
@@ -103,6 +131,19 @@ def seed_figure(data):
             19,
             color,
             600,
+            "start",
+        )
+    if audit_d:
+        s_ci = audit_d["seed_ci"]
+        fig.label(
+            30,
+            bottom + 132,
+            f"3-seed test uncertainty: paired t₂ p = {audit_d['p_seed']:.3f}  ·  "
+            f"seed 95% CI {signed(s_ci[0])} to {signed(s_ci[1])}  ·  "
+            f"SE_total = {audit_d['se_total']:.5f} ({audit_d['se_ratio']:.2f}× SE_doc)",
+            17,
+            INK,
+            550,
             "start",
         )
     return fig

@@ -310,6 +310,7 @@ function showHighlights(){
     byId("seedChart").src="figures/seed-gains.svg";
     byId("seedNote").textContent=data.seed_note;
     byId("seedReview").href=data.repo+"/blob/main/reports/reviews/38-completed-matrix.md";
+    if(byId("auditReview"))byId("auditReview").href=data.repo+"/blob/main/reports/reviews/42-independent-audit.md";
   }
   byId("ledger").href=data.repo+"/blob/main/reports/progress.md";
   byId("edition").replaceChildren(...rows.flatMap(([label,statement])=>[

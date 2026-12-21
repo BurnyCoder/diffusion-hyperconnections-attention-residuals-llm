@@ -15,7 +15,7 @@
 <section class="overview" aria-labelledby="studyTitle">
 <div class="eyebrow"><span class="dot"></span> Language modeling &nbsp; / &nbsp; TinyStories</div>
 <h1 id="studyTitle">How layers<br><em>remember.</em></h1>
-<p class="lead" id="mainFinding">On TinyStories, the hybrid beat plain diffusion and diffusion with AttnRes. With mHC alone, both diffusion models trained faster. Their small loss advantages over the hybrid were statistically inconclusive.</p>
+<p class="lead" id="mainFinding">On TinyStories, the hybrid beat plain diffusion and diffusion with AttnRes. With mHC alone, both diffusion models trained faster. Neither small loss advantage over the hybrid was statistically significant after Holm correction or across training seeds.</p>
 <div class="actions"><a class="button" href="#highlights">See the evidence ↓</a><a class="chat-link" href="chat.html">Chat with models →</a><a href="paper.html">Read the paper ↗</a></div>
 <noscript><p>JavaScript enables the interactive tables. The <a href="paper.html#start">paper</a> includes the same scores, examples and comparisons.</p></noscript>
 </section>
@@ -139,7 +139,7 @@
 <div id="seedPanel" hidden>
 <a href="figures/seed-gains.svg" aria-label="Open the full-size comparison by training seed"><img id="seedChart" style="width:100%;height:auto" alt="Difference in hybrid gains for masked diffusion and autoregression by seed, with paired intervals for the means"></a>
 <p id="seedNote"></p>
-<a id="seedReview" href="#">Read the checks and limitations ↗</a>
+<a id="seedReview" href="#">Read the checks and limitations ↗</a> &nbsp; · &nbsp; <a id="auditReview" href="#">Independent audit &amp; sensitivity tables ↗</a>
 </div>
 <div id="completedModels" hidden>
 <h3 id="completedTitle"></h3>

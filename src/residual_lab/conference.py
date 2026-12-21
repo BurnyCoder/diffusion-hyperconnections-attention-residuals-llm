@@ -4,6 +4,7 @@ See https://neurips.cc/Conferences/2026/PosterInstructions for the physical size
 The portrait study graphic and share image are rendered separately in publication.py.
 """
 
+from datetime import datetime
 from html import escape
 
 from .art import FIGURES
@@ -19,18 +20,33 @@ def layout(data):
     """Reuse the actual published table, contrasts and charts, including the negative evidence."""
     view, pairs = data["comparison"], data["pairwise"]
     contrast = data["analysis"]["test"]["D"]
+    audit = data.get("audit_sensitivity") or {}
     mhc, attnres, _ = pairs["rows"]
     require(attnres[2] == attnres[4] == "<0.001", "Review the two reported AttnRes tests")
     css = (ROOT / "templates/conference.css").read_text(encoding="utf-8")
+    seed_line = ""
+    if pd := audit.get("primary_D"):
+        seed_line = (
+            f"<br><small>3-seed p = {pd['p_seed']:.3f} · SE_total = {pd['se_total']:.5f} "
+            f"({pd['se_ratio']:.2f}×); Seeds 29, 43 span zero</small>"
+        )
+    transfer_line = pairs["transfer"]
+    if tb := audit.get("transfer_bytes"):
+        transfer_line += (
+            f" ({tb['target_tokens_unseen_pct']:.2f}% unseen-byte targets; on seen bytes, "
+            f"masked mHC−hybrid {signed(tb['masked_mj_seen_mean'])} [{tb['masked_mj_seen_pos']}/3], "
+            f"block {signed(tb['block_mj_seen_mean'])})."
+        )
+    day = datetime.now().astimezone().strftime("%d %B %Y")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
     <title>Do two residual paths help text diffusion? · Hypercurious Lab</title>
     <style>{css}</style></head>
     <body><header>
-      <div class="topline"><b>Hypercurious Lab &nbsp; / &nbsp; Language modeling</b>
+      <div class="topline"><b>Hypercurious Lab &nbsp; / &nbsp; Language modeling &nbsp; · &nbsp; {day}</b>
       <span>Libor “Burny” Burian &nbsp; · &nbsp; burian.lib@gmail.com</span></div>
       <h1>Do two residual paths help text diffusion?</h1>
       <p>On TinyStories, the hybrid beat the plain and AttnRes baselines in both masked and block diffusion.<br>
-      <strong>mHC alone trained faster.</strong> Its small loss advantage over the hybrid was statistically inconclusive.</p>
+      <strong>mHC alone trained faster.</strong> Neither loss advantage over the hybrid was significant after Holm correction or across seeds.</p>
     </header>
     <main>
     <section>
@@ -67,16 +83,14 @@ def layout(data):
       autoregression. <b>The AR hybrid still predicted the endings better.</b></p>
       <img src="figures/seed-gains.svg" alt="Masked gain minus AR gain by training seed on validation and test stories">
       <p class="stat"><strong>{signed(contrast["mean"])}</strong> nats per token<br>
-      <small>Paired 95% story interval &nbsp; {signed(contrast["ci"][0])} to {signed(contrast["ci"][1])}</small></p>
-      <p class="note">The registered comparison measures relative gains. We reused the same
-      test panels after the first results became public.</p>
+      <small>Paired 95% story interval &nbsp; {signed(contrast["ci"][0])} to {signed(contrast["ci"][1])}</small>{seed_line}</p>
+      <p class="note">Registered relative gain; test panels were reused after Wave 1.</p>
       <h3>One prediction the hybrid missed</h3>
       <img class="token" src="figures/original-token.png" alt="The plain model predicted great. The hybrid predicted loud.">
-      <p class="note">The plain model alone guessed “great” here. The example uses a validation
-      prompt. We score each original token before revealing it.</p>
+      <p class="note">Plain alone guessed “great” (validation prompt; each original token scored before reveal).</p>
     </section>
     </main>
-    <footer><p><b>Transfer</b> &nbsp; {escape(pairs["transfer"])}</p>
+    <footer><p><b>Transfer</b> &nbsp; {escape(transfer_line)}</p>
     <div><a href="{PAGES}paper.html">Read the paper</a>
     <a href="{REPO}/blob/main/reports/pairwise.md">Compare all seeds</a>
     <a href="{PAGES}">{PAGES.removeprefix("https://").rstrip("/")}</a></div></footer>
