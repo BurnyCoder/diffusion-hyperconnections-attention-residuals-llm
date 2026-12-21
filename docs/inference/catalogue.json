@@ -384,6 +384,17 @@
       "sha256": "e021da76ae4e80ab1884efe9680cbf735cb117045d7f388a2f74082b5182fbab",
       "bytes": 26183432,
       "parameters": 6542664
+    },
+    {
+      "id": "T33",
+      "family": "block",
+      "residual": "hybrid",
+      "seed": "43",
+      "steps": 16384,
+      "revision": "4ddc418f05f58a3f5b66260c49ace533be380e55",
+      "sha256": "6515a91917ece8ed198a6749d96863c2451fb51961bc3cc8c77f76329ec44a91",
+      "bytes": 26202712,
+      "parameters": 6547464
     }
   ],
   "graphs": {
