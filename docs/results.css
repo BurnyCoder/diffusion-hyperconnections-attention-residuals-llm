@@ -44,6 +44,9 @@
 .downloads{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center}
 .downloads img{border:1px solid var(--line);margin-bottom:10px}
 .downloads a{font:600 14px "Segoe UI",sans-serif;color:var(--teal)}
+.print-poster{margin:28px 0 0}
+.print-poster img{display:block;width:100%;height:auto;border-radius:10px}
+.print-poster figcaption{font-size:15px;margin-top:12px;color:var(--teal)}
 @media(max-width:1050px){
   .scores .links{justify-content:flex-start}.scores{padding:18px}
   #scoreGrid :is(td,th){padding:8px 5px}

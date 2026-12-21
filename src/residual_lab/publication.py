@@ -13,6 +13,7 @@ from .combinations import KEY, LIMIT, TITLE, html_combinations
 from .comparison_views import comparison
 from .completed_models import completed_models
 from .compute import publish_resources
+from .conference import print_poster
 from .context import STUDY, write
 from .examples import snapshot
 from .heldout_plot import forest
@@ -346,6 +347,8 @@ def render_edition(data, validation, profiles, budget):
             if gap < 6:
                 raise ValueError(f"{name} footer margin {gap}")
             page.screenshot(path=FIGURES / f"{name}.png")
+        if data.get("comparison"):
+            print_poster(page, data)
         page.emulate_media(media="print")
         page.goto((REPORTS / "paper.html").as_uri())
         if page.locator(".models").count() and page.locator(".models").evaluate(

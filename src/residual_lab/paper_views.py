@@ -6,7 +6,7 @@ from .context import ROOT, STUDY, read
 from .reports import HUB, PAGES, REPO
 
 
-def opening_scores(view):
+def score_grid(view):
     """Align each mean test loss with its training cost, marking minima before rounding."""
     panel = view["test"]
     rows = []
@@ -19,11 +19,18 @@ def opening_scores(view):
             cells.append(f"<td>{score} <span>({minutes})</span></td>")
         rows.append("<tr>" + "".join(cells) + "</tr>")
     headers = "".join(f'<th scope="col">{c}</th>' for c in panel["columns"])
+    return (
+        f'<table class="front-grid"><thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
+    )
+
+
+def opening_scores(view):
+    """Put the practical result above the more detailed significance tables."""
     return f"""<h2>Which model predicted the endings best?</h2>
     <p class="note">TinyStories · {view["documents"]:,} held-out stories · {view["seeds"]} training seeds.
     Each cell shows mean loss in nats per token (training minutes per run). Lower is better.
     Bold marks the lowest loss within each objective. AR denotes autoregression.</p>
-    <table class="front-grid"><thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table>
+    {score_grid(view)}
     <p class="callout"><b>What we found.</b> In both diffusion variants, <b>mHC alone trained faster</b>
     and had slightly lower mean loss than the hybrid. Neither loss gap against mHC alone was
     statistically significant after adjusting for multiple comparisons. Plain residuals trained fastest.
@@ -151,6 +158,7 @@ uv run --frozen reslab serve</pre>
         <p class="note"><a href="{REPO}">Source code</a> · {link("docs/guide.md", "Installation, training and replay")} ·
         {link("reports/runs.md", "Ordered schedule")} ·
         {link("results/data/manifest.json", "Data inventory")} ·
-        <a href="{PAGES}figures/poster.png">Poster</a> · <a href="{PAGES}figures/social.png">Summary graphic</a></p>""",
+        <a href="{PAGES}figures/poster.png">Study design</a> · <a href="{PAGES}figures/social.png">Summary graphic</a> ·
+        {link("reports/poster.pdf", "Conference poster")}</p>""",
         "replication",
     )

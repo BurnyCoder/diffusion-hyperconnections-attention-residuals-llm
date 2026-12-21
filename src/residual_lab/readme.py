@@ -96,6 +96,14 @@ def guide(data, sha=None):
         excerpt("### Future work", "## Detailed results"),
     ]
     base = f"{REPO}/blob/{sha}/" if sha else "../"
+    if sha:
+        # Keep the fragment identifiers of the original Hub card for inbound replay links.
+        for heading, original in (
+            ("See the predictions one token at a time", "Predicting the original ending"),
+            ("Watch the model fill the gaps", "Masked and block diffusion, one token per step"),
+            ("What if the model fills four blanks at once?", "Four masked positions per round"),
+        ):
+            sections[0] = sections[0].replace("### " + heading + "\n", "### " + original + "\n")
 
     def resolve(match):
         target = match[1]

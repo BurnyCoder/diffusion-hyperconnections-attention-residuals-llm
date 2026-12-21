@@ -71,6 +71,12 @@ def test_publications_keep_the_verdict_early_and_the_original_examples():
         assert "Remove depth read" in doc and "Uniform depth weights" in doc
     assert "Codex" not in card and "Codex" not in summary
     assert "](results/" not in card and "](results/" not in summary
+    for anchor in (
+        "Predicting the original ending",
+        "Masked and block diffusion, one token per step",
+        "Four masked positions per round",
+    ):
+        assert card.count("### " + anchor + "\n") == 1
 
 
 def test_each_seed_cell_is_the_difference_of_two_frozen_scores():
@@ -121,6 +127,24 @@ def test_paper_first_page_and_print_fallbacks():
             assert " ".join(row) in plain
     assert len(pdf.pages) == paper.count("</section>")
     assert pdf.outline
+
+
+def test_conference_poster_records_the_comparison_at_actual_print_size():
+    """Verify all means and the page dimensions against the 2026 main-conference format."""
+    data = read(SNAPSHOT)
+    pdf = PdfReader(REPORTS / "poster.pdf")
+    assert len(pdf.pages) == 1
+    page = pdf.pages[0]
+    for points, cm in [(page.mediabox.width, 140), (page.mediabox.height, 90)]:
+        assert abs(float(points) * 2.54 / 72 - cm) < 0.1
+    poster = page.extract_text()
+    for row in data["comparison"]["test"]["rows"]:
+        assert all(value in poster for value in row[1:])
+    mhc = data["pairwise"]["rows"][0]
+    assert mhc[2] in poster and mhc[4] in poster
+    assert "Hypercurious Lab" in poster and "Libor" in poster and "FineWeb-Edu" in poster
+    for path in [WEB / "index.html", REPORTS / "paper.html", ROOT / "README.md"]:
+        assert "poster.pdf" in path.read_text(encoding="utf-8")
 
 
 def test_website_preserves_publication_navigation_and_motion_controls():
