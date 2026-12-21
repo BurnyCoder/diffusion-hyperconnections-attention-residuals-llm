@@ -1,6 +1,6 @@
 # Single run matrix
 
-**2026-12-21 11:30 UTC** · **45/45 trained** · **25/45 evaluated** · 100.00% of training updates saved
+**2026-12-21 11:32 UTC** · **45/45 trained** · **25/45 evaluated** · 100.00% of training updates saved
 
 Training is complete. First outstanding held-out evaluation is **T20**. Estimated time remaining with typical gaps is **0.73 h** (0.00 h training and 44 min evaluation). This excludes new interruptions and final review.
 
@@ -15,7 +15,7 @@ Gain is standard loss minus hybrid loss in nats per token. Positive values mean 
 
 ## Progress and key results
 
-**2026-12-21 11:30 UTC** · 45 of 45 active runs trained, 44 checked, 25 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The continuation reuses the first test panels after scores became public.
+**2026-12-21 11:32 UTC** · 45 of 45 active runs trained, 45 checked, 25 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -43,7 +43,7 @@ Gain is standard loss minus hybrid loss in nats per token. Positive values mean 
 
 **What we see on validation** · On seeds 17, 29, 43, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
-**Published weights** · Replayed 44 of 45 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 44 of 44 replays.
+**Published weights** · Replayed 45 of 45 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 45 of 45 replays.
 
 **Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
 

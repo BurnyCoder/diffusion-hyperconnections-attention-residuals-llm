@@ -483,6 +483,17 @@
       "sha256": "88cf750b752055b2f42874f3148f07404298c901e566dddf641034f1a51653f0",
       "bytes": 24424728,
       "parameters": 6104448
+    },
+    {
+      "id": "T30",
+      "family": "ar",
+      "residual": "mhc",
+      "seed": "43",
+      "steps": 16384,
+      "revision": "c7e7c9b7ddbe44c73093aca9c5481942203f2dfb",
+      "sha256": "3826f413065d97613a5514ec7513abcae36cc41d5bf1d1c62d93442fcf54d230",
+      "bytes": 26183432,
+      "parameters": 6542664
     }
   ],
   "graphs": {
