@@ -4,7 +4,7 @@ When a model fills gaps in a story, it must keep the words it can see and use th
 
 We train models with [**6.10–6.55M parameters each**](#model-sizes) on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
 
-**2026-12-21 08:45 UTC** · **40/45 trained** · **25/45 evaluated** · 88.89% of training updates saved
+**2026-12-21 08:47 UTC** · **40/45 trained** · **25/45 evaluated** · 88.89% of training updates saved
 
 First unfinished model is **T32**, autoregression with Direct hybrid (seed 43). Estimated time remaining with typical gaps is **3.41 h** (2.68 h training and 44 min evaluation). This excludes new interruptions and final review.
 
@@ -35,7 +35,7 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 ## Progress and key results
 
-**2026-12-21 08:45 UTC** · 40 of 45 active runs trained, 39 checked, 25 of 45 held-out evaluations complete. Saved 655,360 of 737,280 updates (88.89%). The continuation reuses the first test panels after scores became public.
+**2026-12-21 08:47 UTC** · 40 of 45 active runs trained, 40 checked, 25 of 45 held-out evaluations complete. Saved 655,360 of 737,280 updates (88.89%). The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seed 17, combining the two paths changed masked diffusion loss from 2.08660 to 2.03590 and autoregressive loss from 1.45703 to 1.43482 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -63,7 +63,7 @@ Two models read the same story about Tim and a singing bird. Each fills **one to
 
 **What we see on validation** · On seeds 17, 29, 43, the masked hybrid had lower average loss on the reference continuations compared with the standard masked model. It processed 27% as many source tokens per second as that baseline during training updates. Whether it improved on mHC alone remains unclear. The combined gain fell short of adding the two separate gains.
 
-**Published weights** · Replayed 39 of 40 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 39 of 39 replays.
+**Published weights** · Replayed 40 of 40 trained checkpoints from Hugging Face. First-batch validation scores, top predictions and sampled text matched exactly for 40 of 40 replays.
 
 **Training overlap** · A post hoc check found 0 exact matches for 3,328 complete 32-token endings from validation, story test and web text across 305,135,616 eligible training positions (seeds 17, 29, 43). Shorter phrases and paraphrases can still overlap.
 
@@ -400,7 +400,7 @@ The [pilot](results/pilot/P01/timing.json) measured 166.2 ms at the 90th percent
 | [T45](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T45) | 43 | Block | MSAR | 6,298,675 | 16384 | 1.8333 | 55.3% | — | — | — | — | 31145 | 0.68 |
 | [T34](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T34) | 43 | Block | Standard | 6,099,648 | 16384 | 1.8162 | 56.0% | — | — | — | — | 116789 | 0.60 |
 | [T35](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T35) | 43 | Block | AttnRes | 6,104,448 | 16384 | 1.8144 | 55.5% | — | — | — | — | 49368 | 1.25 |
-| T36 | 43 | Block | mHC | 6,542,664 | 16384 | 1.8012 | 56.2% | — | — | — | — | 35768 | 1.50 |
+| [T36](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T36) | 43 | Block | mHC | 6,542,664 | 16384 | 1.8012 | 56.2% | — | — | — | — | 35768 | 1.50 |
 
 ![Study summary and evidence](docs/figures/social.png)
 
