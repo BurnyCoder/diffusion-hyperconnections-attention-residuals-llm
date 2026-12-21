@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-21T16:09:58.606+00:00",
+  "utc": "2026-12-21T17:02:39.946+00:00",
   "runs": [
     {
       "order": "1",
@@ -22495,7 +22495,7 @@
         "28.24"
       ]
     ],
-    "note": "Minutes include validation and checkpointing during active training. An asterisk marks a saved partial run. GPU use and CPU cores are time averages during updates. Memory columns are peaks in GiB. VRAM covers allocated tensors and Device covers the whole GPU. RSS sums resident memory for the training process and its children. The process can retain memory from earlier runs, so RSS cannot isolate the RAM required by a model. RAM covers the whole computer. GPU Wh estimates whole-device watt-hours during optimizer updates. It includes other GPU work and excludes CPU power, validation and idle time. A dash means no reading."
+    "note": "Minutes include validation and checkpointing during active training. An asterisk marks a saved partial run. GPU use and CPU cores are time averages during updates. Memory columns are peaks in GiB. VRAM covers allocated tensors and Device covers the whole GPU. Block MSAR runs (T43, T44, T45) trained with microbatch 8 × 8 accumulation (same 64-crop batch), whereas all other 42 runs used 16 × 4; peak VRAM scales with microbatch size and is not equal-batch comparable across those two settings. RSS sums resident memory for the training process and its children. The process can retain memory from earlier runs, so RSS cannot isolate the RAM required by a model. RAM covers the whole computer. GPU Wh estimates whole-device watt-hours during optimizer updates. It includes other GPU work and excludes CPU power, validation and idle time. A dash means no reading."
   },
   "inference": {
     "columns": [
@@ -23276,7 +23276,7 @@
   },
   "highlights": [
     [
-      "2026-12-21 16:09 UTC",
+      "2026-12-21 17:02 UTC",
       "45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public."
     ],
     [
@@ -23664,6 +23664,98 @@
       ]
     ],
     "note": "Run IDs follow seeds 17, 29, 43. AR means autoregression. Loss is the mean ± sample standard deviation across seeds in nats per token. Lower is better. Story uses TinyStories and web uses FineWeb-Edu. Times are averages per run. Training includes validation. Evaluation starts after loading and includes generation."
+  },
+  "audit_sensitivity": {
+    "primary_D": {
+      "mean": 0.01147812521007955,
+      "se_doc": 0.0023711626730722655,
+      "se_total": 0.0086953347855717,
+      "se_ratio": 3.667118618354994,
+      "p_seed": 0.3160882331314589,
+      "t_seed": 1.3257182762688873,
+      "seed_ci": [
+        -0.02577442508782262,
+        0.04873067550798172
+      ],
+      "per_seed_ci": {
+        "17": [
+          0.02092135648174979,
+          0.0361833655915869
+        ],
+        "29": [
+          -0.0020508456845971332,
+          0.013689768763373916
+        ],
+        "43": [
+          -0.007543363479498931,
+          0.007745703196159231
+        ]
+      },
+      "per_seed_p": {
+        "17": 4.139439431810178e-13,
+        "29": 0.15068016615020588,
+        "43": 0.9608265703429929
+      },
+      "per_seed_spans_zero": {
+        "17": false,
+        "29": true,
+        "43": true
+      },
+      "seed17_share_pct": 82.75120695356277
+    },
+    "seed_robust_contrasts": [
+      "masked.S",
+      "three_way",
+      "block.S",
+      "ar.M-J",
+      "block.A-J",
+      "ar.A-J"
+    ],
+    "robust_p_seed": {
+      "masked.S": 0.012234088639076133,
+      "three_way": 0.016984641650433344,
+      "block.S": 0.025515612159152917,
+      "ar.M-J": 0.010864026025262891,
+      "block.A-J": 0.015578688350369446,
+      "ar.A-J": 0.023708712570956327
+    },
+    "transfer_bytes": {
+      "seen_byte_values": 74,
+      "documents_full_unseen_gt0": 953,
+      "documents_total": 1024,
+      "documents_ascii_with_full_unseen": 218,
+      "documents_ascii": 289,
+      "target_tokens_unseen": 905,
+      "target_tokens_total": 32768,
+      "target_tokens_unseen_pct": 2.7618408203125,
+      "masked_mj_seen_mean": 0.029105933631965047,
+      "masked_mj_seen_pos": 3,
+      "masked_mj_s29_unseen": -0.948536997210255,
+      "block_mj_seen_mean": -0.0201128695851088,
+      "block_mj_unseen_mean": 0.6385733637800972
+    },
+    "sinkhorn": {
+      "mhc_max_col": 0.9999983310699463,
+      "mhc_max_col_run": "T24",
+      "mhc_max_over_0_1_count": 12682,
+      "mhc_max_over_0_1_pct": 12.900797526041666,
+      "mhc_max_over_0_1_run": "T36",
+      "hybrid_max_col": 0.48801738023757935,
+      "hybrid_max_col_run": "T20"
+    },
+    "reasoning": {
+      "constant_choice_min_pct": 84.375,
+      "constant_choice_max_pct": 97.65625,
+      "constant_choice_mean_pct": 91.26736111111111
+    },
+    "microbatch_8_runs": [
+      "T43",
+      "T44",
+      "T45"
+    ],
+    "peak_grad_run": "T41",
+    "peak_grad_norm": 49.736175537109375,
+    "cross_seed_shared_stories_pct": 40.617529551188156
   },
   "pairwise": {
     "title": "Did combining all three beat the pairs?",
@@ -24087,7 +24179,7 @@
       ]
     }
   },
-  "seed_note": "The gains were closest on seed 43. Masked minus autoregressive gain was +0.00019 on the story test and −0.01404 on validation, in nats per token. The test difference varied across training seeds (sample standard deviation 0.01500). The intervals resample stories with the models held fixed.",
+  "seed_note": "The gains were closest on seed 43. Masked minus autoregressive gain was +0.00019 on the story test and −0.01404 on validation, in nats per token. The test difference varied across training seeds (sample standard deviation 0.01500). The intervals resample stories with the models held fixed. Across the three seeds, a paired t-test gives p = 0.316 (seed 95% CI −0.02577 to +0.04873), two-way SE_total = 0.00870 is 3.67× larger than fixed-weights SE_doc = 0.00237, and Seed 17 accounts for 82.8% of the three-seed sum while continuation seeds 29 and 43 individually span zero.",
   "readouts": {
     "T01": [
       [

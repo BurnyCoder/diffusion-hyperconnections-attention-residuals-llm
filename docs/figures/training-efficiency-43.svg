@@ -1,7 +1,7 @@
-<svg width="1080" height="712" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 712" role="img">
+<svg width="1080" height="748" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 748" role="img">
 <title>Measured training throughput and peak tensor allocation</title>
 <style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
-<rect x="0" y="0" rx="10" width="1080" height="712" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" rx="10" width="1080" height="748" fill="white" stroke="none" stroke-width="1.5"/>
 <text x="22" y="34" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">Model · seed · objective</text>
 <text x="330" y="34" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">Source tokens per second</text>
 <text x="740" y="34" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">Peak tensor memory · GiB</text>
@@ -51,13 +51,13 @@
 <rect x="740" y="278" rx="3" width="244" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
 <rect x="740" y="278" rx="3" width="244.0" height="16" fill="#b94d2c" stroke="none" stroke-width="1.5"/>
 <text x="998" y="291" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">2.16</text>
-<text x="22" y="331" text-anchor="start" fill="#6751ae" font-size="16" font-weight="600">T45  ·  43  ·  Block  ·  MSAR</text>
+<text x="22" y="331" text-anchor="start" fill="#6751ae" font-size="16" font-weight="600">T45  ·  43  ·  Block  ·  MSAR  †μ=8</text>
 <rect x="330" y="318" rx="3" width="292" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
 <rect x="330" y="318" rx="3" width="44.2075792822965" height="16" fill="#6751ae" stroke="none" stroke-width="1.5"/>
 <text x="636" y="331" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">31,145</text>
 <rect x="740" y="318" rx="3" width="244" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
 <rect x="740" y="318" rx="3" width="76.52889432697107" height="16" fill="#6751ae" stroke="none" stroke-width="1.5"/>
-<text x="998" y="331" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">0.68</text>
+<text x="998" y="331" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">0.68†</text>
 <text x="22" y="371" text-anchor="start" fill="#172e35" font-size="16" font-weight="600">T34  ·  43  ·  Block  ·  Standard</text>
 <rect x="330" y="358" rx="3" width="292" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
 <rect x="330" y="358" rx="3" width="165.77191949085815" height="16" fill="#172e35" stroke="none" stroke-width="1.5"/>
@@ -114,4 +114,5 @@
 <rect x="740" y="638" rx="3" width="244" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
 <rect x="740" y="638" rx="3" width="97.8875032576959" height="16" fill="#007b73" stroke="none" stroke-width="1.5"/>
 <text x="998" y="651" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">0.87</text>
+<text x="22" y="732" text-anchor="start" fill="#172e35" font-size="13" font-weight="500">† Microbatch 8 × 8 accumulation (same 64-crop batch); all other runs used 16 × 4. Peak VRAM is not equal-batch comparable.</text>
 </svg>

@@ -137,7 +137,7 @@ Compare the paths for [standard residuals](../docs/figures/standard.svg), [mHC](
 | [Block MSAR](https://arxiv.org/html/2610.13630v1#S3.SS3) | Four views of summed outputs from earlier layers | Alternative without persistent stream mixing |
 | Standard | One running sum | Reference for absolute benefit |
 | [Block AttnRes](https://arxiv.org/abs/2603.15031) | A learned weighted average across earlier layer groups | Is depth selection sufficient? |
-| [mHC](https://arxiv.org/abs/2512.24880) | Four persistent streams with iterative row and column normalization. [Some column errors remain](../reports/interventions.md). | Is stream routing sufficient? |
+| [mHC](https://arxiv.org/abs/2512.24880) | Four persistent streams with iterative row and column normalization. [20-cycle column errors reach 1.0000; up to 12.9% > 0.1](../reports/audit-sensitivity.md#3-finite-20-cycle-sinkhorn-non-convergence-mhc-alone-vs-direct-hybrid). | Is stream routing sufficient? |
 
 The direct combination is a published autoregressive ablation. [Alimaskina et al.](https://arxiv.org/abs/2610.18407) tested a related multi-stream architecture for denoising. Our contribution is a controlled comparison with the same held-out continuations. [Literature](../reports/literature-review.md) · [Existing results](../reports/state-of-the-art-review.md) · [Methods](../reports/standardized-methods-review.md) · [Exact architecture](../reports/architecture.md).
 
@@ -170,7 +170,7 @@ This is an illustration. The scored items use balanced alternatives and equal to
 | [T05](../results/T05/evaluation.json) AttnRes | Full story | 55.5% | 33.6% | 2.3% |
 | [T37](../results/T37/evaluation.json) MSAR | Full story | 71.1% | 43.4% | 3.1% |
 
-The hybrid scored below the standard model on recall and slightly above it on deduction. When both locations appeared, every masked model on this seed scored below the random control. Removing the key fact gives the same prompt with opposite correct answers, so a deterministic model must miss at least one. The random row uses the recorded independent guesses. [All seeds, controls and intervals](../reports/endpoints.md) · [Why the shortcut matters](../reports/reviews/06-reasoning-cues.md)
+The hybrid scored below the standard model on recall and slightly above it on deduction. When both locations appeared, every masked model on this seed scored below the random control. Across all 45 checkpoints, models chose the identical location on both counterfactual prompts 84.4%–97.7% of the time (mean 91.3%), driving pair accuracy near zero; masked reasoning also scores at length prefix + 16 (~48–64 tokens) vs. 128-token training. Removing the key fact gives the same prompt with opposite correct answers, so a deterministic model must miss at least one. The random row uses the recorded independent guesses. [All seeds, controls and intervals](../reports/endpoints.md) · [Why the shortcut matters](../reports/reviews/06-reasoning-cues.md) · [Constant-choice audit](../reports/audit-sensitivity.md#4-reasoning-probe-constant-choice-invariance-deduction_container)
 
 ### First three-way checkpoint on validation
 
@@ -213,9 +213,11 @@ Each curve compares a design with the plain baseline at the same number of train
 
 ![Masked diffusion validation comparisons with matched seeds and paired document intervals](../docs/figures/effects.png)
 
-[Validation loss by source tokens](../docs/figures/nll-tokens.svg) · [Loss by elapsed minutes](../docs/figures/nll-minutes.svg) · [Token accuracy](../docs/figures/accuracy-tokens.svg)
+[Validation loss by source tokens](../docs/figures/nll-tokens.svg) · [Post-warmup zoomed loss (update ≥ 2,048)](../docs/figures/nll-tokens-zoom.svg) · [Loss by elapsed minutes](../docs/figures/nll-minutes.svg) · [Post-warmup loss by minutes](../docs/figures/nll-minutes-zoom.svg) · [Token accuracy](../docs/figures/accuracy-tokens.svg)
 
 ![Validation learning curves](../docs/figures/nll-tokens.svg)
+
+![Post-warmup zoomed validation loss curves (update ≥ 2,048, non-zero y-axis showing convergence separation)](../docs/figures/nll-tokens-zoom.svg)
 
 [Matched validation inputs, samples and references](../reports/experiments/experiments.md)
 
@@ -234,10 +236,11 @@ The scheduled matrix is complete. These are proposals for a new study.
 - [ ] Register the hybrid versus mHC comparison on fresh training seeds and previously unseen stories.
 - [ ] Give each design the same training time to test whether the small loss differences survive a fixed compute budget.
 - [ ] Build fact-change tests where both candidate locations always appear and balance the order of the alternatives.
+- [ ] Increase Sinkhorn–Knopp iterations (or adopt an exact doubly-stochastic parameterization such as mHC-lite), run per-architecture LR/WD sweeps across 5+ independent seeds, and evaluate transfer on clean-vocabulary domains.
 
 ## Study progress
 
-**2026-12-21 16:09 UTC** · **45/45 trained** · **45/45 evaluated** · 100.00% of training updates saved
+**2026-12-21 17:02 UTC** · **45/45 trained** · **45/45 evaluated** · 100.00% of training updates saved
 
 All 45 scheduled runs are complete. No jobs or waiting time remain. The first 25 covered all of seed 17 and both diffusion objectives on seed 29. The final 20 completed autoregression on seed 29 and all of seed 43 with the same training schedule.
 
@@ -252,7 +255,7 @@ Gain is standard loss minus hybrid loss in nats per token. Positive values mean 
 
 ![Masked minus autoregressive gain on validation and test by seed, with intervals for the mean](../docs/figures/seed-gains.svg)
 
-The gains were closest on seed 43. Masked minus autoregressive gain was +0.00019 on the story test and −0.01404 on validation, in nats per token. The test difference varied across training seeds (sample standard deviation 0.01500). The intervals resample stories with the models held fixed. [Checks and limitations](reviews/38-completed-matrix.md)
+The gains were closest on seed 43. Masked minus autoregressive gain was +0.00019 on the story test and −0.01404 on validation, in nats per token. The test difference varied across training seeds (sample standard deviation 0.01500). The intervals resample stories with the models held fixed. Across the three seeds, a paired t-test gives p = 0.316 (seed 95% CI −0.02577 to +0.04873), two-way SE_total = 0.00870 is 3.67× larger than fixed-weights SE_doc = 0.00237, and Seed 17 accounts for 82.8% of the three-seed sum while continuation seeds 29 and 43 individually span zero. [Checks and limitations](reviews/38-completed-matrix.md) · [Independent audit](reviews/42-independent-audit.md)
 
 ### Completed models by objective
 
@@ -282,7 +285,7 @@ About 36.08 h elapsed from the first training start (20 Dec 2026 00:16 UTC) to t
 
 ## Progress and key results
 
-**2026-12-21 16:09 UTC** · 45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public.
+**2026-12-21 17:02 UTC** · 45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seeds 17, 29, 43, combining the two paths changed masked diffusion loss from 2.08164 to 2.04494 and autoregressive loss from 1.45639 to 1.43117 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
@@ -340,7 +343,7 @@ About 36.08 h elapsed from the first training start (20 Dec 2026 00:16 UTC) to t
 
 **Block interaction** · On seeds 17, 29, 43, the block interaction minus the autoregressive interaction was −0.01813 (−0.03516 to −0.00108) on validation. The document interval is below zero.
 
-[Progress and hardware](progress.md) · [Model sizes](parameters.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md) · [Training overlap](training-exposure.md) · [Browser verification](browser-chat.md) · [Evaluation amendment](amendments.md) · [First held-out review](reviews/36-held-out-evidence.md) · [Completed matrix review](reviews/38-completed-matrix.md)
+[Progress and hardware](progress.md) · [Model sizes](parameters.md) · [Time assumptions](compute.md) · [Paired validation scores](validation-effects.md) · [All held-out results](endpoints.md) · [Training overlap](training-exposure.md) · [Browser verification](browser-chat.md) · [Evaluation amendment](amendments.md) · [First held-out review](reviews/36-held-out-evidence.md) · [Completed matrix review](reviews/38-completed-matrix.md) · [Independent audit](reviews/42-independent-audit.md) · [Audit sensitivity tables](audit-sensitivity.md)
 
 ### Held-out gains by objective
 
@@ -455,7 +458,7 @@ Arrows go from standard (B) to hybrid (J). Positive B − J means lower TinyStor
 
 ### Measured training time, hardware and energy
 
-Minutes include validation and checkpointing during active training. An asterisk marks a saved partial run. GPU use and CPU cores are time averages during updates. Memory columns are peaks in GiB. VRAM covers allocated tensors and Device covers the whole GPU. RSS sums resident memory for the training process and its children. The process can retain memory from earlier runs, so RSS cannot isolate the RAM required by a model. RAM covers the whole computer. GPU Wh estimates whole-device watt-hours during optimizer updates. It includes other GPU work and excludes CPU power, validation and idle time. A dash means no reading.
+Minutes include validation and checkpointing during active training. An asterisk marks a saved partial run. GPU use and CPU cores are time averages during updates. Memory columns are peaks in GiB. VRAM covers allocated tensors and Device covers the whole GPU. Block MSAR runs (T43, T44, T45) trained with microbatch 8 × 8 accumulation (same 64-crop batch), whereas all other 42 runs used 16 × 4; peak VRAM scales with microbatch size and is not equal-batch comparable across those two settings. RSS sums resident memory for the training process and its children. The process can retain memory from earlier runs, so RSS cannot isolate the RAM required by a model. RAM covers the whole computer. GPU Wh estimates whole-device watt-hours during optimizer updates. It includes other GPU work and excludes CPU power, validation and idle time. A dash means no reading.
 
 | Run | Seed | Family | Design | Min | GPU % | VRAM | Device | Cores | RSS | RAM | GPU Wh |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

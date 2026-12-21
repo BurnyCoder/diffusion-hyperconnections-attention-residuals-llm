@@ -1,7 +1,7 @@
-<svg width="1200" height="500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img">
+<svg width="1200" height="534" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 534" role="img">
 <title>Did the hybrid help masked diffusion more than autoregression?</title>
 <style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
-<rect x="0" y="0" rx="10" width="1200" height="500" fill="#f9fbfa" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" rx="10" width="1200" height="534" fill="#f9fbfa" stroke="none" stroke-width="1.5"/>
 <text x="30" y="48" text-anchor="start" fill="#172e35" font-size="32" font-weight="700">Did the hybrid help masked diffusion more than autoregression?</text>
 <text x="30" y="84" text-anchor="start" fill="#172e35" font-size="22" font-weight="450">Difference in gains over standard residuals  ·  nats per token</text>
 <text x="30" y="132" text-anchor="start" fill="#172e35" font-size="19" font-weight="650">Training</text>
@@ -9,44 +9,48 @@
 <text x="854" y="132" text-anchor="end" fill="#172e35" font-size="19" font-weight="600">Larger gain for masked diffusion →</text>
 <rect x="15" y="350" rx="6" width="1170" height="60" fill="#e5f1ef" stroke="none" stroke-width="1.5"/>
 <path d="M174.0 155 V410" stroke="#cedbd9" fill="none" stroke-width="1"/>
-<text x="174.0" y="439" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">−0.030</text>
+<text x="174.0" y="439" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">−0.040</text>
 <path d="M287.333 155 V410" stroke="#cedbd9" fill="none" stroke-width="1"/>
-<text x="287.333" y="439" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">−0.020</text>
+<text x="287.333" y="439" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">−0.027</text>
 <path d="M400.667 155 V410" stroke="#cedbd9" fill="none" stroke-width="1"/>
-<text x="400.667" y="439" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">−0.010</text>
+<text x="400.667" y="439" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">−0.013</text>
 <path d="M514.0 155 V410" stroke="#5e7478" fill="none" stroke-width="2"/>
 <text x="514.0" y="439" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">0</text>
 <path d="M627.333 155 V410" stroke="#cedbd9" fill="none" stroke-width="1"/>
-<text x="627.333" y="439" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">+0.010</text>
+<text x="627.333" y="439" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">+0.013</text>
 <path d="M740.667 155 V410" stroke="#cedbd9" fill="none" stroke-width="1"/>
-<text x="740.667" y="439" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">+0.020</text>
+<text x="740.667" y="439" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">+0.027</text>
 <path d="M854.0 155 V410" stroke="#cedbd9" fill="none" stroke-width="1"/>
-<text x="854.0" y="439" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">+0.030</text>
+<text x="854.0" y="439" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">+0.040</text>
 <text x="30" y="202" text-anchor="start" fill="#172e35" font-size="23" font-weight="650">Seed 17</text>
 <text x="30" y="264" text-anchor="start" fill="#172e35" font-size="23" font-weight="650">Seed 29</text>
 <text x="30" y="326" text-anchor="start" fill="#172e35" font-size="23" font-weight="650">Seed 43</text>
 <text x="30" y="388" text-anchor="start" fill="#172e35" font-size="23" font-weight="650">Mean</text>
 <text x="966" y="132" text-anchor="middle" fill="#6751ae" font-size="21" font-weight="700">Validation</text>
-<path d="M480.943 370 H779.714 M480.943 364 v12 M779.714 364 v12" stroke="#6751ae" fill="none" stroke-width="3"/>
-<circle cx="722.541" cy="184" r="7" fill="#6751ae"/>
+<path d="M489.207 370 H713.285 M489.207 364 v12 M713.285 364 v12" stroke="#6751ae" fill="none" stroke-width="3"/>
+<circle cx="670.406" cy="184" r="7" fill="#6751ae"/>
 <text x="966" y="202" text-anchor="middle" fill="#6751ae" font-size="22" font-weight="650">+0.01840</text>
-<circle cx="816.789" cy="246" r="7" fill="#6751ae"/>
+<circle cx="741.091" cy="246" r="7" fill="#6751ae"/>
 <text x="966" y="264" text-anchor="middle" fill="#6751ae" font-size="22" font-weight="650">+0.02672</text>
-<circle cx="354.923" cy="308" r="7" fill="#6751ae"/>
+<circle cx="394.693" cy="308" r="7" fill="#6751ae"/>
 <text x="966" y="326" text-anchor="middle" fill="#6751ae" font-size="22" font-weight="650">−0.01404</text>
-<circle cx="631.418" cy="370" r="7" fill="#6751ae"/>
+<circle cx="602.063" cy="370" r="7" fill="#6751ae"/>
 <text x="966" y="388" text-anchor="middle" fill="#6751ae" font-size="22" font-weight="650">+0.01036</text>
 <text x="1114" y="132" text-anchor="middle" fill="#007b73" font-size="21" font-weight="700">Story test</text>
-<path d="M593.337 390 H696.344 M593.337 384 v12 M696.344 384 v12" stroke="#007b73" fill="none" stroke-width="3"/>
-<circle cx="836.942" cy="204" r="7" fill="#007b73"/>
+<path d="M573.502 390 H650.758 M573.502 384 v12 M650.758 384 v12" stroke="#007b73" fill="none" stroke-width="3"/>
+<path d="M691.832 204 H821.559 M691.832 199 v10 M821.559 199 v10" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="756.206" cy="204" r="7" fill="#007b73"/>
 <text x="1114" y="202" text-anchor="middle" fill="#007b73" font-size="22" font-weight="650">+0.02849</text>
-<circle cx="579.123" cy="266" r="7" fill="#007b73"/>
+<path d="M496.568 266 H630.363 M496.568 261 v10 M630.363 261 v10" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="562.842" cy="266" r="7" fill="#007b73"/>
 <text x="1114" y="264" text-anchor="middle" fill="#007b73" font-size="22" font-weight="650">+0.00575</text>
-<circle cx="516.192" cy="328" r="7" fill="#007b73"/>
+<path d="M449.881 328 H579.838 M449.881 323 v10 M579.838 323 v10" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="515.644" cy="328" r="7" fill="#007b73"/>
 <text x="1114" y="326" text-anchor="middle" fill="#007b73" font-size="22" font-weight="650">+0.00019</text>
-<circle cx="644.085" cy="390" r="7" fill="#007b73"/>
+<circle cx="611.564" cy="390" r="7" fill="#007b73"/>
 <text x="1114" y="388" text-anchor="middle" fill="#007b73" font-size="22" font-weight="650">+0.01148</text>
-<text x="30" y="480" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">95% document intervals for the mean</text>
+<text x="30" y="480" text-anchor="start" fill="#172e35" font-size="18" font-weight="600">95% document intervals (mean &amp; seeds)</text>
 <text x="403" y="480" text-anchor="start" fill="#6751ae" font-size="19" font-weight="600">Validation   −0.00292 to +0.02345</text>
 <text x="803" y="480" text-anchor="start" fill="#007b73" font-size="19" font-weight="600">Story test   +0.00700 to +0.01609</text>
+<text x="30" y="512" text-anchor="start" fill="#172e35" font-size="17" font-weight="550">3-seed test uncertainty: paired t₂ p = 0.316  ·  seed 95% CI −0.02577 to +0.04873  ·  SE_total = 0.00870 (3.67× SE_doc)</text>
 </svg>
