@@ -1,47 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 312" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 352" role="img">
 <title>Measured training throughput and peak tensor allocation</title>
 <style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
-<rect x="0" y="0" rx="10" width="1080" height="312" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" rx="10" width="1080" height="352" fill="white" stroke="none" stroke-width="1.5"/>
 <text x="22" y="34" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">Model · seed · objective</text>
 <text x="330" y="34" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">Source tokens per second</text>
 <text x="740" y="34" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">Peak tensor memory · GiB</text>
 <text x="330" y="61" text-anchor="start" fill="#172e35" font-size="13" font-weight="500">0</text>
 <text x="622" y="61" text-anchor="end" fill="#172e35" font-size="13" font-weight="500">205,719</text>
 <text x="740" y="61" text-anchor="start" fill="#172e35" font-size="13" font-weight="500">0</text>
-<text x="984" y="61" text-anchor="end" fill="#172e35" font-size="13" font-weight="500">1.18</text>
+<text x="984" y="61" text-anchor="end" fill="#172e35" font-size="13" font-weight="500">2.16</text>
 <text x="22" y="91" text-anchor="start" fill="#b94d2c" font-size="16" font-weight="600">T25  ·  43  ·  Masked  ·  Direct hybrid</text>
 <rect x="330" y="78" rx="3" width="292" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
 <rect x="330" y="78" rx="3" width="78.12486232043976" height="16" fill="#b94d2c" stroke="none" stroke-width="1.5"/>
 <text x="636" y="91" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">55,040</text>
 <rect x="740" y="78" rx="3" width="244" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
-<rect x="740" y="78" rx="3" width="244.0" height="16" fill="#b94d2c" stroke="none" stroke-width="1.5"/>
+<rect x="740" y="78" rx="3" width="133.6443938918754" height="16" fill="#b94d2c" stroke="none" stroke-width="1.5"/>
 <text x="998" y="91" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">1.18</text>
 <text x="22" y="131" text-anchor="start" fill="#6751ae" font-size="16" font-weight="600">T41  ·  43  ·  Masked  ·  MSAR</text>
 <rect x="330" y="118" rx="3" width="292" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
 <rect x="330" y="118" rx="3" width="91.4322185892586" height="16" fill="#6751ae" stroke="none" stroke-width="1.5"/>
 <text x="636" y="131" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">64,416</text>
 <rect x="740" y="118" rx="3" width="244" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
-<rect x="740" y="118" rx="3" width="148.9229745635693" height="16" fill="#6751ae" stroke="none" stroke-width="1.5"/>
+<rect x="740" y="118" rx="3" width="81.56852734476803" height="16" fill="#6751ae" stroke="none" stroke-width="1.5"/>
 <text x="998" y="131" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">0.72</text>
 <text x="22" y="171" text-anchor="start" fill="#172e35" font-size="16" font-weight="600">T27  ·  43  ·  Masked  ·  Standard</text>
 <rect x="330" y="158" rx="3" width="292" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
 <rect x="330" y="158" rx="3" width="292.0" height="16" fill="#172e35" stroke="none" stroke-width="1.5"/>
 <text x="636" y="171" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">205,719</text>
 <rect x="740" y="158" rx="3" width="244" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
-<rect x="740" y="158" rx="3" width="81.5196824770852" height="16" fill="#172e35" stroke="none" stroke-width="1.5"/>
+<rect x="740" y="158" rx="3" width="44.650198995525365" height="16" fill="#172e35" stroke="none" stroke-width="1.5"/>
 <text x="998" y="171" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">0.40</text>
 <text x="22" y="211" text-anchor="start" fill="#286cb3" font-size="16" font-weight="600">T29  ·  43  ·  Masked  ·  AttnRes</text>
 <rect x="330" y="198" rx="3" width="292" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
 <rect x="330" y="198" rx="3" width="147.61738090759067" height="16" fill="#286cb3" stroke="none" stroke-width="1.5"/>
 <text x="636" y="211" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">103,999</text>
 <rect x="740" y="198" rx="3" width="244" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
-<rect x="740" y="198" rx="3" width="148.919826109187" height="16" fill="#286cb3" stroke="none" stroke-width="1.5"/>
+<rect x="740" y="198" rx="3" width="81.56680286412205" height="16" fill="#286cb3" stroke="none" stroke-width="1.5"/>
 <text x="998" y="211" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">0.72</text>
 <text x="22" y="251" text-anchor="start" fill="#007b73" font-size="16" font-weight="600">T31  ·  43  ·  Masked  ·  mHC</text>
 <rect x="330" y="238" rx="3" width="292" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
 <rect x="330" y="238" rx="3" width="111.68852042190862" height="16" fill="#007b73" stroke="none" stroke-width="1.5"/>
 <text x="636" y="251" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">78,687</text>
 <rect x="740" y="238" rx="3" width="244" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
-<rect x="740" y="238" rx="3" width="178.71719193998905" height="16" fill="#007b73" stroke="none" stroke-width="1.5"/>
+<rect x="740" y="238" rx="3" width="97.8875032576959" height="16" fill="#007b73" stroke="none" stroke-width="1.5"/>
 <text x="998" y="251" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">0.87</text>
+<text x="22" y="291" text-anchor="start" fill="#b94d2c" font-size="16" font-weight="600">T33  ·  43  ·  Block  ·  Direct hybrid</text>
+<rect x="330" y="278" rx="3" width="292" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
+<rect x="330" y="278" rx="3" width="36.1402861665396" height="16" fill="#b94d2c" stroke="none" stroke-width="1.5"/>
+<text x="636" y="291" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">25,461</text>
+<rect x="740" y="278" rx="3" width="244" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
+<rect x="740" y="278" rx="3" width="244.0" height="16" fill="#b94d2c" stroke="none" stroke-width="1.5"/>
+<text x="998" y="291" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">2.16</text>
 </svg>

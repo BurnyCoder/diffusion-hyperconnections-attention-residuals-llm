@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1764" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 2000" role="img">
 <title>Validation loss · nats/token</title>
 <style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
-<rect x="0" y="0" rx="10" width="1080" height="1764" fill="#fff" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" rx="10" width="1080" height="2000" fill="#fff" stroke="none" stroke-width="1.5"/>
 <text x="28" y="39" text-anchor="start" fill="#172e35" font-size="23" font-weight="650">Validation loss · nats/token</text>
 <circle cx="425" cy="33" r="6" fill="#b94d2c"/>
 <text x="437" y="39" text-anchor="start" fill="#b94d2c" font-size="15" font-weight="600">Direct hybrid</text>
@@ -909,4 +909,32 @@
 <circle cx="954.62109375" cy="1626.7754663265382" r="3.8" fill="#007b73"/>
 <circle cx="997.8105468750001" cy="1627.0169833049686" r="3.8" fill="#007b73"/>
 <circle cx="1041.0" cy="1627.0843066019659" r="3.8" fill="#007b73"/>
+<text x="28" y="1751" text-anchor="start" fill="#172e35" font-size="19" font-weight="650">Block</text>
+<text x="28" y="1775" text-anchor="start" fill="#172e35" font-size="16" font-weight="500">Seed 43</text>
+<path d="M177 1898 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1903" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">0.00</text>
+<text x="177" y="1921" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">0.0</text>
+<path d="M177 1859 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1864" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">2.23</text>
+<text x="393" y="1921" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">13.4</text>
+<path d="M177 1820 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1825" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">4.47</text>
+<text x="609" y="1921" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">26.8</text>
+<path d="M177 1781 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1786" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">6.70</text>
+<text x="825" y="1921" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">40.3</text>
+<path d="M177 1742 H1044" stroke="#e0e8e4" fill="none" stroke-width="1"/>
+<text x="165" y="1747" text-anchor="end" fill="#172e35" font-size="14" font-weight="500">8.94</text>
+<text x="1041" y="1921" text-anchor="middle" fill="#172e35" font-size="14" font-weight="500">53.7</text>
+<text x="610" y="1948" text-anchor="middle" fill="#172e35" font-size="16" font-weight="500">Million source tokens</text>
+<path d="M177.00 1752.21 L285.10 1836.42 L393.07 1848.12 L501.03 1853.12 L609.00 1856.13 L716.97 1857.90 L825.07 1859.21 L933.03 1860.12 L1041.00 1861.19" stroke="#b94d2c" fill="none" stroke-width="2.5"/>
+<circle cx="177.0" cy="1752.2056074766356" r="3.8" fill="#b94d2c"/>
+<circle cx="285.09887091852306" cy="1836.4152711568988" r="3.8" fill="#b94d2c"/>
+<circle cx="393.06591394568204" cy="1848.1232284054788" r="3.8" fill="#b94d2c"/>
+<circle cx="501.0329569728411" cy="1853.1190865133667" r="3.8" fill="#b94d2c"/>
+<circle cx="609.0" cy="1856.1273356587253" r="3.8" fill="#b94d2c"/>
+<circle cx="716.967043027159" cy="1857.902074509444" r="3.8" fill="#b94d2c"/>
+<circle cx="825.0659139456822" cy="1859.2090616773182" r="3.8" fill="#b94d2c"/>
+<circle cx="933.0329569728409" cy="1860.1194551080102" r="3.8" fill="#b94d2c"/>
+<circle cx="1041.0" cy="1861.192259813145" r="3.8" fill="#b94d2c"/>
 </svg>
