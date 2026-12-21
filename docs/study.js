@@ -242,10 +242,19 @@ function render(){
 function showTable(id, table){
   if(!table)return;
   const head=node("thead"),body=node("tbody"),labels=node("tr");
-  labels.append(...table.columns.map(k=>node("th",k)));
+  labels.append(...table.columns.map(k=>{
+    const column=node("th",k);column.scope="col";return column;
+  }));
   head.append(labels);
   for(const values of table.rows){
-    const row=node("tr");row.append(...values.map(v=>node("td",v)));body.append(row);
+    const row=node("tr");
+    row.append(...values.map((v,i)=>{
+      const cell=node("td",v);
+      // Reuse the published headings on narrow screens. https://designsystem.digital.gov/components/table/
+      if(id==="completedRows")cell.dataset.label=table.columns[i];
+      return cell;
+    }));
+    body.append(row);
   }
   byId(id).replaceChildren(head,body);
 }

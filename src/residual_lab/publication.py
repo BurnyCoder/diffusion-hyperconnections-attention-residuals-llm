@@ -239,11 +239,15 @@ def render(data):
             assert f"{size:,} parameters" in page.locator("#explain").inner_text()
         page.select_option("#seed", "17")
         assert page.locator("#rows tr").count() == 15
-        for width in (560, 320, 390):
+        for width in (1380, 1051, 1050, 768, 560, 320, 390):
             page.set_viewport_size({"width": width, "height": 844})
             page.evaluate("window.scrollTo({top:0, behavior:'instant'})")
             if page.evaluate("document.documentElement.scrollWidth>document.documentElement.clientWidth"):
                 raise ValueError(f"Horizontal dashboard overflow at {width}px")
+            if data.get("completed_models") and page.locator("#completedModels .table").evaluate(
+                "el => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1"
+            ):
+                raise ValueError(f"Completed scores require a nested scroll area at {width}px")
         page.screenshot(path=FIGURES / "phone.png")
         for tall, name in [(False, "social"), (True, "poster")]:
             content, width, height = poster(data, tall)
