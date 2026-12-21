@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1472" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1512" role="img">
 <title>Measured training throughput and peak tensor allocation</title>
 <style>text{font-family:Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}.flow{stroke-dasharray:6 6;animation:pass 2s linear infinite}@keyframes pass{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}</style>
-<rect x="0" y="0" rx="10" width="1080" height="1472" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" rx="10" width="1080" height="1512" fill="white" stroke="none" stroke-width="1.5"/>
 <text x="22" y="34" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">Model · seed · objective</text>
 <text x="330" y="34" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">Source tokens per second</text>
 <text x="740" y="34" text-anchor="start" fill="#172e35" font-size="19" font-weight="600">Peak tensor memory · GiB</text>
@@ -247,4 +247,11 @@
 <rect x="740" y="1398" rx="3" width="244" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
 <rect x="740" y="1398" rx="3" width="81.56680286412205" height="16" fill="#286cb3" stroke="none" stroke-width="1.5"/>
 <text x="998" y="1411" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">0.72</text>
+<text x="22" y="1451" text-anchor="start" fill="#007b73" font-size="16" font-weight="600">T31  ·  43  ·  Masked  ·  mHC</text>
+<rect x="330" y="1438" rx="3" width="292" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
+<rect x="330" y="1438" rx="3" width="111.68852042190862" height="16" fill="#007b73" stroke="none" stroke-width="1.5"/>
+<text x="636" y="1451" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">78,687</text>
+<rect x="740" y="1438" rx="3" width="244" height="16" fill="#edf1ee" stroke="none" stroke-width="1.5"/>
+<rect x="740" y="1438" rx="3" width="97.8875032576959" height="16" fill="#007b73" stroke="none" stroke-width="1.5"/>
+<text x="998" y="1451" text-anchor="start" fill="#172e35" font-size="15" font-weight="600">0.87</text>
 </svg>
