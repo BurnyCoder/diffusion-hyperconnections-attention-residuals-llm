@@ -83,6 +83,9 @@ Each document supplies one continuation. Accuracy uses the most probable token a
 | [T24](../results/T24/evaluation.json) | TinyStories | 2048 | 1.83712 | 1.811 to 1.863 | 6.278 | 54.9% |
 | [T24](../results/T24/evaluation.json) | FineWeb-Edu | 1024 | 6.10231 | 6.047 to 6.159 | 446.887 | 12.1% |
 | [T24](../results/T24/evaluation.json) | FineWeb-Edu · ASCII | 289 | 5.90062 | 5.811 to 5.989 | 365.266 | — |
+| [T20](../results/T20/evaluation.json) | TinyStories | 2048 | 1.42797 | 1.405 to 1.451 | 4.170 | 62.4% |
+| [T20](../results/T20/evaluation.json) | FineWeb-Edu | 1024 | 5.76795 | 5.707 to 5.829 | 319.882 | 17.6% |
+| [T20](../results/T20/evaluation.json) | FineWeb-Edu · ASCII | 289 | 5.63072 | 5.521 to 5.739 | 278.864 | — |
 
 ## Paired effects
 
@@ -483,6 +486,18 @@ Recall asks for one stated fact. Deduction asks about two linked facts. The comb
 | [T24](../results/T24/evaluation.json) | deduction | coin | 256 | 49.0% | 44.9% to 53.1% | 21.1% | 16.4% to 26.2% |
 | [T24](../results/T24/evaluation.json) | deduction_location | coin | 128 | 48.0% | 42.6% to 53.5% | 18.8% | 12.5% to 25.8% |
 | [T24](../results/T24/evaluation.json) | deduction_container | coin | 128 | 50.0% | 44.1% to 55.9% | 23.4% | 16.4% to 31.2% |
+| [T20](../results/T20/evaluation.json) | recall | intact | 256 | 88.3% | 85.5% to 90.8% | 76.6% | 71.1% to 81.6% |
+| [T20](../results/T20/evaluation.json) | recall | removed | 256 | 50.0% | 50.0% to 50.0% | 0.0% | 0.0% to 0.0% |
+| [T20](../results/T20/evaluation.json) | recall | coin | 256 | 50.6% | 46.1% to 55.1% | 26.6% | 21.1% to 32.0% |
+| [T20](../results/T20/evaluation.json) | deduction | intact | 256 | 71.7% | 68.2% to 75.2% | 47.3% | 41.0% to 53.5% |
+| [T20](../results/T20/evaluation.json) | deduction_location | intact | 128 | 95.7% | 93.0% to 98.0% | 91.4% | 85.9% to 96.1% |
+| [T20](../results/T20/evaluation.json) | deduction_container | intact | 128 | 47.7% | 44.9% to 50.4% | 3.1% | 0.8% to 6.2% |
+| [T20](../results/T20/evaluation.json) | deduction | removed | 256 | 49.8% | 49.4% to 50.0% | 0.0% | 0.0% to 0.0% |
+| [T20](../results/T20/evaluation.json) | deduction_location | removed | 128 | 50.0% | 50.0% to 50.0% | 0.0% | 0.0% to 0.0% |
+| [T20](../results/T20/evaluation.json) | deduction_container | removed | 128 | 49.6% | 48.8% to 50.0% | 0.0% | 0.0% to 0.0% |
+| [T20](../results/T20/evaluation.json) | deduction | coin | 256 | 49.0% | 44.9% to 53.1% | 21.1% | 16.4% to 26.2% |
+| [T20](../results/T20/evaluation.json) | deduction_location | coin | 128 | 48.0% | 42.6% to 53.5% | 18.8% | 12.5% to 25.8% |
+| [T20](../results/T20/evaluation.json) | deduction_container | coin | 128 | 50.0% | 44.1% to 55.9% | 23.4% | 16.4% to 31.2% |
 
 ## Generation and reveal policies
 
@@ -620,5 +635,7 @@ Reference loss uses the same fixed subset for all policies. Samples come from un
 | [T24](../results/T24/evaluation.json) | Confidence × 1 | 8 | 128 | 1.84356 | 1.735 to 1.949 | 384 | 80.6 | 89.3 | 3119.0 | 0.1% | 0.041 | 0.225 |
 | [T24](../results/T24/evaluation.json) | Confidence × 4 | 1 | 128 | 2.74315 | 2.618 to 2.866 | 384 | 20.2 | 23.4 | 1528.3 | 0.0% | 0.029 | 0.176 |
 | [T24](../results/T24/evaluation.json) | Confidence × 4 | 8 | 128 | 2.74315 | 2.618 to 2.866 | 384 | 25.4 | 27.1 | 10003.4 | 0.0% | 0.042 | 0.227 |
+| [T20](../results/T20/evaluation.json) | Left to right | 1 | 128 | 1.39868 | 1.302 to 1.492 | 384 | 53.2 | 56.1 | 596.6 | 0.2% | 0.029 | 0.176 |
+| [T20](../results/T20/evaluation.json) | Left to right | 8 | 128 | 1.39868 | 1.302 to 1.492 | 384 | 68.8 | 79.2 | 3631.4 | 0.1% | 0.037 | 0.191 |
 
 [Timing protocol](preregistration.md#reasoning-and-efficiency) · [Raw scores and samples](../results/) · [Evaluation code](../src/residual_lab/evaluate.py)
