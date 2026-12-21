@@ -25,6 +25,11 @@
 <div class="split"><div><div class="eyebrow">Latest published snapshot</div>
 <h2 id="resultsTitle">Progress and key results</h2></div>
 <div class="links"><a href="#monitor">Training record ↓</a><a href="#runs">All runs ↓</a></div></div>
+<div id="seedPanel" hidden>
+<a href="figures/seed-gains.svg" aria-label="Open the full-size comparison by training seed"><img id="seedChart" style="width:100%;height:auto" alt="Difference in hybrid gains for masked diffusion and autoregression by seed, with paired intervals for the means"></a>
+<p id="seedNote"></p>
+<a id="seedReview" href="#">Read the checks and limitations ↗</a>
+</div>
 <dl id="edition"></dl>
 <div id="heldGains" hidden>
 <h3>Held-out gains by objective</h3>
@@ -39,7 +44,11 @@
 </div>
 <h3>Remaining training by seed</h3>
 <div class="table"><table id="seedProgress" aria-label="Training and evaluation progress by seed"></table></div>
-<p class="note">Forecasts use observed rates where possible. Training progress counts scheduled optimizer updates. Testing, publication and review take additional time.</p>
+<div id="waveCosts" hidden>
+<h3>Cost of completing the matrix</h3>
+<div class="table"><table id="waveRows" aria-label="Resource costs before and after the first held-out evaluation"></table></div>
+<p class="note" id="waveNote"></p>
+</div>
 <div class="links"><a href="#hardware">Measured hardware and energy ↓</a></div>
 <div class="links"><a href="#effects">Compare paired scores ↓</a><a id="ledger" href="#">Check the measurements ↗</a></div>
 </section>

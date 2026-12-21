@@ -21,6 +21,7 @@ from .paper import manuscript
 from .parameters import span
 from .profiles import publish as publish_profiles
 from .reports import REPORTS
+from .seed_plot import seed_figure, seed_note
 from .server import server
 from .trajectories import publish_trajectories
 from .validation_effects import publish_validation
@@ -106,6 +107,11 @@ def render(data):
     budget = publish_resources(data, REPORTS.parent)
     data["highlights"] = highlights(data, validation, budget)
     data["heldOut"] = comparison(data["analysis"])
+    if plot := seed_figure(data):
+        plot.save("seed-gains")
+        data["seed_note"] = seed_note(data)
+    else:
+        data.pop("seed_note", None)
     if plot := forest(data["analysis"].get("test", {})):
         plot.save("held-out")
     if plot := control_figure(data):
@@ -141,6 +147,11 @@ def render(data):
             raise ValueError("The dashboard parameter counts differ from the weight inventory")
         if page.locator("#edition dd").all_text_contents() != [s for _, s in data["highlights"]]:
             raise ValueError("The dashboard highlights differ from the saved evidence")
+        if data.get("seed_note") and (
+            page.locator("#seedNote").text_content() != data["seed_note"]
+            or not page.locator("#seedChart").is_visible()
+        ):
+            raise ValueError("The per-seed result is missing from the dashboard")
         if data.get("secondary"):
             page.wait_for_selector("#probeChart")
             for record in data["runs"]:
@@ -156,6 +167,7 @@ def render(data):
             page.select_option("#choose", data["current"])
         for key, target in [
             ("hardware", "hardwareRows"),
+            ("wave_costs", "waveRows"),
             ("matched_costs", "costRows"),
             ("inference", "generationRows"),
             ("coverage", "seedProgress"),

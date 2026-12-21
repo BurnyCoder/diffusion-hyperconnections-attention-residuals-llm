@@ -1,5 +1,6 @@
 """Check the lay summary against matched seeds, and keep the figure on the correct denominator."""
 
+from statistics import mean
 from xml.etree import ElementTree
 
 import pytest
@@ -7,13 +8,16 @@ import pytest
 from residual_lab.context import ROOT, read
 
 
-def test_matched_answer_excludes_the_second_diffusion_seed():
+def test_first_wave_excludes_the_unmatched_diffusion_seed():
+    """Recreate the published first freeze even when all planned models are now available."""
     from residual_lab.interpretation import matched_answer
 
     data = read(ROOT / "docs/study.json")
-    if "D" not in data["analysis"].get("test", {}):
-        assert not matched_answer(data)
-        return
+    data["analysis"] = read(ROOT / "results/first-wave/analysis.json")
+    postponed = read(ROOT / "results/frozen-checkpoints.json")["postponed"]
+    for row in data["runs"]:
+        if row["id"] in postponed:
+            row["stage"] = "postponed"
     answer = matched_answer(data)
     study = {row["id"]: row for row in data["runs"]}
     for name in ("T01", "T03", "T08", "T02"):
@@ -24,6 +28,57 @@ def test_matched_answer_excludes_the_second_diffusion_seed():
     study["T01"]["test"] += 0.1
     with pytest.raises(ValueError):
         matched_answer(data)
+
+
+def test_full_answer_uses_the_four_means_across_all_matched_seeds():
+    """A later diffusion checkpoint must now count when its AR controls have been scored."""
+    from residual_lab.interpretation import matched_answer
+
+    data = read(ROOT / "docs/study.json")
+    assert not matched_answer({"analysis": {}})
+    answer = matched_answer(data)
+    study = {row["id"]: row for row in data["runs"] if row["stage"] == "evaluated"}
+    for group in [
+        ("T01", "T13", "T25"),
+        ("T03", "T15", "T27"),
+        ("T08", "T20", "T32"),
+        ("T02", "T14", "T26"),
+    ]:
+        assert f"{mean(study[name]['test'] for name in group):.5f}" in answer
+    study["T13"]["test"] += 0.1
+    with pytest.raises(ValueError, match="matched checkpoint"):
+        matched_answer(data)
+
+
+def test_seed_plot_contains_all_values_and_never_uses_an_unmatched_seed():
+    """Plot every registered seed in each panel and include both mean intervals."""
+    from residual_lab.seed_plot import seed_figure, seed_markdown
+    from residual_lab.validation_effects import signed
+
+    data = read(ROOT / "docs/study.json")
+    figure = seed_figure(data)
+    svg = ElementTree.fromstring("".join(figure.items + ["</svg>"]))
+    labels = list(svg.itertext())
+    panels = data["validation_effects"]["D"], data["analysis"]["test"]["D"]
+    marks = svg.findall(".//{*}circle")
+    assert len(marks) == sum(1 + len(panel["by_seed"]) for panel in panels)
+    for panel in panels:
+        for value in [*panel["by_seed"].values(), panel["mean"]]:
+            assert signed(value) in labels
+        assert all(signed(value) in " ".join(labels) for value in panel["ci"])
+    for path, prefix, reports in [
+        ("README.md", "", "reports/"),
+        ("reports/progress.md", "../", ""),
+        ("reports/experiments/learnings.md", "../../", "../"),
+    ]:
+        text = (ROOT / path).read_text(encoding="utf-8")
+        assert data["seed_note"] and seed_markdown(data, prefix, reports) in text
+    panels[1]["mean"] += 0.1
+    with pytest.raises(ValueError, match="paired seed mean"):
+        seed_figure(data)
+    data["analysis"] = read(ROOT / "results/first-wave/analysis.json")
+    assert seed_figure(data) is None
+    assert seed_figure({}) is None
 
 
 def test_control_figure_and_held_out_denominators():

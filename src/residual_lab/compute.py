@@ -15,7 +15,7 @@ from .inference_resources import publish as inference_details
 from .inference_resources import summary as inference_summary
 from .interpretation import paired_costs
 from .reports import fmt, forecast, save, table
-from .scope import included
+from .scope import ACTIVE, CONTINUATION, included
 
 
 def queue_estimate(rows, remaining):
@@ -198,13 +198,89 @@ def pace(data):
     return "### Remaining training by seed\n\n" + table(seed_rows(data, data["budget"]), SEED_COLUMNS)
 
 
+def wave_costs(data):
+    """Split measured costs at the first freeze and keep each sensor on its own time base."""
+    jobs = data["runs"]
+    if any(r["stage"] != "evaluated" for r in jobs) or [r["id"] for r in jobs] != [
+        r["id"] for r in ACTIVE + CONTINUATION
+    ]:
+        return {}
+
+    def row(label, group):
+        # Weight power and utilization by optimizer seconds. Active hours also include validation.
+        seconds = sum(r["tps_seconds"] for r in group)
+
+        def weighted(key):
+            if not seconds or any(r.get(key) is None for r in group):
+                return None
+            return sum(r[key] * r["tps_seconds"] for r in group) / seconds
+
+        def peak(key):
+            if any(r.get(key) is None for r in group):
+                return "—"
+            return fmt(max(r[key] for r in group), 2)
+
+        watts = weighted("power")
+        return [
+            label,
+            str(len(group)),
+            fmt(sum(r["hours"] for r in group), 2),
+            fmt(sum(r["eval_seconds"] for r in group) / 60, 2),
+            fmt(weighted("gpu"), 1),
+            peak("vram"),
+            peak("device"),
+            fmt(weighted("cpu"), 2),
+            peak("ram"),
+            peak("host_ram"),
+            fmt(watts * seconds / 3_600_000 if watts is not None else None, 3),
+        ]
+
+    return dict(
+        columns=[
+            "Models",
+            "Runs",
+            "Train h",
+            "Eval min",
+            "GPU %",
+            "VRAM",
+            "Device",
+            "CPU cores",
+            "RSS",
+            "RAM",
+            "GPU kWh",
+        ],
+        rows=[
+            row("First set", jobs[: len(ACTIVE)]),
+            row("Resumed", jobs[len(ACTIVE) :]),
+            row("All", jobs),
+        ],
+        note=(
+            "The resumed runs completed seed 29 autoregression and all of seed 43. Training hours include "
+            "validation. Evaluation starts after loading. Both exclude publication gaps. GPU use and CPU "
+            "cores are averages weighted by update time. GPU energy covers updates only. Peaks in GiB "
+            "cover tensors (VRAM), the whole GPU (Device), trainer memory (RSS) and system RAM."
+        ),
+    )
+
+
 def cost_table(data):
     """Show the same matched comparisons wherever we give resource numbers."""
     info = data.get("matched_costs", {})
     if not info.get("rows"):
         return ""
+    waves = data.get("wave_costs")
+    breakdown = (
+        "### Cost of completing the matrix\n\n"
+        + table(waves["rows"], waves["columns"])
+        + "\n\n"
+        + waves["note"]
+        + "\n\n"
+        if waves
+        else ""
+    )
     return (
-        "### What did the hybrid gain and cost?\n\n"
+        breakdown
+        + "### What did the hybrid gain and cost?\n\n"
         + info["note"]
         + "\n\n"
         + table(info["rows"], info["columns"])
@@ -241,6 +317,7 @@ def publish_resources(data, directory):
     write(directory / "results/compute.json", info)
     generation = inference_details(data, directory)
     data["matched_costs"] = paired_costs(data)
+    data["wave_costs"] = wave_costs(data)
     breakdown = pace(data)
     energy = f"{info['kwh']:.4f} kWh" if info["kwh"] is not None else "unavailable"
     gaps = info["gap_minutes"]

@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-21T12:21:46.560+00:00",
+  "utc": "2026-12-21T12:37:54.227+00:00",
   "runs": [
     {
       "order": "1",
@@ -18536,7 +18536,7 @@
   "updates": 16384,
   "repo": "https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm",
   "collection": "https://huggingface.co/collections/BurnyCoder/residual-architectures-in-text-diffusion-6b27136da20210a27c83e5b2",
-  "conclusion": "Masked minus autoregressive hybrid gain on held-out stories was +0.01148 nats per token (paired 95% document interval +0.00700 to +0.01609). The registered rule gives “consistent positive”. The masked gain alone was +0.03670. Training-seed uncertainty remains substantial.",
+  "conclusion": "Masked minus autoregressive hybrid gain on held-out stories was +0.01148 nats per token (paired 95% document interval +0.00700 to +0.01609). The registered rule gives “consistent positive”. The masked gain alone was +0.03670. The difference was closest to zero on seed 43 (+0.00019).",
   "analysis": {
     "test": {
       "masked.G": {
@@ -23216,9 +23216,66 @@
     ],
     "note": "Arrows go from standard (B) to hybrid (J). Positive B − J means lower TinyStories test loss in nats per token. Active minutes include validation and checkpointing. Batch rates are total tokens/s for left-to-right GPU generation. Browser chat runs on the CPU. Timing depends on implementation, order and machine load."
   },
+  "wave_costs": {
+    "columns": [
+      "Models",
+      "Runs",
+      "Train h",
+      "Eval min",
+      "GPU %",
+      "VRAM",
+      "Device",
+      "CPU cores",
+      "RSS",
+      "RAM",
+      "GPU kWh"
+    ],
+    "rows": [
+      [
+        "First set",
+        "25",
+        "17.99",
+        "39.56",
+        "93.2",
+        "2.16",
+        "6.62",
+        "0.86",
+        "2.62",
+        "27.70",
+        "0.959"
+      ],
+      [
+        "Resumed",
+        "20",
+        "12.60",
+        "23.69",
+        "93.8",
+        "2.16",
+        "6.33",
+        "0.85",
+        "2.47",
+        "27.56",
+        "0.679"
+      ],
+      [
+        "All",
+        "45",
+        "30.59",
+        "63.25",
+        "93.5",
+        "2.16",
+        "6.62",
+        "0.85",
+        "2.62",
+        "27.70",
+        "1.638"
+      ]
+    ],
+    "note": "The resumed runs completed seed 29 autoregression and all of seed 43. Training hours include validation. Evaluation starts after loading. Both exclude publication gaps. GPU use and CPU cores are averages weighted by update time. GPU energy covers updates only. Peaks in GiB cover tensors (VRAM), the whole GPU (Device), trainer memory (RSS) and system RAM."
+  },
   "highlights": [
     [
-      "2026-12-21 12:21 UTC",
+      "2026-12-21 12:37 UTC",
       "45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public."
     ],
     [
@@ -23227,7 +23284,7 @@
     ],
     [
       "Held-out question",
-      "Masked minus autoregressive hybrid gain on held-out stories was +0.01148 nats per token (paired 95% document interval +0.00700 to +0.01609). The registered rule gives “consistent positive”. The masked gain alone was +0.03670. Training-seed uncertainty remains substantial."
+      "Masked minus autoregressive hybrid gain on held-out stories was +0.01148 nats per token (paired 95% document interval +0.00700 to +0.01609). The registered rule gives “consistent positive”. The masked gain alone was +0.03670. The difference was closest to zero on seed 43 (+0.00019)."
     ],
     [
       "Test · Size of the difference",
@@ -23435,6 +23492,7 @@
     ],
     "note": "Values are mean held-out loss differences in nats per token. Parentheses count matched training seeds. Positive differences favor the second design. B is standard, M is mHC, A is AttnRes and J is the hybrid. S is the joint gain minus the sum of the two separate gains. The ASCII subset reuses web documents. Dashes mark missing comparisons."
   },
+  "seed_note": "The gains were closest on seed 43. Masked minus autoregressive gain was +0.00019 on the story test and −0.01404 on validation, in nats per token. The test difference varied across training seeds (sample standard deviation 0.01500). The intervals resample stories with the models held fixed.",
   "readouts": {
     "T01": [
       [

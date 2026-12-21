@@ -441,7 +441,8 @@ def markdown_summary(rows, reports="reports/", analysis=None):
             ("All held-out results", "endpoints"),
             ("Training overlap", "training-exposure"),
             ("Evaluation amendment", "amendments"),
-            ("Held-out review", "reviews/36-held-out-evidence"),
+            ("First held-out review", "reviews/36-held-out-evidence"),
+            ("Completed matrix review", "reviews/38-completed-matrix"),
         ]
     )
     return f"## Progress and key results\n\n{text}\n\n{refs}" + panel_markdown(analysis or {}, reports)
