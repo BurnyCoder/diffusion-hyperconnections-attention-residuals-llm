@@ -2,7 +2,7 @@
 
 [Chat with a checkpoint](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html) · [Guide](../docs/chat.md) · [Raw outputs and token IDs](../results/browser-chat.json) · [Verifier](../src/residual_lab/browser_verify.py)
 
-Across checks recorded through 2026-12-21T10:16:12.699+00:00, Chromium 159.0.4402.72 and CPU PyTorch 2.16.0+cu132 agreed on 129 of 129 top-token choices at the inspected positions. The maximum absolute difference between vocabulary scores before softmax was 1.62125e-05 against a tolerance of 0.002. Generated tokens and reveal order agreed on 42 of 42 greedy replies.
+Across checks recorded through 2026-12-21T10:31:22.784+00:00, Chromium 159.0.4402.72 and CPU PyTorch 2.16.0+cu132 agreed on 131 of 131 top-token choices at the inspected positions. The maximum absolute difference between vocabulary scores before softmax was 1.62125e-05 against a tolerance of 0.002. Generated tokens and reveal order agreed on 43 of 43 greedy replies.
 
 The comparison uses a short prompt and a full context for vocabulary scores. It also checks a complete greedy reply to the short prompt. The browser uses its own tokenizer, attention mask and ONNX runtime. The CPU reference uses the original PyTorch network. These checks cover one dialogue prompt and do not establish parity for arbitrary text or estimate model quality.
 
@@ -59,3 +59,4 @@ The output column keeps the model's continuation, including stray punctuation an
 | [T36](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T36) | Block | mHC | 43 | 3/3 | 8.58e-06 | Yes | I don&#x27;t know, but I will help you.&quot; They walked and walked, |
 | [T32](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T32) | AR | Direct hybrid | 43 | 2/2 | 8.11e-06 | Yes | I don&#x27;t know, but I will help you find it.&quot; They looked and |
 | [T42](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T42) | AR | MSAR | 43 | 2/2 | 1.14e-05 | Yes | I don&#x27;t know. Maybe it is in the big tree.&quot;<br>Lily and |
+| [T26](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html?run=T26) | AR | Standard | 43 | 2/2 | 8.11e-06 | Yes | I don&#x27;t know. Let&#x27;s look for it together.&quot; They looked and looked |
