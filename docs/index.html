@@ -3,23 +3,36 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How layers remember · Hypercurious Lab</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="Compare residual architectures in masked diffusion, block diffusion and autoregressive language models.">
-<link href="study.css" rel="stylesheet"><link href="examples.css" rel="stylesheet"><link href="effects.css" rel="stylesheet">
-<script src="examples.js" defer></script><script src="effects.js" defer></script><script src="reads.js" defer></script><script src="study.js" defer></script></head>
+<meta name="description" content="On TinyStories the hybrid beat plain diffusion. Diffusion with mHC alone trained faster and had slightly lower mean loss. Compare all models, controls and saved examples.">
+<link href="study.css" rel="stylesheet"><link href="examples.css" rel="stylesheet"><link href="effects.css" rel="stylesheet"><link href="results.css" rel="stylesheet">
+<script src="results.js" defer></script><script src="examples.js" defer></script><script src="effects.js" defer></script><script src="reads.js" defer></script><script src="study.js" defer></script></head>
 <body>
 <header><nav><a class="brand" href="#top"><span class="mark" aria-hidden="true">⌁</span> Hypercurious Lab</a>
-<div class="links"><a href="#design">Design</a><a href="#combinations">All eight</a><a href="#monitor">Training</a><a href="#token-replay">Stories</a><a href="#runs">Matrix</a>
-<a class="external" id="paper" href="https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm/blob/main/reports/paper.pdf">Paper ↗</a></div></nav></header>
+<div class="links"><a href="#scores">Scores</a><a href="#design">Design</a><a href="#combinations">All eight</a><a href="#monitor">Training</a><a href="#token-replay">Stories</a><a href="#runs">Matrix</a>
+<a class="external" id="paper" href="https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm/blob/main/reports/paper.pdf">PDF ↗</a></div></nav></header>
 <main id="top">
-<div class="hero"><section><div class="eyebrow"><span class="dot"></span> Language modeling &nbsp; / &nbsp; Research log</div>
-<h1>How layers<br><em>remember.</em></h1>
-<p class="lead">Does combining four memory streams with attention over earlier layers help a language model fill in missing text?</p>
-<div class="actions"><a class="button" href="#highlights">See the results ↓</a><a class="chat-link" href="chat.html">Chat with models →</a><a id="protocol" href="#">Read the protocol ↗</a></div>
+<div class="hero">
+<section class="overview" aria-labelledby="studyTitle">
+<div class="eyebrow"><span class="dot"></span> Language modeling &nbsp; / &nbsp; TinyStories</div>
+<h1 id="studyTitle">How layers<br><em>remember.</em></h1>
+<p class="lead" id="mainFinding">On TinyStories, the hybrid beat plain diffusion and diffusion with AttnRes. With mHC alone, both diffusion models trained faster. Their small loss advantages over the hybrid were statistically inconclusive.</p>
+<div class="actions"><a class="button" href="#highlights">See the evidence ↓</a><a class="chat-link" href="chat.html">Chat with models →</a><a href="paper.html">Read the paper ↗</a></div>
+<noscript><p>JavaScript enables the interactive tables. The <a href="paper.html#start">paper</a> includes the same scores, examples and comparisons.</p></noscript>
 </section>
-<section class="folio" id="design"><div class="split"><span class="eyebrow">01 &nbsp; / &nbsp; Residual path</span>
-<label><span class="sr">Choose a residual design</span><select id="style"><option value="hybrid">Direct hybrid</option><option value="msar">MSAR</option><option value="standard">Standard</option><option value="attnres">Block AttnRes</option><option value="mhc">mHC</option></select></label></div>
-<img id="route" src="figures/hybrid.svg" alt="Four streams and a depth read feed a shared sublayer">
-<p id="explain"></p><div id="legend"><span>● Stream routing</span><span>● Depth attention</span><span>● Shared computation</span></div></section></div>
+<section class="folio scores" id="scores" aria-labelledby="scoreTitle">
+<div class="eyebrow" id="scoreScope">Matched final checkpoints</div>
+<h2 id="scoreTitle">Which model did best?</h2>
+<div class="choices" aria-label="Comparison metric" role="group">
+<button type="button" data-metric-view="test" aria-pressed="true">Story loss</button>
+<button type="button" data-metric-view="web" aria-pressed="false">Web loss</button>
+<button type="button" data-metric-view="minutes" aria-pressed="false">Train time</button>
+</div>
+<p class="key" id="scoreKey"></p>
+<table id="scoreGrid" aria-labelledby="scoreTitle" aria-describedby="scoreKey"></table>
+<p class="takeaway" id="scoreReading" aria-live="polite"></p>
+<div class="links"><a href="#completedModels">Variation across seeds ↓</a><a href="#design">How the paths work ↓</a></div>
+</section>
+</div>
 <div class="metrics" id="metrics"></div>
 <section class="band" id="highlights" aria-labelledby="resultsTitle" hidden>
 <div class="split"><div><div class="eyebrow">Latest published snapshot</div>
@@ -32,80 +45,42 @@
 <p class="note" id="pairKey"></p>
 <div class="table" role="region" aria-labelledby="pairTitle"><table id="pairRows" aria-labelledby="pairTitle" aria-describedby="pairKey"></table></div>
 <p id="pairDocs"></p><p id="pairSeeds"></p>
+<figure class="pair-graphic"><a href="figures/hybrid-by-seed.svg"><img src="figures/hybrid-by-seed.svg" alt="Matched TinyStories gains for each seed. Positive means lower hybrid loss. The autoregressive pair beat both diffusion hybrids every time."></a>
+<figcaption id="seedReading"></figcaption></figure>
+<p id="pairTransfer"></p><p id="pairPrimary"></p>
 <a id="pairReport" href="#">See intervals, individual seeds and web results ↗</a>
 </div>
-<div id="seedPanel" hidden>
-<a href="figures/seed-gains.svg" aria-label="Open the full-size comparison by training seed"><img id="seedChart" style="width:100%;height:auto" alt="Difference in hybrid gains for masked diffusion and autoregression by seed, with paired intervals for the means"></a>
-<p id="seedNote"></p>
-<a id="seedReview" href="#">Read the checks and limitations ↗</a>
-</div>
-<div id="completedModels" hidden>
-<h3 id="completedTitle"></h3>
-<p class="note" id="completedNote"></p>
-<div class="table" tabindex="0" role="region" aria-labelledby="completedTitle"><table id="completedRows" aria-labelledby="completedTitle" aria-describedby="completedNote"></table></div>
-<p class="note" id="completedElapsed"></p>
-</div>
-<dl id="edition"></dl>
-<div id="heldGains" hidden>
-<h3>Held-out gains by objective</h3>
-<p class="note" id="heldNote"></p>
-<div class="table"><table id="heldRows" aria-label="Held-out comparisons and matched seed counts"></table></div>
-<a href="#effects">Compare paired document intervals ↓</a>
-<div id="probePanel" hidden>
-<h3>Fact changes and generation speed</h3>
-<a href="figures/paired-controls.svg" aria-label="Open the full-size figure of paired questions and generation costs"><img id="probeChart" style="width:100%;height:auto" alt="Accuracy for two kinds of paired questions, tokens per second ratios and generation loss changes by checkpoint"></a>
-<a id="probeReport" href="#">Read all controls and uncertainty intervals ↗</a>
-</div>
-</div>
-<h3>Remaining training by seed</h3>
-<div class="table"><table id="seedProgress" aria-label="Training and evaluation progress by seed"></table></div>
-<div id="waveCosts" hidden>
-<h3>Cost of completing the matrix</h3>
-<div class="table"><table id="waveRows" aria-label="Resource costs before and after the first held-out evaluation"></table></div>
-<p class="note" id="waveNote"></p>
-</div>
-<div class="links"><a href="#hardware">Measured hardware and energy ↓</a></div>
-<div class="links"><a href="#effects">Compare paired scores ↓</a><a id="ledger" href="#">Check the measurements ↗</a></div>
 </section>
-<section class="band" id="combinations" aria-labelledby="combinationTitle">
-<div class="eyebrow">Three choices &nbsp; / &nbsp; Eight architectures</div>
-<h2 id="combinationTitle">Which combinations have been tested?</h2>
-<p id="prior"></p><p id="key"></p>
-<div class="table"><table><thead><tr><th scope="col">Diffusion</th><th scope="col">mHC</th><th scope="col">AttnRes</th><th scope="col">Architecture</th><th scope="col">Earlier evidence · lower loss is better</th><th scope="col">Our runs</th></tr></thead><tbody id="evidence"></tbody></table></div>
-<p id="limits" class="note"></p>
-<a id="notes" href="#">Read the source comparisons ↗</a> &nbsp; <a href="#effects">Compare our checkpoints ↓</a></section>
-<section class="band" id="effects" aria-labelledby="effectTitle">
-<div class="split"><div><div class="eyebrow">Matched checkpoints &nbsp; / &nbsp; Loss differences</div>
-<h2 id="effectTitle">Which design helps?</h2></div>
-<div class="selectors">
-<label>Panel <select id="effectPanel"><option value="validation">Story validation</option><option value="test">Story test</option><option value="transfer">FineWeb-Edu</option><option value="transfer_ascii">FineWeb-Edu · ASCII</option></select></label>
-<label>Compare <select id="effectGroup"><option value="masked">Masked diffusion</option><option value="block">Block diffusion</option><option value="ar">Autoregressive</option><option value="across">Across objectives</option></select></label>
-</div></div>
-<p id="effectGuide"></p>
-<div id="effectRows" aria-live="polite"></div>
-<p class="note" id="effectCaption"></p>
-<div class="links"><a id="effectSource" href="#">Read all paired estimates ↗</a><a id="timeTarget" href="#">Time to the baseline’s final loss ↗</a></div></section>
-<section class="band" id="monitor"><div class="split"><div><div class="eyebrow">02 &nbsp; / &nbsp; Checkpoints</div><h2>Training record</h2></div>
-<div class="selectors"><label>Run <select id="choose"></select></label><label>Metric <select id="metric"><option value="nll">Validation loss</option><option value="accuracy">Token accuracy</option><option value="speed">Recent tokens / s</option><option value="objective">Recent train loss</option></select></label></div></div>
-<div class="split"><p id="phase" role="status"></p><a id="chatRun" class="chat-link" hidden>Chat with this model →</a><button id="follow" hidden>Follow active run</button></div>
-<details id="workload" hidden>
-<summary id="overall">Study progress</summary>
-<div id="hours"></div><p class="note" id="estimates"></p><p class="note" id="powerUse"></p>
-<a id="compute" href="#">Read the time and energy calculations ↗</a>
-</details>
-<div id="coverage" hidden><progress id="steps" aria-label="Fraction of scheduled training completed"></progress><span id="schedule"></span></div>
-<p class="note" id="resourceScope"></p>
-<div id="resources"></div><div id="plot" role="img"></div>
-<div class="split"><p class="note" id="axisnote"></p><span id="clock" class="note"></span></div>
-<div id="example"></div>
-<details id="events" hidden><summary>Recent local activity</summary><pre id="terminal"></pre></details>
-<div id="controls" hidden><h3>Frozen validation controls</h3><div id="comparisons"></div><p class="note">Each value shows changed loss minus intact loss in nats per hidden token. Positive changes indicate worse predictions. The gate swap compares swapped with matched role means on masked reconstruction. The 95% intervals resample paired stories for this checkpoint. They exclude training variation.</p></div></section>
+<div class="explained" id="method">
+<section class="question"><div class="eyebrow">01 &nbsp; / &nbsp; How it works</div>
+<h2>What can a layer reuse?</h2>
+<p>Diffusion fills gaps in text. Does combining four memory streams with attention over earlier layers help a language model fill in missing text?</p>
+<p>The plain model keeps one running sum. <a href="https://arxiv.org/abs/2512.24880">Manifold-constrained hyper-connections (mHC)</a> keep four versions of each token. <a href="https://arxiv.org/abs/2603.15031">Block Attention Residuals (AttnRes)</a> let a layer select earlier outputs. The <a href="https://arxiv.org/html/2610.13630v1#S4.SS4">hybrid</a> adds those two signals. <a href="https://arxiv.org/html/2610.13630v1#S3.SS3">Multi-Stream Attention Residuals (MSAR)</a> use several views of the earlier outputs.</p>
+<p>We tested the same hidden story endings in <a href="https://arxiv.org/abs/2406.07524">masked diffusion</a>, <a href="https://arxiv.org/abs/2503.09573">block diffusion</a> and autoregressive next-token prediction (AR). Change the residual path to inspect each design.</p>
+<p>We reveal the original words from left to right. Loss measures how surprising each new token was to the model. A lower loss means it gave the real ending higher probability.</p>
+<div class="links"><a href="#combinations">Prior comparisons ↓</a><a id="protocol" href="https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm/blob/main/reports/preregistration.md">Read the protocol ↗</a></div>
+</section>
+<section class="folio" id="design"><div class="split"><span class="eyebrow">01 &nbsp; / &nbsp; Residual path</span>
+<label><span class="sr">Choose a residual design</span><select id="style"><option value="hybrid">Direct hybrid</option><option value="msar">MSAR</option><option value="standard">Standard</option><option value="attnres">Block AttnRes</option><option value="mhc">mHC</option></select></label></div>
+<img id="route" src="figures/hybrid.svg" alt="Four streams and a depth read feed a shared sublayer">
+<p id="explain"></p><div id="legend"><span>● Stream routing</span><span>● Depth attention</span><span>● Shared computation</span></div></section>
+</div>
+<section class="band sample-strip" id="predictions" aria-labelledby="tokenDemo">
+<div>
+<div class="eyebrow">Validation &nbsp; / &nbsp; Original words supplied</div>
+<h2 id="tokenDemo">Who predicted the next word?</h2>
+<p>Each model reads the same story up to the blank. The bar shows the probability of the original token, a word or part of one. After each guess, every model gets the true token.</p>
+<p>All five chose “drum”. None guessed “more” next. Later the hybrid correctly predicted “a” when the plain model missed it. On the very next token only the plain model predicted “great”.</p>
+<div class="actions"><button class="button" id="gifToggle" type="button" aria-controls="choiceGif">Stop animation</button><a href="figures/next-token.gif" download>Download GIF</a><a href="#stories">Inspect a token ↓</a></div>
+</div>
+<img id="choiceGif" src="figures/original-token.png" data-motion="figures/next-token.gif" data-still="figures/original-token.png" alt="Five masked checkpoints compare top predictions against the original token. The green rows are correct and orange rows are misses.">
+</section>
 <section class="band" id="token-replay" aria-labelledby="tokenTitle">
 <div class="split"><div><div class="eyebrow">T01 &nbsp; / &nbsp; T09 &nbsp; · &nbsp; First validation story</div>
 <h2 id="tokenTitle">Two models, one token at a time</h2></div>
 <a href="#denoising">Four tokens per round ↓</a></div>
 <p>Both models read the same story. Masked diffusion can fill any blank. Block diffusion completes the first 16 tokens before it sees the second block. Both choose the most confident blank and draw a token there. Orange marks the latest choice.</p>
-<div class="replay">
+<div class="replay" id="pairInteractive">
 <object id="pair-sequence" data="figures/token-replay.svg" type="image/svg+xml" aria-label="All masked and block diffusion decisions for the same story"><a href="figures/token-replay.svg">Open the paired animation</a></object>
 <div class="transport">
 <div id="pair-playback" hidden>
@@ -117,7 +92,13 @@
 </div>
 <p class="note">Each percentage is the probability of the sampled token at that step. An ellipsis covers one or more missing pieces. These are unedited CPU samples.</p>
 <a id="pair-rawTrace" href="#">Read all 32 decisions ↗</a>
-<a href="figures/token-replay.mp4">Watch the side-by-side video ↗</a></div>
+<a href="figures/token-replay.mp4">Open the MP4 ↗</a></div>
+</div>
+<div class="video-controls"><button type="button" class="button" id="toggleMovie" aria-controls="replayMovie" aria-expanded="false">Watch as video</button>
+<a href="figures/token-replay.mp4" download>Download the MP4</a></div>
+<div id="replayMovie" hidden>
+<video controls playsinline preload="none" poster="figures/block-boundary.png" aria-label="All masked and block generation steps with a hidden reference" src="figures/token-replay.mp4"></video>
+<p class="note">Silent replay of the same sampled tokens. <a id="movieText" href="https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm/blob/main/reports/token-replay.md">Read each step and its probabilities ↗</a></p>
 </div></section>
 <section class="band" id="denoising" aria-labelledby="diffusionTitle">
 <div class="split"><div><div class="eyebrow">T01 &nbsp; / &nbsp; First validation story</div>
@@ -151,6 +132,105 @@
 <div id="inspection" aria-live="polite"></div><div id="strips"></div>
 <p class="note" id="storyScore"></p>
 </div></section>
+<section class="band" id="model-results" aria-labelledby="detailedLabel">
+<div class="eyebrow">Scores &nbsp; / &nbsp; Replication</div>
+<h2 id="detailedLabel">How stable were the results?</h2>
+<p>Each training seed changes the initial weights and story samples. The intervals in the plot vary the test stories and keep the trained models fixed. We reused the same test stories after the first results became public.</p>
+<div id="seedPanel" hidden>
+<a href="figures/seed-gains.svg" aria-label="Open the full-size comparison by training seed"><img id="seedChart" style="width:100%;height:auto" alt="Difference in hybrid gains for masked diffusion and autoregression by seed, with paired intervals for the means"></a>
+<p id="seedNote"></p>
+<a id="seedReview" href="#">Read the checks and limitations ↗</a>
+</div>
+<div id="completedModels" hidden>
+<h3 id="completedTitle"></h3>
+<p class="note" id="completedNote"></p>
+<div class="table" tabindex="0" role="region" aria-labelledby="completedTitle"><table id="completedRows" aria-labelledby="completedTitle" aria-describedby="completedNote"></table></div>
+<p class="note" id="completedElapsed"></p>
+</div>
+<dl id="edition"></dl>
+<div id="heldGains" hidden>
+<h3>Held-out gains by objective</h3>
+<p class="note" id="heldNote"></p>
+<div class="table"><table id="heldRows" aria-label="Held-out comparisons and matched seed counts"></table></div>
+<a href="#effects">Compare paired document intervals ↓</a>
+<div id="probePanel" hidden>
+<h3>Fact changes and generation speed</h3>
+<a href="figures/paired-controls.svg" aria-label="Open the full-size figure of paired questions and generation costs"><img id="probeChart" style="width:100%;height:auto" alt="Accuracy for two kinds of paired questions, tokens per second ratios and generation loss changes by checkpoint"></a>
+<a id="probeReport" href="#">Read all controls and uncertainty intervals ↗</a>
+</div>
+</div>
+<h3>Remaining training by seed</h3>
+<div class="table"><table id="seedProgress" aria-label="Training and evaluation progress by seed"></table></div>
+<div id="waveCosts" hidden>
+<h3>Cost of completing the matrix</h3>
+<div class="table"><table id="waveRows" aria-label="Resource costs before and after the first held-out evaluation"></table></div>
+<p class="note" id="waveNote"></p>
+</div>
+<div class="links"><a href="#hardware">Measured hardware and energy ↓</a></div>
+<div class="links"><a href="#effects">Compare paired scores ↓</a><a id="ledger" href="#">Check the measurements ↗</a></div>
+</section>
+<section class="band" id="checks" aria-labelledby="checkTitle">
+<div class="eyebrow">Controls &nbsp; / &nbsp; What the models learned</div>
+<h2 id="checkTitle">Could they follow a changed fact?</h2>
+<p class="copy">The bag was in the hall. The box was in the shed. Jo left the key in the <b>bag</b>. The key should be in the <b>hall</b>. Change “bag” to “box” in the last fact and the correct answer becomes <b>shed</b>. This illustrates the task. The measured pairs use balanced one-token alternatives.</p>
+<p id="probeScope" class="copy"></p>
+<div class="table"><table id="probeRows" aria-label="Accuracy on both members of a fact pair"></table></div>
+<p class="copy">The models could sometimes succeed by choosing the only location mentioned. When both locations were present, every masked model on this seed fell below the observed random guesses. Removing the key fact gives identical prompts with opposite answers, so a deterministic prediction must miss at least one.</p>
+<h3>What if we switch off a path after training?</h3>
+<p id="intactScore" class="copy"></p>
+<div class="table"><table id="interventionRows" aria-label="Changes to one frozen masked hybrid"></table></div>
+<p class="copy">Disabling either path hurt the trained hybrid. A model trained from scratch with mHC alone achieved slightly lower mean test loss. Removing a learned path and omitting it during training answer different questions.</p>
+<div class="links"><a id="controlReport" href="#">Read all interventions ↗</a><a href="#probePanel">See other seeds ↑</a><a id="factAudit" href="#">Read the prompt audit ↗</a></div>
+</section>
+<section class="band" id="reproduce" aria-labelledby="reproduceTitle">
+<div class="eyebrow">Methods &nbsp; / &nbsp; Reproducibility</div>
+<h2 id="reproduceTitle">From stories to scores</h2>
+<p class="copy" id="recipe"></p>
+<img class="pipeline" src="figures/pipeline.svg" alt="Story overlap screening, a training-only tokenizer and shared crops feed three objectives. Frozen models predict the same hidden continuation before evaluating transfer and controls.">
+<div class="materials">
+<div><h3>Check the experiment</h3>
+<p>We trained small Transformers in PyTorch. The tokenizer learned only from training stories. The test reveals each true token after scoring it from left to right. The interactive chat uses ONNX Runtime Web and runs locally in your browser.</p>
+<p>With <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> installed, run these commands from a Windows x64 checkout to inspect the saved dashboard.</p>
+<pre tabindex="0"><code>uv sync --frozen
+uv run reslab serve</code></pre>
+<div class="links"><a href="paper.html">Full paper ↗</a><a id="guideLink" href="#">Reproduce the scores ↗</a><a id="weightsLink" href="#">Checkpoints ↗</a></div>
+<h3>What remains open?</h3>
+<p>Matching story exposure leaves different amounts of computation and supervision. A fresh test panel, more seeds and equal training time would help separate these effects. No further runs are scheduled.</p></div>
+<div class="downloads"><a href="figures/social.png"><img src="figures/social.png" alt="Study summary with the direct hybrid, MSAR and main test contrast">Summary graphic ↗</a><a href="figures/poster.png"><img src="figures/poster.png" alt="Conference poster with the published comparisons and evaluation pipeline">Conference poster ↗</a></div>
+</div></section>
+<section class="band" id="combinations" aria-labelledby="combinationTitle">
+<div class="eyebrow">Three choices &nbsp; / &nbsp; Eight architectures</div>
+<h2 id="combinationTitle">Which combinations have been tested?</h2>
+<p id="prior"></p><p id="key"></p>
+<div class="table"><table><thead><tr><th scope="col">Diffusion</th><th scope="col">mHC</th><th scope="col">AttnRes</th><th scope="col">Architecture</th><th scope="col">Earlier evidence · lower loss is better</th><th scope="col">Our runs</th></tr></thead><tbody id="evidence"></tbody></table></div>
+<p id="limits" class="note"></p>
+<a id="notes" href="#">Read the source comparisons ↗</a> &nbsp; <a href="#effects">Compare our checkpoints ↓</a></section>
+<section class="band" id="effects" aria-labelledby="effectTitle">
+<div class="split"><div><div class="eyebrow">Matched checkpoints &nbsp; / &nbsp; Loss differences</div>
+<h2 id="effectTitle">Which design helps?</h2></div>
+<div class="selectors">
+<label>Panel <select id="effectPanel"><option value="validation">Story validation</option><option value="test">Story test</option><option value="transfer">FineWeb-Edu</option><option value="transfer_ascii">FineWeb-Edu · ASCII</option></select></label>
+<label>Compare <select id="effectGroup"><option value="masked">Masked diffusion</option><option value="block">Block diffusion</option><option value="ar">Autoregressive</option><option value="across">Across objectives</option></select></label>
+</div></div>
+<p id="effectGuide"></p>
+<div id="effectRows" aria-live="polite"></div>
+<p class="note" id="effectCaption"></p>
+<div class="links"><a id="effectSource" href="#">Read all paired estimates ↗</a><a id="timeTarget" href="#">Time to the baseline’s final loss ↗</a></div></section>
+<section class="band" id="monitor"><div class="split"><div><div class="eyebrow">02 &nbsp; / &nbsp; Checkpoints</div><h2>Training record</h2></div>
+<div class="selectors"><label>Run <select id="choose"></select></label><label>Metric <select id="metric"><option value="nll">Validation loss</option><option value="accuracy">Token accuracy</option><option value="speed">Recent tokens / s</option><option value="objective">Recent train loss</option></select></label></div></div>
+<div class="split"><p id="phase" role="status"></p><a id="chatRun" class="chat-link" hidden>Chat with this model →</a><button id="follow" hidden>Follow active run</button></div>
+<details id="workload" hidden>
+<summary id="overall">Study progress</summary>
+<div id="hours"></div><p class="note" id="estimates"></p><p class="note" id="powerUse"></p>
+<a id="compute" href="#">Read the time and energy calculations ↗</a>
+</details>
+<div id="coverage" hidden><progress id="steps" aria-label="Fraction of scheduled training completed"></progress><span id="schedule"></span></div>
+<p class="note" id="resourceScope"></p>
+<div id="resources"></div><div id="plot" role="img"></div>
+<div class="split"><p class="note" id="axisnote"></p><span id="clock" class="note"></span></div>
+<div id="example"></div>
+<details id="events" hidden><summary>Recent local activity</summary><pre id="terminal"></pre></details>
+<div id="controls" hidden><h3>Frozen validation controls</h3><div id="comparisons"></div><p class="note">Each value shows changed loss minus intact loss in nats per hidden token. Positive changes indicate worse predictions. The gate swap compares swapped with matched role means on masked reconstruction. The 95% intervals resample paired stories for this checkpoint. They exclude training variation.</p></div></section>
 <section class="band" id="reads" aria-labelledby="readTitle" hidden>
 <div class="split"><div><div class="eyebrow">Direct hybrid &nbsp; / &nbsp; Frozen weights</div><h2 id="readTitle">What reaches each layer?</h2></div>
 <label>Checkpoint <select id="readRun"></select></label></div>
@@ -180,7 +260,7 @@
 <p id="generationNote" class="note"></p>
 <div class="table"><table id="generationRows" aria-label="Measured resources by generation benchmark"></table></div>
 </div>
-<div class="links"><a id="computeReport" href="#">Check the calculations ↗</a><a href="#runs">Planned runs ↓</a></div>
+<div class="links"><a id="computeReport" href="#">Check the calculations ↗</a><a href="#runs">Run matrix ↓</a></div>
 </section>
 <section class="band" id="runs"><div class="split"><div><div class="eyebrow">04 &nbsp; / &nbsp; Results</div><h2>Run matrix</h2></div>
 <div class="selectors"><label>Seed <select id="seed"><option value="">All</option><option>17</option><option>29</option><option>43</option></select></label>

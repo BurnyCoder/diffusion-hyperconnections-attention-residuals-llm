@@ -51,3 +51,63 @@ th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}th{background:#e8f1ee;colo
 .models :is(th,td){font-size:11.5px;padding:7px 3px;white-space:nowrap}
 .models tr:nth-child(5n+1) td{border-top:2px solid #85b4ab}
 .models td:first-child{color:#006e66;font-weight:600}
+/* Print the matched scores and time side by side, with the column minimum emphasized. */
+.screen{display:none}
+.front-grid :is(th,td):not(:first-child){text-align:right}
+.front-grid td span{font-size:12px;color:#42565e}
+.front-grid strong{color:#005d58}
+.front-grid tbody th{background:none;font-size:13px}
+.front-grid tbody tr:nth-child(4){background:#eff6f4}
+.example-page .prediction img{width:420px;max-width:100%}
+.example-page figure{margin-block:8px}
+.example-page h3{margin-top:12px}
+.answers table{margin-block:8px}
+.example-page .replay img{width:565px;max-width:100%}
+.answers :is(th,td){text-align:left;vertical-align:top;padding:4px 5px}
+.answers td:first-child{color:#00605a;font-weight:600}
+.answers td:last-child{font:14px/1.26 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.control-study :is(th,td){font-size:12px;padding:5px 4px}
+.control-study :is(th,td):nth-child(3){text-align:right}
+.replication img{max-width:560px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 Consolas,monospace;background:#edf5f2;padding:12px}
+/* The same semantic sections flow freely on screen, even for long appendix tables. */
+@media screen{
+  body{background:#edf3f1;font-size:17px}
+  .screen{display:block}
+  .print-still{display:none}
+  nav.screen{display:flex;gap:8px 20px;align-items:center;justify-content:center;flex-wrap:wrap;
+      position:sticky;top:0;z-index:2;background:#103736;padding:15px;font:600 14px/1.4 "Segoe UI",sans-serif}
+  nav a{color:white;text-decoration:none}
+  nav a:hover,nav a:focus-visible{text-decoration:underline}
+  :is(h1,h2,h3)[id]{scroll-margin-top:82px}
+  section{width:min(920px,100%);height:auto;padding:32px clamp(18px,5vw,58px);margin:18px auto;background:#fff}
+  .content{height:auto;overflow-wrap:anywhere}
+  footer{position:static;margin-top:22px}
+  .running,footer{gap:20px;letter-spacing:1px}
+  .running span:last-child,footer span:last-child{text-align:right}
+  .table-wrap{overflow-x:auto;max-width:100%}
+  .table-wrap table{font-size:14px}
+  .table-wrap :is(th,td){overflow-wrap:normal}
+  .example-page .prediction img{width:100%}
+  .example-page video{width:100%;height:auto}
+  .trace img{width:100%;margin-top:8px}
+  button.screen{cursor:pointer;background:#006860;color:white;padding:9px 14px;border:0;border-radius:4px;
+      margin:10px 0;font:600 14px "Segoe UI",sans-serif}
+  .answers td:last-child{font-size:16px}
+  .note,figcaption,.refs{font-size:15px}
+  .replication img{max-width:100%}
+  .direct p:not(.note),.edition p{font-size:16px;line-height:1.5}
+}
+@media screen and (max-width:680px){
+  nav.screen{position:static;gap:11px 16px}
+  :is(h1,h2,h3)[id]{scroll-margin-top:16px}
+  .cols{grid-template-columns:1fr}
+  section{padding-block:22px;margin-top:0;margin-bottom:10px}
+  .running,footer{font-size:10px}
+  h1{font-size:29px}
+  h2{font-size:23px}
+  .front-grid :is(th,td){padding-inline:3px;font-size:12px}
+  .front-grid tbody th{font-size:12px}
+  .front-grid td span{display:block}
+  .table-wrap table:not(.front-grid):not(.answers table){min-width:560px}
+}

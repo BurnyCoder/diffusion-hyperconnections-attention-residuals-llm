@@ -10,6 +10,7 @@ from pypdf import PdfReader
 
 from .art import FIGURES, LABELS
 from .combinations import KEY, LIMIT, TITLE, html_combinations
+from .comparison_views import comparison
 from .completed_models import completed_models
 from .compute import publish_resources
 from .context import STUDY, write
@@ -17,11 +18,12 @@ from .examples import snapshot
 from .heldout_plot import forest
 from .highlights import highlights
 from .interpretation import control_figure
-from .outcomes import comparison
+from .outcomes import comparison as held_out_comparison
 from .pair_report import publish_pairs
 from .paper import manuscript
 from .parameters import span
 from .profiles import publish as publish_profiles
+from .readme_media import export
 from .reports import REPORTS
 from .seed_plot import seed_figure, seed_note
 from .server import server
@@ -47,6 +49,23 @@ def poster(data, tall):
         measurement = f"""<h2>Latest validation · {row["id"]} · {LABELS[row["family"]]} · {LABELS[row["residual"]]} · seed {row["seed"]}</h2>
         <p>With the true preceding tokens supplied, the model predicted {100 * p["accuracy"]:.2f}% of the hidden tokens correctly. At initialization its loss was {row["validation"][0]["nll"]:.4f} nats per token. This trajectory alone cannot identify a gain over another architecture.</p>"""
     updates = f"{data['updates']:,} updates per run" if data["updates"] else "Training tier pending"
+    view = data.get("comparison")
+    title = (
+        "The hybrid beat plain diffusion on TinyStories"
+        if view
+        else "Can earlier layers help fill missing words?"
+    )
+    decision = (
+        "<p class='decision'><b>mHC alone trained faster.</b> Its small loss advantage over the hybrid "
+        "was statistically inconclusive for both diffusion models.</p>"
+        if view
+        else ""
+    )
+    dimensions = (
+        f"{len(view['test']['best'])} objectives × {len(view['designs'])} designs × {view['seeds']} seeds"
+        if view
+        else "Matched design"
+    )
     extra = (
         f"""<h2>{TITLE}</h2><p class="key">{KEY}</p>{html_combinations()}<p class="key">{LIMIT}</p>
     <h2>One experiment, three ways to predict text</h2><img class="pipeline" src="figures/pipeline.svg">
@@ -62,7 +81,8 @@ def poster(data, tall):
     *{{box-sizing:border-box}}body{{width:{width}px;height:{height}px;overflow:hidden;padding:{"64px" if tall else "44px 65px"};margin:0;font:24px/1.35 "Segoe UI",sans-serif;color:#172e35;background:#f7f8f3}}
     header,footer,.columns{{display:flex;justify-content:space-between;align-items:center;gap:32px}}
     header,footer{{font:600 19px/1.4 Consolas,monospace;letter-spacing:1px;color:#007b73}}
-    h1{{font:normal {"70" if tall else "66"}px/1.04 Georgia;letter-spacing:-2.1px;margin:27px 0 17px}}
+    h1{{font:normal {"62" if tall else "64"}px/1.04 Georgia;letter-spacing:-2.1px;margin:16px 0 13px}}
+    .decision{{color:#184e4b;font-size:{"21" if tall else "23"}px}}
     h2{{font:600 30px "Segoe UI";margin:19px 0 10px}}p{{margin:9px 0}}.columns{{margin:24px 0;align-items:stretch}}
     .columns>div{{width:50%}}article{{background:white;padding:18px 28px;border:1px solid #d5dfd9;border-radius:20px;width:50%}}
     article h2{{margin:0;font-size:26px}}article img{{width:100%;height:{chart_height}px;display:block;margin:10px auto}}
@@ -75,15 +95,15 @@ def poster(data, tall):
     .combos td:last-child{{font:18px Consolas;width:15%}}.combos tbody tr:last-child{{background:#c9eee4}}
     .combos a{{color:#006e66}}.key{{color:#40575e;font-size:20px}}
     .pipeline{{width:100%}}footer{{position:absolute;bottom:30px;left:64px;right:64px;border-top:1px solid #aebeba;padding-top:12px;font-size:17px}}
-    </style><main><header><span>HYPERCURIOUS LAB &nbsp; / &nbsp; LANGUAGE MODELING</span><span>{updates}</span></header>
-    <h1>Can earlier layers help fill missing words?</h1>
-    <p>3 objectives × 5 designs × 3 seeds. Models with {span(data["sizes"])} parameters share story crops within each seed.</p>
+    </style><main><header><span>HYPERCURIOUS LAB &nbsp; / &nbsp; CAN EARLIER LAYERS HELP FILL MISSING WORDS?</span><span>{updates}</span></header>
+    <h1>{title}</h1>{decision}
+    <p>{dimensions}. Models with {span(data["sizes"])} parameters share story crops within each seed.</p>
     <div class="columns"><article><h2 style="color:#007b73">Direct hybrid &nbsp; / &nbsp; mHC + AttnRes</h2>
     <img src="figures/hybrid.svg"><p>Four persistent streams and a weighted read of earlier layers supply one shared sublayer.</p></article>
     <article><h2 style="color:#6751ae">Multi-Stream Attention Residuals</h2>
     <img src="figures/msar.svg"><p>Keep a raw view and three filtered views. Each one attends over depth before the model combines them.</p></article></div>
     {extra}{measurement}<div class="bar"><strong>{stage}</strong>{caption}</div></main>
-    <footer><span>Libor “Burny” Burian &nbsp; · &nbsp; Hypercurious Lab</span><span>96 visible tokens &nbsp; / &nbsp; 32 scored tokens &nbsp; / &nbsp; TinyStories</span></footer>""",
+    <footer><span>Libor “Burny” Burian &nbsp; · &nbsp; Hypercurious Lab</span><span>{STUDY["prefix"]} visible tokens &nbsp; / &nbsp; {STUDY["context"] - STUDY["prefix"]} scored tokens &nbsp; / &nbsp; TinyStories</span></footer>""",
         width,
         height,
     )
@@ -100,6 +120,33 @@ def browser_for(playwright):
     return playwright.chromium.launch(headless=True, executable_path=binary, args=["--disable-gpu"])
 
 
+def check_comparisons(page, view):
+    """Exercise all display options after loading the run matrix can update its labels."""
+    for metric, label in (("web", "Web loss"), ("minutes", "Train time"), ("test", "Story loss")):
+        button = page.locator(f'[data-metric-view="{metric}"]')
+        assert button.inner_text() == label
+        button.click()
+        cells = page.locator("#scoreGrid tbody td")
+        expected = [v for row in view[metric]["rows"] for v in row]
+        assert cells.all_text_contents() == expected
+        assert page.locator("#scoreGrid .lowest").count() == len(view[metric]["best"])
+        for column, row in enumerate(view[metric]["best"], 1):
+            assert cells.nth(row * len(view[metric]["columns"]) + column).get_attribute("class") == "lowest"
+    for key, name in (("probes", "probeRows"), ("interventions", "interventionRows")):
+        actual = page.locator(f"#{name} tbody td").all_text_contents()
+        assert actual == [value for row in view[key]["rows"] for value in row]
+    gif = page.locator("#choiceGif")
+    for frame in ("next-token.gif", "original-token.png"):
+        page.locator("#gifToggle").click()
+        gif.evaluate("img=>img.decode()")
+        assert gif.get_attribute("src") == "figures/" + frame
+    page.locator("#toggleMovie").click()
+    assert page.locator("#replayMovie video").is_visible()
+    page.locator("#toggleMovie").click()
+    assert page.locator("#pair-sequence").is_visible()
+    page.evaluate("window.scrollTo(0,0)")
+
+
 def render(data):
     """Reject overflowing pages, missing local images, browser errors and omitted disclosures."""
     vectors = snapshot(data, FIGURES.parent / "examples.json")
@@ -108,9 +155,10 @@ def render(data):
     publish_trajectories(data, REPORTS.parent)
     budget = publish_resources(data, REPORTS.parent)
     data["highlights"] = highlights(data, validation, budget)
-    data["heldOut"] = comparison(data["analysis"])
+    data["heldOut"] = held_out_comparison(data["analysis"])
     data["completed_models"] = completed_models(data)
     data["pairwise"] = publish_pairs(data) if data["completed_models"] else {}
+    data["comparison"] = comparison(data)
     if plot := seed_figure(data):
         plot.save("seed-gains")
         data["seed_note"] = seed_note(data)
@@ -125,6 +173,14 @@ def render(data):
                 subset.save(f"paired-controls-{seed}")
     # One atomic snapshot keeps dashboard intervals synchronized with the paper's seed coverage.
     profiles = publish_profiles(data)
+    render_edition(data, validation, profiles, budget)
+
+
+def render_edition(data, validation, profiles, budget):
+    """Print the existing HTML source and capture interactive evidence at the same revision."""
+    if data.get("comparison"):
+        # Generate the paper's stills from the actual GIF and video frames before typesetting.
+        export()
     write(
         FIGURES.parent / "study.json",
         dict(data, readouts=profiles, budget=budget),
@@ -184,6 +240,8 @@ def render(data):
                 raise ValueError(f"{key} table differs from the saved evidence")
         page.wait_for_selector("#combinations tbody tr")
         assert page.locator("#combinations tbody tr").count() == 8
+        if data.get("comparison"):
+            check_comparisons(page, data["comparison"])
         page.wait_for_function("() => Array.from(document.images).every(i=>i.complete && i.naturalWidth)")
         page.screenshot(path=FIGURES / "dashboard.png")
         page.locator("#combinations").screenshot(path=FIGURES / "combinations.png")
@@ -247,11 +305,34 @@ def render(data):
             page.evaluate("window.scrollTo({top:0, behavior:'instant'})")
             if page.evaluate("document.documentElement.scrollWidth>document.documentElement.clientWidth"):
                 raise ValueError(f"Horizontal dashboard overflow at {width}px")
+            if data.get("comparison") and page.locator("#scoreGrid").evaluate(
+                "el => el.scrollWidth > el.parentElement.clientWidth"
+            ):
+                raise ValueError(f"The score grid is clipped at {width}px")
             if data.get("completed_models") and page.locator("#completedModels .table").evaluate(
                 "el => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1"
             ):
                 raise ValueError(f"Completed scores require a nested scroll area at {width}px")
         page.screenshot(path=FIGURES / "phone.png")
+        # Test the screen layout separately. The print edition fixes the page size to A4.
+        if data.get("comparison"):
+            page.goto(f"http://127.0.0.1:{site.server_port}/paper.html")
+            for width in (320, 390, 768, 1440):
+                page.set_viewport_size({"width": width, "height": 900})
+                if page.evaluate("document.documentElement.scrollWidth>innerWidth") or page.locator(
+                    ".front-grid"
+                ).evaluate("t=>t.scrollWidth>t.parentElement.clientWidth"):
+                    raise ValueError(f"Web paper width exceeded at {width}px")
+            frame = page.locator("#token-gif")
+            for name in ("next-token.gif", "original-token.png"):
+                page.locator("#movie-switch").click()
+                frame.evaluate("img=>img.decode()")
+                assert frame.get_attribute("src") == "figures/" + name
+            for button in page.locator("button[data-replay]").all():
+                button.click()
+                page.locator(".trace img").evaluate("img=>img.decode()")
+                button.click()
+                assert page.locator(".trace img").count() == 0
         for tall, name in [(False, "social"), (True, "poster")]:
             content, width, height = poster(data, tall)
             page.set_viewport_size({"width": width, "height": height})
@@ -265,17 +346,27 @@ def render(data):
             if gap < 6:
                 raise ValueError(f"{name} footer margin {gap}")
             page.screenshot(path=FIGURES / f"{name}.png")
-        page.goto((REPORTS / "paper.html").as_uri())
         page.emulate_media(media="print")
+        page.goto((REPORTS / "paper.html").as_uri())
         if page.locator(".models").count() and page.locator(".models").evaluate(
             "el => el.scrollWidth > el.clientWidth + 1"
         ):
             raise ValueError("Completed model columns exceed the paper margins")
         page.wait_for_function("() => Array.from(document.images).every(i=>i.complete && i.naturalWidth)")
-        lengths = page.locator(".content").evaluate_all("els=>els.map(el=>el.scrollHeight-el.clientHeight)")
+        lengths = page.locator(".content").evaluate_all(
+            "els=>els.map(el=>Math.max(el.scrollHeight-el.clientHeight,el.scrollWidth-el.clientWidth))"
+        )
         if max(lengths) > 1:
             raise ValueError(f"Paper overflow, pixels {lengths}")
-        page.pdf(path=REPORTS / "paper.pdf", print_background=True, prefer_css_page_size=True)
+        # Chromium derives the PDF outline from the same semantic headings used for web navigation.
+        # https://playwright.dev/python/docs/api/class-page#page-pdf
+        page.pdf(
+            path=REPORTS / "paper.pdf",
+            print_background=True,
+            prefer_css_page_size=True,
+            tagged=True,
+            outline=True,
+        )
         browser.close()
         site.shutdown()
         thread.join()

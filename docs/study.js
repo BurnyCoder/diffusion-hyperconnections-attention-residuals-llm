@@ -251,7 +251,7 @@ function showTable(id, table){
     row.append(...values.map((v,i)=>{
       const cell=node("td",v);
       // Reuse the published headings on narrow screens. https://designsystem.digital.gov/components/table/
-      if(id==="completedRows"||id==="pairRows")cell.dataset.label=table.columns[i];
+      if(["completedRows","pairRows","probeRows","interventionRows"].includes(id))cell.dataset.label=table.columns[i];
       return cell;
     }));
     body.append(row);
@@ -260,13 +260,15 @@ function showTable(id, table){
 }
 // The published comparisons include only finished runs. Live partial updates stay in the monitor.
 function showHighlights(){
+  showComparison();
   const pairs=data.pairwise;
   byId("pairs").hidden=!pairs?.rows?.length;
   if(pairs?.rows?.length){
-    for(const field of ["Title","Answer","Key","Docs","Seeds"]){
+    for(const field of ["Title","Answer","Key","Docs","Seeds","Transfer","Primary"]){
       byId("pair"+field).textContent=pairs[field.toLowerCase()];
     }
     showTable("pairRows",pairs);
+    byId("seedReading").textContent=pairs.pattern;
     byId("pairReport").href=data.repo+"/blob/main/reports/pairwise.md";
   }
   const completed=data.completed_models;
@@ -373,6 +375,7 @@ async function load(){
   showHighlights();
   storyPlayer(true);
   storyPlayer();
+  connectMedia();
   byId("source").href=data.repo;byId("protocol").href=data.repo+"/blob/main/reports/preregistration.md";
   byId("paper").href=data.repo+"/blob/main/reports/paper.pdf";byId("hub").href=data.collection;
   byId("timeTarget").href=data.repo+"/blob/main/reports/trajectories.md";
