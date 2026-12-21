@@ -108,12 +108,12 @@
 <rect x="12" y="650" rx="4" width="1256" height="37" fill="#e4f2ee" stroke="none" stroke-width="1.5"/>
 <text x="28" y="676" text-anchor="start" fill="#007b73" font-size="21" font-weight="700">Autoregression</text>
 <text x="28" y="718" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">Standard − hybrid</text>
-<path d="M662.608320583513 711 H709.3387566692606" stroke="#007b73" fill="none" stroke-width="4"/>
-<path d="M662.608320583513 704 v14" stroke="#007b73" fill="none" stroke-width="2"/>
-<path d="M709.3387566692606 704 v14" stroke="#007b73" fill="none" stroke-width="2"/>
-<circle cx="686.0416599618659" cy="711" r="7" fill="#007b73"/>
-<text x="913" y="718" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
-<text x="1117" y="718" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.02221  [+0.01716, +0.02723]</text>
+<path d="M676.3635276413727 711 H711.5391877182922" stroke="#007b73" fill="none" stroke-width="4"/>
+<path d="M676.3635276413727 704 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<path d="M711.5391877182922 704 v14" stroke="#007b73" fill="none" stroke-width="2"/>
+<circle cx="693.8504384247587" cy="711" r="7" fill="#007b73"/>
+<text x="913" y="718" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17, 29</text>
+<text x="1117" y="718" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.02389  [+0.02012, +0.02770]</text>
 <text x="28" y="753" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">mHC − hybrid</text>
 <path d="M589.0850809681156 746 H632.9974435537184" stroke="#007b73" fill="none" stroke-width="4"/>
 <path d="M589.0850809681156 739 v14" stroke="#007b73" fill="none" stroke-width="2"/>
@@ -152,12 +152,12 @@
 <rect x="12" y="906" rx="4" width="1256" height="37" fill="#eeeaf8" stroke="none" stroke-width="1.5"/>
 <text x="28" y="932" text-anchor="start" fill="#6751ae" font-size="21" font-weight="700">Masked diffusion minus autoregression</text>
 <text x="28" y="974" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">Hybrid gain</text>
-<path d="M680.075094075319 967 H750.8908163449632" stroke="#6751ae" fill="none" stroke-width="4"/>
-<path d="M680.075094075319 960 v14" stroke="#6751ae" fill="none" stroke-width="2"/>
-<path d="M750.8908163449632 960 v14" stroke="#6751ae" fill="none" stroke-width="2"/>
-<circle cx="715.2161570859893" cy="967" r="7" fill="#6751ae"/>
-<text x="913" y="974" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
-<text x="1117" y="974" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.02849  [+0.02092, +0.03618]</text>
+<path d="M636.6216554717629 967 H689.0157401218046" stroke="#6751ae" fill="none" stroke-width="4"/>
+<path d="M636.6216554717629 960 v14" stroke="#6751ae" fill="none" stroke-width="2"/>
+<path d="M689.0157401218046 960 v14" stroke="#6751ae" fill="none" stroke-width="2"/>
+<circle cx="662.4390460537452" cy="967" r="7" fill="#6751ae"/>
+<text x="913" y="974" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17, 29</text>
+<text x="1117" y="974" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.01712  [+0.01156, +0.02285]</text>
 <text x="28" y="1009" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">Gain beyond addition</text>
 <path d="M450.020964716991 1002 H546.3683025304524" stroke="#6751ae" fill="none" stroke-width="4"/>
 <path d="M450.020964716991 995 v14" stroke="#6751ae" fill="none" stroke-width="2"/>
@@ -175,12 +175,12 @@
 <rect x="12" y="1057" rx="4" width="1256" height="37" fill="#eeeaf8" stroke="none" stroke-width="1.5"/>
 <text x="28" y="1083" text-anchor="start" fill="#6751ae" font-size="21" font-weight="700">Block diffusion minus autoregression</text>
 <text x="28" y="1125" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">Hybrid gain</text>
-<path d="M669.2950799131331 1118 H734.8686053598577" stroke="#6751ae" fill="none" stroke-width="4"/>
-<path d="M669.2950799131331 1111 v14" stroke="#6751ae" fill="none" stroke-width="2"/>
-<path d="M734.8686053598577 1111 v14" stroke="#6751ae" fill="none" stroke-width="2"/>
-<circle cx="701.8773499282568" cy="1118" r="7" fill="#6751ae"/>
-<text x="913" y="1125" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17</text>
-<text x="1117" y="1125" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.02562  [+0.01860, +0.03273]</text>
+<path d="M643.0373104164918 1118 H691.9496241822509" stroke="#6751ae" fill="none" stroke-width="4"/>
+<path d="M643.0373104164918 1111 v14" stroke="#6751ae" fill="none" stroke-width="2"/>
+<path d="M691.9496241822509 1111 v14" stroke="#6751ae" fill="none" stroke-width="2"/>
+<circle cx="667.27860333077" cy="1118" r="7" fill="#6751ae"/>
+<text x="913" y="1125" text-anchor="middle" fill="#172e35" font-size="18" font-weight="500">17, 29</text>
+<text x="1117" y="1125" text-anchor="middle" fill="#172e35" font-size="18" font-weight="550">+0.01816  [+0.01294, +0.02348]</text>
 <text x="28" y="1160" text-anchor="start" fill="#172e35" font-size="20" font-weight="500">Gain beyond addition</text>
 <path d="M498.34796316422324 1153 H591.1810059571346" stroke="#6751ae" fill="none" stroke-width="4"/>
 <path d="M498.34796316422324 1146 v14" stroke="#6751ae" fill="none" stroke-width="2"/>
