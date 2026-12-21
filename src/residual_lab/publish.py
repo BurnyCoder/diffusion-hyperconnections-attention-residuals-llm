@@ -155,7 +155,7 @@ Libor “Burny” Burian · Hypercurious Lab
 
 Each model has **{span(data["sizes"])} parameters**. This study compares full masked diffusion, block diffusion and causal next-token prediction. The five residual paths are standard, manifold-constrained hyper-connections (mHC), Block Attention Residuals (AttnRes), their direct sum (hybrid) and Multi-Stream Attention Residuals. TinyStories supplies all training examples. FineWeb-Edu is for evaluation only.
 
-Lower loss means better prediction of the original TinyStories ending. Bold marks the lowest mean loss in nats per token. Times are mean active training minutes per run, including validation. AR means autoregression. [All scores and times]({REPO}/blob/{sha}/README.md#completed-models-by-objective)
+Each cell shows **loss (training minutes)** on TinyStories, averaged across seeds. Bold marks the lowest loss in nats per token. Times include validation. Plain uses standard residuals. AR means autoregression. [All scores and times]({REPO}/blob/{sha}/README.md#completed-models-by-objective)
 
 {overview_table(data)}
 

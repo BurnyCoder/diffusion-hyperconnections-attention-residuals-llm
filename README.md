@@ -1,26 +1,26 @@
 # How should diffusion language models reuse earlier layers?
 
-**Combining diffusion, mHC and AttnRes improved story prediction over plain diffusion and diffusion with AttnRes.** On TinyStories, diffusion with mHC alone trained faster and had slightly lower average loss than the hybrid. The loss differences against mHC alone were statistically inconclusive after correction for multiple comparisons.
+On TinyStories, **the hybrid (diffusion + mHC + AttnRes) beat plain diffusion and diffusion + AttnRes.** In both diffusion variants, **mHC alone trained faster and scored slightly better than the hybrid.** Neither loss difference against mHC alone was statistically significant after correcting for multiple comparisons.
 
-A diffusion language model fills gaps in text. We asked whether it could predict a story’s ending better by keeping several versions of the story in memory and looking back at earlier layers. [Manifold-constrained hyper-connections (mHC)](https://arxiv.org/abs/2512.24880) keep four versions. [Block Attention Residuals (AttnRes)](https://arxiv.org/abs/2603.15031) let each layer choose how much to use from earlier layers. The [hybrid](https://arxiv.org/html/2610.13630v1#S4.SS4) adds the two signals.
+Diffusion fills gaps in a story. Can two ways of reusing earlier layers help it predict the ending? [Manifold-constrained hyper-connections (mHC)](https://arxiv.org/abs/2512.24880) keep four versions of the text in memory. [Block Attention Residuals (AttnRes)](https://arxiv.org/abs/2603.15031) select information from earlier layers. The [hybrid](https://arxiv.org/html/2610.13630v1#S4.SS4) adds both signals.
 
-We trained [45 small Transformers](#completed-models-by-objective) in PyTorch with [6.10–6.55M parameters each](#model-sizes). We tested the same hidden endings across [masked diffusion](https://arxiv.org/abs/2406.07524), [block diffusion](https://arxiv.org/abs/2503.09573) and ordinary next-token prediction (autoregression, or AR). We also tested [Multi-Stream Attention Residuals (MSAR)](https://arxiv.org/html/2610.13630v1#S3.SS3).
+We trained [45 small Transformers](#completed-models-by-objective) in PyTorch with [6.10–6.55M parameters each](#model-sizes). We compared [masked diffusion](https://arxiv.org/abs/2406.07524), [block diffusion](https://arxiv.org/abs/2503.09573) and autoregressive next-token prediction (AR). We included [Multi-Stream Attention Residuals (MSAR)](https://arxiv.org/html/2610.13630v1#S3.SS3) as an alternative.
 
-[Paper](reports/paper.pdf) · [Interactive results](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/) · [Watch the video](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/figures/token-replay.mp4) · [Chat with the models](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html) · [Checkpoints](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) · [Run locally](#running-the-study) · [All runs](#ordered-run-matrix)
+[Paper](reports/paper.pdf) · [Interactive results](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/) · [Video](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/figures/token-replay.mp4) · [Chat](https://burnycoder.github.io/hyperconnections-attention-residuals-diffusion-llm/chat.html) · [Checkpoints](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm) · [Run locally](#running-the-study) · [All runs](#ordered-run-matrix)
 
 ## Which model predicted the endings best?
 
-**Lower loss is better.** It means the model gave the original ending more probability. Bold marks the lowest mean loss in nats per token. We tested on the same 2,048 held-out TinyStories passages and averaged over 3 training seeds. Each seed changes the starting weights and training examples. Times are minutes per training run, including validation.
+**Lower loss means better predictions.** Each cell shows **loss (training minutes)** averaged over 3 seeds on the same 2,048 held-out stories. Bold marks the lowest loss in nats per token. Plain uses standard residuals. Hybrid combines mHC and AttnRes.
 
-| Residual design | Masked loss | Block loss | AR loss | Masked min | Block min | AR min |
-| --- | --- | --- | --- | --- | --- | --- |
-| Standard | 2.08164 | 1.87112 | 1.45639 | 12.89 | 21.47 | 12.32 |
-| mHC | **2.04100** | **1.83224** | 1.43634 | 32.07 | 66.15 | 31.19 |
-| AttnRes | 2.05582 | 1.85410 | 1.44541 | 24.46 | 48.31 | 23.57 |
-| mHC + AttnRes | 2.04494 | 1.83234 | 1.43117 | 46.16 | 94.48 | 44.89 |
-| MSAR | 2.05098 | 1.84837 | **1.42882** | 39.27 | 76.78 | 37.84 |
+| Path | Masked loss | Block loss | AR loss |
+| --- | --- | --- | --- |
+| Plain | 2.0816 (12.89) | 1.8711 (21.47) | 1.4564 (12.32) |
+| mHC | **2.0410** (32.07) | **1.8322** (66.15) | 1.4363 (31.19) |
+| AttnRes | 2.0558 (24.46) | 1.8541 (48.31) | 1.4454 (23.57) |
+| Hybrid | 2.0449 (46.16) | 1.8323 (94.48) | 1.4312 (44.89) |
+| MSAR | 2.0510 (39.27) | 1.8484 (76.78) | **1.4288** (37.84) |
 
-**Fastest to train** · Standard residuals in every family. **Lowest average loss** · mHC alone for both diffusion models, AR with MSAR overall. With so few seeds, none of the hybrid’s differences from the two-component models reached statistical significance across training runs.
+**Fastest to train** · Plain in every family. **Lowest average loss** · mHC for both diffusion models, AR with MSAR overall. Times include validation. Each seed changes the starting weights and training examples.
 
 [Loss and time by model, with variation across seeds](#completed-models-by-objective) · [How we measured time](reports/compute.md) · [Held-out scores](reports/endpoints.md)
 

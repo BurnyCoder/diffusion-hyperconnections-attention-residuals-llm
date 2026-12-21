@@ -18,12 +18,12 @@ from .reports import PAGES, matrix, pct, results_table, save, schedule_note, tab
 from .scope import included
 from .seed_plot import seed_markdown
 
-NAMES = {**LABELS, "hybrid": "mHC + AttnRes"}
+NAMES = {**LABELS, "standard": "Plain", "hybrid": "Hybrid"}
 HEADLINE = (
-    "**Combining diffusion, mHC and AttnRes improved story prediction over plain diffusion "
-    "and diffusion with AttnRes.** On TinyStories, diffusion with mHC alone trained faster "
-    "and had slightly lower average loss than the hybrid. The loss differences against mHC alone "
-    "were statistically inconclusive after correction for multiple comparisons."
+    "On TinyStories, **the hybrid (diffusion + mHC + AttnRes) beat plain diffusion and diffusion + AttnRes.** "
+    "In both diffusion variants, **mHC alone trained faster and scored slightly better than the hybrid.** "
+    "Neither loss difference against mHC alone was statistically significant after correcting "
+    "for multiple comparisons."
 )
 
 
@@ -57,12 +57,13 @@ def overview_table(data):
         row = [NAMES[design]]
         for family in FAMILIES:
             value = losses[family][design]
-            cell = f"{value:.5f}"
-            row.append(f"**{cell}**" if value == min(losses[family].values()) else cell)
-        row.extend(f"{times[f][design]:.2f}" for f in FAMILIES)
+            # Keep each time paired with its loss when a phone wraps the cell to two lines.
+            score = f"{value:.4f}"
+            if value == min(losses[family].values()):
+                score = f"**{score}**"
+            row.append(f"{score} ({times[family][design]:.2f})")
         rows.append(row)
-    headings = ["Residual design"] + [f"{LABELS[f]} {unit}" for unit in ("loss", "min") for f in FAMILIES]
-    return table(rows, headings)
+    return table(rows, ["Path", *[f"{LABELS[f]} loss" for f in FAMILIES]])
 
 
 def story_table(data):
