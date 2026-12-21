@@ -14,7 +14,7 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | 29<br>Masked | T15<br>2.05337 | T19<br>2.00800 | T17<br>2.02212 | T13<br>2.00614 | T39<br>2.04016 | +0.04724 | -0.03402 |
 | 29<br>Block | T22<br>1.83315 | T24<br>1.80014 | T23<br>1.82421 | T21<br>1.81678 | T44<br>1.81613 | +0.01637 | +0.00065 |
 | 29<br>AR | T14<br>1.41470 | T18<br>1.38678 | T16<br>1.40689 | T20<br>1.39418 | T40<br>1.39488 | +0.02052 | -0.00071 |
-| 43<br>Masked | T27<br>2.04644 | T31<br>Planned | T29<br>Planned | T25<br>2.02161 | T41<br>2.01446 | +0.02482 | +0.00715 |
+| 43<br>Masked | T27<br>2.04644 | T31<br>Planned | T29<br>2.03358 | T25<br>2.02161 | T41<br>2.01446 | +0.02482 | +0.00715 |
 | 43<br>Block | T34<br>Planned | T36<br>Planned | T35<br>Planned | T33<br>Planned | T45<br>Planned | — | — |
 | 43<br>AR | T26<br>Planned | T30<br>Planned | T28<br>Planned | T32<br>Planned | T42<br>Planned | — | — |
 
@@ -135,11 +135,12 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | Model | Residuals | Parameters | Panel loss | Panel accuracy | Sampled continuation |
 | --- | --- | --- | --- | --- | --- |
 | T27 | Standard | 6,099,648 | 2.04644 | 51.3% | <code> drum again. He learned that the bird could help. The bird liked the way, and he could sing. Tim was not scared anymore. He did not listen</code> |
+| T29 | AttnRes | 6,104,448 | 2.03358 | 51.5% | <code> drum again. He became friends and showed it all his friends. They all played together, and they had fun, not not to hurt his drum anymore. Tim</code> |
 | T25 | Direct hybrid | 6,547,464 | 2.02161 | 51.7% | <code> drum again. He became the best of friends. And from that day, Tim was always playing with the drum, not not to hurt his friends. And they</code> |
 | T41 | MSAR | 6,298,675 | 2.01446 | 51.8% | <code> drum again. He saw a bird flying around him. The bird liked the way out of the tree.</code><br><code>Tim was not scared of the bird, but he</code> |
 
 [Loss by source tokens](../docs/figures/nll-tokens-43.svg) · [Loss by time](../docs/figures/nll-minutes-43.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-43.svg)
 
-[T25 samples](../results/T25/validation/16384.json) · [T41 samples](../results/T41/validation/16384.json) · [T27 samples](../results/T27/validation/16384.json)
+[T25 samples](../results/T25/validation/16384.json) · [T41 samples](../results/T41/validation/16384.json) · [T27 samples](../results/T27/validation/16384.json) · [T29 samples](../results/T29/validation/16384.json)
 
 [Validation controls](interventions.md) · [Data and outcomes](preregistration.md) · [All training curves](../docs/figures/nll-tokens.svg)
