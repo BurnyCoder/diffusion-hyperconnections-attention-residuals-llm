@@ -4,7 +4,7 @@ When a model fills gaps in a story, it must keep the words it can see and use th
 
 We train models with [**6.10–6.55M parameters each**](#model-sizes) on TinyStories. For a common test we show 96 tokens, hide the next 32 and score each missing word piece before revealing it. Lower loss means the model gave the real continuation more probability. We ask whether the combined design helps a masked diffusion model more than it helps an ordinary left-to-right predictor. We also test educational web text, simple context changes and the cost of producing a continuation.
 
-**2026-12-21 13:56 UTC** · **45/45 trained** · **45/45 evaluated** · 100.00% of training updates saved
+**2026-12-21 14:02 UTC** · **45/45 trained** · **45/45 evaluated** · 100.00% of training updates saved
 
 All 45 scheduled runs are complete. No jobs or waiting time remain. The first 25 covered all of seed 17 and both diffusion objectives on seed 29. The final 20 completed autoregression on seed 29 and all of seed 43 with the same training schedule.
 
@@ -65,7 +65,7 @@ About 36.08 h elapsed from the first training start (20 Dec 2026 00:16 UTC) to t
 
 ## Progress and key results
 
-**2026-12-21 13:56 UTC** · 45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public.
+**2026-12-21 14:02 UTC** · 45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public.
 
 **Test · In plain language** · On seeds 17, 29, 43, combining the two paths changed masked diffusion loss from 2.08164 to 2.04494 and autoregressive loss from 1.45639 to 1.43117 nats per token. Masked diffusion improved more, but the autoregressive hybrid still predicted the story endings better.
 
