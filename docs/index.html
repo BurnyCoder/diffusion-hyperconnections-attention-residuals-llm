@@ -26,6 +26,14 @@
 <h2 id="resultsTitle">Progress and key results</h2></div>
 <div class="links"><a href="#completedModels">Model scores ↓</a><a href="#monitor">Training record ↓</a><a href="#runs">All runs ↓</a></div></div>
 <p id="completionStatus"></p>
+<div id="pairs" hidden>
+<h3 id="pairTitle"></h3>
+<p id="pairAnswer"></p>
+<p class="note" id="pairKey"></p>
+<div class="table" role="region" aria-labelledby="pairTitle"><table id="pairRows" aria-labelledby="pairTitle" aria-describedby="pairKey"></table></div>
+<p id="pairDocs"></p><p id="pairSeeds"></p>
+<a id="pairReport" href="#">See intervals, individual seeds and web results ↗</a>
+</div>
 <div id="seedPanel" hidden>
 <a href="figures/seed-gains.svg" aria-label="Open the full-size comparison by training seed"><img id="seedChart" style="width:100%;height:auto" alt="Difference in hybrid gains for masked diffusion and autoregression by seed, with paired intervals for the means"></a>
 <p id="seedNote"></p>

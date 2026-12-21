@@ -1,0 +1,178 @@
+"""Use one set of direct comparisons for the paper, README, model card and explorer."""
+
+from .art import LABELS
+from .context import RESULTS, STUDY, write
+from .endpoints import ci
+from .numeric_checks import require
+from .pairwise import PANELS, compare
+from .reports import REPORTS, save, table
+from .validation_effects import signed
+
+PAIRS = {"mhc": "Diffusion + mHC", "attnres": "Diffusion + AttnRes", "ar": "mHC + AttnRes (AR)"}
+
+
+def probability(p):
+    """Keep tiny probabilities distinct from zero and use the exact values for decisions."""
+    return "<0.001" if p < 0.001 else f"{p:.3f}"
+
+
+def presentation(record, test):
+    """Publish specific interpretations only when all their underlying signs still agree."""
+    alpha, rows = record["alpha"], record["rows"]
+    cells = {(r["panel"], r["family"], r["pair"]): r for r in rows}
+    grid, panels = [], []
+    for pair, label in PAIRS.items():
+        line = [label]
+        for family in ("masked", "block"):
+            item = cells["test", family, pair]
+            line.extend([signed(item["mean"]), probability(item["holm_p"])])
+        grid.append(line)
+    for panel, name in PANELS.items():
+        details = []
+        for r in (r for r in rows if r["panel"] == panel):
+            details.append(
+                [
+                    LABELS[r["family"]],
+                    PAIRS[r["pair"]],
+                    signed(r["mean"]),
+                    ci(r["ci"], signed),
+                    probability(r["holm_p"]),
+                    f"{r['wins']}/{r['non_ties']}",
+                    f"{r['seed_p']:.2f}",
+                ]
+            )
+        panels.append(dict(title=f"{name} · {STUDY[panel]:,} documents", rows=details))
+    # Guard the prose against stale directions, altered multiplicity or a different seed roster.
+    for r in rows:
+        key = (r["panel"], r["family"], r["pair"])
+        benefit = r["pair"] == "attnres" if r["panel"] == "test" else r["family"] == "masked"
+        direction = -1 if r["pair"] == "ar" else int(benefit)
+        detected = (1 if r["mean"] > 0 else -1) if r["holm_p"] < alpha else 0
+        require(detected == direction, f"Update interpretation for {key}")
+        require(r["non_ties"] == len(STUDY["seed_order"]) and r["seed_p"] >= alpha, "Check seed tests")
+    mhc, web = (cells[p, "masked", "mhc"] for p in PANELS)
+    n = len(STUDY["seed_order"])
+    require(mhc["mean"] < 0 and mhc["raw_p"] < alpha and mhc["ci"][1] < 0, "Review mHC interval")
+    require(
+        test["D"]["mean"] > 0 and max(test[k]["mean"] for k in ("three_way", "block_three_way")) < 0,
+        "Review interaction",
+    )
+    return dict(
+        title="Did combining all three beat the pairs?",
+        answer=(
+            "On TinyStories, adding mHC to diffusion + AttnRes helped. Adding AttnRes to diffusion "
+            "+ mHC gave no statistically significant gain. Autoregressive mHC + AttnRes beat both "
+            "diffusion hybrids."
+        ),
+        columns=["Two-component model", "Masked gain", "Masked p (adj.)", "Block gain", "Block p (adj.)"],
+        rows=grid,
+        key=(
+            "Gain is pair loss minus hybrid loss in nats per token. Positive favors all three. "
+            "We match the masked or block objective within diffusion. AR means autoregression."
+        ),
+        docs=(
+            "With the trained models fixed, the gains over diffusion + AttnRes and the losses to "
+            f"the AR pair were statistically significant. The post hoc paired tests use "
+            f"{STUDY['test']:,} stories and a {alpha:g} threshold after Holm correction across "
+            f"all {len(rows)} story and web comparisons."
+        ),
+        seeds=(
+            f"No difference was statistically significant across training seeds. With {n} matched "
+            f"seeds, even {n} wins out of {n} give a two-sided exact sign-test p of {2 / 2**n:.2f}. "
+            "This small sample cannot establish equivalence."
+        ),
+        caution=(
+            f"Against diffusion + mHC, the masked hybrid won on {mhc['wins']} of {n} seeds. "
+            f"Its unadjusted interval excludes zero in favor of mHC. The document p-value rises "
+            f"from {probability(mhc['raw_p'])} to {probability(mhc['holm_p'])} after correction."
+        ),
+        transfer=(
+            f"On FineWeb-Edu, the masked hybrid beat both diffusion pairs, gaining "
+            f"{signed(web['mean'])} over mHC ({web['wins']}/{n} seeds). The block hybrid had "
+            "no significant gain over either pair."
+        ),
+        primary=(
+            f"Relative to each model’s standard residual baseline, masked diffusion improved by "
+            f"{signed(test['D']['mean'])} nats per token more than autoregression. This registered "
+            "comparison measures the size of the improvement. The AR hybrid still had lower final loss."
+        ),
+        alpha=alpha,
+        headings=["Hybrid", "Pair", "Gain", "95% document CI", "Holm p", "Wins", "Seed p"],
+        panels=panels,
+    )
+
+
+def summary_table(data, reports="reports/"):
+    """Use a short table in the opening, with all uncertainty estimates one link away."""
+    if not (info := data.get("pairwise")):
+        return ""
+    return (
+        f"## {info['title']}\n\n**{info['answer']}**\n\n{info['key']}\n\n"
+        + table(info["rows"], info["columns"])
+        + f"\n\n**Across stories.** {info['docs']}\n\n**Across seeds.** {info['seeds']}\n\n"
+        + f"**Transfer.** {info['transfer']}\n\n{info['primary']}\n\n"
+        + f"[Intervals, seed results and FineWeb-Edu]({reports}pairwise.md) · "
+        + f"[Registered comparison]({reports}preregistration.md#main-hypothesis-and-decision)"
+    )
+
+
+def publish_pairs(data):
+    """Record all tests, including non-significant ones, outside the registered analysis file."""
+    if not (record := compare(data)):
+        return {}
+    info = presentation(record, data["analysis"]["test"])
+    write(RESULTS / "pairwise.json", record)
+    sections = [f"# {info['title']}", info["answer"], info["key"], info["docs"], info["seeds"]]
+    for panel, detail in zip(info["panels"], (info["caution"], info["transfer"]), strict=True):
+        sections += [f"## {panel['title']}", table(panel["rows"], info["headings"]), detail]
+    sections += [
+        "## What the tests measure",
+        "The three components are diffusion, manifold-constrained hyper-connections (mHC) and "
+        "Block Attention Residuals (AttnRes). The AR comparison changes the training objective, "
+        "attention pattern and supervision. All models score the same reference continuation "
+        "in the [same left-to-right order](preregistration.md#primary-endpoint). These results "
+        "concern that policy. They do not measure free-form generation or reasoning.",
+        info["primary"] + " The [three-way interaction](endpoints.md#paired-effects) instead asks "
+        "how much the joint gain exceeds the sum of the individual gains in diffusion versus AR. "
+        "It was negative for both diffusion objectives on the story test.",
+        f"**Documents.** Average matched seed differences within each document before computing "
+        f"the mean. The pointwise 95% confidence intervals (CI) use {record['draws']:,} "
+        "[paired percentile bootstrap draws](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html). "
+        "The Holm p column uses [two-sided paired t tests](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_rel.html) "
+        "of zero mean gain with a [familywise adjustment](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html). "
+        "The intervals are unadjusted. A pointwise interval can exclude zero even when the adjusted test is inconclusive. "
+        "The tests rely on independent documents and a large-sample approximation for mean differences. "
+        "Shared story templates could make uncertainty look too small. "
+        "[Dror et al., §§3–5](https://aclanthology.org/P18-1128/)",
+        "**Training seeds.** Wins count positive seed means on the fixed panel. Seed p is an "
+        "unadjusted [exact sign test](https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/signtest.htm) "
+        "of equally likely directions among independent non-tied seeds. It ignores effect sizes. "
+        "The seed tests and the document tests answer different questions. Neither accounts for "
+        "both sources of uncertainty at once.",
+        "**Scope.** The within-diffusion effects and their intervals were registered secondary comparisons. "
+        "The direct AR gaps and significance tests are [post hoc](amendments.md#direct-comparisons-after-all-scores-were-public). "
+        "The correction covers these document tests only. We resumed training after the first results "
+        "were public and reused both panels. This limits independent confirmation.",
+        "## Differences by training seed",
+        table(
+            [
+                [
+                    PANELS[r["panel"]],
+                    LABELS[r["family"]],
+                    PAIRS[r["pair"]],
+                    *(signed(d) for d in r["by_seed"].values()),
+                    probability(r["raw_p"]),
+                    probability(r["holm_p"]),
+                ]
+                for r in record["rows"]
+            ],
+            ["Panel", "Hybrid", "Pair", *map(str, STUDY["seed_order"]), "Raw document p", "Holm p"],
+        ),
+        "Run `uv run reslab render` from the [project root](../README.md#running-the-study). "
+        f"For numerical underflow, the [machine record](../results/pairwise.json) flags conservative "
+        f"upper bounds using a raw p floor of {record['p_floor']:g}. "
+        "[Calculation](../src/residual_lab/pairwise.py) · [Frozen roster](../config/runs.csv) · "
+        "[Matched losses](endpoints.md) · [Independent checks](reviews/39-three-vs-two.md)",
+    ]
+    save(REPORTS / "pairwise.md", "\n\n".join(sections))
+    return info

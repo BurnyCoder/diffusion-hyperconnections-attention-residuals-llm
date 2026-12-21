@@ -21,6 +21,7 @@ from .compute import hardware, pace
 from .context import HOME, RESULTS, ROOT, RUNS, STUDY, digest, now, read, write
 from .highlights import markdown_summary
 from .interpretation import overview
+from .pair_report import summary_table
 from .parameters import span, summary
 from .reports import COLLECTION, HUB, PAGES, REPO, generate, inventory, results_table
 from .seed_plot import seed_markdown
@@ -147,7 +148,11 @@ datasets:
 
 Libor “Burny” Burian · Hypercurious Lab
 
-Each model has **{span(data["sizes"])} parameters**. This study compares full masked diffusion, block diffusion and causal next-token prediction. The five residual paths are standard, manifold-constrained hyper-connections, Block Attention Residuals, their direct sum and Multi-Stream Attention Residuals. TinyStories supplies all training examples. FineWeb-Edu is for evaluation only.
+Each model has **{span(data["sizes"])} parameters**. This study compares full masked diffusion, block diffusion and causal next-token prediction. The five residual paths are standard, manifold-constrained hyper-connections (mHC), Block Attention Residuals (AttnRes), their direct sum (hybrid) and Multi-Stream Attention Residuals. TinyStories supplies all training examples. FineWeb-Edu is for evaluation only.
+
+{summary_table(data, f"{REPO}/blob/{sha}/reports/")}
+
+## Study progress
 
 {brief(data)}
 

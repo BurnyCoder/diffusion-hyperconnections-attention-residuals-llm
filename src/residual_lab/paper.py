@@ -100,9 +100,10 @@ def manuscript(data, validation=None, profiles=None):
 
     pages = []
 
-    def page(tag, body):
+    def page(tag, body, css=""):
+        style = f' class="{css}"' if css else ""
         pages.append(
-            f'<section><div class="running"><span>Hypercurious Lab</span><span>{tag}</span></div>'
+            f'<section{style}><div class="running"><span>Hypercurious Lab</span><span>{tag}</span></div>'
             f'<div class="content">{body}</div><footer><span>Residual architectures in text diffusion</span>'
             f"<span>{day} &nbsp; / &nbsp; {len(pages) + 1}</span></footer></section>"
         )
@@ -121,6 +122,25 @@ def manuscript(data, validation=None, profiles=None):
     stage = f"{data['trained']}/{size} trained, {data['evaluated']}/{size} evaluated. The continuation reuses known panels."
     conclusion = escape(data["conclusion"])
     message = escape(matched_answer(data))
+    pairs = data.get("pairwise")
+    if pairs:
+        primary = data["analysis"]["test"]["D"]
+        message = (
+            f"We trained and evaluated {data['evaluated']} Transformers with {span(sizes)} parameters. "
+            "The hybrid combines manifold-constrained hyper-connections (mHC) with Block Attention "
+            f"Residuals (AttnRes). We tested masked and block diffusion. {escape(pairs['answer'])} "
+            "Both gains over AttnRes and both losses to the autoregressive pair were significant "
+            "in post hoc tests with fixed models. No exact sign test reached significance "
+            f"across the {len(STUDY['seed_order'])} training seeds. Relative to standard residuals, "
+            f"the hybrid improved masked diffusion by {primary['mean']:.5f} nats per token more than "
+            f"autoregression (paired 95% story interval {primary['ci'][0]:.5f} to {primary['ci'][1]:.5f}). "
+            "We reused the test panels after the first results became public."
+        )
+    else:
+        message = (
+            f"We test three objectives and five residual paths in {span(sizes)}-parameter Transformers. "
+            f"{stage} {message} {conclusion}"
+        )
     external = read(RESULTS / "literature/pairings.json")
     pile = external["qin"]["values"]
     page(
@@ -130,13 +150,39 @@ def manuscript(data, validation=None, profiles=None):
         f"""
     <h1>Do residual streams and depth attention help text diffusion more than autoregression?</h1>
     <div class="authors"><b>Libor “Burny” Burian</b> &nbsp;·&nbsp; Hypercurious Lab<br>burian.lib@gmail.com &nbsp;·&nbsp; {day} &nbsp;·&nbsp; {link("reports/preregistration.md", "Preregistration")}</div>
-    <div class="abstract"><b>Abstract.</b> Does combining residual streams with depth attention help masked diffusion more than causal prediction? We test three objectives and five residual paths in {span(sizes)}-parameter Transformers. {stage} {message} {conclusion}</div>
+    <div class="abstract"><b>Abstract.</b> {message}</div>
     <h2>1 &nbsp; Question and motivation</h2>
     <p>A residual sum is cheap but compresses a layer's history into one state. Manifold-constrained hyper-connections (mHC) keep several states. Block Attention Residuals (AttnRes) retrieve earlier layers. Multi-Stream Attention Residuals (MSAR) construct several views of each source. {cite(1, 2, 3)}</p>
     <p>A denoiser must retain visible text while predicting missing tokens. The two paths might route evidence differently at these positions or duplicate each other. We test the hybrid's gain, whether it exceeds the sum of the separate gains and how both depend on the objective. {cite(4)}</p>
     {fig("pipeline", "Figure 1. Within each seed, input crops and evaluation continuations match. Objectives and prediction target counts differ.")}
     <p class="note">The <a href="{REPO}/tree/main/results">raw records</a> separate pilot timing, validation and held-out evidence.</p>""",
     )
+    if pairs:
+        story, web = pairs["panels"]
+        page(
+            "Direct comparisons · post hoc significance tests",
+            f"""<h2>{pairs["title"]}</h2>
+            <p class="callout">{pairs["answer"]}</p>
+            <p>{pairs["key"]}</p>
+            <h3>{story["title"]}</h3>
+            {html_table(pairs["headings"], story["rows"])}
+            <p>{pairs["caution"]}</p>
+            <h3>{web["title"]}</h3>
+            {html_table(pairs["headings"], web["rows"])}
+            <p>{pairs["transfer"]}</p>
+            <h3>Which differences are statistically significant?</h3>
+            <p><b>Documents.</b> We average paired differences across seeds per document. Two-sided
+            paired t tests assume independent documents and fixed weights. We apply Holm correction
+            across {sum(len(panel["rows"]) for panel in pairs["panels"])} tests at {pairs["alpha"]:g}.
+            Bootstrap confidence intervals (CI) are unadjusted.</p>
+            <p><b>Training seeds.</b> Wins count seeds with lower hybrid loss. {pairs["seeds"]}</p>
+            <p class="note">The within-diffusion contrasts were registered as secondary. Direct AR gaps
+            and p-values are exploratory. {link("reports/pairwise.md", "All seed effects and methods")} ·
+            {link("results/pairwise.json", "Test statistics")} ·
+            <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html">Holm correction</a> ·
+            <a href="https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/signtest.htm">Sign test</a></p>""",
+            "direct",
+        )
     page(
         "Comparison design · published evidence",
         f"""
@@ -183,6 +229,7 @@ def manuscript(data, validation=None, profiles=None):
             {link("reports/compute.md", "Time and energy assumptions")} ·
             {link("reports/validation-effects.md", "Matched validation contrasts")} ·
             {link("reports/endpoints.md", "Held-out endpoints")}</p>""",
+            "progress",
         )
         if note := data.get("seed_note"):
             effect = data["analysis"]["test"]["D"]
@@ -400,6 +447,7 @@ def manuscript(data, validation=None, profiles=None):
     <h3>What would distinguish the mechanisms?</h3>
     <p>Removing a read tests sensitivity to altered inputs. Separate training runs test the effect of omitting that pathway from the start. A nonpositive swapped-minus-matched gate effect fails the role-matching prediction.</p>
     <h2>6 &nbsp; Limitations and conclusion</h2>
+    {f"<p>{pairs['primary']}</p>" if pairs else ""}
     <p>Routing adds parameters. Target counts and block processing costs differ. Fixed order can confound speed with thermal drift. Synthetic fact pairs cannot establish general reasoning ability.</p>
     <p>The original decision requires three matched seeds. The continuation uses known test panels and cannot provide independent blind confirmation. Appendix C gives the available contrasts. {link("reports/endpoints.md", "Scores and controls")} · {link("reports/amendments.md", "Amendments and timing")}</p>
     <p class="note">One local GPU, zero cloud rental. Device sensors measure power. Electricity cost is unknown. {link("reports/runs.md", "Resource assumptions")}</p>""",

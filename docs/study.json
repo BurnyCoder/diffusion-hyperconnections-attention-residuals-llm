@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-21T14:02:01.389+00:00",
+  "utc": "2026-12-21T14:36:54.506+00:00",
   "runs": [
     {
       "order": "1",
@@ -23276,7 +23276,7 @@
   },
   "highlights": [
     [
-      "2026-12-21 14:02 UTC",
+      "2026-12-21 14:36 UTC",
       "45 of 45 active runs trained, 45 checked, 45 of 45 held-out evaluations complete. Saved 737,280 of 737,280 updates (100.00%). The active queue is complete. No further runs are scheduled. The continuation reuses the first test panels after scores became public."
     ],
     [
@@ -23664,6 +23664,176 @@
       ]
     ],
     "note": "Run IDs follow seeds 17, 29, 43. AR means autoregression. Loss is the mean ± sample standard deviation across seeds in nats per token. Lower is better. Story uses TinyStories and web uses FineWeb-Edu. Times are averages per run. Training includes validation. Evaluation starts after loading and includes generation."
+  },
+  "pairwise": {
+    "title": "Did combining all three beat the pairs?",
+    "answer": "On TinyStories, adding mHC to diffusion + AttnRes helped. Adding AttnRes to diffusion + mHC gave no statistically significant gain. Autoregressive mHC + AttnRes beat both diffusion hybrids.",
+    "columns": [
+      "Two-component model",
+      "Masked gain",
+      "Masked p (adj.)",
+      "Block gain",
+      "Block p (adj.)"
+    ],
+    "rows": [
+      [
+        "Diffusion + mHC",
+        "−0.00393",
+        "0.061",
+        "−0.00010",
+        "1.000"
+      ],
+      [
+        "Diffusion + AttnRes",
+        "+0.01088",
+        "<0.001",
+        "+0.02176",
+        "<0.001"
+      ],
+      [
+        "mHC + AttnRes (AR)",
+        "−0.61377",
+        "<0.001",
+        "−0.40117",
+        "<0.001"
+      ]
+    ],
+    "key": "Gain is pair loss minus hybrid loss in nats per token. Positive favors all three. We match the masked or block objective within diffusion. AR means autoregression.",
+    "docs": "With the trained models fixed, the gains over diffusion + AttnRes and the losses to the AR pair were statistically significant. The post hoc paired tests use 2,048 stories and a 0.05 threshold after Holm correction across all 12 story and web comparisons.",
+    "seeds": "No difference was statistically significant across training seeds. With 3 matched seeds, even 3 wins out of 3 give a two-sided exact sign-test p of 0.25. This small sample cannot establish equivalence.",
+    "caution": "Against diffusion + mHC, the masked hybrid won on 1 of 3 seeds. Its unadjusted interval excludes zero in favor of mHC. The document p-value rises from 0.015 to 0.061 after correction.",
+    "transfer": "On FineWeb-Edu, the masked hybrid beat both diffusion pairs, gaining +0.03327 over mHC (2/3 seeds). The block hybrid had no significant gain over either pair.",
+    "primary": "Relative to each model’s standard residual baseline, masked diffusion improved by +0.01148 nats per token more than autoregression. This registered comparison measures the size of the improvement. The AR hybrid still had lower final loss.",
+    "alpha": 0.05,
+    "headings": [
+      "Hybrid",
+      "Pair",
+      "Gain",
+      "95% document CI",
+      "Holm p",
+      "Wins",
+      "Seed p"
+    ],
+    "panels": [
+      {
+        "title": "TinyStories · 2,048 documents",
+        "rows": [
+          [
+            "Masked",
+            "Diffusion + mHC",
+            "−0.00393",
+            "−0.00708 to −0.00071",
+            "0.061",
+            "1/3",
+            "1.00"
+          ],
+          [
+            "Masked",
+            "Diffusion + AttnRes",
+            "+0.01088",
+            "+0.00761 to +0.01415",
+            "<0.001",
+            "3/3",
+            "0.25"
+          ],
+          [
+            "Masked",
+            "mHC + AttnRes (AR)",
+            "−0.61377",
+            "−0.62315 to −0.60428",
+            "<0.001",
+            "0/3",
+            "0.25"
+          ],
+          [
+            "Block",
+            "Diffusion + mHC",
+            "−0.00010",
+            "−0.00291 to +0.00283",
+            "1.000",
+            "2/3",
+            "1.00"
+          ],
+          [
+            "Block",
+            "Diffusion + AttnRes",
+            "+0.02176",
+            "+0.01836 to +0.02514",
+            "<0.001",
+            "3/3",
+            "0.25"
+          ],
+          [
+            "Block",
+            "mHC + AttnRes (AR)",
+            "−0.40117",
+            "−0.40931 to −0.39292",
+            "<0.001",
+            "0/3",
+            "0.25"
+          ]
+        ]
+      },
+      {
+        "title": "FineWeb-Edu · 1,024 documents",
+        "rows": [
+          [
+            "Masked",
+            "Diffusion + mHC",
+            "+0.03327",
+            "+0.02445 to +0.04206",
+            "<0.001",
+            "2/3",
+            "1.00"
+          ],
+          [
+            "Masked",
+            "Diffusion + AttnRes",
+            "+0.08671",
+            "+0.07611 to +0.09729",
+            "<0.001",
+            "3/3",
+            "0.25"
+          ],
+          [
+            "Masked",
+            "mHC + AttnRes (AR)",
+            "−0.49761",
+            "−0.52651 to −0.46875",
+            "<0.001",
+            "0/3",
+            "0.25"
+          ],
+          [
+            "Block",
+            "Diffusion + mHC",
+            "−0.00192",
+            "−0.01119 to +0.00704",
+            "1.000",
+            "1/3",
+            "1.00"
+          ],
+          [
+            "Block",
+            "Diffusion + AttnRes",
+            "+0.01205",
+            "+0.00123 to +0.02302",
+            "0.096",
+            "2/3",
+            "1.00"
+          ],
+          [
+            "Block",
+            "mHC + AttnRes (AR)",
+            "−0.35348",
+            "−0.37892 to −0.32694",
+            "<0.001",
+            "0/3",
+            "0.25"
+          ]
+        ]
+      }
+    ]
   },
   "seed_note": "The gains were closest on seed 43. Masked minus autoregressive gain was +0.00019 on the story test and −0.01404 on validation, in nats per token. The test difference varied across training seeds (sample standard deviation 0.01500). The intervals resample stories with the models held fixed.",
   "readouts": {
