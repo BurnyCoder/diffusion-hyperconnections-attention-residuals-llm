@@ -2,6 +2,14 @@
 
 Record date, stage, changed rule, reason, data already accessed and affected jobs. The initial register is [preregistration.md](preregistration.md). No amendments at registration.
 
+## Direct comparisons after all scores were public
+
+On 21 December 2026 we revisited whether diffusion with both residual paths improves on each two-component alternative. The [completed matrix](https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm/tree/04aa9ec1848ceca78d89124dc11ae427c98b1b33) and all recorded signs were already visible. This is a **post hoc** analysis of existing measurements. It leaves the [primary contrast, decision rule and descriptive secondary intervals](preregistration.md#main-hypothesis-and-decision) unchanged.
+
+For masked and block diffusion, compare the hybrid with the same objective plus mHC, the same objective plus AttnRes, and autoregression with both paths. The first two comparisons were registered. The third directly compares losses across training objectives and uses the same deterministic scoring rule. Use both complete panels, TinyStories and FineWeb-Edu. Exclude the overlapping ASCII subset from this family of tests.
+
+For each document, average the paired loss differences over matched seeds. Use the original percentile bootstrap for pointwise intervals. As a sensitivity check, test zero mean difference using [two-sided paired t tests](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_rel.html) over documents with weights fixed. Apply [Holm adjustment](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html) jointly to the twelve document tests at familywise 0.05. Separately report unadjusted [two-sided exact sign tests](https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/signtest.htm) on paired seed means, excluding ties. These assess whether either direction is more likely across independent training runs, conditional on the panel. None of these checks can restore a blind test after panel reuse.
+
 ## Completing the registered matrix after seeing test scores
 
 On 20 December 2026 the researcher requested that all previously deferred rows run. This decision came **after** the [first held-out analysis](../results/first-wave/analysis.json) was public on [GitHub](https://github.com/BurnyCoder/hyperconnections-attention-residuals-diffusion-llm/tree/6ef8789a3410d5ccc5df03a34f5b910f25ff2638) and the [Hub](https://huggingface.co/BurnyCoder/diffusion-hyperconnections-attention-residuals-llm/tree/cc978d69ab6d1bb30fbfebf78605c2037f412c3c). The first masked versus autoregressive hybrid comparison favored masked diffusion on the only matched seed. Its direction and the other scores were known. The [first freeze](../results/frozen-checkpoints.json) and its score archives stand.
