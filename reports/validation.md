@@ -13,7 +13,7 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | 17<br>AR | T02<br>1.41181 | T06<br>1.39802 | T04<br>1.41362 | T08<br>1.39433 | T38<br>1.38830 | +0.01749 | +0.00603 |
 | 29<br>Masked | T15<br>2.05337 | T19<br>2.00800 | T17<br>2.02212 | T13<br>2.00614 | T39<br>2.04016 | +0.04724 | -0.03402 |
 | 29<br>Block | T22<br>1.83315 | T24<br>1.80014 | T23<br>1.82421 | T21<br>1.81678 | T44<br>1.81613 | +0.01637 | +0.00065 |
-| 29<br>AR | T14<br>1.41470 | T18<br>Planned | T16<br>1.40689 | T20<br>1.39418 | T40<br>1.39488 | +0.02052 | -0.00071 |
+| 29<br>AR | T14<br>1.41470 | T18<br>1.38678 | T16<br>1.40689 | T20<br>1.39418 | T40<br>1.39488 | +0.02052 | -0.00071 |
 | 43<br>Masked | T27<br>Planned | T31<br>Planned | T29<br>Planned | T25<br>Planned | T41<br>Planned | — | — |
 | 43<br>Block | T34<br>Planned | T36<br>Planned | T35<br>Planned | T33<br>Planned | T45<br>Planned | — | — |
 | 43<br>AR | T26<br>Planned | T30<br>Planned | T28<br>Planned | T32<br>Planned | T42<br>Planned | — | — |
@@ -117,12 +117,13 @@ Each model cell shows a run ID and its final loss or training status. A percenta
 | Model | Residuals | Parameters | Panel loss | Panel accuracy | Sampled continuation |
 | --- | --- | --- | --- | --- | --- |
 | T14 | Standard | 6,099,648 | 1.41470 | 62.8% | <code> drum again. From that day on, Tim and the bird played together, and they both had lots of fun. And they became best friends. And the moral</code> |
+| T18 | mHC | 6,542,664 | 1.38678 | 63.2% | <code> drum again. From that day on, Tim and the bird played together, and they both had fun. They became best friends, and they lived happily ever after</code> |
 | T16 | AttnRes | 6,104,448 | 1.40689 | 62.6% | <code> drum again. From that day on, Tim and the bird played together, and they both had fun. They became best friends, and Tim was not scared of</code> |
 | T20 | Direct hybrid | 6,547,464 | 1.39418 | 63.0% | <code> drum again. From that day on, Tim and the bird played together, and they both had fun. They became best friends, and they lived happily ever after</code> |
 | T40 | MSAR | 6,298,675 | 1.39488 | 63.2% | <code> drum again. From that day on, Tim and the bird played together, and they both had lots of fun. And the bird learned that even if it was</code> |
 
 [Loss by source tokens](../docs/figures/nll-tokens-29.svg) · [Loss by time](../docs/figures/nll-minutes-29.svg) · [Accuracy by source tokens](../docs/figures/accuracy-tokens-29.svg)
 
-[T20 samples](../results/T20/validation/16384.json) · [T40 samples](../results/T40/validation/16384.json) · [T14 samples](../results/T14/validation/16384.json) · [T16 samples](../results/T16/validation/16384.json)
+[T20 samples](../results/T20/validation/16384.json) · [T40 samples](../results/T40/validation/16384.json) · [T14 samples](../results/T14/validation/16384.json) · [T16 samples](../results/T16/validation/16384.json) · [T18 samples](../results/T18/validation/16384.json)
 
 [Validation controls](interventions.md) · [Data and outcomes](preregistration.md) · [All training curves](../docs/figures/nll-tokens.svg)
